@@ -37,6 +37,9 @@ impl MockHttp {
             while !stop_thread.load(Ordering::SeqCst) {
                 match listener.accept() {
                     Ok((mut stream, _)) => {
+                        // On macOS an accepted connection inherits the
+                        // listener's non-blocking mode; read it blocking.
+                        let _ = stream.set_nonblocking(false);
                         let _ = stream.set_read_timeout(Some(Duration::from_secs(2)));
                         let mut buffer = Vec::new();
                         let mut chunk = [0u8; 4096];

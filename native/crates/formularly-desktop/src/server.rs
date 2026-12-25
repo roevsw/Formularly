@@ -468,6 +468,10 @@ mod tests {
                 while !stop_thread.load(Ordering::SeqCst) {
                     match listener.accept() {
                         Ok((mut stream, _)) => {
+                            // On macOS an accepted connection inherits the
+                            // listener's non-blocking mode; read it blocking.
+                            let _ = stream.set_nonblocking(false);
+                            let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
                             let mut buffer = [0u8; 2048];
                             let _ = stream.read(&mut buffer);
                             let _ = stream.write_all(&body_response(body));
@@ -530,6 +534,10 @@ mod tests {
                 while running_thread.load(Ordering::SeqCst) && !stop.load(Ordering::SeqCst) {
                     match listener.accept() {
                         Ok((mut stream, _)) => {
+                            // On macOS an accepted connection inherits the
+                            // listener's non-blocking mode; read it blocking.
+                            let _ = stream.set_nonblocking(false);
+                            let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
                             let mut buffer = [0u8; 2048];
                             let _ = stream.read(&mut buffer);
                             let body = r#"{"ok":true,"name":"Formularly","version":"0.4.1.0"}"#;
