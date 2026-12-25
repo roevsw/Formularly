@@ -1,0 +1,13 @@
+# Development parity harness only. The installed application is native and
+# does not need Python or these packages.
+numpy>=1.26
+PyYAML>=6.0
+setuptools>=77
+pytest>=8
+python-docx>=1.1
+python-pptx>=1.0
+playwright>=1.45
+fonttools>=4.50
+sympy>=1.12
+lxml>=4.9
+mpmath>=1.3

@@ -1,0 +1,1015 @@
+{
+  "translators": {
+    "lesson-latex": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Lesson LaTeX\", \"synthetic rules for equation export\", language\n\nescchar = \"@\";\nvar/\"open\" = \"\\[\";\nvar/\"close\" = \"\\]\";\n\neqn = \"<open>#<close>\";\neqn/inline = \"$#$\";\nchar/0x0061/0x007A = \"<Char>\";\nchar/0x0078 = \"x\";\nchar/0x0031 = \"1\";\nchar/0x0032 = \"2\";\nchar/0x0033 = \"3\";\nchar/0x002B = \" + \";\nchar/0x003D = \" = \";\nslot = \"{#}\";\nslot/1 = \"#\";\nslot/t = \"#\";\nfrac = \"\\frac{#1}{#2}\";\nroot/nth = \"\\sqrt[#2]{#1}\";\nroot = \"\\sqrt{#1}\";\nsup = \"^{#2}\";\nsub = \"_{#1}\";\nsubsup = \"_{#1}^{#2}\";\ndeftmpl = error \"no template <Cmd> (<Desc>)\";\ndefchar = error \"no character <FullDesc>\";\n",
+      "filename": "lesson.tdl"
+    },
+    "include-override": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Include\", \"include test\", language\ninclude \"base.tdl\";\nvar/\"Open\" = \"[\";\nvar/\"Close\" = \"]\";\nchar/0x0078 = \"X\";\n",
+      "filename": "main.tdl",
+      "files": {
+        "base.tdl": "// shared base rules\nvar/\"Open\" = \"(\";\nvar/\"Close\" = \")\";\neqn = \"<Open>#<Close>\";\nchar/0x0078 = \"old\";\nslot = \"{#}\";\nslot/1 = \"#\";\nslot/t = \"#\";\n"
+      }
+    },
+    "escapes": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Escapes\", \"test\", language\nindent = \"..\";\neqn = \"start$+$n#$-$nend\";\nchar/0x0078 = \"x\";\nslot/1 = \"#\";\n",
+      "filename": "escapes.tdl"
+    },
+    "at-escape": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"At escapes\", \"test\", language\nescchar = \"@\";\nchar/0x0078 = \"x\";\nslot/1 = \"#\";\neqn = \"@#(#)@$\";\n",
+      "filename": "at.tdl"
+    },
+    "mathml-style": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"MathML-ish\", \"test\", language\nvardelims = \"()\";\nvar/\"ns\" = \"\";\nvar/\"open\" = \"<(ns)mrow>\";\nvar/\"close\" = \"</(ns)mrow>\";\neqn = \"(open)#(close)\";\nchar/0x0078/mathmode = \"<(ns)mi>(Char)</(ns)mi>\";\nchar/0x0078/textmode = \"(Char)\";\nchar/0x03B1/mathmode = \"&$#x(CharHex);\";\nchar/0x0032/0x0039/mathmode = \"<(ns)mn>(Char)</(ns)mn>\";\nslot/1 = \"#\";\nslot = \"<(ns)mrow>#</(ns)mrow>\";\ndeftmpl = error \"no template (Desc) in (TranslatorName)\";\ndefchar = error \"no char (FullDesc)\";\n",
+      "filename": "mathml.tdl"
+    },
+    "chars": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Chars\", \"range and fallback\", language\nchar/0x0030/0x0039/mathmode = \"N<Char>\";\nchar/0x0030/0x0039/textmode = \"T<Char>\";\nchar/0x0041 = \"A!\";\nchar/0x03B1 = \"<FullDesc>\";\nchar/0x0078 = \"<TranslatorName>\";\nslot/1 = \"#\";\nslot/t = \"#\";\nslot = \"{#}\";\n",
+      "filename": "chars.tdl"
+    },
+    "runs": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Runs\", \"test\", language\neqn = \"#\";\nchar/0x0061/textmode = \"a\";\nchar/0x0062/textmode = \"b\";\nchar/0x0078 = \"x\";\nrun/text = \"T#\";\nrun/text/single = \"TS#\";\nslot/1 = \"#\";\nslot/t = \"#\";\nslot = \"{#}\";\n",
+      "filename": "runs.tdl"
+    },
+    "selectors": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Selectors\", \"test\", language\neqn = \"D(#)\";\neqn/inline = \"I(#)\";\neqn/eqndata = \"DN(#)\";\neqn/eqndata/inline = \"IN(#)\";\nchar/0x0078 = \"x\";\nslot/1 = \"#\";\nslot/t = \"#\";\nslot = \"{#}\";\n",
+      "filename": "selectors.tdl"
+    },
+    "composite": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Composite constructs\", \"test\", language\neqn = \"#\";\nslot = \"{#}\";\nslot/1 = \"#\";\nslot/0 = \"{}\";\nslot/p = \"#\";\nslot/t = \"#\";\nchar/0x0078 = \"x\";\nchar/0x0079 = \"y\";\nchar/0x0061 = \"a\";\nchar/0x0062 = \"b\";\nchar/0x0063 = \"c\";\nchar/0x0064 = \"d\";\nchar/0x0031 = \"1\";\nchar/0x0032 = \"2\";\nchar/0x0033 = \"3\";\nchar/0x006E = \"n\";\nchar/0x006B = \"k\";\nchar/0x003D = \"=\";\nchar/0x002B = \"+\";\nchar/0x2211 = \"SUM\";\nchar/0x222B = \"INT\";\nfunc/\"sin\" = \"sin\";\ndeffunc = \"F#\";\nfrac = \"FRAC(#1,#2)\";\nroot = \"SQRT(#1)\";\nroot/nth = \"ROOT(#2,#1)\";\nsup = \"SUP(#2)\";\nsub = \"SUB(#1)\";\nsubsup = \"SUBSUP(#1,#2)\";\nsum/nol = \"SUM(#1)\";\nsum/b = \"SUMB(#1,#2)\";\nsum = \"SUMBOTH(#1,#2,#3)\";\nint/nol = \"INTN(#1)\";\nint/b = \"INTB(#1,#2)\";\nint = \"INTBOTH(#1,#2,#3)\";\nparen = \"PAREN(#1)\";\nbrack = \"BRACK(#1)\";\nmatrix = \"MAT[#]\";\nmatrix/c = \"MATC[#]\";\nmatrow = \"#;\";\nmatrow/last = \"#\";\nmatelem/c = \"#&\";\nmatelem/last/c = \"#\";\npile = \"PILE(#1|#2)\";\npile/c = \"PILEC(#1|#2)\";\npile/t = \"PILET(#1|#2)\";\ndeftmpl = error \"No template <Cmd> in <TranslatorFileName>\";\ndefchar = error \"No character <FullDesc>\";\n",
+      "filename": "composite.tdl"
+    },
+    "pile-rows": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Pile rows\", \"test\", language\neqn = \"#\";\nchar/0x0061 = \"a\";\nchar/0x0062 = \"b\";\nchar/0x0063 = \"c\";\nslot/p = \"#\";\nslot/t = \"#\";\nslot = \"{#}\";\npile = \"<#|#>\";\npile/t = \"<#|#>\";\n",
+      "filename": "pile.tdl"
+    },
+    "variables": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Variables\", \"test\", language\nvar/\"wrap\" = \"[#]\";\nvar/\"name\" = \"V\";\neqn = \"<name><wrap>\";\nchar/0x0078 = \"x\";\nslot/1 = \"#\";\nslot/t = \"#\";\n",
+      "filename": "vars.tdl"
+    },
+    "indent": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Indent\", \"test\", language\nindent = \"..\";\neqn = \"<$+$n#$-$n>\";\nchar/0x0078 = \"x\";\nslot/1 = \"#\";\n",
+      "filename": "indent.tdl"
+    },
+    "errors": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Errors\", \"test\", language\ndeftmpl = error \"No template <Cmd> (<Desc>) in <TranslatorFileName>\";\ndefchar = error \"No character <FullDesc>\";\n",
+      "filename": "errors.tdl"
+    },
+    "input-dialect": {
+      "tdl": "\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Input Translator 1.0: \"Input script\", \"pattern rules\", language\ninput = \"Demo\";\nrules {\n  char?(char==0x0078) => char{value=\"x\";};\n}\n",
+      "filename": "input.tdl"
+    },
+    "adjacent": {
+      "tdl": "/* block comment before rules */\n\u004d\u0061\u0074\u0068\u0054\u0079\u0070\u0065 Output Translator 1.0: \"Adjacent\", \"test\", language\neqn = \"A\" \"B\" // trailing comment\n       \"C#\";\nchar/0x0078 = \"x\";\nslot/1 = \"#\";\nslot/t = \"#\";\n",
+      "filename": "adjacent.tdl"
+    }
+  },
+  "cases": [
+    {
+      "name": "basic fraction",
+      "translator": "lesson-latex",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "frac",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "a"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "b"
+                }
+              ]
+            ],
+            "props": {}
+          }
+        ]
+      },
+      "expected": "\\[\\frac{a}{b}\\]"
+    },
+    {
+      "name": "basic root and scripts",
+      "translator": "lesson-latex",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "root",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "3"
+                }
+              ]
+            ],
+            "props": {
+              "index": true
+            }
+          },
+          {
+            "type": "char",
+            "value": "+"
+          },
+          {
+            "type": "template",
+            "template": "scripts",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "1"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "2"
+                }
+              ]
+            ],
+            "props": {}
+          },
+          {
+            "type": "char",
+            "value": "+"
+          },
+          {
+            "type": "template",
+            "template": "scripts",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ],
+              [],
+              [
+                {
+                  "type": "char",
+                  "value": "2"
+                }
+              ]
+            ],
+            "props": {}
+          }
+        ]
+      },
+      "expected": "\\[\\sqrt[3]{x} + x_{1}^{2} + x^{2}\\]"
+    },
+    {
+      "name": "inline equation selector",
+      "translator": "lesson-latex",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "inline",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "$x$"
+    },
+    {
+      "name": "include and override",
+      "translator": "include-override",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "[X]"
+    },
+    {
+      "name": "escapes and indent",
+      "translator": "escapes",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "start\n..x\nend"
+    },
+    {
+      "name": "at sign escape",
+      "translator": "at-escape",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "#(x)@"
+    },
+    {
+      "name": "mathml variables and builtins",
+      "translator": "mathml-style",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          },
+          {
+            "type": "char",
+            "value": "α"
+          },
+          {
+            "type": "char",
+            "value": "2"
+          }
+        ]
+      },
+      "expected": "<mrow><mrow><mi>x</mi>&#x3B1;<mn>2</mn></mrow></mrow>"
+    },
+    {
+      "name": "text mode character rules",
+      "translator": "chars",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "1"
+          },
+          {
+            "type": "char",
+            "value": "A"
+          },
+          {
+            "type": "char",
+            "value": "α"
+          },
+          {
+            "type": "char",
+            "value": "x"
+          },
+          {
+            "type": "text",
+            "text": "12",
+            "role": "text"
+          }
+        ]
+      },
+      "expected": "N1A!U+03B1 'α'CharsT1T2"
+    },
+    {
+      "name": "text run case",
+      "translator": "runs",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "text",
+            "text": "ab",
+            "role": "text"
+          },
+          {
+            "type": "char",
+            "value": "x"
+          },
+          {
+            "type": "text",
+            "text": "a",
+            "role": "text"
+          }
+        ]
+      },
+      "expected": "TSabxTSa"
+    },
+    {
+      "name": "eqn selectors display",
+      "translator": "selectors",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "D(x)"
+    },
+    {
+      "name": "eqn selectors inline",
+      "translator": "selectors",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "inline",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "I(x)"
+    },
+    {
+      "name": "eqn selectors eqndata",
+      "translator": "selectors",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "options": {
+        "eqnData": "0011"
+      },
+      "expected": "DN(x)"
+    },
+    {
+      "name": "eqn selectors eqndata inline",
+      "translator": "selectors",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "inline",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "options": {
+        "eqnData": "0011"
+      },
+      "expected": "IN(x)"
+    },
+    {
+      "name": "composite fraction",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "frac",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "a"
+                },
+                {
+                  "type": "char",
+                  "value": "+"
+                },
+                {
+                  "type": "char",
+                  "value": "b"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "c"
+                }
+              ]
+            ],
+            "props": {}
+          }
+        ]
+      },
+      "expected": "FRAC({a+b},c)"
+    },
+    {
+      "name": "composite root",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "root",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "3"
+                }
+              ]
+            ],
+            "props": {
+              "index": true
+            }
+          },
+          {
+            "type": "template",
+            "template": "root",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "y"
+                }
+              ]
+            ],
+            "props": {
+              "index": false
+            }
+          }
+        ]
+      },
+      "expected": "ROOT(3,x)SQRT(y)"
+    },
+    {
+      "name": "composite scripts",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "scripts",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "1"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "2"
+                }
+              ]
+            ],
+            "props": {}
+          },
+          {
+            "type": "template",
+            "template": "scripts",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "y"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "1"
+                }
+              ],
+              []
+            ],
+            "props": {}
+          },
+          {
+            "type": "template",
+            "template": "scripts",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ],
+              [],
+              [
+                {
+                  "type": "char",
+                  "value": "3"
+                }
+              ]
+            ],
+            "props": {}
+          }
+        ]
+      },
+      "expected": "xSUBSUP(1,2)ySUB(1)xSUP(3)"
+    },
+    {
+      "name": "composite nary sum",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "nary",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "k"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "k"
+                },
+                {
+                  "type": "char",
+                  "value": "="
+                },
+                {
+                  "type": "char",
+                  "value": "1"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "n"
+                }
+              ],
+              [],
+              []
+            ],
+            "props": {
+              "op": "∑",
+              "limits": "auto"
+            }
+          }
+        ]
+      },
+      "expected": "SUMBOTH(k,{k=1},n)"
+    },
+    {
+      "name": "composite nary sum lower only",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "nary",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "k"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "1"
+                }
+              ],
+              [],
+              [],
+              []
+            ],
+            "props": {
+              "op": "∑",
+              "limits": "auto"
+            }
+          }
+        ]
+      },
+      "expected": "SUMB(k,1)"
+    },
+    {
+      "name": "composite integral",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "nary",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "1"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "2"
+                }
+              ],
+              [],
+              []
+            ],
+            "props": {
+              "op": "∫",
+              "limits": "scripts",
+              "integral": true
+            }
+          }
+        ]
+      },
+      "expected": "INTBOTH(x,1,2)"
+    },
+    {
+      "name": "composite function",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "text",
+            "text": "sin",
+            "role": "function"
+          },
+          {
+            "type": "char",
+            "value": "x"
+          },
+          {
+            "type": "text",
+            "text": "cos",
+            "role": "function"
+          },
+          {
+            "type": "char",
+            "value": "y"
+          }
+        ]
+      },
+      "expected": "sinxFcosy"
+    },
+    {
+      "name": "composite fence",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "fence",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "a"
+                },
+                {
+                  "type": "char",
+                  "value": "+"
+                },
+                {
+                  "type": "char",
+                  "value": "b"
+                }
+              ]
+            ],
+            "props": {
+              "left": "(",
+              "right": ")"
+            }
+          },
+          {
+            "type": "template",
+            "template": "fence",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "x"
+                }
+              ]
+            ],
+            "props": {
+              "left": "[",
+              "right": "]"
+            }
+          }
+        ]
+      },
+      "expected": "PAREN({a+b})BRACK(x)"
+    },
+    {
+      "name": "composite matrix",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "matrix",
+            "rows": [
+              {
+                "cells": [
+                  [
+                    {
+                      "type": "char",
+                      "value": "a"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "char",
+                      "value": "b"
+                    }
+                  ]
+                ]
+              },
+              {
+                "cells": [
+                  [
+                    {
+                      "type": "char",
+                      "value": "c"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "char",
+                      "value": "d"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "props": {
+              "align": "c"
+            }
+          }
+        ]
+      },
+      "expected": "MATC[a&b;c&d]"
+    },
+    {
+      "name": "composite pile top",
+      "translator": "composite",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "pile",
+            "rows": [
+              [
+                {
+                  "type": "char",
+                  "value": "a"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "b"
+                }
+              ]
+            ],
+            "props": {
+              "align": "c"
+            }
+          }
+        ]
+      },
+      "expected": "PILET(a|b)"
+    },
+    {
+      "name": "pile three rows extension",
+      "translator": "pile-rows",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "pile",
+            "rows": [
+              [
+                {
+                  "type": "char",
+                  "value": "a"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "b"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "c"
+                }
+              ]
+            ],
+            "props": {
+              "align": "c"
+            }
+          }
+        ]
+      },
+      "expected": "<a|b|c>"
+    },
+    {
+      "name": "variables containing placeholder",
+      "translator": "variables",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "V[x]"
+    },
+    {
+      "name": "adjacent strings",
+      "translator": "adjacent",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "ABCx"
+    },
+    {
+      "name": "indent output",
+      "translator": "indent",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected": "<\n..x\n>"
+    },
+    {
+      "name": "template error message",
+      "translator": "errors",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "template",
+            "template": "frac",
+            "slots": [
+              [
+                {
+                  "type": "char",
+                  "value": "a"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "b"
+                }
+              ]
+            ],
+            "props": {}
+          }
+        ]
+      },
+      "expected_error": "No template frac (frac) in errors.tdl",
+      "expected_error_code": "tdl_unsupported"
+    },
+    {
+      "name": "character error message",
+      "translator": "errors",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "@"
+          }
+        ]
+      },
+      "expected_error": "No character U+0040 '@'",
+      "expected_error_code": "tdl_unsupported"
+    },
+    {
+      "name": "input translator dialect rejected",
+      "translator": "input-dialect",
+      "ast": {
+        "version": 1,
+        "type": "math",
+        "style": "display",
+        "children": [
+          {
+            "type": "char",
+            "value": "x"
+          }
+        ]
+      },
+      "expected_error": "\"input.tdl\" is an input translator script. Input scripts use a pattern-matching dialect; this interpreter executes output translators and converts TeX/MathML input with the equation parsers.",
+      "expected_error_code": "tdl_input_dialect"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[package]
+name = "formularly-window-ipc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Window-host record, control protocol and launch helpers shared by the Formularly command line and desktop shell."
+
+[lib]
+name = "formularly_window_ipc"
+path = "src/lib.rs"
+
+[dependencies]
+formularly-core = { path = "../formularly-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+getrandom = "0.2"

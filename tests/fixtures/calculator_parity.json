@@ -1,0 +1,2361 @@
+{
+  "version": 1,
+  "description": "Shared calculator conformance fixtures. Each case lists an input, optional options, and expected result fields. Numeric values are compared with tolerance (default 1e-9); result/decimal/exact strings are canonical display strings.",
+  "defaults": {
+    "angle_mode": "rad",
+    "precision": 12,
+    "number_format": "normal",
+    "exact_mode": "auto",
+    "complex_mode": true
+  },
+  "cases": [
+    {
+      "id": "arith_precedence",
+      "group": "arith",
+      "input": "2+3×4",
+      "options": {},
+      "expect": {
+        "result": "14",
+        "type": "integer",
+        "value": 14
+      }
+    },
+    {
+      "id": "arith_precedence_ascii",
+      "group": "arith",
+      "input": "2+3*4",
+      "options": {},
+      "expect": {
+        "result": "14"
+      }
+    },
+    {
+      "id": "decimal_sum_exact",
+      "group": "decimal",
+      "input": "0.1+0.2",
+      "options": {},
+      "expect": {
+        "result": "0.3",
+        "exact": "3/10",
+        "decimal": "0.3",
+        "value": 0.3
+      }
+    },
+    {
+      "id": "fraction_sum_exact",
+      "group": "fraction",
+      "input": "1/3 + 1/6",
+      "options": {},
+      "expect": {
+        "result": "1/2",
+        "exact": "1/2",
+        "decimal": "0.5",
+        "value": 0.5
+      }
+    },
+    {
+      "id": "fraction_decimal_mode",
+      "group": "fraction",
+      "input": "1/3 + 1/6",
+      "options": {
+        "exact_mode": "decimal"
+      },
+      "expect": {
+        "result": "0.5"
+      }
+    },
+    {
+      "id": "fraction_sum_latex",
+      "group": "fraction",
+      "input": "\\frac{1}{3}+\\frac{1}{6}",
+      "options": {},
+      "expect": {
+        "result": "1/2",
+        "latex_contains": "\\frac{1}{2}"
+      }
+    },
+    {
+      "id": "sub_negative",
+      "group": "sub",
+      "input": "5-9",
+      "options": {},
+      "expect": {
+        "result": "-4",
+        "type": "integer"
+      }
+    },
+    {
+      "id": "mul_unicode",
+      "group": "mul",
+      "input": "7·6",
+      "options": {},
+      "expect": {
+        "result": "42"
+      }
+    },
+    {
+      "id": "div_unicode",
+      "group": "div",
+      "input": "10÷4",
+      "options": {},
+      "expect": {
+        "result": "5/2",
+        "decimal": "2.5",
+        "value": 2.5
+      }
+    },
+    {
+      "id": "unary_minus_power",
+      "group": "unary",
+      "input": "-2^2",
+      "options": {},
+      "expect": {
+        "result": "-4"
+      }
+    },
+    {
+      "id": "negated_power_parens",
+      "group": "negated",
+      "input": "(-2)^2",
+      "options": {},
+      "expect": {
+        "result": "4"
+      }
+    },
+    {
+      "id": "power_right_assoc",
+      "group": "power",
+      "input": "2^3^2",
+      "options": {},
+      "expect": {
+        "result": "512"
+      }
+    },
+    {
+      "id": "negative_exponent",
+      "group": "negative",
+      "input": "2^-3",
+      "options": {},
+      "expect": {
+        "result": "1/8",
+        "value": 0.125
+      }
+    },
+    {
+      "id": "zero_power_zero",
+      "group": "zero",
+      "input": "0^0",
+      "options": {},
+      "expect": {
+        "result": "1"
+      }
+    },
+    {
+      "id": "scientific_literal_small",
+      "group": "scientific",
+      "input": "1e-3",
+      "options": {},
+      "expect": {
+        "result": "0.001",
+        "exact": "1/1000"
+      }
+    },
+    {
+      "id": "scientific_literal_large",
+      "group": "scientific",
+      "input": "1.5e3",
+      "options": {},
+      "expect": {
+        "result": "1500"
+      }
+    },
+    {
+      "id": "underscore_separator",
+      "group": "underscore",
+      "input": "1_000_000 + 1",
+      "options": {},
+      "expect": {
+        "result": "1000001"
+      }
+    },
+    {
+      "id": "vulgar_fractions",
+      "group": "vulgar",
+      "input": "½ + ⅓",
+      "options": {},
+      "expect": {
+        "result": "5/6",
+        "value": 0.8333333333333334
+      }
+    },
+    {
+      "id": "percent_postfix",
+      "group": "percent",
+      "input": "50%",
+      "options": {},
+      "expect": {
+        "result": "0.5",
+        "value": 0.5
+      }
+    },
+    {
+      "id": "percent_product",
+      "group": "percent",
+      "input": "25% * 80",
+      "options": {},
+      "expect": {
+        "result": "20"
+      }
+    },
+    {
+      "id": "percent_addition",
+      "group": "percent",
+      "input": "200+10%",
+      "options": {},
+      "expect": {
+        "result": "200.1",
+        "value": 200.1
+      }
+    },
+    {
+      "id": "implicit_mul_number_var",
+      "group": "implicit",
+      "input": "2(3+4)",
+      "options": {},
+      "expect": {
+        "result": "14"
+      }
+    },
+    {
+      "id": "implicit_mul_pi",
+      "group": "implicit",
+      "input": "2pi",
+      "options": {},
+      "expect": {
+        "result": "2π",
+        "value": 6.283185307179586
+      }
+    },
+    {
+      "id": "implicit_mul_adjacent_brackets",
+      "group": "implicit",
+      "input": "(1+2)(3+4)",
+      "options": {},
+      "expect": {
+        "result": "21"
+      }
+    },
+    {
+      "id": "abs_bars",
+      "group": "abs",
+      "input": "|−7|",
+      "options": {},
+      "expect": {
+        "result": "7"
+      }
+    },
+    {
+      "id": "abs_bars_product",
+      "group": "abs",
+      "input": "2|3|",
+      "options": {},
+      "expect": {
+        "result": "6"
+      }
+    },
+    {
+      "id": "factorial",
+      "group": "factorial",
+      "input": "10!",
+      "options": {},
+      "expect": {
+        "result": "3628800",
+        "type": "integer"
+      }
+    },
+    {
+      "id": "factorial_postfix_power",
+      "group": "factorial",
+      "input": "2^3!",
+      "options": {},
+      "expect": {
+        "result": "64"
+      }
+    },
+    {
+      "id": "nCr",
+      "group": "nCr",
+      "input": "nCr(10,3)",
+      "options": {},
+      "expect": {
+        "result": "120"
+      }
+    },
+    {
+      "id": "nCr_alias",
+      "group": "nCr",
+      "input": "C(10,3)",
+      "options": {},
+      "expect": {
+        "result": "120"
+      }
+    },
+    {
+      "id": "nPr",
+      "group": "nPr",
+      "input": "nPr(5,2)",
+      "options": {},
+      "expect": {
+        "result": "20"
+      }
+    },
+    {
+      "id": "gcd_lcm",
+      "group": "gcd",
+      "input": "gcd(12,18) + lcm(4,6)",
+      "options": {},
+      "expect": {
+        "result": "18"
+      }
+    },
+    {
+      "id": "modulo_infix",
+      "group": "modulo",
+      "input": "17 mod 5",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "modulo_function",
+      "group": "modulo",
+      "input": "mod(17,5)",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "round_half_up_pos",
+      "group": "round",
+      "input": "round(2.5)",
+      "options": {},
+      "expect": {
+        "result": "3"
+      }
+    },
+    {
+      "id": "round_half_up_neg",
+      "group": "round",
+      "input": "round(-2.5)",
+      "options": {},
+      "expect": {
+        "result": "-3"
+      }
+    },
+    {
+      "id": "round_digits",
+      "group": "round",
+      "input": "round(3.14159, 2)",
+      "options": {},
+      "expect": {
+        "result": "3.14",
+        "value": 3.14
+      }
+    },
+    {
+      "id": "round_negative_digits",
+      "group": "round",
+      "input": "round(1234,-2)",
+      "options": {},
+      "expect": {
+        "result": "1200"
+      }
+    },
+    {
+      "id": "floor_ceil",
+      "group": "floor",
+      "input": "floor(-2.3) + ceil(-2.3)",
+      "options": {},
+      "expect": {
+        "result": "-5"
+      }
+    },
+    {
+      "id": "trunc_frac",
+      "group": "trunc",
+      "input": "trunc(-2.7) + frac(2.75)",
+      "options": {},
+      "expect": {
+        "result": "-1.25",
+        "value": -1.25
+      }
+    },
+    {
+      "id": "sign_abs_minmax",
+      "group": "sign",
+      "input": "sign(-5) + abs(-7) + min(3,1,2) + max([3,1,2])",
+      "options": {},
+      "expect": {
+        "result": "10"
+      }
+    },
+    {
+      "id": "rational_arithmetic_exact",
+      "group": "rational",
+      "input": "1/3 + 1/6 + 1/3",
+      "options": {},
+      "expect": {
+        "result": "5/6",
+        "value": 0.8333333333333334
+      }
+    },
+    {
+      "id": "decimal_exact_commutative",
+      "group": "decimal",
+      "input": "0.3 - 0.1",
+      "options": {},
+      "expect": {
+        "result": "0.2",
+        "exact": "1/5"
+      }
+    },
+    {
+      "id": "power_fraction_exact",
+      "group": "power",
+      "input": "8^(2/3)",
+      "options": {},
+      "expect": {
+        "result": "4"
+      }
+    },
+    {
+      "id": "root_perfect_cube",
+      "group": "root",
+      "input": "27^(1/3)",
+      "options": {},
+      "expect": {
+        "result": "3"
+      }
+    },
+    {
+      "id": "root_fourth",
+      "group": "root",
+      "input": "16^(3/4)",
+      "options": {},
+      "expect": {
+        "result": "8"
+      }
+    },
+    {
+      "id": "root_negative_odd",
+      "group": "root",
+      "input": "(-8)^(1/3)",
+      "options": {},
+      "expect": {
+        "result": "-2"
+      }
+    },
+    {
+      "id": "sqrt_perfect",
+      "group": "sqrt",
+      "input": "sqrt(144)",
+      "options": {},
+      "expect": {
+        "result": "12"
+      }
+    },
+    {
+      "id": "sqrt_symbolic",
+      "group": "sqrt",
+      "input": "sqrt(2)",
+      "options": {},
+      "expect": {
+        "result": "√2",
+        "type": "symbolic",
+        "value": 1.4142135623730951
+      }
+    },
+    {
+      "id": "sqrt_symbolic_square",
+      "group": "sqrt",
+      "input": "sqrt(2)^2",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "sqrt_fraction",
+      "group": "sqrt",
+      "input": "sqrt(1/4)",
+      "options": {},
+      "expect": {
+        "result": "1/2"
+      }
+    },
+    {
+      "id": "cbrt_symbolic",
+      "group": "cbrt",
+      "input": "cbrt(27)",
+      "options": {},
+      "expect": {
+        "result": "3"
+      }
+    },
+    {
+      "id": "root_function",
+      "group": "root",
+      "input": "root(32, 5)",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "hypot",
+      "group": "hypot",
+      "input": "hypot(3,4)",
+      "options": {},
+      "expect": {
+        "result": "5",
+        "value": 5.0
+      }
+    },
+    {
+      "id": "exp_ln_identity",
+      "group": "exp",
+      "input": "exp(ln(5))",
+      "options": {},
+      "expect": {
+        "result": "5"
+      }
+    },
+    {
+      "id": "ln_exp_identity",
+      "group": "ln",
+      "input": "ln(exp(5))",
+      "options": {},
+      "expect": {
+        "result": "5"
+      }
+    },
+    {
+      "id": "ln_zero_error",
+      "group": "ln",
+      "input": "ln(0)",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "domain_error"
+      }
+    },
+    {
+      "id": "trig_deg_30",
+      "group": "trig",
+      "input": "sin(30)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "1/2",
+        "value": 0.5
+      }
+    },
+    {
+      "id": "trig_deg_45",
+      "group": "trig",
+      "input": "sin(45)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "√2/2",
+        "value": 0.7071067811865476
+      }
+    },
+    {
+      "id": "trig_deg_60_cos",
+      "group": "trig",
+      "input": "cos(60)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "1/2"
+      }
+    },
+    {
+      "id": "trig_deg_45_tan",
+      "group": "trig",
+      "input": "tan(45)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "1"
+      }
+    },
+    {
+      "id": "trig_deg_15",
+      "group": "trig",
+      "input": "sin(15)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "-√2/4 + √6/4",
+        "value": 0.25881904510252074
+      }
+    },
+    {
+      "id": "trig_rad_pi6",
+      "group": "trig",
+      "input": "sin(pi/6)",
+      "options": {},
+      "expect": {
+        "result": "1/2"
+      }
+    },
+    {
+      "id": "trig_rad_pi4_cos",
+      "group": "trig",
+      "input": "cos(pi/4)",
+      "options": {},
+      "expect": {
+        "result": "√2/2",
+        "value": 0.7071067811865476
+      }
+    },
+    {
+      "id": "trig_rad_pi",
+      "group": "trig",
+      "input": "sin(pi)",
+      "options": {},
+      "expect": {
+        "result": "0"
+      }
+    },
+    {
+      "id": "trig_grad_100",
+      "group": "trig",
+      "input": "sin(100)",
+      "options": {
+        "angle_mode": "grad"
+      },
+      "expect": {
+        "result": "1"
+      }
+    },
+    {
+      "id": "trig_rad_30_numeric",
+      "group": "trig",
+      "input": "sin(30)",
+      "options": {
+        "angle_mode": "rad"
+      },
+      "expect": {
+        "value": -0.9880316240928618
+      }
+    },
+    {
+      "id": "inverse_asin_deg",
+      "group": "inverse",
+      "input": "asin(0.5)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "30"
+      }
+    },
+    {
+      "id": "inverse_asin_rad",
+      "group": "inverse",
+      "input": "asin(1/2)",
+      "options": {},
+      "expect": {
+        "result": "π/6",
+        "value": 0.5235987755982988
+      }
+    },
+    {
+      "id": "inverse_acos_rad",
+      "group": "inverse",
+      "input": "acos(0)",
+      "options": {},
+      "expect": {
+        "result": "π/2"
+      }
+    },
+    {
+      "id": "inverse_atan_deg",
+      "group": "inverse",
+      "input": "atan(1)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "45"
+      }
+    },
+    {
+      "id": "inverse_atan2_deg",
+      "group": "inverse",
+      "input": "atan2(1,1)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "45"
+      }
+    },
+    {
+      "id": "atan2_quadrant",
+      "group": "atan2",
+      "input": "atan2(1,-1)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "135"
+      }
+    },
+    {
+      "id": "sec_csc_cot",
+      "group": "sec",
+      "input": "sec(0) + csc(90) + cot(45)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "3"
+      }
+    },
+    {
+      "id": "tan_undefined",
+      "group": "tan",
+      "input": "tan(90)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "ok": false,
+        "error_code": "domain_error"
+      }
+    },
+    {
+      "id": "hyperbolic_identities",
+      "group": "hyperbolic",
+      "input": "sinh(0) + cosh(0) + tanh(0) + asinh(0) + acosh(1) + atanh(0)",
+      "options": {},
+      "expect": {
+        "result": "1"
+      }
+    },
+    {
+      "id": "hyperbolic_numeric",
+      "group": "hyperbolic",
+      "input": "sinh(1)",
+      "options": {},
+      "expect": {
+        "value": 1.1752011936438014
+      }
+    },
+    {
+      "id": "ln_e_squared",
+      "group": "ln",
+      "input": "ln(e^2)",
+      "options": {},
+      "expect": {
+        "result": "2",
+        "type": "integer"
+      }
+    },
+    {
+      "id": "ln_e_half",
+      "group": "ln",
+      "input": "ln(e^(1/2))",
+      "options": {},
+      "expect": {
+        "result": "1/2"
+      }
+    },
+    {
+      "id": "log_base10",
+      "group": "log",
+      "input": "log(100)",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "log_base2",
+      "group": "log",
+      "input": "log(8,2)",
+      "options": {},
+      "expect": {
+        "result": "3"
+      }
+    },
+    {
+      "id": "log2_function",
+      "group": "log2",
+      "input": "log2(16) + log10(1000)",
+      "options": {},
+      "expect": {
+        "result": "7"
+      }
+    },
+    {
+      "id": "exp_symbolic",
+      "group": "exp",
+      "input": "exp(2)",
+      "options": {},
+      "expect": {
+        "result": "e^2",
+        "type": "symbolic",
+        "value": 7.38905609893065
+      }
+    },
+    {
+      "id": "exp_euler",
+      "group": "exp",
+      "input": "e^(i*pi)",
+      "options": {},
+      "expect": {
+        "result": "-1"
+      }
+    },
+    {
+      "id": "degrees_radians",
+      "group": "degrees",
+      "input": "degrees(pi)",
+      "options": {},
+      "expect": {
+        "result": "180"
+      }
+    },
+    {
+      "id": "radians_exact",
+      "group": "radians",
+      "input": "radians(180)",
+      "options": {},
+      "expect": {
+        "result": "π",
+        "value": 3.141592653589793
+      }
+    },
+    {
+      "id": "gradians_exact",
+      "group": "gradians",
+      "input": "gradians(pi)",
+      "options": {},
+      "expect": {
+        "result": "200"
+      }
+    },
+    {
+      "id": "degree_literal_rad",
+      "group": "degree",
+      "input": "30°",
+      "options": {},
+      "expect": {
+        "result": "π/6",
+        "value": 0.5235987755982988
+      }
+    },
+    {
+      "id": "degree_literal_deg",
+      "group": "degree",
+      "input": "30°",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "30"
+      }
+    },
+    {
+      "id": "complex_product",
+      "group": "complex",
+      "input": "(1+2i)(3−i)",
+      "options": {},
+      "expect": {
+        "result": "5+5i",
+        "type": "complex",
+        "value": {
+          "re": 5.0,
+          "im": 5.0
+        }
+      }
+    },
+    {
+      "id": "complex_sqrt_negative",
+      "group": "complex",
+      "input": "√(−4)",
+      "options": {},
+      "expect": {
+        "result": "2i",
+        "value": {
+          "re": 0.0,
+          "im": 2.0
+        }
+      }
+    },
+    {
+      "id": "complex_i_squared",
+      "group": "complex",
+      "input": "i^2",
+      "options": {},
+      "expect": {
+        "result": "-1"
+      }
+    },
+    {
+      "id": "complex_reciprocal_i",
+      "group": "complex",
+      "input": "1/i",
+      "options": {},
+      "expect": {
+        "result": "-i"
+      }
+    },
+    {
+      "id": "complex_square",
+      "group": "complex",
+      "input": "(1+i)^2",
+      "options": {},
+      "expect": {
+        "result": "2i"
+      }
+    },
+    {
+      "id": "complex_division",
+      "group": "complex",
+      "input": "(3+4i)/(1+2i)",
+      "options": {},
+      "expect": {
+        "result": "11/5-(2/5)i",
+        "value": {
+          "re": 2.2,
+          "im": -0.4
+        }
+      }
+    },
+    {
+      "id": "complex_gaussian_sqrt",
+      "group": "complex",
+      "input": "sqrt(3+4i)",
+      "options": {},
+      "expect": {
+        "result": "2+i",
+        "value": {
+          "re": 2.0,
+          "im": 1.0
+        }
+      }
+    },
+    {
+      "id": "complex_abs",
+      "group": "complex",
+      "input": "abs(3+4i)",
+      "options": {},
+      "expect": {
+        "result": "5"
+      }
+    },
+    {
+      "id": "complex_abs_radical",
+      "group": "complex",
+      "input": "abs(1+i)",
+      "options": {},
+      "expect": {
+        "result": "√2",
+        "value": 1.4142135623730951
+      }
+    },
+    {
+      "id": "complex_arg_deg",
+      "group": "complex",
+      "input": "arg(1+i)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "45"
+      }
+    },
+    {
+      "id": "complex_polar_matrix",
+      "group": "complex",
+      "input": "polar(3+4i)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "value": [
+          [
+            5.0,
+            53.13010235415598
+          ]
+        ]
+      }
+    },
+    {
+      "id": "complex_cis",
+      "group": "complex",
+      "input": "cis(60)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "value": {
+          "re": 0.5,
+          "im": 0.8660254037844386
+        }
+      }
+    },
+    {
+      "id": "complex_rect",
+      "group": "complex",
+      "input": "rect(5, 90)",
+      "options": {
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "5i"
+      }
+    },
+    {
+      "id": "complex_ln_negative_one",
+      "group": "complex",
+      "input": "ln(-1)",
+      "options": {},
+      "expect": {
+        "result": "πi",
+        "value": {
+          "re": 0.0,
+          "im": 3.141592653589793
+        }
+      }
+    },
+    {
+      "id": "complex_conj_parts",
+      "group": "complex",
+      "input": "conj(3+4i) + re(3+4i) + im(3+4i)",
+      "options": {},
+      "expect": {
+        "value": {
+          "re": 10.0,
+          "im": -4.0
+        }
+      }
+    },
+    {
+      "id": "complex_mode_disabled_sqrt",
+      "group": "complex",
+      "input": "sqrt(-4)",
+      "options": {
+        "complex_mode": false
+      },
+      "expect": {
+        "ok": false,
+        "error_code": "domain_error"
+      }
+    },
+    {
+      "id": "complex_mode_disabled_i",
+      "group": "complex",
+      "input": "i",
+      "options": {
+        "complex_mode": false
+      },
+      "expect": {
+        "ok": false,
+        "error_code": "complex_disabled"
+      }
+    },
+    {
+      "id": "complex_polar_format",
+      "group": "complex",
+      "input": "3+4i",
+      "options": {
+        "complex_format": "polar",
+        "angle_mode": "deg"
+      },
+      "expect": {
+        "result": "5∠53.1301023542°"
+      }
+    },
+    {
+      "id": "base_hex_literal",
+      "group": "base",
+      "input": "0xFF",
+      "options": {},
+      "expect": {
+        "result": "255"
+      }
+    },
+    {
+      "id": "base_bin_oct_literals",
+      "group": "base",
+      "input": "0b1010 + 0o17 + 0x10",
+      "options": {},
+      "expect": {
+        "result": "41"
+      }
+    },
+    {
+      "id": "base_fractional_hex",
+      "group": "base",
+      "input": "0x1.8",
+      "options": {},
+      "expect": {
+        "result": "1.5",
+        "exact": "3/2"
+      }
+    },
+    {
+      "id": "base_hex_to_decimal_query",
+      "group": "base",
+      "input": "0xFF to decimal",
+      "options": {},
+      "expect": {
+        "result": "255",
+        "type": "integer"
+      }
+    },
+    {
+      "id": "base_decimal_to_hex_query",
+      "group": "base",
+      "input": "255 to hex",
+      "options": {},
+      "expect": {
+        "result": "0xFF",
+        "type": "string"
+      }
+    },
+    {
+      "id": "base_decimal_to_binary_query",
+      "group": "base",
+      "input": "255 to binary",
+      "options": {},
+      "expect": {
+        "result": "0b11111111"
+      }
+    },
+    {
+      "id": "base_output_mode",
+      "group": "base",
+      "input": "255",
+      "options": {
+        "base": 16
+      },
+      "expect": {
+        "result": "FF",
+        "value": 255
+      }
+    },
+    {
+      "id": "base_output_prefix",
+      "group": "base",
+      "input": "255",
+      "options": {
+        "base": 16,
+        "base_prefix": true
+      },
+      "expect": {
+        "result": "0xFF"
+      }
+    },
+    {
+      "id": "base_hex_function",
+      "group": "base",
+      "input": "hex(255)",
+      "options": {},
+      "expect": {
+        "result": "0xFF",
+        "type": "string"
+      }
+    },
+    {
+      "id": "base_bin_function",
+      "group": "base",
+      "input": "bin(10)",
+      "options": {},
+      "expect": {
+        "result": "0b1010"
+      }
+    },
+    {
+      "id": "base_oct_function",
+      "group": "base",
+      "input": "oct(8)",
+      "options": {},
+      "expect": {
+        "result": "0o10"
+      }
+    },
+    {
+      "id": "base_to_base_function",
+      "group": "base",
+      "input": "to_base(255,16)",
+      "options": {},
+      "expect": {
+        "result": "FF"
+      }
+    },
+    {
+      "id": "base_to_base_fraction",
+      "group": "base",
+      "input": "to_base(10.75, 2, 4)",
+      "options": {},
+      "expect": {
+        "result": "1010.11"
+      }
+    },
+    {
+      "id": "base_from_base_function",
+      "group": "base",
+      "input": "from_base('FF', 16)",
+      "options": {},
+      "expect": {
+        "result": "255"
+      }
+    },
+    {
+      "id": "base_dec_function",
+      "group": "base",
+      "input": "dec('1010', 2)",
+      "options": {},
+      "expect": {
+        "result": "10"
+      }
+    },
+    {
+      "id": "bitwise_infix",
+      "group": "bitwise",
+      "input": "(12 & 10) + (7 & 3) + (1 << 4) + (32 >> 2)",
+      "options": {},
+      "expect": {
+        "result": "35"
+      }
+    },
+    {
+      "id": "bitwise_functions",
+      "group": "bitwise",
+      "input": "bitand(12,10) + bitor(12,10) + bitxor(12,10) + bitnot(0)",
+      "options": {},
+      "expect": {
+        "result": "27"
+      }
+    },
+    {
+      "id": "bitwise_shifts",
+      "group": "bitwise",
+      "input": "shl(3,4) + shr(48,4)",
+      "options": {},
+      "expect": {
+        "result": "51"
+      }
+    },
+    {
+      "id": "bitwise_not_infix",
+      "group": "bitwise",
+      "input": "~5",
+      "options": {},
+      "expect": {
+        "result": "-6"
+      }
+    },
+    {
+      "id": "base_invalid",
+      "group": "base",
+      "input": "to_base(10, 99)",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "invalid_base"
+      }
+    },
+    {
+      "id": "stats_mean",
+      "group": "stats",
+      "input": "mean([1,2,3,4])",
+      "options": {},
+      "expect": {
+        "result": "5/2",
+        "exact": "5/2",
+        "value": 2.5
+      }
+    },
+    {
+      "id": "stats_median_odd",
+      "group": "stats",
+      "input": "median([3,1,2])",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "stats_median_even",
+      "group": "stats",
+      "input": "median([1,2,3,4])",
+      "options": {},
+      "expect": {
+        "result": "5/2",
+        "value": 2.5
+      }
+    },
+    {
+      "id": "stats_mode",
+      "group": "stats",
+      "input": "mode([1,2,2,3])",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "stats_variance",
+      "group": "stats",
+      "input": "var([1,2,3,4]) + varp([1,2,3,4])",
+      "options": {},
+      "expect": {
+        "result": "35/12",
+        "value": 2.9166666666666665
+      }
+    },
+    {
+      "id": "stats_stdev",
+      "group": "stats",
+      "input": "stdev([1,2,3,4])",
+      "options": {},
+      "expect": {
+        "value": 1.2909944487358056
+      }
+    },
+    {
+      "id": "stats_stdevp",
+      "group": "stats",
+      "input": "stdevp([1,2,3,4])",
+      "options": {},
+      "expect": {
+        "value": 1.118033988749895
+      }
+    },
+    {
+      "id": "stats_stdev_exact",
+      "group": "stats",
+      "input": "stdevp([2,4,4,4,5,5,7,9])",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "stats_percentile",
+      "group": "stats",
+      "input": "percentile([1,2,3,4], 25)",
+      "options": {},
+      "expect": {
+        "result": "7/4",
+        "value": 1.75
+      }
+    },
+    {
+      "id": "stats_quantile",
+      "group": "stats",
+      "input": "quantile([1,2,3,4], 0.5)",
+      "options": {},
+      "expect": {
+        "result": "2.5",
+        "exact": "5/2",
+        "value": 2.5
+      }
+    },
+    {
+      "id": "stats_quartiles",
+      "group": "stats",
+      "input": "quartiles([1,2,3,4])",
+      "options": {},
+      "expect": {
+        "value": [
+          [
+            1.75,
+            2.5,
+            3.25
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stats_sums",
+      "group": "stats",
+      "input": "sum([1,2,3]) + prod([1,2,3,4]) + range([2,9,4]) + count([4,5,6])",
+      "options": {},
+      "expect": {
+        "result": "40"
+      }
+    },
+    {
+      "id": "stats_variadic",
+      "group": "stats",
+      "input": "mean(1,2,3,4)",
+      "options": {},
+      "expect": {
+        "result": "5/2",
+        "value": 2.5
+      }
+    },
+    {
+      "id": "stats_cov",
+      "group": "stats",
+      "input": "cov([1,2,3],[2,4,6])",
+      "options": {},
+      "expect": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "stats_corr_perfect",
+      "group": "stats",
+      "input": "corr([1,2,3],[2,4,6])",
+      "options": {},
+      "expect": {
+        "result": "1"
+      }
+    },
+    {
+      "id": "stats_corr_radical",
+      "group": "stats",
+      "input": "corr([1,2,3],[1,2,4])",
+      "options": {},
+      "expect": {
+        "result": "3√21/14",
+        "value": 0.9819805060619657
+      }
+    },
+    {
+      "id": "stats_linreg_exact",
+      "group": "stats",
+      "input": "linreg([1,2,3],[3,5,7])",
+      "options": {},
+      "expect": {
+        "result": "[[2, 1]]",
+        "value": [
+          [
+            2.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stats_linreg_nonperfect",
+      "group": "stats",
+      "input": "linreg([1,2,3,4],[2,4,5,4])",
+      "options": {},
+      "expect": {
+        "result": "[[7/10, 2]]",
+        "value": [
+          [
+            0.7,
+            2.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stats_quadreg",
+      "group": "stats",
+      "input": "quadreg([0,1,2,3],[1,3,7,13])",
+      "options": {},
+      "expect": {
+        "result": "[[1, 1, 1]]",
+        "value": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stats_powreg",
+      "group": "stats",
+      "input": "powreg([1,2,4],[2,8,32])",
+      "options": {},
+      "expect": {
+        "value": [
+          [
+            2.0,
+            2.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stats_expreg",
+      "group": "stats",
+      "input": "expreg([0,1,2],[1,2.718281828459045,7.38905609893065])",
+      "options": {},
+      "expect": {
+        "value": [
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "id": "stats_logreg",
+      "group": "stats",
+      "input": "logreg([1,2.718281828459045],[1,2])",
+      "options": {},
+      "expect": {
+        "value": [
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "id": "dist_norm_cdf",
+      "group": "dist",
+      "input": "normcdf(0)",
+      "options": {},
+      "expect": {
+        "result": "0.5",
+        "value": 0.5
+      }
+    },
+    {
+      "id": "dist_norm_cdf_196",
+      "group": "dist",
+      "input": "normcdf(1.96)",
+      "options": {},
+      "expect": {
+        "value": 0.9750021048517795
+      }
+    },
+    {
+      "id": "dist_norm_cdf_interval",
+      "group": "dist",
+      "input": "normalcdf(-1, 1)",
+      "options": {},
+      "expect": {
+        "value": 0.6826894921370859
+      }
+    },
+    {
+      "id": "dist_norm_cdf_params",
+      "group": "dist",
+      "input": "normcdf(1, 0, 2)",
+      "options": {},
+      "expect": {
+        "value": 0.6914624612740131
+      }
+    },
+    {
+      "id": "dist_norm_pdf",
+      "group": "dist",
+      "input": "normpdf(0)",
+      "options": {},
+      "expect": {
+        "value": 0.3989422804014327
+      }
+    },
+    {
+      "id": "dist_norm_inv",
+      "group": "dist",
+      "input": "norminv(0.975)",
+      "options": {},
+      "expect": {
+        "value": 1.9599639845400536,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "dist_binom_pmf",
+      "group": "dist",
+      "input": "binompdf(3,10,0.5)",
+      "options": {},
+      "expect": {
+        "value": 0.1171875
+      }
+    },
+    {
+      "id": "dist_binom_cdf",
+      "group": "dist",
+      "input": "binomcdf(3,10,0.5)",
+      "options": {},
+      "expect": {
+        "value": 0.171875,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "dist_poisson_pmf",
+      "group": "dist",
+      "input": "poissonpdf(2,3)",
+      "options": {},
+      "expect": {
+        "value": 0.22404180765538775
+      }
+    },
+    {
+      "id": "dist_poisson_cdf",
+      "group": "dist",
+      "input": "poissoncdf(2,3)",
+      "options": {},
+      "expect": {
+        "value": 0.42319008112684364,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "dist_geom",
+      "group": "dist",
+      "input": "geompmf(3,0.5) + geomcdf(3,0.5)",
+      "options": {},
+      "expect": {
+        "value": 1.0
+      }
+    },
+    {
+      "id": "dist_hypergeom",
+      "group": "dist",
+      "input": "hypergeompmf(2,10,3,4)",
+      "options": {},
+      "expect": {
+        "value": 0.3
+      }
+    },
+    {
+      "id": "dist_hypergeom_cdf",
+      "group": "dist",
+      "input": "hypergeomcdf(2,10,3,4)",
+      "options": {},
+      "expect": {
+        "value": 0.9666666666666667,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "dist_chi2_cdf",
+      "group": "dist",
+      "input": "chi2cdf(3.841458820694124,1)",
+      "options": {},
+      "expect": {
+        "value": 0.95,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "dist_chi2_inv",
+      "group": "dist",
+      "input": "chi2inv(0.95,1)",
+      "options": {},
+      "expect": {
+        "value": 3.841458820694124,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "id": "dist_t_cdf",
+      "group": "dist",
+      "input": "tcdf(2.2281388519649385,10)",
+      "options": {},
+      "expect": {
+        "value": 0.975,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "dist_t_inv",
+      "group": "dist",
+      "input": "tinv(0.975,10)",
+      "options": {},
+      "expect": {
+        "value": 2.2281388519649385,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "id": "dist_f_cdf",
+      "group": "dist",
+      "input": "fcdf(4.9646,2,10)",
+      "options": {},
+      "expect": {
+        "value": 0.968190951945982,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "matrix_literal",
+      "group": "matrix",
+      "input": "[1,2;3,4]",
+      "options": {},
+      "expect": {
+        "result": "[[1, 2], [3, 4]]",
+        "type": "matrix",
+        "value": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "matrix_literal_nested",
+      "group": "matrix",
+      "input": "[[1,2],[3,4]]",
+      "options": {},
+      "expect": {
+        "result": "[[1, 2], [3, 4]]"
+      }
+    },
+    {
+      "id": "matrix_latex_literal",
+      "group": "matrix",
+      "input": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+      "options": {},
+      "expect": {
+        "value": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "matrix_det",
+      "group": "matrix",
+      "input": "det([1,2;3,4])",
+      "options": {},
+      "expect": {
+        "result": "-2"
+      }
+    },
+    {
+      "id": "matrix_inverse",
+      "group": "matrix",
+      "input": "inv([1,2;3,4])",
+      "options": {},
+      "expect": {
+        "result": "[[-2, 1], [3/2, -1/2]]",
+        "value": [
+          [
+            -2.0,
+            1.0
+          ],
+          [
+            1.5,
+            -0.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "matrix_transpose_trace",
+      "group": "matrix",
+      "input": "trace([1,2;3,4]) + trace(transpose([1,2;3,4]))",
+      "options": {},
+      "expect": {
+        "result": "10"
+      }
+    },
+    {
+      "id": "matrix_transpose",
+      "group": "matrix",
+      "input": "transpose([1,2;3,4])",
+      "options": {},
+      "expect": {
+        "result": "[[1, 3], [2, 4]]"
+      }
+    },
+    {
+      "id": "matrix_trace",
+      "group": "matrix",
+      "input": "trace([1,2;3,4])",
+      "options": {},
+      "expect": {
+        "result": "5"
+      }
+    },
+    {
+      "id": "matrix_rank",
+      "group": "matrix",
+      "input": "rank([1,2,3;2,4,6])",
+      "options": {},
+      "expect": {
+        "result": "1"
+      }
+    },
+    {
+      "id": "matrix_rref",
+      "group": "matrix",
+      "input": "rref([1,2,3;4,5,6;7,8,9])",
+      "options": {},
+      "expect": {
+        "result": "[[1, 0, -1], [0, 1, 2], [0, 0, 0]]"
+      }
+    },
+    {
+      "id": "matrix_solve",
+      "group": "matrix",
+      "input": "solve([[2,1],[1,-1]],[5,1])",
+      "options": {},
+      "expect": {
+        "result": "[[2], [1]]",
+        "value": [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "matrix_power",
+      "group": "matrix",
+      "input": "matpow([1,1;0,1],3)",
+      "options": {},
+      "expect": {
+        "result": "[[1, 3], [0, 1]]"
+      }
+    },
+    {
+      "id": "matrix_dot_cross",
+      "group": "matrix",
+      "input": "dot([1,2,3],[4,5,6]) + norm([3,4])",
+      "options": {},
+      "expect": {
+        "result": "37"
+      }
+    },
+    {
+      "id": "matrix_cross",
+      "group": "matrix",
+      "input": "cross([1,0,0],[0,1,0])",
+      "options": {},
+      "expect": {
+        "result": "[[0, 0, 1]]"
+      }
+    },
+    {
+      "id": "matrix_identity",
+      "group": "matrix",
+      "input": "identity(2)",
+      "options": {},
+      "expect": {
+        "result": "[[1, 0], [0, 1]]"
+      }
+    },
+    {
+      "id": "matrix_singular_inverse",
+      "group": "matrix",
+      "input": "inv([[1,2],[2,4]])",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "matrix_error"
+      }
+    },
+    {
+      "id": "matrix_shape_mismatch",
+      "group": "matrix",
+      "input": "[1,2] + [1,2,3]",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "matrix_error"
+      }
+    },
+    {
+      "id": "unit_speed_query",
+      "group": "unit",
+      "input": "60 mph to m/s",
+      "options": {},
+      "expect": {
+        "result": "26.8224 m/s",
+        "unit": "m/s",
+        "value": 26.8224
+      }
+    },
+    {
+      "id": "unit_inch_query",
+      "group": "unit",
+      "input": "1 in to cm",
+      "options": {},
+      "expect": {
+        "value": 2.54,
+        "unit": "cm"
+      }
+    },
+    {
+      "id": "unit_temp_query",
+      "group": "unit",
+      "input": "100 °C in °F",
+      "options": {},
+      "expect": {
+        "value": 212.0,
+        "unit": "°F"
+      }
+    },
+    {
+      "id": "unit_temp_negative",
+      "group": "unit",
+      "input": "-40 °C to °F",
+      "options": {},
+      "expect": {
+        "value": -40.0,
+        "unit": "°F"
+      }
+    },
+    {
+      "id": "unit_energy_query",
+      "group": "unit",
+      "input": "1 kWh -> J",
+      "options": {},
+      "expect": {
+        "value": 3600000.0
+      }
+    },
+    {
+      "id": "unit_binary_prefix",
+      "group": "unit",
+      "input": "1 GiB to MB",
+      "options": {},
+      "expect": {
+        "value": 1073.741824
+      }
+    },
+    {
+      "id": "unit_force_query",
+      "group": "unit",
+      "input": "5 kg m/s^2 to N",
+      "options": {},
+      "expect": {
+        "value": 5.0,
+        "unit": "N"
+      }
+    },
+    {
+      "id": "unit_convert_function",
+      "group": "unit",
+      "input": "convert(100, '°C', 'K')",
+      "options": {},
+      "expect": {
+        "value": 373.15
+      }
+    },
+    {
+      "id": "unit_convert_length",
+      "group": "unit",
+      "input": "convert(5, 'km', 'm')",
+      "options": {},
+      "expect": {
+        "value": 5000.0
+      }
+    },
+    {
+      "id": "unit_expression_sum",
+      "group": "unit",
+      "input": "5*unit('km') + 500*unit('m')",
+      "options": {},
+      "expect": {
+        "result": "5.5 km",
+        "unit": "km",
+        "value": 5.5
+      }
+    },
+    {
+      "id": "unit_bare_names",
+      "group": "unit",
+      "input": "1 km + 1 m",
+      "options": {},
+      "expect": {
+        "result": "1.001 km",
+        "value": 1.001
+      }
+    },
+    {
+      "id": "unit_to_unit",
+      "group": "unit",
+      "input": "to_unit(5*unit('km')/unit('h'), 'm/s')",
+      "options": {},
+      "expect": {
+        "value": 1.3888888888888888,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "unit_dimension_error",
+      "group": "unit",
+      "input": "1 km + 1 s",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "dimension_error"
+      }
+    },
+    {
+      "id": "unit_incompatible_query",
+      "group": "unit",
+      "input": "60 mph to kg",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "dimension_error"
+      }
+    },
+    {
+      "id": "latex_sqrt",
+      "group": "latex",
+      "input": "\\sqrt{16}",
+      "options": {},
+      "expect": {
+        "result": "4"
+      }
+    },
+    {
+      "id": "latex_nth_root",
+      "group": "latex",
+      "input": "\\sqrt[3]{27}",
+      "options": {},
+      "expect": {
+        "result": "3"
+      }
+    },
+    {
+      "id": "latex_sin_frac_pi",
+      "group": "latex",
+      "input": "\\sin(\\frac{\\pi}{6})",
+      "options": {},
+      "expect": {
+        "result": "1/2"
+      }
+    },
+    {
+      "id": "latex_array_matrix",
+      "group": "latex",
+      "input": "\\begin{array}{cc}1&2\\\\3&4\\end{array}",
+      "options": {},
+      "expect": {
+        "value": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "latex_left_right_abs",
+      "group": "latex",
+      "input": "\\left|-7\\right|",
+      "options": {},
+      "expect": {
+        "result": "7"
+      }
+    },
+    {
+      "id": "latex_percent",
+      "group": "latex",
+      "input": "50\\%",
+      "options": {},
+      "expect": {
+        "result": "0.5"
+      }
+    },
+    {
+      "id": "unicode_superscript",
+      "group": "unicode",
+      "input": "2² + 3³",
+      "options": {},
+      "expect": {
+        "result": "31"
+      }
+    },
+    {
+      "id": "unicode_pi",
+      "group": "unicode",
+      "input": "π + π",
+      "options": {},
+      "expect": {
+        "result": "2π"
+      }
+    },
+    {
+      "id": "vars_option",
+      "group": "vars",
+      "input": "2x + 1",
+      "options": {
+        "variables": {
+          "x": 5
+        }
+      },
+      "expect": {
+        "result": "11"
+      }
+    },
+    {
+      "id": "funcs_option",
+      "group": "funcs",
+      "input": "f(3) + a",
+      "options": {
+        "variables": {
+          "a": 5
+        },
+        "functions": {
+          "f(x)": "x^2+1"
+        }
+      },
+      "expect": {
+        "result": "15"
+      }
+    },
+    {
+      "id": "nested_funcs_option",
+      "group": "nested",
+      "input": "g(f(2))",
+      "options": {
+        "functions": {
+          "f(x)": "x^2",
+          "g(y)": "y+1"
+        }
+      },
+      "expect": {
+        "result": "5"
+      }
+    },
+    {
+      "id": "format_precision_decimal",
+      "group": "format",
+      "input": "2/3",
+      "options": {
+        "precision": 5,
+        "exact_mode": "decimal"
+      },
+      "expect": {
+        "result": "0.66667",
+        "decimal": "0.66667"
+      }
+    },
+    {
+      "id": "format_scientific",
+      "group": "format",
+      "input": "1/3",
+      "options": {
+        "number_format": "scientific",
+        "precision": 6
+      },
+      "expect": {
+        "result": "3.33333e-01"
+      }
+    },
+    {
+      "id": "format_engineering",
+      "group": "format",
+      "input": "12345.6789",
+      "options": {
+        "number_format": "engineering",
+        "precision": 12
+      },
+      "expect": {
+        "result": "12.3456789e+03"
+      }
+    },
+    {
+      "id": "format_fraction_mode",
+      "group": "format",
+      "input": "0.1+0.2",
+      "options": {
+        "exact_mode": "fraction"
+      },
+      "expect": {
+        "result": "3/10"
+      }
+    },
+    {
+      "id": "format_exact_mode_irrational",
+      "group": "format",
+      "input": "sqrt(2)",
+      "options": {
+        "exact_mode": "decimal",
+        "precision": 5
+      },
+      "expect": {
+        "result": "1.4142"
+      }
+    },
+    {
+      "id": "format_rounding_half_even",
+      "group": "format",
+      "input": "1/8 + 1/8",
+      "options": {
+        "precision": 2,
+        "exact_mode": "decimal"
+      },
+      "expect": {
+        "result": "0.25"
+      }
+    },
+    {
+      "id": "error_division_by_zero",
+      "group": "error",
+      "input": "1/0",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "division_by_zero",
+        "position": 1
+      }
+    },
+    {
+      "id": "error_unknown_variable",
+      "group": "error",
+      "input": "2 + foo",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "unknown_variable",
+        "position": 4
+      }
+    },
+    {
+      "id": "error_unknown_function",
+      "group": "error",
+      "input": "foo(2)",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "unknown_function",
+        "position": 0
+      }
+    },
+    {
+      "id": "error_unexpected_char",
+      "group": "error",
+      "input": "2 + × 3",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "parse_error",
+        "position": 4
+      }
+    },
+    {
+      "id": "error_unclosed_paren",
+      "group": "error",
+      "input": "(1+2",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "parse_error",
+        "position": 0
+      }
+    },
+    {
+      "id": "error_incomplete",
+      "group": "error",
+      "input": "1 +",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "parse_error",
+        "position": 3
+      }
+    },
+    {
+      "id": "error_empty",
+      "group": "error",
+      "input": "",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "invalid_arguments"
+      }
+    },
+    {
+      "id": "error_factorial_negative",
+      "group": "error",
+      "input": "(-1)!",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "domain_error"
+      }
+    },
+    {
+      "id": "error_ncr_range",
+      "group": "error",
+      "input": "nCr(5,7)",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "domain_error"
+      }
+    },
+    {
+      "id": "error_wrong_arity",
+      "group": "error",
+      "input": "sin(1,2)",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "invalid_arguments"
+      }
+    },
+    {
+      "id": "error_assignment_target",
+      "group": "error",
+      "input": "x^2 = 4",
+      "options": {},
+      "expect": {
+        "ok": false,
+        "error_code": "parse_error"
+      }
+    },
+    {
+      "id": "error_invalid_options",
+      "group": "error",
+      "input": "2+2",
+      "options": {
+        "angle_mode": "turns"
+      },
+      "expect": {
+        "ok": false,
+        "error_code": "invalid_arguments"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "FormularlyEvents"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+Option Explicit
+
+' Application events for the Formularly template.
+' WindowBeforeDoubleClick cancels Word's own double-click action on a
+' Formularly equation picture and opens the equation in Formularly instead.
+
+Public WithEvents App As Word.Application
+
+Private Sub App_WindowBeforeDoubleClick(ByVal Sel As Selection, Cancel As Boolean)
+    Dim eqId As String
+    eqId = FormularlySelectedEquationIdFromSelection(Sel)
+    If Len(eqId) > 0 Then
+        Cancel = True
+        If Not FormularlyRequireEditing() Then Exit Sub
+        FormularlyDoubleClickSelection Sel
+    End If
+End Sub
+
+Private Sub App_WindowSelectionChange(ByVal Sel As Selection)
+    ' Selection changes need no action; double-clicks are handled above.
+End Sub

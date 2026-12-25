@@ -1,0 +1,26 @@
+[package]
+name = "formularly-window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native application window host for Formularly: shows the editor in the operating system web view with native dialogs and one window host for every window."
+
+[lib]
+name = "formularly_window"
+path = "src/lib.rs"
+
+[[bin]]
+name = "formularly-window"
+path = "src/main.rs"
+
+[dependencies]
+formularly-core = { path = "../formularly-core" }
+formularly-window-ipc = { path = "../formularly-window-ipc" }
+tao = "0.38"
+wry = "0.58"
+rfd = { version = "0.18", default-features = false, features = ["gtk3"] }
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+url = "2"

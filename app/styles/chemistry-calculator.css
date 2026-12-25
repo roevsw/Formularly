@@ -1,0 +1,581 @@
+/*
+ * Chemistry calculator workspace panel.
+ * Scoped to .chem-calc so it sits cleanly inside the existing context panel
+ * and follows the app's light, dark and high-contrast theme variables.
+ */
+
+.chem-calc {
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chem-calc .chem-calc-header {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+.chem-calc-header-actions {
+  justify-content: flex-end;
+}
+
+.chem-calc .chem-calc-header .card-title svg {
+  color: var(--teal);
+}
+
+.chem-calc-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 13px 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.chem-calc-tab {
+  flex: none;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 8px 8px 0 0;
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.chem-calc-tab:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.chem-calc-tab.active {
+  color: var(--primary);
+  background: var(--surface);
+  border-color: var(--border);
+  border-bottom-color: var(--surface);
+  margin-bottom: -1px;
+}
+
+.chem-calc-body {
+  min-width: 0;
+}
+
+.chem-calc-panel {
+  padding: 11px 13px 4px;
+}
+
+.chem-calc-panel-head {
+  margin-bottom: 9px;
+}
+
+.chem-calc-panel-head h3 {
+  margin: 0 0 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.chem-calc-panel-head p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.chem-calc-panel-head code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+
+.chem-calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 150px;
+}
+
+.chem-calc-field.narrow {
+  flex: 0 1 92px;
+}
+
+.chem-calc-field label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+
+.chem-calc-field input,
+.chem-calc-field select,
+.chem-calc-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 7px 9px;
+  outline: none;
+  font-size: 12.5px;
+}
+
+.chem-calc-field textarea,
+.chem-calc-field input[data-field="reaction"],
+.chem-calc-field input[data-field="stoich-equation"],
+.chem-calc-field input[data-field="cell-notation"] {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chem-calc-field textarea {
+  resize: vertical;
+  min-height: 58px;
+}
+
+.chem-calc-field input:focus,
+.chem-calc-field select:focus,
+.chem-calc-field textarea:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: var(--focus-ring);
+}
+
+.chem-calc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+  align-items: flex-end;
+}
+
+.chem-calc-row.two .chem-calc-field {
+  flex: 1 1 108px;
+}
+
+.chem-calc-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px 2px;
+  margin: 0 0 8px;
+  min-width: 0;
+  background: var(--surface-2);
+}
+
+.chem-calc-fieldset legend {
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.chem-calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 2px;
+}
+
+.chem-calc .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-weight: 650;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+}
+
+.chem-calc .btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.chem-calc .btn:active {
+  transform: translateY(1px);
+}
+
+.chem-calc .btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary, #fff);
+  box-shadow: 0 3px 8px rgba(37, 87, 214, .22);
+}
+
+.chem-calc .btn.primary:hover {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: var(--on-primary, #fff);
+}
+
+.chem-calc .btn.secondary {
+  background: var(--surface-2);
+}
+
+.chem-calc-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 7px 0 3px;
+}
+
+.chem-calc-chip-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chem-calc-chip-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.chem-calc-output {
+  margin: 4px 13px 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 11px;
+  padding: 11px 12px;
+  min-height: 64px;
+  overflow-x: auto;
+  font-size: 12.5px;
+}
+
+.chem-calc-hint {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.chem-calc-result {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.chem-calc-result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chem-calc-result-title {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.chem-calc-explanation {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.chem-calc-status-pill {
+  flex: none;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .02em;
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
+}
+
+.chem-calc-status-pill.warn {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  border-color: color-mix(in srgb, var(--amber) 34%, transparent);
+}
+
+.chem-calc-value {
+  font-size: 17px;
+  font-weight: 750;
+  color: var(--text);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.chem-calc-preview {
+  color: var(--math-color, var(--text));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: auto;
+  min-height: 42px;
+}
+
+.chem-calc-preview svg {
+  max-width: 100%;
+  max-height: 190px;
+  width: auto !important;
+  height: auto !important;
+  stroke: none;
+}
+
+.chem-calc-preview-fallback {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.chem-calc-raw {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chem-calc-latex {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 5px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chem-calc-latex summary {
+  cursor: pointer;
+  font-weight: 650;
+  user-select: none;
+}
+
+.chem-calc-latex code {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chem-calc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chem-calc-chip {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  border: 1px solid transparent;
+}
+
+.chem-calc-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  font-size: 11px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.chem-calc-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.chem-calc-name-formula {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text);
+}
+
+.chem-calc-name-text {
+  color: var(--text-2);
+}
+
+.chem-calc-notes,
+.chem-calc-steps {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.chem-calc-notes li + li,
+.chem-calc-steps li + li {
+  margin-top: 3px;
+}
+
+.chem-calc-extra {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chem-calc-extra-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.chem-calc-mini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chem-calc .small-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chem-calc .small-btn:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chem-calc-extra-text {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.chem-calc-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.chem-calc-error {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--red) 35%, var(--border));
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chem-calc-error strong {
+  color: var(--red);
+}
+
+/* High contrast: make every boundary explicit. */
+html[data-contrast="high"] .chem-calc-output,
+html[data-contrast="high"] .chem-calc-preview,
+html[data-contrast="high"] .chem-calc-raw,
+html[data-contrast="high"] .chem-calc-extra,
+html[data-contrast="high"] .chem-calc-field input,
+html[data-contrast="high"] .chem-calc-field select,
+html[data-contrast="high"] .chem-calc-field textarea {
+  border-width: 2px;
+}
+
+html[data-contrast="high"] .chem-calc-tab.active {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-contrast="high"] .chem-calc-status-pill,
+html[data-contrast="high"] .chem-calc-chip {
+  border: 1px solid currentColor;
+}
+
+@media (max-width: 760px) {
+  .chem-calc-row {
+    gap: 7px;
+  }
+  .chem-calc-row.two .chem-calc-field {
+    flex-basis: calc(50% - 7px);
+  }
+  .chem-calc-result-head {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .chem-calc-panel {
+    padding: 9px 10px 2px;
+  }
+  .chem-calc-output {
+    margin: 4px 10px 10px;
+    padding: 9px;
+  }
+  .chem-calc-row.two .chem-calc-field {
+    flex-basis: 100%;
+  }
+  .chem-calc-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chem-calc *,
+  .chem-calc *::before,
+  .chem-calc *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}

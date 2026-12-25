@@ -1,0 +1,22 @@
+{
+  "equations": [
+    {
+      "description": "The two roots of a quadratic equation",
+      "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+      "title": "Quadratic formula"
+    },
+    {
+      "description": "A classic definite integral",
+      "latex": "\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}",
+      "title": "Gaussian integral"
+    },
+    {
+      "description": "Right triangle side lengths",
+      "latex": "a^2 + b^2 = c^2",
+      "title": "Pythagorean theorem"
+    }
+  ],
+  "format": "equation-editor",
+  "title": "Formularly equation samples",
+  "version": 1
+}

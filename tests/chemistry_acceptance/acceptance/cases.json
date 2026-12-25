@@ -1,0 +1,2533 @@
+{
+  "meta": {
+    "title": "Formularly chemistry acceptance cases",
+    "description": "Core hand-checked chemistry values plus extended cases. Numbers are compared with the per-case tolerance; formatted values are compared after whitespace normalisation; equations are compared after arrow/space/Unicode-script normalisation.",
+    "atomicWeights": "IUPAC/CIAAW Standard Atomic Weights 2021 (abridged)",
+    "constants": "CODATA 2018 (R, F); CRC 95th ed. standard potentials at 25 C",
+    "defaultTolerance": 1e-06
+  },
+  "cases": [
+    {
+      "id": "core.parse.H2O",
+      "section": "core",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "H2O"
+      },
+      "expect": {
+        "elements": {
+          "H": 2,
+          "O": 1
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "core.parse.CuSO4-5H2O",
+      "section": "core",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "CuSO4·5H2O"
+      },
+      "expect": {
+        "elements": {
+          "Cu": 1,
+          "S": 1,
+          "O": 9,
+          "H": 10
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "core.balance.CH4",
+      "section": "core",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "CH4 + O2 -> CO2 + H2O"
+      },
+      "expect": {
+        "equation": "CH4 + 2O2 -> CO2 + 2H2O"
+      }
+    },
+    {
+      "id": "core.balance.redox",
+      "section": "core",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "MnO4- + Fe2+ + H+ -> Mn2+ + Fe3+ + H2O"
+      },
+      "expect": {
+        "equation": "MnO4- + 5Fe2+ + 8H+ -> Mn2+ + 5Fe3+ + 4H2O"
+      }
+    },
+    {
+      "id": "core.balance.neutralisation",
+      "section": "core",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "HCl + NaOH -> NaCl + H2O"
+      },
+      "expect": {
+        "equation": "HCl + NaOH -> NaCl + H2O"
+      }
+    },
+    {
+      "id": "core.balance.single-replacement",
+      "section": "core",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "Zn + CuSO4 -> ZnSO4 + Cu"
+      },
+      "expect": {
+        "equation": "Zn + CuSO4 -> ZnSO4 + Cu"
+      }
+    },
+    {
+      "id": "core.balance.sodium-water",
+      "section": "core",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "Na + H2O -> NaOH + H2"
+      },
+      "expect": {
+        "equation": "2Na + 2H2O -> 2NaOH + H2"
+      }
+    },
+    {
+      "id": "core.balance.carbonate",
+      "section": "core",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "CaCO3 -> CaO + CO2"
+      },
+      "expect": {
+        "equation": "CaCO3 -> CaO + CO2"
+      }
+    },
+    {
+      "id": "core.molar-mass.H2O",
+      "section": "core",
+      "capability": "molarMass",
+      "input": {
+        "formula": "H2O"
+      },
+      "expect": {
+        "value": 18.015,
+        "formatted": "18.015 g/mol"
+      },
+      "tolerance": 0.0005
+    },
+    {
+      "id": "core.molar-mass.NaCl",
+      "section": "core",
+      "capability": "molarMass",
+      "input": {
+        "formula": "NaCl"
+      },
+      "expect": {
+        "value": 58.44,
+        "formatted": "58.44 g/mol"
+      },
+      "tolerance": 0.0005
+    },
+    {
+      "id": "core.molar-mass.CaCO3",
+      "section": "core",
+      "capability": "molarMass",
+      "input": {
+        "formula": "CaCO3"
+      },
+      "expect": {
+        "value": 100.086,
+        "formatted": "100.09 g/mol"
+      },
+      "tolerance": 0.0005
+    },
+    {
+      "id": "core.percent-composition.H2O",
+      "section": "core",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "H2O"
+      },
+      "expect": {
+        "elements": {
+          "H": 11.19,
+          "O": 88.81
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "core.percent-composition.CaCO3",
+      "section": "core",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "CaCO3"
+      },
+      "expect": {
+        "elements": {
+          "C": 12.0,
+          "Ca": 40.04,
+          "O": 47.96
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "core.empirical.CH2O",
+      "section": "core",
+      "capability": "empiricalFormula",
+      "input": {
+        "percent": {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3
+        }
+      },
+      "expect": {
+        "formula": "CH2O"
+      }
+    },
+    {
+      "id": "core.stoichiometry.4g-H2",
+      "section": "core",
+      "capability": "stoichiometry",
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "H2": 4.0
+        }
+      },
+      "expect": {
+        "products": {
+          "H2O": 35.7
+        }
+      },
+      "tolerance": 0.1,
+      "note": "35.744 g before rounding to 3 significant figures"
+    },
+    {
+      "id": "core.stoichiometry.limiting",
+      "section": "core",
+      "capability": "stoichiometry",
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "H2": 10.0,
+          "O2": 32.0
+        }
+      },
+      "expect": {
+        "limiting": "O2",
+        "products": {
+          "H2O": 36.0
+        },
+        "excess": {
+          "H2": 5.97
+        }
+      },
+      "tolerance": 0.1,
+      "note": "O2 limiting; 36.032 g H2O; 5.968 g H2 left"
+    },
+    {
+      "id": "core.pH.HCl",
+      "section": "core",
+      "capability": "pH",
+      "input": {
+        "kind": "strongAcid",
+        "C": 0.01
+      },
+      "expect": {
+        "pH": 2.0,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "core.pH.acetic-acid",
+      "section": "core",
+      "capability": "pH",
+      "input": {
+        "kind": "weakAcid",
+        "C": 0.1,
+        "Ka": 1.8e-05
+      },
+      "expect": {
+        "pH": 2.88,
+        "decimals": 2
+      },
+      "note": "Exact quadratic gives 2.8753; the square-root approximation gives 2.8724"
+    },
+    {
+      "id": "core.gas.STP",
+      "section": "core",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "ideal",
+        "n": 1.0,
+        "T": 273.15,
+        "P": 1.0
+      },
+      "expect": {
+        "V": 22.4
+      },
+      "tolerance": 0.05,
+      "note": "22.414 L before rounding to 3 significant figures"
+    },
+    {
+      "id": "core.dilution",
+      "section": "core",
+      "capability": "solutions",
+      "input": {
+        "kind": "dilution",
+        "C1": 2.0,
+        "V1": 50,
+        "C2": 0.5
+      },
+      "expect": {
+        "V2": 200
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "core.oxidation-state.KMnO4",
+      "section": "core",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "KMnO4"
+      },
+      "expect": {
+        "states": {
+          "Mn": 7
+        }
+      }
+    },
+    {
+      "id": "core.electrochemistry.ZnCu",
+      "section": "core",
+      "capability": "electrochemistry",
+      "input": {
+        "kind": "cell",
+        "cathode": "Cu2+/Cu",
+        "anode": "Zn2+/Zn"
+      },
+      "expect": {
+        "value": 1.1
+      },
+      "tolerance": 0.005
+    },
+    {
+      "id": "core.predict.CH4",
+      "section": "core",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "CH4 + O2"
+      },
+      "expect": {
+        "equation": "CH4 + 2O2 → CO2 + 2H2O",
+        "type": "combustion"
+      }
+    },
+    {
+      "id": "core.predict.neutralisation",
+      "section": "core",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "HCl + NaOH"
+      },
+      "expect": {
+        "equation": "HCl + NaOH → NaCl + H2O",
+        "type": "neutralisation"
+      }
+    },
+    {
+      "id": "core.predict.ZnCuSO4",
+      "section": "core",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "Zn + CuSO4"
+      },
+      "expect": {
+        "equation": "Zn + CuSO4 → ZnSO4 + Cu",
+        "type": "single replacement"
+      }
+    },
+    {
+      "id": "core.predict.AgNO3NaCl",
+      "section": "core",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "AgNO3 + NaCl"
+      },
+      "expect": {
+        "equation": "AgNO3 + NaCl → AgCl(s) + NaNO3",
+        "type": "double replacement"
+      }
+    },
+    {
+      "id": "core.predict.NaH2O",
+      "section": "core",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "Na + H2O"
+      },
+      "expect": {
+        "equation": "2Na + 2H2O → 2NaOH + H2"
+      }
+    },
+    {
+      "id": "core.predict.CaCO3",
+      "section": "core",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "CaCO3",
+        "condition": "heat"
+      },
+      "expect": {
+        "equation": "CaCO3 → CaO + CO2",
+        "type": "decomposition"
+      }
+    },
+    {
+      "id": "core.predict.CuHCl",
+      "section": "core",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "Cu + HCl"
+      },
+      "expect": {
+        "noReaction": true
+      }
+    },
+    {
+      "id": "core.net-ionic.AgCl",
+      "section": "core",
+      "capability": "netIonic",
+      "input": {
+        "equation": "AgNO3 + NaCl -> AgCl + NaNO3"
+      },
+      "expect": {
+        "equation": "Ag+ + Cl- -> AgCl(s)"
+      }
+    },
+    {
+      "id": "parse.Al2(SO4)3",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "Al2(SO4)3"
+      },
+      "expect": {
+        "elements": {
+          "Al": 2,
+          "S": 3,
+          "O": 12
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "parse.Ca(OH)2",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "Ca(OH)2"
+      },
+      "expect": {
+        "elements": {
+          "Ca": 1,
+          "O": 2,
+          "H": 2
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "parse.K4[Fe(CN)6]",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "K4[Fe(CN)6]"
+      },
+      "expect": {
+        "elements": {
+          "K": 4,
+          "Fe": 1,
+          "C": 6,
+          "N": 6
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "parse.NH4+",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "NH4+"
+      },
+      "expect": {
+        "elements": {
+          "N": 1,
+          "H": 4
+        },
+        "charge": 1
+      }
+    },
+    {
+      "id": "parse.SO4^2-",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "SO4^2-"
+      },
+      "expect": {
+        "elements": {
+          "S": 1,
+          "O": 4
+        },
+        "charge": -2
+      }
+    },
+    {
+      "id": "parse.Fe^2+",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "Fe^2+"
+      },
+      "expect": {
+        "elements": {
+          "Fe": 1
+        },
+        "charge": 2
+      }
+    },
+    {
+      "id": "parse.Fe^{2+}",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "Fe^{2+}"
+      },
+      "expect": {
+        "elements": {
+          "Fe": 1
+        },
+        "charge": 2
+      }
+    },
+    {
+      "id": "parse.[Fe(CN)6]^3-",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "[Fe(CN)6]^3-"
+      },
+      "expect": {
+        "elements": {
+          "Fe": 1,
+          "C": 6,
+          "N": 6
+        },
+        "charge": -3
+      }
+    },
+    {
+      "id": "parse.CuSO4.5H2O",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "CuSO4.5H2O"
+      },
+      "expect": {
+        "elements": {
+          "Cu": 1,
+          "S": 1,
+          "O": 9,
+          "H": 10
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "parse.CH3COOH",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "CH3COOH"
+      },
+      "expect": {
+        "elements": {
+          "C": 2,
+          "H": 4,
+          "O": 2
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "parse.^{238}U",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "^{238}U"
+      },
+      "expect": {
+        "elements": {
+          "U": 1
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "parse.Cr2O7^2-",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "Cr2O7^2-"
+      },
+      "expect": {
+        "elements": {
+          "Cr": 2,
+          "O": 7
+        },
+        "charge": -2
+      }
+    },
+    {
+      "id": "parse.Hg2^2+",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "Hg2^2+"
+      },
+      "expect": {
+        "elements": {
+          "Hg": 2
+        },
+        "charge": 2
+      }
+    },
+    {
+      "id": "parse.O2^-",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "O2^-"
+      },
+      "expect": {
+        "elements": {
+          "O": 2
+        },
+        "charge": -1
+      }
+    },
+    {
+      "id": "parse.O2-",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "O2-"
+      },
+      "expect": {
+        "elements": {
+          "O": 1
+        },
+        "charge": -2
+      }
+    },
+    {
+      "id": "parse.H2O(l)",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "H2O(l)"
+      },
+      "expect": {
+        "elements": {
+          "H": 2,
+          "O": 1
+        },
+        "charge": 0
+      }
+    },
+    {
+      "id": "parse.\\ce{MnO4^-}",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "\\ce{MnO4^-}"
+      },
+      "expect": {
+        "elements": {
+          "Mn": 1,
+          "O": 4
+        },
+        "charge": -1
+      }
+    },
+    {
+      "id": "parse.e-",
+      "section": "extended",
+      "capability": "parseFormula",
+      "input": {
+        "formula": "e-"
+      },
+      "expect": {
+        "elements": {},
+        "charge": -1
+      }
+    },
+    {
+      "id": "balance.c3h8",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "C3H8 + O2 -> CO2 + H2O"
+      },
+      "expect": {
+        "equation": "C3H8 + 5O2 -> 3CO2 + 4H2O"
+      }
+    },
+    {
+      "id": "balance.fe2o3-co",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "Fe2O3 + CO -> Fe + CO2"
+      },
+      "expect": {
+        "equation": "Fe2O3 + 3CO -> 2Fe + 3CO2"
+      }
+    },
+    {
+      "id": "balance.kclo3",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "KClO3 -> KCl + O2"
+      },
+      "expect": {
+        "equation": "2KClO3 -> 2KCl + 3O2"
+      }
+    },
+    {
+      "id": "balance.n2-h2",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "N2 + H2 -> NH3"
+      },
+      "expect": {
+        "equation": "N2 + 3H2 -> 2NH3"
+      }
+    },
+    {
+      "id": "balance.caoh2-h3po4",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O"
+      },
+      "expect": {
+        "equation": "3Ca(OH)2 + 2H3PO4 -> Ca3(PO4)2 + 6H2O"
+      }
+    },
+    {
+      "id": "balance.cr2o7-fe2",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "Cr2O7^2- + Fe2+ + H+ -> Cr3+ + Fe3+ + H2O"
+      },
+      "expect": {
+        "equation": "Cr2O7^2- + 6Fe2+ + 14H+ -> 2Cr3+ + 6Fe3+ + 7H2O"
+      }
+    },
+    {
+      "id": "balance.hydrate-decomp",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "CuSO4·5H2O -> CuSO4 + H2O"
+      },
+      "expect": {
+        "equation": "CuSO4·5H2O -> CuSO4 + 5H2O"
+      }
+    },
+    {
+      "id": "balance.al2so43-caoh2",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "Al2(SO4)3 + Ca(OH)2 -> Al(OH)3 + CaSO4"
+      },
+      "expect": {
+        "equation": "Al2(SO4)3 + 3Ca(OH)2 -> 2Al(OH)3 + 3CaSO4"
+      }
+    },
+    {
+      "id": "balance.cu-hno3",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "Cu + HNO3 -> Cu(NO3)2 + NO + H2O"
+      },
+      "expect": {
+        "equation": "3Cu + 8HNO3 -> 3Cu(NO3)2 + 2NO + 4H2O"
+      }
+    },
+    {
+      "id": "balance.nh3-o2",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "NH3 + O2 -> NO + H2O"
+      },
+      "expect": {
+        "equation": "4NH3 + 5O2 -> 4NO + 6H2O"
+      }
+    },
+    {
+      "id": "balance.h2o2-decomp",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "H2O2 -> H2O + O2"
+      },
+      "expect": {
+        "equation": "2H2O2 -> 2H2O + O2"
+      }
+    },
+    {
+      "id": "balance.ethanol-combustion",
+      "section": "extended",
+      "capability": "balanceEquation",
+      "input": {
+        "equation": "C2H5OH + O2 -> CO2 + H2O"
+      },
+      "expect": {
+        "equation": "C2H5OH + 3O2 -> 2CO2 + 3H2O"
+      }
+    },
+    {
+      "id": "molar-mass.CuSO4·5H2O",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "CuSO4·5H2O"
+      },
+      "expect": {
+        "value": 249.67700000000002,
+        "formatted": "249.68 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.C6H12O6",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "C6H12O6"
+      },
+      "expect": {
+        "value": 180.156,
+        "formatted": "180.16 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.H2SO4",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "H2SO4"
+      },
+      "expect": {
+        "value": 98.072,
+        "formatted": "98.072 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.CH3COOH",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "CH3COOH"
+      },
+      "expect": {
+        "value": 60.052,
+        "formatted": "60.052 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.Ca(OH)2",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "Ca(OH)2"
+      },
+      "expect": {
+        "value": 74.09200000000001,
+        "formatted": "74.092 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.Al2(SO4)3",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "Al2(SO4)3"
+      },
+      "expect": {
+        "value": 342.132,
+        "formatted": "342.13 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.Fe2(SO4)3",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "Fe2(SO4)3"
+      },
+      "expect": {
+        "value": 399.858,
+        "formatted": "399.86 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.K4[Fe(CN)6]",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "K4[Fe(CN)6]"
+      },
+      "expect": {
+        "value": 368.345,
+        "formatted": "368.35 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.(NH4)2SO4",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "(NH4)2SO4"
+      },
+      "expect": {
+        "value": 132.13400000000001,
+        "formatted": "132.13 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "molar-mass.Na2CO3·10H2O",
+      "section": "extended",
+      "capability": "molarMass",
+      "input": {
+        "formula": "Na2CO3·10H2O"
+      },
+      "expect": {
+        "value": 286.13800000000003,
+        "formatted": "286.14 g/mol"
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "percent.NaCl",
+      "section": "extended",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "NaCl"
+      },
+      "expect": {
+        "elements": {
+          "Cl": 60.66,
+          "Na": 39.34
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "percent.CaCO3",
+      "section": "extended",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "CaCO3"
+      },
+      "expect": {
+        "elements": {
+          "C": 12.0,
+          "Ca": 40.04,
+          "O": 47.96
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "percent.CuSO4·5H2O",
+      "section": "extended",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "CuSO4·5H2O"
+      },
+      "expect": {
+        "elements": {
+          "Cu": 25.45,
+          "H": 4.04,
+          "O": 57.67,
+          "S": 12.84
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "percent.C6H12O6",
+      "section": "extended",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "C6H12O6"
+      },
+      "expect": {
+        "elements": {
+          "C": 40.0,
+          "H": 6.71,
+          "O": 53.28
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "percent.H2SO4",
+      "section": "extended",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "H2SO4"
+      },
+      "expect": {
+        "elements": {
+          "H": 2.06,
+          "O": 65.25,
+          "S": 32.69
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "percent.(NH4)2SO4",
+      "section": "extended",
+      "capability": "percentComposition",
+      "input": {
+        "formula": "(NH4)2SO4"
+      },
+      "expect": {
+        "elements": {
+          "H": 6.1,
+          "N": 21.2,
+          "O": 48.43,
+          "S": 24.26
+        },
+        "decimals": 2
+      }
+    },
+    {
+      "id": "empirical.combustion-CH2O",
+      "section": "extended",
+      "capability": "empiricalFormula",
+      "input": {
+        "combustion": {
+          "sampleMass": 0.1,
+          "co2Mass": 0.1466,
+          "h2oMass": 0.06
+        }
+      },
+      "expect": {
+        "formula": "CH2O"
+      }
+    },
+    {
+      "id": "empirical.masses-glucose",
+      "section": "extended",
+      "capability": "empiricalFormula",
+      "input": {
+        "masses": {
+          "C": 72.066,
+          "H": 12.096,
+          "O": 95.994
+        }
+      },
+      "expect": {
+        "formula": "CH2O"
+      }
+    },
+    {
+      "id": "empirical.caffeine",
+      "section": "extended",
+      "capability": "empiricalFormula",
+      "input": {
+        "percent": {
+          "C": 49.48,
+          "H": 5.19,
+          "N": 28.85,
+          "O": 16.48
+        }
+      },
+      "expect": {
+        "formula": "C4H5N2O"
+      }
+    },
+    {
+      "id": "empirical.methane-percent",
+      "section": "extended",
+      "capability": "empiricalFormula",
+      "input": {
+        "percent": {
+          "C": 74.87,
+          "H": 25.13
+        }
+      },
+      "expect": {
+        "formula": "CH4"
+      }
+    },
+    {
+      "id": "empirical.water-percent",
+      "section": "extended",
+      "capability": "empiricalFormula",
+      "input": {
+        "percent": {
+          "H": 11.19,
+          "O": 88.81
+        }
+      },
+      "expect": {
+        "formula": "H2O"
+      }
+    },
+    {
+      "id": "molecular.formaldehyde-180",
+      "section": "extended",
+      "capability": "molecularFormula",
+      "input": {
+        "empirical": "CH2O",
+        "molarMass": 180.16
+      },
+      "expect": {
+        "formula": "C6H12O6"
+      }
+    },
+    {
+      "id": "molecular.caffeine",
+      "section": "extended",
+      "capability": "molecularFormula",
+      "input": {
+        "empirical": "C4H5N2O",
+        "molarMass": 194.19
+      },
+      "expect": {
+        "formula": "C8H10N4O2"
+      }
+    },
+    {
+      "id": "molecular.ethyne",
+      "section": "extended",
+      "capability": "molecularFormula",
+      "input": {
+        "empirical": "CH",
+        "molarMass": 26.04
+      },
+      "expect": {
+        "formula": "C2H2"
+      }
+    },
+    {
+      "id": "hydrate.mgso4",
+      "section": "extended",
+      "capability": "hydrateFormula",
+      "input": {
+        "anhydrousFormula": "MgSO4",
+        "anhydrousMass": 0.48836,
+        "waterMass": 0.51164
+      },
+      "expect": {
+        "formula": "MgSO4·7H2O"
+      }
+    },
+    {
+      "id": "hydrate.bacl2",
+      "section": "extended",
+      "capability": "hydrateFormula",
+      "input": {
+        "anhydrousFormula": "BaCl2",
+        "anhydrousMass": 2.086,
+        "waterMass": 0.368
+      },
+      "expect": {
+        "formula": "BaCl2·2H2O"
+      }
+    },
+    {
+      "id": "stoichiometry.caco3-lime",
+      "section": "extended",
+      "capability": "stoichiometry",
+      "input": {
+        "equation": "CaCO3 -> CaO + CO2",
+        "given": {
+          "CaCO3": 100.0
+        }
+      },
+      "expect": {
+        "products": {
+          "CaO": 56.03,
+          "CO2": 43.97
+        }
+      },
+      "tolerance": 0.1
+    },
+    {
+      "id": "stoichiometry.caco3-co2-mass",
+      "section": "extended",
+      "capability": "stoichiometry",
+      "input": {
+        "equation": "CaCO3 -> CaO + CO2",
+        "given": {
+          "CaCO3": 10.0
+        }
+      },
+      "expect": {
+        "products": {
+          "CaO": 5.6,
+          "CO2": 4.4
+        }
+      },
+      "tolerance": 0.05
+    },
+    {
+      "id": "stoichiometry.al-hcl",
+      "section": "extended",
+      "capability": "stoichiometry",
+      "input": {
+        "equation": "2Al + 6HCl -> 2AlCl3 + 3H2",
+        "given": {
+          "Al": 5.4,
+          "HCl": 21.9
+        }
+      },
+      "expect": {
+        "limiting": "Al",
+        "products": {
+          "AlCl3": 26.684,
+          "H2": 0.605
+        },
+        "excess": {
+          "HCl": 0.01
+        }
+      },
+      "tolerance": 0.05
+    },
+    {
+      "id": "percent-yield.example",
+      "section": "extended",
+      "capability": "percentYield",
+      "input": {
+        "actual": 30.0,
+        "theoretical": 36.0
+      },
+      "expect": {
+        "value": 83.33
+      },
+      "tolerance": 0.02
+    },
+    {
+      "id": "percent-yield.exact",
+      "section": "extended",
+      "capability": "percentYield",
+      "input": {
+        "actual": 12.5,
+        "theoretical": 15.0
+      },
+      "expect": {
+        "value": 83.33
+      },
+      "tolerance": 0.02
+    },
+    {
+      "id": "solutions.molarity",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "molarityFromMass",
+        "mass": 5.844,
+        "molarMass": 58.44,
+        "volumeL": 0.5
+      },
+      "expect": {
+        "value": 0.2
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "solutions.molarity-from-mass-percent",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "molarityFromMassPercent",
+        "massPercent": 98.0,
+        "density": 1.84,
+        "molarMass": 98.072
+      },
+      "expect": {
+        "value": 18.386491557223266
+      },
+      "tolerance": 0.01
+    },
+    {
+      "id": "solutions.dilution-V2",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "dilution",
+        "C1": 6.0,
+        "V1": 25.0,
+        "C2": 0.25
+      },
+      "expect": {
+        "V2": 600.0
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "solutions.dilution-C1",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "dilution",
+        "V1": 10.0,
+        "C2": 0.1,
+        "V2": 250.0
+      },
+      "expect": {
+        "C1": 2.5
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "solutions.mix",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "mix",
+        "solutions": [
+          {
+            "C": 1.0,
+            "V": 100.0
+          },
+          {
+            "C": 2.0,
+            "V": 150.0
+          }
+        ]
+      },
+      "expect": {
+        "value": 1.6
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "solutions.molality",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "molality",
+        "massSolute": 0.5,
+        "molarMass": 58.44,
+        "massSolventKg": 0.25
+      },
+      "expect": {
+        "value": 0.034223134839151265
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "solutions.mass-percent",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "massPercent",
+        "massSolute": 25.0,
+        "massSolution": 125.0
+      },
+      "expect": {
+        "value": 20.0
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "solutions.mole-fraction",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "moleFraction",
+        "molesA": 0.25,
+        "molesB": 0.75
+      },
+      "expect": {
+        "value": 0.25
+      },
+      "tolerance": 1e-09
+    },
+    {
+      "id": "solutions.ppm",
+      "section": "extended",
+      "capability": "solutions",
+      "input": {
+        "kind": "ppm",
+        "massSolute": 0.005,
+        "massSolution": 1.0
+      },
+      "expect": {
+        "value": 5000.0
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "gas.ideal-V",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "ideal",
+        "n": 2.0,
+        "T": 300.0,
+        "P": 1.0
+      },
+      "expect": {
+        "V": 49.2344196
+      },
+      "tolerance": 0.001
+    },
+    {
+      "id": "gas.ideal-P",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "ideal",
+        "V": 10.0,
+        "n": 2.0,
+        "T": 300.0
+      },
+      "expect": {
+        "P": 4.92344196
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "gas.ideal-T",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "ideal",
+        "P": 1.0,
+        "V": 22.414,
+        "n": 1.0
+      },
+      "expect": {
+        "T": 273.1503714121167
+      },
+      "tolerance": 0.02
+    },
+    {
+      "id": "gas.ideal-n",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "ideal",
+        "P": 1.0,
+        "V": 22.414,
+        "T": 273.15
+      },
+      "expect": {
+        "n": 1.0
+      },
+      "tolerance": 0.001
+    },
+    {
+      "id": "gas.molar-volume-SATP",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "molarVolume",
+        "T": 298.15,
+        "P": 1.0
+      },
+      "expect": {
+        "V": 24.4654036729
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "gas.combined",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "combined",
+        "P1": 1.0,
+        "V1": 2.0,
+        "T1": 300.0,
+        "P2": 2.0,
+        "T2": 300.0
+      },
+      "expect": {
+        "V2": 1.0
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "gas.density-CO2",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "density",
+        "molarMass": 44.009,
+        "T": 273.15,
+        "P": 1.0
+      },
+      "expect": {
+        "value": 1.9634630070785408
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "gas.molar-mass-from-density",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "molarMassFromDensity",
+        "density": 1.9634630070785408,
+        "T": 273.15,
+        "P": 1.0
+      },
+      "expect": {
+        "value": 44.009
+      },
+      "tolerance": 0.01
+    },
+    {
+      "id": "gas.graham",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "graham",
+        "M1": 2.016,
+        "M2": 4.0026
+      },
+      "expect": {
+        "value": 1.409048142068491
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "gas.dalton",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "dalton",
+        "totalPressure": 1.0,
+        "moleFractions": {
+          "N2": 0.78,
+          "O2": 0.21,
+          "Ar": 0.01
+        }
+      },
+      "expect": {
+        "partial": {
+          "N2": 0.78,
+          "O2": 0.21,
+          "Ar": 0.01
+        }
+      },
+      "tolerance": 1e-09
+    },
+    {
+      "id": "gas.units-pressure",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "pressure",
+        "value": 101325,
+        "unit": "Pa"
+      },
+      "expect": {
+        "value": 1.0
+      },
+      "tolerance": 1e-09
+    },
+    {
+      "id": "gas.units-torr",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "pressure",
+        "value": 760,
+        "unit": "torr"
+      },
+      "expect": {
+        "value": 1.0
+      },
+      "tolerance": 1e-09
+    },
+    {
+      "id": "gas.units-volume",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "volume",
+        "value": 250,
+        "unit": "mL"
+      },
+      "expect": {
+        "value": 0.25
+      },
+      "tolerance": 1e-12
+    },
+    {
+      "id": "gas.units-temperature",
+      "section": "extended",
+      "capability": "gasLaw",
+      "input": {
+        "kind": "temperature",
+        "value": 25.0,
+        "unit": "C"
+      },
+      "expect": {
+        "value": 298.15
+      },
+      "tolerance": 1e-09
+    },
+    {
+      "id": "pH.strong-base",
+      "section": "extended",
+      "capability": "pH",
+      "input": {
+        "kind": "strongBase",
+        "C": 0.01
+      },
+      "expect": {
+        "pH": 12.0,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "pH.weak-base",
+      "section": "extended",
+      "capability": "pH",
+      "input": {
+        "kind": "weakBase",
+        "C": 0.1,
+        "Kb": 1.8e-05
+      },
+      "expect": {
+        "pH": 11.12,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "pH.buffer-equimolar",
+      "section": "extended",
+      "capability": "pH",
+      "input": {
+        "kind": "buffer",
+        "acid": 0.1,
+        "base": 0.1,
+        "pKa": 4.7447274948966935
+      },
+      "expect": {
+        "pH": 4.74,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "pH.buffer-ratio",
+      "section": "extended",
+      "capability": "pH",
+      "input": {
+        "kind": "buffer",
+        "acid": 0.2,
+        "base": 0.1,
+        "pKa": 4.7447
+      },
+      "expect": {
+        "pH": 4.44,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "pH.titration-acid-excess",
+      "section": "extended",
+      "capability": "pH",
+      "input": {
+        "kind": "titrationStrong",
+        "Ca": 0.1,
+        "Va": 25.0,
+        "Cb": 0.1,
+        "Vb": 10.0
+      },
+      "expect": {
+        "pH": 1.37,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "pH.titration-equivalence",
+      "section": "extended",
+      "capability": "pH",
+      "input": {
+        "kind": "titrationStrong",
+        "Ca": 0.1,
+        "Va": 25.0,
+        "Cb": 0.1,
+        "Vb": 25.0
+      },
+      "expect": {
+        "pH": 7.0,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "pH.titration-base-excess",
+      "section": "extended",
+      "capability": "pH",
+      "input": {
+        "kind": "titrationStrong",
+        "Ca": 0.1,
+        "Va": 25.0,
+        "Cb": 0.1,
+        "Vb": 40.0
+      },
+      "expect": {
+        "pH": 12.36,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "thermo.hess-methane",
+      "section": "extended",
+      "capability": "thermochemistry",
+      "input": {
+        "kind": "hess",
+        "equation": "CH4 + 2O2 -> CO2 + 2H2O",
+        "formation": {
+          "CH4": -74.81,
+          "O2": 0.0,
+          "CO2": -393.51,
+          "H2O": -285.83
+        }
+      },
+      "expect": {
+        "value": -890.36
+      },
+      "tolerance": 0.01
+    },
+    {
+      "id": "thermo.calorimetry",
+      "section": "extended",
+      "capability": "thermochemistry",
+      "input": {
+        "kind": "q",
+        "mass": 100.0,
+        "c": 4.184,
+        "deltaT": 10.0
+      },
+      "expect": {
+        "value": 4184.0
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "thermo.gibbs",
+      "section": "extended",
+      "capability": "thermochemistry",
+      "input": {
+        "kind": "gibbs",
+        "dH": 100.0,
+        "dS": 200.0,
+        "T": 298.15
+      },
+      "expect": {
+        "value": 40.37
+      },
+      "tolerance": 0.01
+    },
+    {
+      "id": "thermo.equilibrium-constant",
+      "section": "extended",
+      "capability": "thermochemistry",
+      "input": {
+        "kind": "equilibriumFromGibbs",
+        "dG": -50.0,
+        "T": 298.15
+      },
+      "expect": {
+        "value": 574938003.485542
+      },
+      "tolerance": 1.0
+    },
+    {
+      "id": "thermo.gibbs-from-K",
+      "section": "extended",
+      "capability": "thermochemistry",
+      "input": {
+        "kind": "gibbsFromK",
+        "K": 100000.0,
+        "T": 298.15
+      },
+      "expect": {
+        "value": -28.540047512150284
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "id": "thermo.cell-from-gibbs",
+      "section": "extended",
+      "capability": "thermochemistry",
+      "input": {
+        "kind": "cellFromGibbs",
+        "dG": -212.3,
+        "n": 2
+      },
+      "expect": {
+        "value": 1.1
+      },
+      "tolerance": 0.01
+    },
+    {
+      "id": "electrochem.cell-AgZn",
+      "section": "extended",
+      "capability": "electrochemistry",
+      "input": {
+        "kind": "cell",
+        "cathode": "Ag+/Ag",
+        "anode": "Zn2+/Zn"
+      },
+      "expect": {
+        "value": 1.56
+      },
+      "tolerance": 0.005
+    },
+    {
+      "id": "electrochem.cell-reverse",
+      "section": "extended",
+      "capability": "electrochemistry",
+      "input": {
+        "kind": "cell",
+        "cathode": "Zn2+/Zn",
+        "anode": "Cu2+/Cu"
+      },
+      "expect": {
+        "value": -1.1
+      },
+      "tolerance": 0.005
+    },
+    {
+      "id": "electrochem.nernst",
+      "section": "extended",
+      "capability": "electrochemistry",
+      "input": {
+        "kind": "nernst",
+        "E0": 1.1,
+        "n": 2,
+        "Q": 10.0,
+        "anode": "Zn2+/Zn",
+        "cathode": "Cu2+/Cu"
+      },
+      "expect": {
+        "value": 1.0704
+      },
+      "tolerance": 0.005
+    },
+    {
+      "id": "electrochem.faraday-Cu",
+      "section": "extended",
+      "capability": "electrochemistry",
+      "input": {
+        "kind": "faraday",
+        "current": 2.0,
+        "time": 1800.0,
+        "electrons": 2,
+        "molarMass": 63.546
+      },
+      "expect": {
+        "value": 1.1855
+      },
+      "tolerance": 0.01
+    },
+    {
+      "id": "electrochem.faraday-Ag",
+      "section": "extended",
+      "capability": "electrochemistry",
+      "input": {
+        "kind": "faraday",
+        "current": 1.0,
+        "time": 3600.0,
+        "electrons": 1,
+        "molarMass": 107.87
+      },
+      "expect": {
+        "value": 4.0243
+      },
+      "tolerance": 0.01
+    },
+    {
+      "id": "oxidation.KMnO4",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "KMnO4"
+      },
+      "expect": {
+        "states": {
+          "Mn": 7
+        }
+      }
+    },
+    {
+      "id": "oxidation.H2SO4",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "H2SO4"
+      },
+      "expect": {
+        "states": {
+          "S": 6
+        }
+      }
+    },
+    {
+      "id": "oxidation.NH4+",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "NH4+"
+      },
+      "expect": {
+        "states": {
+          "N": -3
+        }
+      }
+    },
+    {
+      "id": "oxidation.Cr2O7^2-",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "Cr2O7^2-"
+      },
+      "expect": {
+        "states": {
+          "Cr": 6
+        }
+      }
+    },
+    {
+      "id": "oxidation.H2O2",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "H2O2"
+      },
+      "expect": {
+        "states": {
+          "O": -1
+        }
+      }
+    },
+    {
+      "id": "oxidation.NaH",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "NaH"
+      },
+      "expect": {
+        "states": {
+          "H": -1
+        }
+      }
+    },
+    {
+      "id": "oxidation.OF2",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "OF2"
+      },
+      "expect": {
+        "states": {
+          "O": 2
+        }
+      }
+    },
+    {
+      "id": "oxidation.Fe2+",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "Fe2+"
+      },
+      "expect": {
+        "states": {
+          "Fe": 2
+        }
+      }
+    },
+    {
+      "id": "oxidation.CH4",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "CH4"
+      },
+      "expect": {
+        "states": {
+          "C": -4
+        }
+      }
+    },
+    {
+      "id": "oxidation.CO2",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "CO2"
+      },
+      "expect": {
+        "states": {
+          "C": 4
+        }
+      }
+    },
+    {
+      "id": "oxidation.Na2S2O3",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "Na2S2O3"
+      },
+      "expect": {
+        "states": {
+          "S": 2
+        }
+      }
+    },
+    {
+      "id": "oxidation.HClO4",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "HClO4"
+      },
+      "expect": {
+        "states": {
+          "Cl": 7
+        }
+      }
+    },
+    {
+      "id": "oxidation.K2CrO4",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "K2CrO4"
+      },
+      "expect": {
+        "states": {
+          "Cr": 6
+        }
+      }
+    },
+    {
+      "id": "oxidation.KClO3",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "KClO3"
+      },
+      "expect": {
+        "states": {
+          "Cl": 5
+        }
+      }
+    },
+    {
+      "id": "oxidation.NO3-",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "NO3-"
+      },
+      "expect": {
+        "states": {
+          "N": 5
+        }
+      }
+    },
+    {
+      "id": "oxidation.SO4^2-",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "SO4^2-"
+      },
+      "expect": {
+        "states": {
+          "S": 6
+        }
+      }
+    },
+    {
+      "id": "oxidation.H3PO4",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "H3PO4"
+      },
+      "expect": {
+        "states": {
+          "P": 5
+        }
+      }
+    },
+    {
+      "id": "oxidation.MnO4^-",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "MnO4^-"
+      },
+      "expect": {
+        "states": {
+          "Mn": 7
+        }
+      }
+    },
+    {
+      "id": "oxidation.Cr2O7^{2-}",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "Cr2O7^{2-}"
+      },
+      "expect": {
+        "states": {
+          "Cr": 6
+        }
+      }
+    },
+    {
+      "id": "oxidation.Na2O2",
+      "section": "extended",
+      "capability": "oxidationStates",
+      "input": {
+        "formula": "Na2O2"
+      },
+      "expect": {
+        "states": {
+          "O": -1
+        }
+      }
+    },
+    {
+      "id": "predict.C2H5OH",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "C2H5OH + O2"
+      },
+      "expect": {
+        "equation": "C2H5OH + 3O2 → 2CO2 + 3H2O",
+        "type": "combustion"
+      }
+    },
+    {
+      "id": "predict.C3H8",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "C3H8 + O2"
+      },
+      "expect": {
+        "equation": "C3H8 + 5O2 → 3CO2 + 4H2O",
+        "type": "combustion"
+      }
+    },
+    {
+      "id": "predict.H2-O2",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "H2 + O2"
+      },
+      "expect": {
+        "equation": "2H2 + O2 → 2H2O"
+      }
+    },
+    {
+      "id": "predict.KClO3-heat",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "KClO3",
+        "condition": "heat"
+      },
+      "expect": {
+        "equation": "2KClO3 → 2KCl + 3O2",
+        "type": "decomposition"
+      }
+    },
+    {
+      "id": "predict.H2O2-decomp",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "H2O2",
+        "condition": "heat"
+      },
+      "expect": {
+        "equation": "2H2O2 → 2H2O + O2",
+        "type": "decomposition"
+      }
+    },
+    {
+      "id": "predict.Fe-CuSO4",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "Fe + CuSO4"
+      },
+      "expect": {
+        "equation": "Fe + CuSO4 → FeSO4 + Cu",
+        "type": "single replacement"
+      }
+    },
+    {
+      "id": "predict.Ag-CuSO4",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "Ag + CuSO4"
+      },
+      "expect": {
+        "noReaction": true
+      }
+    },
+    {
+      "id": "predict.BaCl2-Na2SO4",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "BaCl2 + Na2SO4"
+      },
+      "expect": {
+        "equation": "BaCl2 + Na2SO4 → BaSO4(s) + 2NaCl"
+      }
+    },
+    {
+      "id": "predict.H2SO4-NaOH",
+      "section": "extended",
+      "capability": "predictProducts",
+      "input": {
+        "reactants": "H2SO4 + NaOH"
+      },
+      "expect": {
+        "equation": "H2SO4 + 2NaOH → Na2SO4 + 2H2O",
+        "type": "neutralisation"
+      }
+    },
+    {
+      "id": "net-ionic.HCl-NaOH",
+      "section": "extended",
+      "capability": "netIonic",
+      "input": {
+        "equation": "HCl + NaOH -> NaCl + H2O"
+      },
+      "expect": {
+        "equation": "H+ + OH- -> H2O"
+      }
+    },
+    {
+      "id": "net-ionic.Zn-CuSO4",
+      "section": "extended",
+      "capability": "netIonic",
+      "input": {
+        "equation": "Zn + CuSO4 -> ZnSO4 + Cu"
+      },
+      "expect": {
+        "equation": "Zn + Cu2+ -> Zn2+ + Cu"
+      }
+    },
+    {
+      "id": "notation.Fe2-latex",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaLatex",
+        "formula": "Fe2+"
+      },
+      "expect": {
+        "contains": "^{2+}",
+        "notContains": [
+          "_{2}",
+          "2^{+}"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.Fe2-ast-superscript",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaScript",
+        "formula": "Fe2+"
+      },
+      "expect": {
+        "sup": "2+",
+        "sub": null
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.Fe2-omml-sup",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaOmml",
+        "formula": "Fe2+"
+      },
+      "expect": {
+        "contains": [
+          "<m:sSup>",
+          ">2</m:t>",
+          ">+</m:t>"
+        ],
+        "notContains": [
+          "<m:sSub>"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.MnO4-caret-charge-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaCharge",
+        "formula": "MnO4^-"
+      },
+      "expect": {
+        "charge": -1
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.MnO4-caret-charge-py",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaCharge",
+        "formula": "MnO4^-"
+      },
+      "expect": {
+        "charge": -1
+      },
+      "languages": [
+        "py"
+      ]
+    },
+    {
+      "id": "notation.MnO4-caret-latex-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaLatex",
+        "formula": "MnO4^-"
+      },
+      "expect": {
+        "contains": "^{-}",
+        "notContains": [
+          "\\^"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.size2-caret-latex-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaLatex",
+        "formula": "SO4^2-"
+      },
+      "expect": {
+        "contains": "^{2-}",
+        "notContains": [
+          "\\^"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.ce-wrapper-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaCharge",
+        "formula": "\\ce{MnO4^-}"
+      },
+      "expect": {
+        "charge": -1
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.Fe2-charge-py",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaCharge",
+        "formula": "Fe2+"
+      },
+      "expect": {
+        "charge": 2
+      },
+      "languages": [
+        "py"
+      ]
+    },
+    {
+      "id": "notation.Fe2-charge-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaCharge",
+        "formula": "Fe2+"
+      },
+      "expect": {
+        "charge": 2
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.hydrate-latex-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaLatex",
+        "formula": "CuSO4·5H2O"
+      },
+      "expect": {
+        "contains": [
+          "\\cdot",
+          "_{4}",
+          "_{2}"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.Fe2-layout-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaLayout",
+        "formula": "Fe2+"
+      },
+      "expect": {
+        "above": [
+          "2",
+          "+"
+        ],
+        "below": [],
+        "forbidText": [
+          "^"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.SO4-caret-layout-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaLayout",
+        "formula": "SO4^2-"
+      },
+      "expect": {
+        "above": [
+          "2"
+        ],
+        "below": [
+          "4"
+        ],
+        "forbidText": [
+          "^"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    },
+    {
+      "id": "notation.MnO4-caret-layout-js",
+      "section": "extended",
+      "capability": "notation",
+      "input": {
+        "kind": "formulaLayout",
+        "formula": "MnO4^-"
+      },
+      "expect": {
+        "above": [
+          "−"
+        ],
+        "below": [
+          "4"
+        ],
+        "forbidText": [
+          "^"
+        ]
+      },
+      "languages": [
+        "js"
+      ]
+    }
+  ]
+}

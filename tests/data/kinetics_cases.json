@@ -1,0 +1,1711 @@
+{
+  "schema": "formularly.kinetics.cases/1",
+  "description": "Shared acceptance cases for app/js/core/kinetics.js and equation_editor/kinetics.py. Every case is run by both test suites; numbers are compared with the stated relative tolerance.",
+  "tolerance": 1e-08,
+  "cases": [
+    {
+      "name": "rate law from a reaction and orders",
+      "function": "rateLaw",
+      "input": {
+        "reaction": "2NO + O2 -> 2NO2",
+        "orders": {
+          "NO": 2,
+          "O2": 1
+        }
+      },
+      "expect": {
+        "ok": true,
+        "reaction": "2NO + O2 \u2192 2NO2",
+        "orders": {
+          "NO": 2,
+          "O2": 1
+        },
+        "overallOrder": 3,
+        "expression": "rate = k[NO]^2[O2]",
+        "latex": "\\mathrm{rate} = k[\\mathrm{NO}]^{2}[\\mathrm{O_2}]",
+        "kUnit": {
+          "symbol": "M^-2\u00b7s^-1",
+          "timeUnit": "s",
+          "concentrationUnit": "M"
+        }
+      }
+    },
+    {
+      "name": "rate law fractional order",
+      "function": "rateLaw",
+      "input": {
+        "orders": {
+          "A": 0.5
+        }
+      },
+      "expect": {
+        "ok": true,
+        "overallOrder": 0.5,
+        "expression": "rate = k[A]^(1/2)",
+        "latex": "\\mathrm{rate} = k[\\mathrm{A}]^{1/2}",
+        "kUnit": {
+          "symbol": "M^(1/2)\u00b7s^-1"
+        }
+      }
+    },
+    {
+      "name": "rate law zero order",
+      "function": "rateLaw",
+      "input": {
+        "orders": {
+          "A": 0
+        }
+      },
+      "expect": {
+        "ok": true,
+        "overallOrder": 0,
+        "expression": "rate = k",
+        "kUnit": {
+          "symbol": "M\u00b7s^-1"
+        }
+      }
+    },
+    {
+      "name": "rate law with an inverse term",
+      "function": "rateLaw",
+      "input": {
+        "orders": {
+          "O3": 2,
+          "O2": -1
+        }
+      },
+      "expect": {
+        "ok": true,
+        "overallOrder": 1,
+        "expression": "rate = k[O3]^2/[O2]",
+        "latex": "\\mathrm{rate} = \\dfrac{k[\\mathrm{O_3}]^{2}}{[\\mathrm{O_2}]}",
+        "kUnit": {
+          "symbol": "s^-1"
+        }
+      }
+    },
+    {
+      "name": "rate law missing an order",
+      "function": "rateLaw",
+      "input": {
+        "reaction": "A -> B",
+        "orders": {
+          "B": 1
+        }
+      },
+      "expect": {
+        "ok": false,
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "evaluate a rate law",
+      "function": "evaluateRateLaw",
+      "input": {
+        "k": 0.025,
+        "orders": {
+          "NO": 2,
+          "O2": 1
+        },
+        "concentrations": {
+          "NO": 0.1,
+          "O2": 0.2
+        }
+      },
+      "expect": {
+        "ok": true,
+        "rate": 5e-05,
+        "units": "M/s",
+        "overallOrder": 3,
+        "kUnit": "M^-2\u00b7s^-1"
+      }
+    },
+    {
+      "name": "evaluate a fractional-order rate law",
+      "function": "evaluateRateLaw",
+      "input": {
+        "k": 0.5,
+        "orders": {
+          "A": 1.5
+        },
+        "concentrations": {
+          "A": 0.04
+        }
+      },
+      "expect": {
+        "ok": true,
+        "rate": 0.004,
+        "units": "M/s",
+        "overallOrder": 1.5
+      }
+    },
+    {
+      "name": "evaluate zero concentration with negative order",
+      "function": "evaluateRateLaw",
+      "input": {
+        "k": 0.5,
+        "orders": {
+          "A": -1
+        },
+        "concentrations": {
+          "A": 0
+        }
+      },
+      "expect": {
+        "ok": false,
+        "code": "NO_SOLUTION"
+      }
+    },
+    {
+      "name": "rate change factor",
+      "function": "rateChangeFactor",
+      "input": {
+        "orders": {
+          "NO": 2,
+          "O2": 1
+        },
+        "changes": {
+          "NO": 2,
+          "O2": 3
+        },
+        "rate": 5e-05
+      },
+      "expect": {
+        "ok": true,
+        "factor": 12,
+        "originalRate": 5e-05,
+        "newRate": 0.0006
+      }
+    },
+    {
+      "name": "rate change factor with an inverse order",
+      "function": "rateChangeFactor",
+      "input": {
+        "orders": {
+          "A": -1
+        },
+        "changes": {
+          "A": 2
+        }
+      },
+      "expect": {
+        "ok": true,
+        "factor": 0.5
+      }
+    },
+    {
+      "name": "average rate of a reactant",
+      "function": "averageRate",
+      "input": {
+        "from": {
+          "t": 0,
+          "c": 0.1
+        },
+        "to": {
+          "t": 10,
+          "c": 0.06
+        },
+        "coefficient": 1,
+        "role": "reactant"
+      },
+      "expect": {
+        "ok": true,
+        "deltaT": 10,
+        "deltaC": -0.04,
+        "changeRate": -0.004,
+        "speciesRate": 0.004,
+        "reactionRate": 0.004,
+        "units": "M/s"
+      }
+    },
+    {
+      "name": "average rate of a product with coefficient 2",
+      "function": "averageRate",
+      "input": {
+        "from": {
+          "t": 0,
+          "c": 0.0
+        },
+        "to": {
+          "t": 20,
+          "c": 0.08
+        },
+        "coefficient": 2,
+        "role": "product"
+      },
+      "expect": {
+        "ok": true,
+        "reactionRate": 0.002,
+        "units": "M/s"
+      }
+    },
+    {
+      "name": "stoichiometric rates from H2 consumption",
+      "function": "stoichiometricRates",
+      "input": {
+        "reaction": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "rate": 0.1,
+          "direction": "consumed"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "reactionRate": 0.05,
+        "rates": {
+          "H2": -0.1,
+          "O2": -0.05,
+          "H2O": 0.1
+        },
+        "units": "M/s"
+      }
+    },
+    {
+      "name": "stoichiometric rates from NH3 formation",
+      "function": "stoichiometricRates",
+      "input": {
+        "reaction": "N2 + 3H2 \u21cc 2NH3",
+        "given": {
+          "species": "NH3",
+          "rate": 0.2,
+          "direction": "formed"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "reactionRate": 0.1,
+        "rates": {
+          "N2": -0.1,
+          "H2": -0.3,
+          "NH3": 0.2
+        }
+      }
+    },
+    {
+      "name": "parse an equation with states and a condition",
+      "function": "parseEquation",
+      "input": "CaCO3(s) ->[heat] CaO(s) + CO2(g)",
+      "expect": {
+        "ok": true,
+        "arrow": "\u2192",
+        "reversible": false,
+        "text": "CaCO3(s) \u2192 CaO(s) + CO2(g)",
+        "reactants": [
+          {
+            "coefficient": 1,
+            "species": "CaCO3",
+            "state": "s"
+          }
+        ],
+        "products": [
+          {
+            "coefficient": 1,
+            "species": "CaO",
+            "state": "s"
+          },
+          {
+            "coefficient": 1,
+            "species": "CO2",
+            "state": "g"
+          }
+        ]
+      }
+    },
+    {
+      "name": "parse a reversible equation",
+      "function": "parseEquation",
+      "input": "N2 + 3H2 \u21cc 2NH3",
+      "expect": {
+        "ok": true,
+        "arrow": "\u21cc",
+        "reversible": true,
+        "text": "N2 + 3H2 \u21cc 2NH3"
+      }
+    },
+    {
+      "name": "parse an equation without an arrow",
+      "function": "parseEquation",
+      "input": "H2 + O2",
+      "expect": {
+        "ok": false,
+        "code": "PARSE_ERROR"
+      }
+    },
+    {
+      "name": "orders from initial rates by ratios",
+      "function": "ordersFromInitialRates",
+      "input": {
+        "experiments": [
+          {
+            "concentrations": {
+              "A": 0.1,
+              "B": 0.1
+            },
+            "rate": 0.0002
+          },
+          {
+            "concentrations": {
+              "A": 0.2,
+              "B": 0.1
+            },
+            "rate": 0.0008
+          },
+          {
+            "concentrations": {
+              "A": 0.2,
+              "B": 0.2
+            },
+            "rate": 0.0016
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "orders": {
+          "A": 2,
+          "B": 1
+        },
+        "overallOrder": 3,
+        "k": 0.2,
+        "method": "ratios",
+        "expression": "rate = k[A]^2[B]",
+        "kUnit": {
+          "symbol": "M^-2\u00b7s^-1"
+        }
+      }
+    },
+    {
+      "name": "orders from initial rates with half order",
+      "function": "ordersFromInitialRates",
+      "input": {
+        "experiments": [
+          {
+            "A": 0.01,
+            "rate": 1e-05
+          },
+          {
+            "A": 0.04,
+            "rate": 2e-05
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "orders": {
+          "A": 0.5
+        },
+        "overallOrder": 0.5,
+        "k": 0.0001,
+        "method": "ratios",
+        "expression": "rate = k[A]^(1/2)"
+      }
+    },
+    {
+      "name": "orders from initial rates by least squares",
+      "function": "ordersFromInitialRates",
+      "input": {
+        "experiments": [
+          {
+            "A": 0.1,
+            "B": 0.1,
+            "rate": 0.0015
+          },
+          {
+            "A": 0.2,
+            "B": 0.3,
+            "rate": 0.027
+          },
+          {
+            "A": 0.3,
+            "B": 0.2,
+            "rate": 0.018
+          },
+          {
+            "A": 0.4,
+            "B": 0.4,
+            "rate": 0.096
+          },
+          {
+            "A": 0.5,
+            "B": 0.25,
+            "rate": 0.046875
+          }
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "orders": {
+          "A": 1,
+          "B": 2
+        },
+        "overallOrder": 3,
+        "k": 1.5,
+        "method": "least_squares"
+      }
+    },
+    {
+      "name": "orders from initial rates in mM and minutes",
+      "function": "ordersFromInitialRates",
+      "input": {
+        "experiments": [
+          {
+            "concentrations": {
+              "A": 0.1,
+              "B": 0.1
+            },
+            "rate": 0.002
+          },
+          {
+            "concentrations": {
+              "A": 0.2,
+              "B": 0.1
+            },
+            "rate": 0.004
+          },
+          {
+            "concentrations": {
+              "A": 0.1,
+              "B": 0.2
+            },
+            "rate": 0.004
+          }
+        ],
+        "timeUnit": "min",
+        "concentrationUnit": "mM"
+      },
+      "expect": {
+        "ok": true,
+        "orders": {
+          "A": 1,
+          "B": 1
+        },
+        "overallOrder": 2,
+        "k": 0.2,
+        "kUnit": {
+          "symbol": "mM^-1\u00b7min^-1"
+        }
+      }
+    },
+    {
+      "name": "orders from initial rates with too little data",
+      "function": "ordersFromInitialRates",
+      "input": {
+        "experiments": [
+          {
+            "A": 0.1,
+            "rate": 0.001
+          }
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "first-order integrated rate law for concentration",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 1,
+        "k": 0.1,
+        "c0": 0.5,
+        "t": 10
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "c",
+        "c": 0.183939720586,
+        "fractionRemaining": 0.367879441172,
+        "percentRemaining": 36.7879441172,
+        "halfLife": 6.9314718056,
+        "depleted": false,
+        "kUnit": "s^-1",
+        "unit": "M"
+      }
+    },
+    {
+      "name": "first-order integrated rate law for time",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 1,
+        "k": 0.1,
+        "c0": 0.5,
+        "c": 0.25
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "t",
+        "t": 6.9314718056,
+        "fractionRemaining": 0.5,
+        "unit": "s"
+      }
+    },
+    {
+      "name": "first-order integrated rate law for k",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 1,
+        "c0": 0.5,
+        "c": 0.25,
+        "t": 10
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "k",
+        "k": 0.069314718056,
+        "unit": "s^-1"
+      }
+    },
+    {
+      "name": "first-order integrated rate law for c0",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 1,
+        "k": 0.1,
+        "c": 0.25,
+        "t": 10
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "c0",
+        "c0": 0.679570457115,
+        "unit": "M"
+      }
+    },
+    {
+      "name": "zero-order integrated rate law for time",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 0,
+        "k": 0.02,
+        "c0": 0.1,
+        "c": 0.01
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "t",
+        "t": 4.5,
+        "halfLife": 2.5,
+        "kUnit": "M\u00b7s^-1"
+      }
+    },
+    {
+      "name": "zero-order reaction goes to completion",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 0,
+        "k": 0.05,
+        "c0": 0.1,
+        "t": 10
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "c",
+        "c": 0,
+        "depleted": true,
+        "depletionTime": 2,
+        "fractionRemaining": 0
+      }
+    },
+    {
+      "name": "second-order integrated rate law for time",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 2,
+        "k": 0.5,
+        "c0": 0.1,
+        "c": 0.05
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "t",
+        "t": 20,
+        "halfLife": 20,
+        "kUnit": "M^-1\u00b7s^-1"
+      }
+    },
+    {
+      "name": "three-halves-order integrated rate law",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 1.5,
+        "k": 0.2,
+        "c0": 0.25,
+        "t": 5
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "c",
+        "c": 0.16,
+        "halfLife": 8.28427124746,
+        "kUnit": "M^(-1/2)\u00b7s^-1"
+      }
+    },
+    {
+      "name": "half-order reaction reaches zero at a finite time",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 0.5,
+        "k": 0.1,
+        "c0": 0.25,
+        "t": 10
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "c",
+        "c": 0,
+        "depleted": true,
+        "depletionTime": 10
+      }
+    },
+    {
+      "name": "inconsistent integrated rate law inputs",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 1,
+        "k": 0.1,
+        "c0": 0.5,
+        "t": 10,
+        "c": 0.2
+      },
+      "expect": {
+        "ok": false,
+        "code": "INCONSISTENT_INPUT"
+      }
+    },
+    {
+      "name": "integrated rate law with two unknowns",
+      "function": "integratedRateLaw",
+      "input": {
+        "order": 1,
+        "k": 0.1,
+        "c0": 0.5
+      },
+      "expect": {
+        "ok": false,
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "half-life zero order",
+      "function": "halfLife",
+      "input": {
+        "order": 0,
+        "k": 0.02,
+        "c0": 0.1
+      },
+      "expect": {
+        "ok": true,
+        "halfLife": 2.5,
+        "unit": "s",
+        "kUnit": "M\u00b7s^-1"
+      }
+    },
+    {
+      "name": "half-life first order",
+      "function": "halfLife",
+      "input": {
+        "order": 1,
+        "k": 0.1
+      },
+      "expect": {
+        "ok": true,
+        "halfLife": 6.9314718056,
+        "unit": "s",
+        "kUnit": "s^-1"
+      }
+    },
+    {
+      "name": "half-life second order",
+      "function": "halfLife",
+      "input": {
+        "order": 2,
+        "k": 0.5,
+        "c0": 0.1
+      },
+      "expect": {
+        "ok": true,
+        "halfLife": 20,
+        "unit": "s",
+        "kUnit": "M^-1\u00b7s^-1"
+      }
+    },
+    {
+      "name": "half-life three-halves order",
+      "function": "halfLife",
+      "input": {
+        "order": 1.5,
+        "k": 0.2,
+        "c0": 0.25
+      },
+      "expect": {
+        "ok": true,
+        "halfLife": 8.28427124746,
+        "unit": "s"
+      }
+    },
+    {
+      "name": "time to one quarter remaining (first order)",
+      "function": "timeToFraction",
+      "input": {
+        "order": 1,
+        "k": 0.1,
+        "c0": 0.5,
+        "fraction": 0.25
+      },
+      "expect": {
+        "ok": true,
+        "t": 13.8629436112,
+        "halfLives": 2,
+        "fraction": 0.25
+      }
+    },
+    {
+      "name": "determine order from first-order data",
+      "function": "determineOrder",
+      "input": {
+        "data": [
+          [
+            0,
+            1.0
+          ],
+          [
+            10,
+            0.6065306597
+          ],
+          [
+            20,
+            0.3678794412
+          ],
+          [
+            30,
+            0.2231301601
+          ],
+          [
+            40,
+            0.1353352832
+          ]
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": 1,
+        "k": 0.05,
+        "c0": 1,
+        "r2": 1,
+        "halfLife": 13.8629436112
+      }
+    },
+    {
+      "name": "determine order from second-order data",
+      "function": "determineOrder",
+      "input": {
+        "data": [
+          [
+            0,
+            0.5
+          ],
+          [
+            5,
+            0.3333333333333333
+          ],
+          [
+            10,
+            0.25
+          ],
+          [
+            15,
+            0.2
+          ],
+          [
+            20,
+            0.16666666666666666
+          ]
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": 2,
+        "k": 0.2,
+        "c0": 0.5,
+        "r2": 1,
+        "halfLife": 10
+      }
+    },
+    {
+      "name": "determine order from zero-order data",
+      "function": "determineOrder",
+      "input": {
+        "data": [
+          [
+            0,
+            0.1
+          ],
+          [
+            2,
+            0.08
+          ],
+          [
+            4,
+            0.06
+          ],
+          [
+            6,
+            0.04
+          ],
+          [
+            8,
+            0.02
+          ]
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": 0,
+        "k": 0.01,
+        "c0": 0.1,
+        "r2": 1,
+        "halfLife": 5
+      }
+    },
+    {
+      "name": "fit a second-order integrated rate law",
+      "function": "fitIntegratedRateLaw",
+      "input": {
+        "data": [
+          [
+            0,
+            0.5
+          ],
+          [
+            5,
+            0.3333333333333333
+          ],
+          [
+            10,
+            0.25
+          ],
+          [
+            15,
+            0.2
+          ],
+          [
+            20,
+            0.16666666666666666
+          ]
+        ],
+        "order": 2
+      },
+      "expect": {
+        "ok": true,
+        "order": 2,
+        "k": 0.2,
+        "c0": 0.5,
+        "r2": 1,
+        "halfLife": 10,
+        "plot": "1/[A] versus t (slope k)"
+      }
+    },
+    {
+      "name": "order from rate-concentration data",
+      "function": "orderFromRateData",
+      "input": {
+        "data": [
+          [
+            0.1,
+            0.005
+          ],
+          [
+            0.2,
+            0.02
+          ],
+          [
+            0.4,
+            0.08
+          ]
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": 2,
+        "k": 0.5,
+        "r2": 1,
+        "expression": "rate = k[A]^2",
+        "kUnit": "M^-1\u00b7s^-1"
+      }
+    },
+    {
+      "name": "zero order from constant rates",
+      "function": "orderFromRateData",
+      "input": {
+        "data": [
+          [
+            0.1,
+            0.002
+          ],
+          [
+            0.2,
+            0.002
+          ],
+          [
+            0.4,
+            0.002
+          ]
+        ],
+        "species": "X"
+      },
+      "expect": {
+        "ok": true,
+        "order": 0,
+        "k": 0.002,
+        "expression": "rate = k"
+      }
+    },
+    {
+      "name": "order from second-order half-lives",
+      "function": "orderFromHalfLives",
+      "input": {
+        "data": [
+          [
+            0.1,
+            20
+          ],
+          [
+            0.2,
+            10
+          ],
+          [
+            0.4,
+            5
+          ]
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": 2,
+        "k": 0.5,
+        "r2": 1,
+        "kUnit": "M^-1\u00b7s^-1"
+      }
+    },
+    {
+      "name": "order from constant first-order half-lives",
+      "function": "orderFromHalfLives",
+      "input": {
+        "data": [
+          [
+            0.1,
+            20
+          ],
+          [
+            0.2,
+            20
+          ],
+          [
+            0.4,
+            20
+          ]
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "order": 1,
+        "k": 0.034657359028,
+        "r2": 1,
+        "kUnit": "s^-1"
+      }
+    },
+    {
+      "name": "Arrhenius solve for k",
+      "function": "arrheniusSolve",
+      "input": {
+        "A": 10000000000000.0,
+        "Ea": 100,
+        "T": 298.15,
+        "energyUnit": "kJ/mol"
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "k",
+        "k": 3.02522699637e-05,
+        "EaJPerMol": 100000,
+        "T_K": 298.15,
+        "energyUnit": "kJ/mol",
+        "temperatureUnit": "K"
+      }
+    },
+    {
+      "name": "Arrhenius solve for Ea",
+      "function": "arrheniusSolve",
+      "input": {
+        "k": 3.02522699637e-05,
+        "A": 10000000000000.0,
+        "T": 298.15
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "Ea",
+        "Ea": 100,
+        "EaJPerMol": 100000,
+        "unit": "kJ/mol"
+      }
+    },
+    {
+      "name": "Arrhenius solve for A",
+      "function": "arrheniusSolve",
+      "input": {
+        "k": 3.02522699637e-05,
+        "Ea": 100,
+        "T": 298.15
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "A",
+        "A": 10000000000000.0
+      }
+    },
+    {
+      "name": "Arrhenius solve for T",
+      "function": "arrheniusSolve",
+      "input": {
+        "k": 3.02522699637e-05,
+        "A": 10000000000000.0,
+        "Ea": 100
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "T",
+        "T": 298.15,
+        "T_K": 298.15,
+        "unit": "K"
+      }
+    },
+    {
+      "name": "Arrhenius with Celsius input",
+      "function": "arrheniusSolve",
+      "input": {
+        "A": 10000000000000.0,
+        "Ea": 100,
+        "T": 25,
+        "energyUnit": "kJ/mol",
+        "temperatureUnit": "C"
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "k",
+        "k": 3.02522699637e-05,
+        "T": 25,
+        "T_K": 298.15,
+        "temperatureUnit": "C"
+      }
+    },
+    {
+      "name": "Arrhenius with kcal/mol input",
+      "function": "arrheniusSolve",
+      "input": {
+        "A": 10000000000000.0,
+        "Ea": 50,
+        "T": 300,
+        "energyUnit": "kcal/mol"
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "k",
+        "k": 3.76491841233e-24,
+        "EaJPerMol": 209200,
+        "energyUnit": "kcal/mol"
+      }
+    },
+    {
+      "name": "Arrhenius inconsistent inputs",
+      "function": "arrheniusSolve",
+      "input": {
+        "A": 10000000000000.0,
+        "Ea": 100,
+        "T": 298.15,
+        "k": 1e-05
+      },
+      "expect": {
+        "ok": false,
+        "code": "INCONSISTENT_INPUT"
+      }
+    },
+    {
+      "name": "two-point Arrhenius for Ea",
+      "function": "arrheniusTwoPoint",
+      "input": {
+        "k1": 0.0002,
+        "T1": 300,
+        "k2": 0.008,
+        "T2": 320
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "Ea",
+        "Ea": 147.221041556,
+        "EaJPerMol": 147221.041556,
+        "unit": "kJ/mol"
+      }
+    },
+    {
+      "name": "two-point Arrhenius for k2",
+      "function": "arrheniusTwoPoint",
+      "input": {
+        "k1": 0.0002,
+        "T1": 300,
+        "T2": 320,
+        "Ea": 147.221041556
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "k2",
+        "k2": 0.008,
+        "EaJPerMol": 147221.041556
+      }
+    },
+    {
+      "name": "two-point Arrhenius for T2",
+      "function": "arrheniusTwoPoint",
+      "input": {
+        "k1": 0.001,
+        "T1": 300,
+        "k2": 0.01,
+        "Ea": 50
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "T2",
+        "T2": 338.932707309,
+        "T2_K": 338.932707309,
+        "unit": "K"
+      }
+    },
+    {
+      "name": "two-point Arrhenius for k1",
+      "function": "arrheniusTwoPoint",
+      "input": {
+        "k2": 0.008,
+        "T1": 300,
+        "T2": 320,
+        "Ea": 147.221041556
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "k1",
+        "k1": 0.0002
+      }
+    },
+    {
+      "name": "two-point Arrhenius for T1",
+      "function": "arrheniusTwoPoint",
+      "input": {
+        "k1": 0.001,
+        "k2": 0.01,
+        "T2": 338.932707309,
+        "Ea": 50
+      },
+      "expect": {
+        "ok": true,
+        "unknown": "T1",
+        "T1": 300,
+        "T1_K": 300
+      }
+    },
+    {
+      "name": "Arrhenius fit from rate constants",
+      "function": "arrheniusFit",
+      "input": {
+        "data": [
+          [
+            300,
+            0.001
+          ],
+          [
+            310,
+            0.002
+          ],
+          [
+            320,
+            0.004
+          ]
+        ]
+      },
+      "expect": {
+        "ok": true,
+        "Ea": 55.3070208443,
+        "EaJPerMol": 55307.0208443,
+        "A": 4231441.51479,
+        "r2": 0.999653259362
+      }
+    },
+    {
+      "name": "catalyst rate factor",
+      "function": "catalystFactor",
+      "input": {
+        "EaUncatalyzed": 100,
+        "EaCatalyzed": 75,
+        "T": 300
+      },
+      "expect": {
+        "ok": true,
+        "factor": 22532.1003475,
+        "deltaEa": 25,
+        "T_K": 300
+      }
+    },
+    {
+      "name": "rate constant unit conversion first order",
+      "function": "convertK",
+      "input": {
+        "k": 0.693,
+        "order": 1,
+        "from": {
+          "timeUnit": "s",
+          "concentrationUnit": "M"
+        },
+        "to": {
+          "timeUnit": "min",
+          "concentrationUnit": "M"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "value": 41.58,
+        "fromUnit": "s^-1",
+        "toUnit": "min^-1"
+      }
+    },
+    {
+      "name": "rate constant unit conversion second order",
+      "function": "convertK",
+      "input": {
+        "k": 0.5,
+        "order": 2,
+        "from": {
+          "timeUnit": "s",
+          "concentrationUnit": "M"
+        },
+        "to": {
+          "timeUnit": "min",
+          "concentrationUnit": "mM"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "value": 0.03,
+        "fromUnit": "M^-1\u00b7s^-1",
+        "toUnit": "mM^-1\u00b7min^-1"
+      }
+    },
+    {
+      "name": "rate unit conversion",
+      "function": "convertRate",
+      "input": {
+        "rate": 0.1,
+        "from": {
+          "timeUnit": "s",
+          "concentrationUnit": "M"
+        },
+        "to": {
+          "timeUnit": "min",
+          "concentrationUnit": "mM"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "value": 6000,
+        "fromUnit": "M/s",
+        "toUnit": "mM/min"
+      }
+    },
+    {
+      "name": "elementary bimolecular step",
+      "function": "elementaryRateLaw",
+      "input": {
+        "equation": "2NO + O2 -> 2NO2"
+      },
+      "expect": {
+        "ok": true,
+        "equation": "2NO + O2 \u2192 2NO2",
+        "molecularity": 3,
+        "molecularityName": "termolecular",
+        "orders": {
+          "NO": 2,
+          "O2": 1
+        },
+        "overallOrder": 3,
+        "expression": "rate = k[NO]^2[O2]"
+      }
+    },
+    {
+      "name": "elementary unimolecular step",
+      "function": "elementaryRateLaw",
+      "input": {
+        "equation": "A -> B"
+      },
+      "expect": {
+        "ok": true,
+        "molecularity": 1,
+        "molecularityName": "unimolecular",
+        "orders": {
+          "A": 1
+        },
+        "expression": "rate = k[A]"
+      }
+    },
+    {
+      "name": "elementary step above third order warns",
+      "function": "elementaryRateLaw",
+      "input": {
+        "equation": "A + B + C + D -> E"
+      },
+      "expect": {
+        "ok": true,
+        "molecularity": 4,
+        "warnings": [
+          "Molecularity 4 is unusual for a single elementary step."
+        ]
+      }
+    },
+    {
+      "name": "mechanism with a fast pre-equilibrium",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "2NO \u21cc N2O2",
+          "N2O2 + H2 \u2192 N2O + H2O",
+          "N2O + H2 \u2192 N2 + H2O"
+        ],
+        "slowStep": 2
+      },
+      "expect": {
+        "ok": true,
+        "slowStep": 2,
+        "overall": {
+          "equation": "2NO + 2H2 \u2192 2H2O + N2",
+          "multipliers": [
+            1,
+            1,
+            1
+          ]
+        },
+        "intermediates": [
+          "N2O2",
+          "N2O"
+        ],
+        "catalysts": [],
+        "rateLawDerived": true,
+        "rateLaw": {
+          "orders": {
+            "NO": 2,
+            "H2": 1
+          },
+          "overallOrder": 3,
+          "expression": "rate = k_obs[NO]^2[H2]",
+          "constantFactor": {
+            "text": "k_obs = k2\u00b7K1"
+          }
+        }
+      }
+    },
+    {
+      "name": "mechanism with the slow step first",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "NO2 + F2 \u2192 NO2F + F",
+          "F + NO2 \u2192 NO2F"
+        ],
+        "slowStep": 1
+      },
+      "expect": {
+        "ok": true,
+        "overall": {
+          "equation": "2NO2 + F2 \u2192 2NO2F",
+          "multipliers": [
+            1,
+            1
+          ]
+        },
+        "intermediates": [
+          "F"
+        ],
+        "rateLaw": {
+          "orders": {
+            "NO2": 1,
+            "F2": 1
+          },
+          "expression": "rate = k_obs[NO2][F2]",
+          "constantFactor": {
+            "text": "k_obs = k1"
+          }
+        }
+      }
+    },
+    {
+      "name": "mechanism with an inverse product term",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "O3 \u21cc O2 + O",
+          "O + O3 \u2192 2O2"
+        ],
+        "slowStep": 2
+      },
+      "expect": {
+        "ok": true,
+        "overall": {
+          "equation": "2O3 \u2192 3O2",
+          "multipliers": [
+            1,
+            1
+          ]
+        },
+        "intermediates": [
+          "O"
+        ],
+        "catalysts": [],
+        "rateLaw": {
+          "orders": {
+            "O3": 2,
+            "O2": -1
+          },
+          "overallOrder": 1,
+          "expression": "rate = k_obs[O3]^2/[O2]",
+          "latex": "\\mathrm{rate} = \\dfrac{k_{\\mathrm{obs}}[\\mathrm{O_3}]^{2}}{[\\mathrm{O_2}]}",
+          "constantFactor": {
+            "text": "k_obs = k2\u00b7K1"
+          }
+        }
+      }
+    },
+    {
+      "name": "mechanism with a fractional exponent",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "A \u21cc 2B",
+          "B + C \u2192 D"
+        ],
+        "slowStep": 2
+      },
+      "expect": {
+        "ok": true,
+        "overall": {
+          "equation": "A + 2C \u2192 2D",
+          "multipliers": [
+            1,
+            2
+          ]
+        },
+        "intermediates": [
+          "B"
+        ],
+        "rateLaw": {
+          "orders": {
+            "A": 0.5,
+            "C": 1
+          },
+          "overallOrder": 1.5,
+          "expression": "rate = k_obs[A]^(1/2)[C]",
+          "constantFactor": {
+            "text": "k_obs = k2\u00b7K1^(1/2)"
+          }
+        }
+      }
+    },
+    {
+      "name": "mechanism with a catalyst",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "H2O2 + I- \u2192 H2O + IO-",
+          "H2O2 + IO- \u2192 H2O + O2 + I-"
+        ],
+        "slowStep": 1
+      },
+      "expect": {
+        "ok": true,
+        "overall": {
+          "equation": "2H2O2 \u2192 2H2O + O2",
+          "multipliers": [
+            1,
+            1
+          ]
+        },
+        "intermediates": [
+          "IO-"
+        ],
+        "catalysts": [
+          "I-"
+        ],
+        "rateLaw": {
+          "orders": {
+            "H2O2": 1,
+            "I-": 1
+          },
+          "expression": "rate = k_obs[H2O2][I-]",
+          "constantFactor": {
+            "text": "k_obs = k1"
+          }
+        }
+      }
+    },
+    {
+      "name": "mechanism missing the rate-determining step",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "2NO \u21cc N2O2",
+          "N2O2 + H2 \u2192 N2O + H2O",
+          "N2O + H2 \u2192 N2 + H2O"
+        ]
+      },
+      "expect": {
+        "ok": false,
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "mechanism step index out of range",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "A + B \u2192 C",
+          "C \u2192 D"
+        ],
+        "slowStep": 3
+      },
+      "expect": {
+        "ok": false,
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "mechanism requiring steady state is refused honestly",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "A \u2192 B",
+          "B + C \u2192 D"
+        ],
+        "slowStep": 2
+      },
+      "expect": {
+        "ok": true,
+        "overall": {
+          "equation": "A + C \u2192 D",
+          "multipliers": [
+            1,
+            1
+          ]
+        },
+        "intermediates": [
+          "B"
+        ],
+        "rateLawDerived": false,
+        "rateLaw": null
+      }
+    },
+    {
+      "name": "mechanism with coupled intermediates is refused honestly",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "A \u21cc B + C",
+          "B + C \u2192 D"
+        ],
+        "slowStep": 2
+      },
+      "expect": {
+        "ok": true,
+        "overall": {
+          "equation": "A \u2192 D",
+          "multipliers": [
+            1,
+            1
+          ]
+        },
+        "intermediates": [
+          "B",
+          "C"
+        ],
+        "rateLawDerived": false,
+        "rateLaw": null
+      }
+    },
+    {
+      "name": "mechanism scaled to cancel an intermediate",
+      "function": "analyzeMechanism",
+      "input": {
+        "steps": [
+          "2A \u2192 2B",
+          "B \u2192 C"
+        ],
+        "slowStep": 2
+      },
+      "expect": {
+        "ok": true,
+        "overall": {
+          "equation": "2A \u2192 2C",
+          "multipliers": [
+            1,
+            2
+          ]
+        },
+        "intermediates": [
+          "B"
+        ],
+        "rateLawDerived": false,
+        "rateLaw": null
+      }
+    },
+    {
+      "name": "parse a compact equation with a long arrow",
+      "function": "parseEquation",
+      "input": "2H2+O2-->2H2O",
+      "expect": {
+        "ok": true,
+        "arrow": "\u2192",
+        "reversible": false,
+        "text": "2H2 + O2 \u2192 2H2O"
+      }
+    },
+    {
+      "name": "parse a compact ionic equation",
+      "function": "parseEquation",
+      "input": "Zn+Cu2+->Zn2++Cu",
+      "expect": {
+        "ok": true,
+        "arrow": "\u2192",
+        "reversible": false,
+        "reactants": [
+          {
+            "species": "Zn"
+          },
+          {
+            "species": "Cu2+"
+          }
+        ],
+        "products": [
+          {
+            "species": "Zn2+"
+          },
+          {
+            "species": "Cu"
+          }
+        ]
+      }
+    },
+    {
+      "name": "parse rejects a left-pointing arrow",
+      "function": "parseEquation",
+      "input": "A <- B",
+      "expect": {
+        "ok": false,
+        "code": "PARSE_ERROR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "format": "formularly-links",
+  "version": 1,
+  "description": "formularly:// link examples for the Word/PowerPoint host checks",
+  "placeholders": {
+    "quadratic": "quadratic-formula.eqe",
+    "gaussian": "gaussian-integral.eqe",
+    "matrix": "matrix-determinant.eqe",
+    "spaced": "spaced name + plus.eqe",
+    "missing": "missing-file.eqe",
+    "unsupported": "links.md"
+  },
+  "cases": [
+    {
+      "name": "edit-panel-word",
+      "url": "formularly://edit?file={FILE_QUADRATIC}&mode=panel&origin=word&title=Quadratic%20formula",
+      "valid": true,
+      "action": "edit",
+      "mode": "panel",
+      "origin": "word",
+      "title": "Quadratic formula",
+      "expected": "Formularly opens the file with the equation loaded in the panel beside the document."
+    },
+    {
+      "name": "open-window",
+      "url": "formularly://open?path={FILE_GAUSSIAN}&mode=window",
+      "valid": true,
+      "action": "open",
+      "mode": "window",
+      "origin": "",
+      "title": "",
+      "expected": "Formularly opens the file in a separate window."
+    },
+    {
+      "name": "edit-request-id",
+      "url": "formularly://edit?file={FILE_MATRIX}&mode=panel&origin=powerpoint&id=0123456789abcdef0123456789abcdef",
+      "valid": true,
+      "action": "edit",
+      "mode": "panel",
+      "origin": "powerpoint",
+      "title": "",
+      "expected": "The request carries the 32-hex request id; a reused id is refused with 409."
+    },
+    {
+      "name": "edit-file-address",
+      "url": "formularly://edit?file={FILE_URL_GAUSSIAN}&mode=panel",
+      "valid": true,
+      "action": "edit",
+      "mode": "panel",
+      "origin": "",
+      "title": "",
+      "expected": "A local file:// address is accepted the same way as a plain path."
+    },
+    {
+      "name": "edit-plus-and-space",
+      "url": "formularly://edit?file={FILE_SPACED}&mode=window&title=Space%20and%20%2B%20plus",
+      "valid": true,
+      "action": "edit",
+      "mode": "window",
+      "origin": "",
+      "title": "Space and + plus",
+      "expected": "Percent-encoded spaces and plus signs decode literally."
+    },
+    {
+      "name": "missing-file",
+      "url": "formularly://edit?file={MISSING_FILE}&mode=panel",
+      "valid": false,
+      "error": "file_not_found",
+      "expected": "A clear document-not-found error; Formularly stays usable."
+    },
+    {
+      "name": "relative-path",
+      "url": "formularly://edit?file=quadratic-formula.eqe",
+      "valid": false,
+      "error": "relative_path",
+      "expected": "Relative paths are refused with a clear message."
+    },
+    {
+      "name": "unsupported-extension",
+      "url": "formularly://edit?file={FILE_UNSUPPORTED}&mode=panel",
+      "valid": false,
+      "error": "unsupported_file_type",
+      "expected": "An .exe path is refused as an unsupported document type."
+    },
+    {
+      "name": "unknown-action",
+      "url": "formularly://bogus?file={FILE_QUADRATIC}",
+      "valid": false,
+      "error": "invalid_action",
+      "expected": "An unknown action is refused with a clear message."
+    },
+    {
+      "name": "unknown-parameter",
+      "url": "formularly://edit?file={FILE_QUADRATIC}&colour=red",
+      "valid": false,
+      "error": "unknown_parameter",
+      "expected": "Unknown query parameters are refused."
+    },
+    {
+      "name": "fragment",
+      "url": "formularly://edit?file={FILE_QUADRATIC}#fragment",
+      "valid": false,
+      "error": "invalid_url",
+      "expected": "A fragment in a formularly:// address is refused."
+    },
+    {
+      "name": "missing-file-parameter",
+      "url": "formularly://edit?mode=panel",
+      "valid": false,
+      "error": "missing_parameter",
+      "expected": "An address without file or path is refused."
+    },
+    {
+      "name": "bad-mode",
+      "url": "formularly://edit?file={FILE_QUADRATIC}&mode=sideways",
+      "valid": false,
+      "error": "invalid_mode",
+      "expected": "Only mode=panel and mode=window are accepted."
+    },
+    {
+      "name": "bad-request-id",
+      "url": "formularly://edit?file={FILE_QUADRATIC}&id=not-hex",
+      "valid": false,
+      "error": "invalid_request_id",
+      "expected": "The request id must be 32 hexadecimal characters."
+    },
+    {
+      "name": "both-file-and-path",
+      "url": "formularly://edit?file={FILE_QUADRATIC}&path={FILE_GAUSSIAN}",
+      "valid": false,
+      "error": "duplicate_parameter",
+      "expected": "Passing both file and path is refused."
+    },
+    {
+      "name": "wrong-scheme",
+      "url": "https://example.invalid/edit?file={FILE_QUADRATIC}",
+      "valid": false,
+      "error": "unsupported_scheme",
+      "expected": "Only formularly:// addresses are accepted."
+    },
+    {
+      "name": "new-editor",
+      "url": "formularly://new",
+      "valid": null,
+      "expected": "Documented shortcut that opens an empty editor; handled by the launcher, not by the edit/open parser."
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+.TH FORMULARLY 1 "December 2026" "Formularly @VERSION@" "User Commands"
+.SH NAME
+formularly \- mathematical and chemical equation editor
+.SH SYNOPSIS
+.B formularly
+[\fIOPTIONS\fR] [\fIFILE\fR | \fIURL\fR]
+.br
+.B formularly
+\fICOMMAND\fR [\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B formularly
+runs the native Formularly application and its local service.  The service
+serves the web editor, the JavaScript mathematics and chemistry engines, the
+Office add-in pages, document and picture export and the tool API on the
+loopback interface.  The command also writes DOCX, PPTX, ODT, SVG, PNG and
+LaTeX output, runs the MCP server and manages desktop integration.
+.PP
+With no arguments the application starts the local service and opens the
+editor in the default browser.  A running instance is reused: a second
+invocation opens the requested equation file or link in the existing window.
+The service writes its instance state for the local handoff layer and removes
+it on exit.
+.PP
+\fIFILE\fR may be a Formularly equation (\fB.eqe\fR), a JSON equation, a
+LaTeX source file, MathML, or a preferences file (\fB.eqp\fR).
+\fIURL\fR may be a \fBformularly://\fR link.  The launcher understands
+\fBformularly://edit?file=\fI/path/to/equation.eqe\fR,
+\fBformularly://edit?path=\fI/path/to/equation.eqe\fR and
+\fBformularly://edit?latex=\fIexpression\fR.  A \fItitle\fR query
+parameter is accepted with \fBlatex\fR.
+.SH COMMANDS
+.TP
+.B serve
+Run the local web application and API server.
+.TP
+.B export
+Export an equation to a document or picture format.
+.TP
+.B convert
+Convert equations between Formularly objects and Word equations.
+.TP
+.B inspect
+Inspect a document and report its equations.
+.TP
+.B validate
+Validate a Formularly document package.
+.TP
+.B selftest
+Run the built-in self-tests.
+.TP
+.B mcp
+Run the MCP server on standard input/output or HTTP.
+.TP
+.B open
+Open an equation file or \fBformularly://\fR address in a running window.
+.TP
+.B office
+Office add-in tools: \fBdoctor\fR, \fBcert\fR and \fBsideload\fR.
+.TP
+.B examples
+Write the bundled example documents with Formularly's own equations.
+.TP
+.B install
+Install desktop integration files.
+.TP
+.B uninstall
+Remove installed desktop integration files.
+.TP
+.B version
+Print the version and exit.
+.SH OPTIONS
+.TP
+.BR \-V ", " \-\-version
+Print the Formularly version and exit.
+.TP
+.BR \-h ", " \-\-help
+Show the command summary and exit.
+.TP
+.BI \-\-host " HOST"
+Bind the server to \fIHOST\fR.  The default is 127.0.0.1.
+.TP
+.BI \-\-port " PORT"
+Listen on \fIPORT\fR.  The service default is 8000; port 0 selects a free
+port.  A port already used by another program is reported when it was
+requested explicitly.
+.TP
+.B \-\-https
+Serve HTTPS with the per-user development certificate.
+.TP
+.B \-\-open
+Open the editor in the default browser after the service starts.
+.TP
+.BR \-\-no\-browser ", " \-\-no\-window
+Do not open a browser window.  The service prints its address and keeps
+running until interrupted.
+.TP
+.B \-\-new\-instance
+Start a new service even when an instance is already running.
+.TP
+.BI \-\-mcp\-port " PORT"
+Also expose the MCP HTTP endpoint on \fIPORT\fR.
+.TP
+.BI \-\-app\-dir " DIR"
+Directory containing \fBapp/\fR, \fBoffice/\fR and \fBdata/\fR.
+.TP
+.BI \-\-repo " DIR"
+Project directory containing manifests and assets.
+.TP
+.BI \-\-state\-dir " DIR"
+Directory holding the instance state file.
+.TP
+.B \-\-quiet
+Suppress request logging and startup lines.
+.TP
+.B \-\-selftest
+Run the built-in self-tests and exit.
+.TP
+.BI \-\-format " FORMAT"
+Export format: \fBdocx\fR, \fBpptx\fR, \fBodt\fR, \fBsvg\fR, \fBpng\fR or
+\fBlatex\fR.
+.TP
+.BI \-\-latex " TEX"
+Equation LaTeX for \fBexport\fR; repeat to add several equations.
+.TP
+.BI \-\-input " FILE"
+Input file for \fBexport\fR; \fB\-\fR reads standard input.
+.TP
+.BI \-\-out " FILE"
+Output file for \fBexport\fR, \fBconvert\fR or \fBexamples\fR.
+.TP
+.B \-\-word\-equations
+Write Word equations (OMML) from \fBexport\fR instead of Formularly's own
+equation objects.
+.TP
+.BI \-\-anchor " drawing|object"
+Own-object anchor style for \fBconvert to\-own\fR.
+.TP
+.BI \-\-prefix " DIR"
+Installation prefix for \fBinstall\fR and \fBuninstall\fR.
+.TP
+.BR \-\-user ", " \-\-system
+Choose the per-user or system prefix for \fBinstall\fR and \fBuninstall\fR.
+.SH OPEN COMMAND
+.B formularly open
+\fITARGET\fR
+delivers an equation file or \fBformularly://\fR address to a running
+window.  \fITARGET\fR is an absolute or relative document path, a
+.B file://
+address, or a \fBformularly://\fR address such as
+.BR formularly://edit?file=/path/equation.eqe&mode=window .
+A running service is discovered through its instance state file and receives
+the document with its bearer token; when none is running, a detached service
+is started unless \fB\-\-no\-start\fR is used.  The installed desktop entry
+runs \fBformularly open %u\fR for \fB.eqe\fR files and \fBformularly://\fR
+links.
+.TP
+.BI \-\-mode " panel|window"
+Load the document in the existing window (panel) or open a separate window
+(window).
+.TP
+.BI \-\-origin " LABEL"
+Record the request source, for example desktop, word or powerpoint.
+.TP
+.BI \-\-port " PORT"
+Port used when starting a new service; 0 selects a free port.
+.TP
+.BI \-\-state\-dir " DIR"
+Directory holding the instance state file instead of the per-user default.
+.TP
+.BI \-\-timeout " SECONDS"
+Seconds to wait for a newly started service.
+.TP
+.B \-\-no\-start
+Fail with status 3 when no service is running instead of starting one.
+.TP
+.B \-\-print\-url
+Print the address instead of opening a browser window.
+.TP
+.B \-\-no\-browser
+Never open a browser window.
+.TP
+.B \-\-json
+Print one ASCII JSON result object.
+.PP
+Exit status is 0 when the request is delivered or an address is opened, 2 for
+an invalid address or document, 3 when Formularly is not running and
+.B \-\-no\-start
+was given, 4 for a delivery or authentication failure, and 5 when the service
+could not be started.
+.SH ENVIRONMENT
+.TP
+.B FORMULARLY_ROOT
+Application directory used by the installed launcher wrapper.  It points at
+the directory holding \fBapp/\fR, \fBoffice/\fR, \fBdata/\fR and the native
+executable.
+.TP
+.B FORMULARLY_BINARY
+Run the named native executable instead of the bundled one.
+.TP
+.B FORMULARLY_APP_DIR
+Alternative application directory used when resolving \fBapp/index.html\fR.
+.TP
+.B FORMULARLY_RUNTIME_DIR
+Directory holding \fBinstance.json\fR, locks and pending open requests.
+.TP
+.B FORMULARLY_TLS_DIR
+Directory holding the HTTPS development certificate and key.
+.TP
+.B FORMULARLY_HOME
+Per-user data directory used for the HTTPS certificate directory when set.
+.TP
+.B XDG_DATA_HOME
+Per-user data root used for certificates and installed Office add-ins.
+.TP
+.B XDG_STATE_HOME
+Per-user state root used for the default instance state directory.
+.TP
+.B XDG_RUNTIME_DIR
+Runtime directory used for the default instance state directory.
+.TP
+.B BROWSER
+Browser command used by \fBxdg\-open\fR when opening the editor.
+.SH FILES
+.TP
+.I ~/.local/lib/formularly/
+Native executable, application files, Office add-ins, data and examples for a
+per-user installation.
+.TP
+.I /usr/lib/formularly/
+The same files for a distribution package.
+.TP
+.I /usr/local/lib/formularly/
+The same files for a system installation made with
+.B install.sh \-\-system
+.TP
+.I ~/.local/bin/formularly
+Installed launcher wrapper.
+.TP
+.I ~/.local/share/applications/formularly.desktop
+Menu entry and handler for \fB.eqe\fR files and \fBformularly://\fR links
+in a per-user installation.
+.TP
+.I ~/.local/share/mime/packages/formularly.xml
+Shared MIME information for \fBapplication/x\-formularly\-eqe\fR.
+.TP
+.I ~/.local/share/metainfo/org.formularly.Formularly.metainfo.xml
+AppStream metadata for software catalogues.
+.TP
+.I ~/.local/state/formularly/runtime/instance.json
+Instance state and bearer token for handoff delivery; uses
+.I $XDG_RUNTIME_DIR/formularly/instance.json
+when a runtime directory is set.
+.TP
+.I ~/.local/share/formularly/certificates/
+Per-user HTTPS certificate and key used by
+.BR \-\-https .
+.SH EXAMPLES
+.TP
+.B formularly
+Start the editor and open a browser window.
+.TP
+.B formularly serve \-\-port 9000 \-\-open
+Start on port 9000 and open the editor.
+.TP
+.B formularly ~/Documents/quadratic-formula.eqe
+Open an equation file.
+.TP
+.B formularly 'formularly://edit?file=/home/ada/equation.eqe'
+Open an equation from a link.
+.TP
+.B formularly serve \-\-no\-window \-\-port 8000
+Run as a background service and print the address.
+.TP
+.B formularly export \-\-format docx \-\-latex 'x^2 + 1' \-\-out equation.docx
+Write a Word document containing a Formularly equation object.
+.TP
+.B formularly selftest
+Run the built-in checks.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+The service could not be started or an operation failed.
+.TP
+.B 2
+Invalid options, an unreadable file, or an unsupported link.
+.TP
+.B 3
+Formularly is not running and \fB\-\-no\-start\fR was given.
+.TP
+.B 4
+A handoff request could not be delivered or authenticated.
+.TP
+.B 5
+The service could not be started for a handoff request.
+.TP
+.B 127
+The bundled native executable was not found.
+.SH SEE ALSO
+.BR xdg-open (1),
+.BR xdg-mime (1)

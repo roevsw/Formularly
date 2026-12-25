@@ -1,0 +1,14 @@
+#!/bin/sh
+# Entry point for the Formularly AppImage.
+set -eu
+this_dir=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd -P)
+if [ ! -x "$this_dir/usr/lib/formularly/formularly-window" ]; then
+    printf 'formularly: the native window program (formularly-window) is missing from this AppImage.\n' >&2
+    exit 127
+fi
+if ! ls /usr/lib/x86_64-linux-gnu/libwebkit2gtk-4.1.so.0 /usr/lib/aarch64-linux-gnu/libwebkit2gtk-4.1.so.0 /usr/lib64/libwebkit2gtk-4.1.so.0 /usr/lib/libwebkit2gtk-4.1.so.0 >/dev/null 2>&1; then
+    printf 'formularly: the WebKitGTK 4.1 runtime (libwebkit2gtk-4.1-0) is not installed. Install it with your package manager to run Formularly.\n' >&2
+    exit 127
+fi
+export PATH="$this_dir/usr/bin:$PATH"
+exec "$this_dir/usr/bin/formularly" "$@"

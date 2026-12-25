@@ -1,0 +1,48 @@
+{
+  "schema": "formularly.kinetics.constants/1",
+  "source": "CODATA 2018 recommended values of the fundamental physical constants (SI 2019 exact definitions): Boltzmann constant k_B = 1.380649e-23 J/K, Avogadro constant N_A = 6.02214076e23 mol^-1, elementary charge e = 1.602176634e-19 C; gas constant R = N_A * k_B = 8.31446261815324 J/(mol*K).",
+  "licence": "Factual physical constants are public-domain data suitable for redistribution; cite CODATA 2018 (E. Tiesinga et al., Rev. Mod. Phys. 93, 025010, 2021). Code that consumes this file is MIT-licensed.",
+  "gasConstant": {
+    "J_per_mol_K": 8.31446261815324,
+    "kJ_per_mol_K": 0.00831446261815324,
+    "cal_per_mol_K": 1.9872042586408316,
+    "L_bar_per_mol_K": 0.0831446261815324,
+    "L_atm_per_mol_K": 0.08205736608095968
+  },
+  "constants": {
+    "boltzmann_J_per_K": 1.380649e-23,
+    "boltzmann_eV_per_K": 8.617333262145179e-05,
+    "avogadro_per_mol": 6.02214076e23,
+    "elementaryCharge_C": 1.602176634e-19
+  },
+  "conversions": {
+    "calorie_J": 4.184,
+    "electronVolt_J": 1.602176634e-19,
+    "electronVolt_kJ_per_mol": 96.48533212331002,
+    "atmosphere_Pa": 101325,
+    "bar_Pa": 100000,
+    "celsiusOffset_K": 273.15
+  },
+  "units": {
+    "timeSeconds": {
+      "s": 1,
+      "ms": 0.001,
+      "min": 60,
+      "h": 3600,
+      "d": 86400
+    },
+    "concentrationMolar": {
+      "M": 1,
+      "mM": 0.001,
+      "uM": 1e-06,
+      "nM": 1e-09
+    },
+    "energyJPerMol": {
+      "J/mol": 1,
+      "kJ/mol": 1000,
+      "cal/mol": 4.184,
+      "kcal/mol": 4184,
+      "eV": 96485.33212331002
+    }
+  }
+}

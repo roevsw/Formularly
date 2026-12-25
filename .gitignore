@@ -1,0 +1,42 @@
+# Dependencies and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+*.egg-info/
+.eggs/
+.work/
+.tmp/
+.cargo-target/
+# Rust build output
+target/
+native/target/
+**/*.rs.bk
+dist-release/
+# Packaging build output (built by the release pipeline, not committed)
+/build/
+/release/
+dist/desktop/
+vendor/
+# OS metadata and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.orig
+*.rej
+.idea/
+.vscode/
+# Local generated files
+.env
+*.log

@@ -1,0 +1,37 @@
+#!/bin/sh
+# Launch the installed Formularly native executable with its application files.
+set -eu
+
+resolve_self_dir() {
+    self=$1
+    while [ -L "$self" ]; do
+        link=$(readlink "$self") || break
+        case $link in
+            /*) self=$link ;;
+            *) self=$(dirname -- "$self")/$link ;;
+        esac
+    done
+    CDPATH='' cd -- "$(dirname -- "$self")" && pwd -P
+}
+
+BIN_DIR=$(resolve_self_dir "$0")
+PREFIX_DIR=$(CDPATH='' cd -- "$BIN_DIR/.." && pwd -P)
+BUNDLED_ROOT="$PREFIX_DIR/lib/formularly"
+APP_ROOT=${FORMULARLY_ROOT:-$BUNDLED_ROOT}
+if [ ! -f "$APP_ROOT/app/index.html" ]; then
+    APP_ROOT=$BUNDLED_ROOT
+fi
+if [ ! -f "$APP_ROOT/app/index.html" ]; then
+    printf 'formularly: application files are missing from %s\n' "$APP_ROOT" >&2
+    exit 127
+fi
+
+BINARY=${FORMULARLY_BINARY:-$APP_ROOT/formularly}
+if [ ! -x "$BINARY" ]; then
+    printf 'formularly: bundled executable not found at %s\n' "$BINARY" >&2
+    exit 127
+fi
+
+FORMULARLY_ROOT=$APP_ROOT
+export FORMULARLY_ROOT
+exec "$BINARY" "$@"

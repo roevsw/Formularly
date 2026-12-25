@@ -1,0 +1,1122 @@
+{
+  "description": "Shared acceptance fixtures for the JavaScript and Python gas-laws modules. Both test suites run every case and compare the listed fields; numeric values use a relative tolerance of 1e-9.",
+  "cases": [
+    {
+      "id": "ideal-stp-volume",
+      "fn": "idealGasLaw",
+      "args": {
+        "n": 1,
+        "T": 273.15,
+        "P": 1,
+        "PUnit": "atm",
+        "solveFor": "V",
+        "VUnit": "L",
+        "sigFigs": 3
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "22.4 L",
+        "value": 22.413969545014137,
+        "unit": "L",
+        "quantity": "V",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "ideal-solve-pressure",
+      "fn": "idealGasLaw",
+      "args": {
+        "n": 1,
+        "T": 273.15,
+        "V": 22.413969545014137,
+        "VUnit": "L",
+        "solveFor": "P",
+        "PUnit": "atm"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.000 atm",
+        "value": 1,
+        "unit": "atm",
+        "quantity": "P",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "ideal-solve-temperature-celsius",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "V": 22.413969545014137,
+        "VUnit": "L",
+        "n": 1,
+        "solveFor": "T",
+        "TUnit": "°C"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "0 °C",
+        "value": 0,
+        "unit": "°C",
+        "quantity": "T",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "ideal-solve-moles",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": 101325,
+        "V": 22.413969545014137,
+        "VUnit": "L",
+        "T": 273.15,
+        "solveFor": "n"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.000 mol",
+        "value": 1,
+        "unit": "mol",
+        "quantity": "n",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "ideal-object-quantities",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": {
+          "value": 1,
+          "unit": "atm"
+        },
+        "n": 1,
+        "T": 273.15,
+        "solveFor": "V",
+        "units": {
+          "V": "L"
+        }
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "22.41 L",
+        "value": 22.413969545014137,
+        "unit": "L",
+        "quantity": "V",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "ideal-check-consistent",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": 101325,
+        "V": 22.413969545014137,
+        "VUnit": "L",
+        "n": 1,
+        "T": 273.15
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "consistent (relative residual 0)",
+        "value": 0,
+        "unit": "1",
+        "mode": "check",
+        "consistent": true
+      }
+    },
+    {
+      "id": "ideal-check-inconsistent",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "V": 10,
+        "VUnit": "L",
+        "n": 1,
+        "T": 273.15
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "INCONSISTENT"
+      }
+    },
+    {
+      "id": "ideal-missing-inputs",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "T": 273.15
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "MISSING_INPUTS"
+      }
+    },
+    {
+      "id": "ideal-below-absolute-zero",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "n": 1,
+        "T": -300,
+        "TUnit": "°C",
+        "solveFor": "V",
+        "VUnit": "L"
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "TEMPERATURE_RANGE"
+      }
+    },
+    {
+      "id": "ideal-negative-volume",
+      "fn": "idealGasLaw",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "n": 1,
+        "T": 273.15,
+        "V": -5,
+        "VUnit": "L",
+        "solveFor": "P"
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "NON_POSITIVE"
+      }
+    },
+    {
+      "id": "combined-solve-v2",
+      "fn": "combinedGasLaw",
+      "args": {
+        "P1": 1,
+        "P1Unit": "atm",
+        "V1": 2,
+        "V1Unit": "L",
+        "T1": 273.15,
+        "T1Unit": "K",
+        "P2": 0.5,
+        "P2Unit": "atm",
+        "T2": 298.15,
+        "T2Unit": "K",
+        "solveFor": "V2",
+        "V2Unit": "L"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "4.366 L",
+        "value": 4.3660992128866924,
+        "unit": "L",
+        "quantity": "V2",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "combined-mixed-units",
+      "fn": "combinedGasLaw",
+      "args": {
+        "P1": 100,
+        "P1Unit": "kPa",
+        "V1": 500,
+        "V1Unit": "mL",
+        "T1": 25,
+        "T1Unit": "°C",
+        "V2": 1,
+        "V2Unit": "L",
+        "T2": 300,
+        "T2Unit": "K",
+        "solveFor": "P2",
+        "P2Unit": "atm"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "0.4965 atm",
+        "value": 0.4965235284501155,
+        "unit": "atm",
+        "quantity": "P2",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "combined-inconsistent",
+      "fn": "combinedGasLaw",
+      "args": {
+        "P1": 1,
+        "P1Unit": "atm",
+        "V1": 2,
+        "V1Unit": "L",
+        "T1": 300,
+        "T1Unit": "K",
+        "P2": 1,
+        "P2Unit": "atm",
+        "V2": 9,
+        "V2Unit": "L",
+        "T2": 300,
+        "T2Unit": "K"
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "INCONSISTENT"
+      }
+    },
+    {
+      "id": "boyle-solve-v2",
+      "fn": "boylesLaw",
+      "args": {
+        "P1": 1,
+        "P1Unit": "atm",
+        "V1": 2,
+        "V1Unit": "L",
+        "P2": 4,
+        "P2Unit": "atm",
+        "solveFor": "V2",
+        "V2Unit": "L"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "0.5000 L",
+        "value": 0.5,
+        "unit": "L",
+        "quantity": "V2",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "charles-solve-v2",
+      "fn": "charlesLaw",
+      "args": {
+        "V1": 2,
+        "V1Unit": "L",
+        "T1": 300,
+        "T1Unit": "K",
+        "T2": 600,
+        "T2Unit": "K",
+        "solveFor": "V2",
+        "V2Unit": "L"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "4.000 L",
+        "value": 4,
+        "unit": "L",
+        "quantity": "V2",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "gay-lussac-solve-p2",
+      "fn": "gayLussacLaw",
+      "args": {
+        "P1": 1,
+        "P1Unit": "atm",
+        "T1": 300,
+        "T1Unit": "K",
+        "T2": 450,
+        "T2Unit": "K",
+        "solveFor": "P2",
+        "P2Unit": "atm"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.500 atm",
+        "value": 1.5,
+        "unit": "atm",
+        "quantity": "P2",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "avogadro-solve-v2",
+      "fn": "avogadroLaw",
+      "args": {
+        "V1": 10,
+        "V1Unit": "L",
+        "n1": 0.5,
+        "n2": 1,
+        "solveFor": "V2",
+        "V2Unit": "L"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "20.00 L",
+        "value": 20,
+        "unit": "L",
+        "quantity": "V2",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "dalton-ideal",
+      "fn": "daltonsLaw",
+      "args": {
+        "gases": [
+          {
+            "name": "N2",
+            "n": 0.78
+          },
+          {
+            "name": "O2",
+            "n": 0.21
+          },
+          {
+            "name": "Ar",
+            "n": 0.01
+          }
+        ],
+        "T": 298.15,
+        "V": 10,
+        "VUnit": "L",
+        "PUnit": "atm"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "2.447 atm",
+        "value": 2.4465403697038126,
+        "unit": "atm",
+        "mode": "ideal"
+      }
+    },
+    {
+      "id": "dalton-amounts-total-p",
+      "fn": "daltonsLaw",
+      "args": {
+        "gases": [
+          {
+            "name": "H2",
+            "n": 1
+          },
+          {
+            "name": "N2",
+            "n": 3
+          }
+        ],
+        "Ptotal": 4,
+        "PUnit": "atm"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "4.000 atm",
+        "value": 4,
+        "unit": "atm",
+        "mode": "moleFraction"
+      }
+    },
+    {
+      "id": "dalton-mole-fractions",
+      "fn": "daltonsLaw",
+      "args": {
+        "gases": [
+          {
+            "name": "A",
+            "x": 0.2
+          },
+          {
+            "name": "B",
+            "x": 0.8
+          }
+        ],
+        "Ptotal": 1,
+        "PUnit": "atm"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.000 atm",
+        "value": 1,
+        "unit": "atm",
+        "mode": "moleFraction"
+      }
+    },
+    {
+      "id": "dalton-missing-partial",
+      "fn": "daltonsLaw",
+      "args": {
+        "gases": [
+          {
+            "name": "A",
+            "P": 0.21
+          },
+          {
+            "name": "B",
+            "P": null
+          }
+        ],
+        "Ptotal": 1,
+        "PUnit": "atm"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.000 atm",
+        "value": 1,
+        "unit": "atm",
+        "mode": "partialPressure"
+      }
+    },
+    {
+      "id": "dalton-fraction-sum-error",
+      "fn": "daltonsLaw",
+      "args": {
+        "gases": [
+          {
+            "name": "A",
+            "x": 0.2
+          },
+          {
+            "name": "B",
+            "x": 0.7
+          }
+        ],
+        "Ptotal": 1,
+        "PUnit": "atm"
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "MOLE_FRACTIONS_SUM"
+      }
+    },
+    {
+      "id": "gas-density-co2",
+      "fn": "gasDensity",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "T": 273.15,
+        "TUnit": "K",
+        "molarMass": 44.01
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.964 g/L",
+        "value": 1.9635076201747488,
+        "unit": "g/L"
+      }
+    },
+    {
+      "id": "gas-density-kgm3",
+      "fn": "gasDensity",
+      "args": {
+        "P": 101325,
+        "T": 298.15,
+        "molarMass": 32.0,
+        "densityUnit": "kg/m^3",
+        "sigFigs": 5
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.3080 kg/m^3",
+        "value": 1.3079694247544358,
+        "unit": "kg/m^3"
+      }
+    },
+    {
+      "id": "molar-mass-from-density",
+      "fn": "molarMassFromDensity",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "T": 273.15,
+        "TUnit": "K",
+        "density": 1.9635076201747488,
+        "densityUnit": "g/L"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "44.01 g/mol",
+        "value": 44.01,
+        "unit": "g/mol"
+      }
+    },
+    {
+      "id": "molar-volume-default",
+      "fn": "molarVolume",
+      "args": {},
+      "expect": {
+        "ok": true,
+        "formatted": "22.41 L/mol",
+        "value": 22.413969545014137,
+        "unit": "L/mol"
+      }
+    },
+    {
+      "id": "molar-volume-preset-stp",
+      "fn": "molarVolumePreset",
+      "args": [
+        "STP"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "22.41 L/mol",
+        "value": 22.413969545014137,
+        "unit": "L/mol"
+      }
+    },
+    {
+      "id": "molar-volume-preset-iupac",
+      "fn": "molarVolumePreset",
+      "args": [
+        "STP_IUPAC"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "22.71 L/mol",
+        "value": 22.71095464148557,
+        "unit": "L/mol"
+      }
+    },
+    {
+      "id": "molar-volume-preset-satp",
+      "fn": "molarVolumePreset",
+      "args": [
+        "SATP"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "24.79 L/mol",
+        "value": 24.78957029602388,
+        "unit": "L/mol"
+      }
+    },
+    {
+      "id": "molar-volume-preset-unknown",
+      "fn": "molarVolumePreset",
+      "args": [
+        "NTP"
+      ],
+      "expect": {
+        "ok": false,
+        "errorCode": "UNKNOWN_PRESET"
+      }
+    },
+    {
+      "id": "vdw-constants-co2",
+      "fn": "vanDerWaalsConstants",
+      "args": [
+        "CO2"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "a = 3.6 L^2*bar/mol^2, b = 0.04267 L/mol"
+      }
+    },
+    {
+      "id": "vdw-solve-p",
+      "fn": "vanDerWaals",
+      "args": {
+        "gas": "CO2",
+        "n": 1,
+        "V": 24.9434,
+        "VUnit": "L",
+        "T": 300,
+        "TUnit": "K",
+        "solveFor": "P",
+        "PUnit": "bar"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "0.9959 bar",
+        "value": 0.9959269465017159,
+        "unit": "bar",
+        "quantity": "P",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "vdw-solve-v",
+      "fn": "vanDerWaals",
+      "args": {
+        "gas": "CO2",
+        "P": 1,
+        "PUnit": "bar",
+        "n": 1,
+        "T": 300,
+        "TUnit": "K",
+        "solveFor": "V",
+        "VUnit": "L"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "24.84 L",
+        "value": 24.841387339958505,
+        "unit": "L",
+        "quantity": "V",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "vdw-solve-n",
+      "fn": "vanDerWaals",
+      "args": {
+        "gas": "CO2",
+        "P": 1,
+        "PUnit": "bar",
+        "V": 24.9434,
+        "VUnit": "L",
+        "T": 300,
+        "TUnit": "K",
+        "solveFor": "n"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.004 mol",
+        "value": 1.0041065605010475,
+        "unit": "mol",
+        "quantity": "n",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "vdw-solve-t",
+      "fn": "vanDerWaals",
+      "args": {
+        "gas": "CO2",
+        "P": 1,
+        "PUnit": "bar",
+        "V": 24.9434,
+        "VUnit": "L",
+        "n": 1,
+        "solveFor": "T"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "301.2 K",
+        "value": 301.2198263446983,
+        "unit": "K",
+        "quantity": "T",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "vdw-unknown-gas",
+      "fn": "vanDerWaals",
+      "args": {
+        "gas": "unobtainium",
+        "P": 1,
+        "PUnit": "bar",
+        "n": 1,
+        "T": 300,
+        "solveFor": "V",
+        "VUnit": "L"
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "UNKNOWN_GAS"
+      }
+    },
+    {
+      "id": "graham-rate",
+      "fn": "grahamsLaw",
+      "args": {
+        "M1": 2.016,
+        "M2": 32.0,
+        "r2": 1,
+        "solveFor": "r1"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "3.984",
+        "value": 3.984095364447979,
+        "unit": "",
+        "quantity": "r1",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "graham-time",
+      "fn": "grahamsLaw",
+      "args": {
+        "mode": "time",
+        "M1": 2.016,
+        "M2": 32.0,
+        "t2": 1,
+        "solveFor": "t1"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "0.2510",
+        "value": 0.25099800796022265,
+        "unit": "",
+        "quantity": "t1",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "graham-solve-m2",
+      "fn": "grahamsLaw",
+      "args": {
+        "M1": 2.016,
+        "r1": 3.984095364447979,
+        "r2": 1,
+        "solveFor": "M2"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "32.00 g/mol",
+        "value": 32,
+        "unit": "g/mol",
+        "quantity": "M2",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "graham-inconsistent",
+      "fn": "grahamsLaw",
+      "args": {
+        "M1": 2.016,
+        "M2": 32.0,
+        "r1": 1,
+        "r2": 1
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "INCONSISTENT"
+      }
+    },
+    {
+      "id": "rms-speed-n2",
+      "fn": "rmsSpeed",
+      "args": {
+        "T": 298.15,
+        "molarMass": 28.0134
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "515.2 m/s",
+        "value": 515.2431366855043,
+        "unit": "m/s",
+        "mode": "rmsSpeed"
+      }
+    },
+    {
+      "id": "mean-speed-n2",
+      "fn": "meanSpeed",
+      "args": {
+        "T": 298.15,
+        "molarMass": 28.0134
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "474.7 m/s",
+        "value": 474.70263808027033,
+        "unit": "m/s",
+        "mode": "meanSpeed"
+      }
+    },
+    {
+      "id": "most-probable-speed-n2",
+      "fn": "mostProbableSpeed",
+      "args": {
+        "T": 298.15,
+        "molarMass": 28.0134
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "420.7 m/s",
+        "value": 420.6942594501913,
+        "unit": "m/s",
+        "mode": "mostProbableSpeed"
+      }
+    },
+    {
+      "id": "average-kinetic-energy",
+      "fn": "averageKineticEnergy",
+      "args": {
+        "T": 298.15
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "3718 J/mol",
+        "value": 3718.4355444035823,
+        "unit": "J/mol"
+      }
+    },
+    {
+      "id": "average-kinetic-energy-kj",
+      "fn": "averageKineticEnergy",
+      "args": {
+        "T": 298.15,
+        "energyUnit": "kJ/mol"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "3.718 kJ/mol",
+        "value": 3.718435544403582,
+        "unit": "kJ/mol"
+      }
+    },
+    {
+      "id": "kinetic-theory",
+      "fn": "kineticTheory",
+      "args": {
+        "T": 298.15,
+        "molarMass": 28.0134
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "515.2 m/s",
+        "value": 515.2431366855043,
+        "unit": "m/s"
+      }
+    },
+    {
+      "id": "gas-constant-latm",
+      "fn": "gasConstant",
+      "args": [
+        "L*atm/(mol*K)"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "0.082057366081 L*atm/(mol*K)",
+        "value": 0.08205736608095968,
+        "unit": "L*atm/(mol*K)"
+      }
+    },
+    {
+      "id": "convert-temperature-c-to-k",
+      "fn": "convertTemperature",
+      "args": [
+        25,
+        "°C",
+        "K"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "298.15 K",
+        "value": 298.15,
+        "unit": "K"
+      }
+    },
+    {
+      "id": "convert-temperature-f-to-c",
+      "fn": "convertTemperature",
+      "args": [
+        32,
+        "F",
+        "C"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "0 °C",
+        "value": 0,
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "convert-temperature-below-zero",
+      "fn": "convertTemperature",
+      "args": [
+        -300,
+        "C",
+        "K"
+      ],
+      "expect": {
+        "ok": false,
+        "errorCode": "BELOW_ABSOLUTE_ZERO"
+      }
+    },
+    {
+      "id": "convert-pressure-atm-to-pa",
+      "fn": "convertPressure",
+      "args": [
+        1,
+        "atm",
+        "Pa"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "101325 Pa",
+        "value": 101325,
+        "unit": "Pa"
+      }
+    },
+    {
+      "id": "convert-pressure-atm-to-psi",
+      "fn": "convertPressure",
+      "args": [
+        1,
+        "atm",
+        "psi"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "14.69594878 psi",
+        "value": 14.69594877551345,
+        "unit": "psi"
+      }
+    },
+    {
+      "id": "convert-volume-l-to-cm3",
+      "fn": "convertVolume",
+      "args": [
+        1,
+        "L",
+        "cm^3"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "1000 cm^3",
+        "value": 1000.0000000000001,
+        "unit": "cm^3"
+      }
+    },
+    {
+      "id": "convert-unit-torr-to-atm",
+      "fn": "convertUnit",
+      "args": [
+        760,
+        "torr",
+        "atm"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "1 atm",
+        "value": 1,
+        "unit": "atm"
+      }
+    },
+    {
+      "id": "convert-unit-mismatch",
+      "fn": "convertUnit",
+      "args": [
+        1,
+        "atm",
+        "L"
+      ],
+      "expect": {
+        "ok": false,
+        "errorCode": "DIMENSION_MISMATCH"
+      }
+    },
+    {
+      "id": "convert-density-gcm3",
+      "fn": "convertDensity",
+      "args": [
+        1,
+        "g/cm^3",
+        "kg/m^3"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "1000 kg/m^3",
+        "value": 1000,
+        "unit": "kg/m^3"
+      }
+    },
+    {
+      "id": "convert-speed-mph",
+      "fn": "convertSpeed",
+      "args": [
+        60,
+        "mph",
+        "m/s"
+      ],
+      "expect": {
+        "ok": true,
+        "formatted": "26.8224 m/s",
+        "value": 26.8224,
+        "unit": "m/s"
+      }
+    },
+    {
+      "id": "gas-volume-wrapper",
+      "fn": "gasVolume",
+      "args": {
+        "n": 1,
+        "T": 273.15,
+        "TUnit": "K",
+        "P": 1,
+        "PUnit": "atm",
+        "VUnit": "L",
+        "sigFigs": 3
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "22.4 L",
+        "value": 22.413969545014137,
+        "unit": "L",
+        "quantity": "V",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "gas-moles-wrapper",
+      "fn": "gasMoles",
+      "args": {
+        "P": 1,
+        "PUnit": "atm",
+        "V": 22.413969545014137,
+        "VUnit": "L",
+        "T": 273.15,
+        "TUnit": "K"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.000 mol",
+        "value": 1,
+        "unit": "mol",
+        "quantity": "n",
+        "mode": "solve"
+      }
+    },
+    {
+      "id": "compressibility-ideal",
+      "fn": "compressibilityFactor",
+      "args": {
+        "P": 101325,
+        "V": 22.413969545014137,
+        "VUnit": "L",
+        "n": 1,
+        "T": 273.15
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "1.000",
+        "value": 1,
+        "unit": "1"
+      }
+    },
+    {
+      "id": "compressibility-real",
+      "fn": "compressibilityFactor",
+      "args": {
+        "P": 1,
+        "PUnit": "bar",
+        "V": 24.841387339958505,
+        "VUnit": "L",
+        "n": 1,
+        "T": 300
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "0.9959",
+        "value": 0.9959107193017898,
+        "unit": "1"
+      }
+    },
+    {
+      "id": "vdw-critical-co2",
+      "fn": "vanDerWaalsCritical",
+      "args": {
+        "gas": "CO2"
+      },
+      "expect": {
+        "ok": true,
+        "formatted": "300.7 K",
+        "value": 300.65739874753797,
+        "unit": "K"
+      }
+    },
+    {
+      "id": "vdw-critical-unknown",
+      "fn": "vanDerWaalsCritical",
+      "args": {
+        "gas": "unobtainium"
+      },
+      "expect": {
+        "ok": false,
+        "errorCode": "UNKNOWN_GAS"
+      }
+    }
+  ]
+}

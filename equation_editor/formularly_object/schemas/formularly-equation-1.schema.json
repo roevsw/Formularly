@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:formularly:equation:schema:1",
+  "title": "Formularly equation payload",
+  "description": "Lossless data stored in a Formularly equation object inside a Word or PowerPoint package: the editor AST, identity, revision, rendered geometry and content hashes.",
+  "type": "object",
+  "required": ["format", "version", "id", "rev", "kind", "source", "created", "updated", "ast", "render", "hashes"],
+  "additionalProperties": true,
+  "properties": {
+    "format": {"const": "formularly-equation"},
+    "version": {"const": 1},
+    "id": {
+      "type": "string",
+      "pattern": "^eq_[0-9A-HJKMNP-TV-Z]{12}$",
+      "description": "Stable identity: eq_ followed by 60 bits of Crockford base32."
+    },
+    "rev": {"type": "integer", "minimum": 1},
+    "kind": {"enum": ["inline", "display"]},
+    "source": {
+      "enum": ["editor", "word", "powerpoint", "import", "legacy-omml", "clipboard", "orphan"]
+    },
+    "created": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "updated": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "ast": {
+      "type": "object",
+      "required": ["version", "type", "style", "children"],
+      "properties": {
+        "version": {"const": 1},
+        "type": {"const": "math"},
+        "style": {"enum": ["display", "inline"]},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "metadata": {"type": "object"}
+      }
+    },
+    "latex": {"type": ["string", "null"]},
+    "style": {"type": "object"},
+    "numbering": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "seq_name": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"},
+            "template": {"type": "string"},
+            "bookmark": {"type": "string", "pattern": "^meqnum_[0-9A-HJKMNP-TV-Z]{12}$"},
+            "value": {"type": "integer", "minimum": 1},
+            "chapter_style": {"type": ["string", "null"]},
+            "chapter_sep": {"type": ["string", "null"]}
+          }
+        }
+      ]
+    },
+    "render": {
+      "type": "object",
+      "required": [
+        "font_size_pt", "width_pt", "height_pt", "depth_pt",
+        "width_twips", "height_twips", "depth_twips",
+        "width_emu", "height_emu", "depth_emu",
+        "baseline_half_points", "dpi", "pixel_width", "pixel_height"
+      ],
+      "properties": {
+        "font_size_pt": {"type": "number", "exclusiveMinimum": 0},
+        "width_pt": {"type": "number", "exclusiveMinimum": 0},
+        "height_pt": {"type": "number", "exclusiveMinimum": 0},
+        "depth_pt": {"type": "number", "minimum": 0},
+        "width_twips": {"type": "integer", "minimum": 1},
+        "height_twips": {"type": "integer", "minimum": 1},
+        "depth_twips": {"type": "integer", "minimum": 0},
+        "width_emu": {"type": "integer", "minimum": 1},
+        "height_emu": {"type": "integer", "minimum": 1},
+        "depth_emu": {"type": "integer", "minimum": 0},
+        "baseline_half_points": {"type": "integer", "maximum": 0},
+        "dpi": {"type": "integer", "minimum": 1},
+        "pixel_width": {"type": "integer", "minimum": 1},
+        "pixel_height": {"type": "integer", "minimum": 1},
+        "color": {"type": "string"},
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "png": {"$ref": "#/$defs/mediaPart"},
+            "svg": {"$ref": "#/$defs/mediaPart"},
+            "emf": {"$ref": "#/$defs/mediaPart"}
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string"},
+        "description": {"type": "string"},
+        "alt": {"type": "string"},
+        "lang": {"type": "string"},
+        "generator": {"type": "string"},
+        "host": {"enum": ["word", "powerpoint", "editor"]}
+      }
+    },
+    "assets": {"type": "object"},
+    "extra": {"type": "object"},
+    "hashes": {
+      "type": "object",
+      "required": ["ast", "semantic", "format", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "ast": {"$ref": "#/$defs/sha256"},
+        "semantic": {"$ref": "#/$defs/sha256"},
+        "format": {"$ref": "#/$defs/sha256"},
+        "payload": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "mediaPart": {
+      "type": "string",
+      "pattern": "^(word|ppt)/media/eqe_eq_[0-9A-HJKMNP-TV-Z]{12}\\.(png|svg|emf)$"
+    },
+    "node": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "char", "text", "space", "template", "matrix", "pile", "row",
+            "chem-structure", "orbital", "lewis",
+            "accent", "overunder", "fence", "arrow", "box", "strike"
+          ]
+        },
+        "value": {"type": "string"},
+        "text": {"type": "string"},
+        "role": {
+          "enum": [
+            "variable", "function", "number", "text", "vector", "matrix", "tensor",
+            "symbol", "operator", "relation", "open", "close", "punctuation", "space",
+            "chem", "chem-state", "mono", "sans", "blackboard", "fraktur", "script"
+          ]
+        },
+        "style": {"type": "string"},
+        "color": {"type": "string"},
+        "props": {"type": "object"},
+        "slots": {"type": "array", "items": {"type": "array", "items": {"$ref": "#/$defs/node"}}},
+        "rows": {"type": "array"},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/node"}}
+      }
+    }
+  }
+}

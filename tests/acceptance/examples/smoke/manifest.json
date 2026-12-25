@@ -1,0 +1,15 @@
+{
+  "name": "formularly-calculator-smoke",
+  "version": "1.0.0",
+  "description": "Small protocol demonstration suite for adapter authors.",
+  "requireAcceptanceChecks": false,
+  "defaults": {
+    "options": {}
+  },
+  "files": [
+    "cases.json"
+  ],
+  "properties": "properties.json",
+  "benchmarks": "benchmarks.json",
+  "acceptanceChecks": []
+}

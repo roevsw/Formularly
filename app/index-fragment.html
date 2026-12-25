@@ -1,0 +1,38 @@
+<!--
+  Formularly — accessibility layer markup snippet.
+
+  Add the stylesheet in <head>:
+    <link rel="stylesheet" href="./styles/a11y.css">
+
+  Put the skip links first inside <body> and the live regions just before the
+  closing </body>. The script creates the live regions when they are absent, so
+  these elements are optional overrides that keep the markup explicit.
+-->
+
+<a class="skip-link" href="#equation-editor">Skip to equation editor</a>
+<a class="skip-link" href="#calculator-panel">Skip to calculator</a>
+
+<!-- Visible text-labelled shortcut button; bindShortcutLabels adds the key hint and aria-keyshortcuts. -->
+<button type="button" class="btn secondary a11y-help-btn" id="btn-a11y-shortcuts" data-shortcut="a11y.help" aria-haspopup="dialog">Shortcuts</button>
+
+<!-- Live regions used by Announcer (reused by id when present). -->
+<div id="a11y-live-polite" class="sr-only a11y-live" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="a11y-live-assertive" class="sr-only a11y-live" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+<!--
+  Calculator panel entry/result/controls use text-labelled buttons; attach
+  shortcut metadata with data-shortcut="<command id>":
+
+    <button type="button" class="btn primary" data-shortcut="calculator.evaluate">Calculate</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.clearEntry">Clear</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.toggleExact">Exact / decimal</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.cycleAngle">Degrees</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.copyResult">Copy result</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.insertIntoEditor">Insert into editor</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.historyPrev">Previous entry</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.historyNext">Next entry</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.memoryAdd">M+</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.memoryRecall">MR</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.memoryClear">MC</button>
+    <button type="button" class="btn secondary" data-shortcut="calculator.ans">Ans</button>
+-->

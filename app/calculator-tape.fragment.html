@@ -1,0 +1,85 @@
+<!--
+  Calculator results & history — markup fragment.
+
+  1. Add the stylesheet link to <head>:
+       <link rel="stylesheet" href="./styles/calculator-tape.css">
+
+  2. Put the mount point wherever the result card and history tape belong
+     (for example under the calculator entry line and keypad):
+
+       <div id="calculator-tape" class="calc-tape-host" aria-label="Calculator results and history"></div>
+
+  3. Create the component once the module script has loaded:
+       import { createCalculatorTape } from './ui/calculator-tape.js';
+       const tape = createCalculatorTape({ mount: document.getElementById('calculator-tape'), ... });
+
+  createCalculatorTape rebuilds the markup inside the mount point, so the static
+  skeleton below is optional; it documents the structure for server-side previews
+  or for stylesheet work without JavaScript.
+-->
+
+<!-- Mount point -->
+<div id="calculator-tape" class="calc-tape-host" aria-label="Calculator results and history"></div>
+
+<!-- Optional static skeleton (same structure the component renders) -->
+<template id="calculator-tape-skeleton">
+  <section class="calc-tape" data-calc-tape aria-label="Calculator results and history">
+    <header class="calc-tape-head">
+      <div class="calc-tape-brand">
+        <span class="calc-tape-mark" aria-hidden="true">e<sup>iπ</sup></span>
+        <div class="calc-tape-heading">
+          <h2>Result &amp; history</h2>
+          <p>Exact and decimal results, ready to reuse</p>
+        </div>
+      </div>
+      <span class="calc-tape-pill" data-role="history-count">0 saved</span>
+    </header>
+
+    <div class="calc-modebar" role="group" aria-label="Result format and angle mode">
+      <div class="calc-control" role="group" aria-label="Result display">
+        <span class="calc-control-label">Result</span>
+        <div class="calc-segmented">
+          <button type="button" data-action="set-exact" data-value="exact" aria-pressed="true" title="Show exact values such as fractions and surds">Exact</button>
+          <button type="button" data-action="set-exact" data-value="decimal" aria-pressed="false" title="Show decimal values">Decimal</button>
+        </div>
+      </div>
+      <div class="calc-control">
+        <label class="calc-control-label" for="calculator-tape-digits">Digits</label>
+        <span class="calc-digits">
+          <button type="button" class="calc-step" data-action="digits-down" aria-label="Decrease precision">−</button>
+          <input id="calculator-tape-digits" type="number" inputmode="numeric" min="1" max="15" step="1" data-role="digits" value="10" aria-label="Precision in significant digits">
+          <button type="button" class="calc-step" data-action="digits-up" aria-label="Increase precision">+</button>
+        </span>
+      </div>
+      <label class="calc-control">
+        <span class="calc-control-label">Format</span>
+        <select data-role="format" aria-label="Number format">
+          <option value="normal" selected>Normal</option>
+          <option value="scientific">Scientific</option>
+          <option value="engineering">Engineering</option>
+        </select>
+      </label>
+      <div class="calc-control calc-control-angle" role="group" aria-label="Angle mode">
+        <span class="calc-control-label">Angle</span>
+        <div class="calc-segmented calc-angle-seg">
+          <button type="button" data-action="set-angle" data-value="deg" aria-pressed="true" title="Degrees">DEG</button>
+          <button type="button" data-action="set-angle" data-value="rad" aria-pressed="false" title="Radians">RAD</button>
+          <button type="button" data-action="set-angle" data-value="grad" aria-pressed="false" title="Gradians">GRAD</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-answers" data-role="answers" aria-label="Previous answers"></div>
+    <div class="calc-result" data-role="result" aria-live="polite" aria-atomic="true"></div>
+    <div class="calc-sr" data-role="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="calc-history-head">
+      <h3>History</h3>
+      <div class="calc-history-tools">
+        <button type="button" class="calc-btn calc-btn-quiet" data-action="undo-clear" hidden>Undo clear</button>
+        <button type="button" class="calc-btn calc-btn-quiet calc-btn-danger" data-action="clear-history" disabled>Clear history</button>
+      </div>
+    </div>
+    <div class="calc-history-wrap" data-role="history-wrap"></div>
+  </section>
+</template>

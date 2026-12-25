@@ -1,0 +1,126 @@
+{
+  "record": {
+    "id": "eq_JSFIXTURE001",
+    "rev": 2,
+    "kind": "display",
+    "source": "editor",
+    "created": "2026-01-01T00:00:00Z",
+    "updated": "2026-01-02T00:00:00Z",
+    "latex": "x^2+1",
+    "ast": {
+      "version": 1,
+      "type": "math",
+      "style": "display",
+      "children": [
+        {
+          "type": "char",
+          "value": "x",
+          "role": "variable"
+        },
+        {
+          "type": "template",
+          "template": "scripts",
+          "slots": [
+            [],
+            [],
+            [
+              {
+                "type": "char",
+                "value": "2",
+                "role": "number"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "char",
+          "value": "+",
+          "role": "operator"
+        },
+        {
+          "type": "char",
+          "value": "1",
+          "role": "number"
+        }
+      ]
+    },
+    "style": {
+      "font_size": 12,
+      "color": "#111827"
+    },
+    "numbering": null,
+    "semantic_hash": "sem-2",
+    "format_hash": "fmt-2",
+    "anchor": {
+      "paragraph": 2
+    },
+    "assets": {},
+    "extra": {
+      "title": "Sample",
+      "description": "x squared plus one"
+    },
+    "metadata": {
+      "title": "Sample",
+      "alt": "x squared plus one",
+      "description": "x squared plus one",
+      "lang": "en"
+    },
+    "render": {
+      "engine": "formularly-eqrender",
+      "engine_version": "1",
+      "font": "STIXGeneral",
+      "font_size_pt": 12,
+      "dpi": 150,
+      "color": "#111827",
+      "padding_em": 0,
+      "width_pt": 31.1328,
+      "height_pt": 12.096,
+      "depth_pt": 1.92,
+      "baseline_from_top_pt": 10.176,
+      "baseline_record_16ths": 31,
+      "position_halfpoints": -4,
+      "width_em": 2.5944,
+      "height_em": 1.008,
+      "depth_em": 0.16,
+      "px_width": 65,
+      "px_height": 25,
+      "width_twips": 623,
+      "height_twips": 242,
+      "width_emu": 395387,
+      "height_emu": 153619
+    }
+  },
+  "render": {
+    "engine": "formularly-eqrender",
+    "engine_version": "1",
+    "font": "STIXGeneral",
+    "font_size_pt": 12,
+    "dpi": 150,
+    "color": "#111827",
+    "padding_em": 0,
+    "width_pt": 31.1328,
+    "height_pt": 12.096,
+    "depth_pt": 1.92,
+    "baseline_from_top_pt": 10.176,
+    "baseline_record_16ths": 31,
+    "position_halfpoints": -4,
+    "width_em": 2.5944,
+    "height_em": 1.008,
+    "depth_em": 0.16,
+    "px_width": 65,
+    "px_height": 25,
+    "width_twips": 623,
+    "height_twips": 242,
+    "width_emu": 395387,
+    "height_emu": 153619
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"eqe-svg\" font-family=\"'STIX Two Math', 'Latin Modern Math', 'Cambria Math', 'STIX Two Text', serif\" viewBox=\"0 0 71.867 33.792\" width=\"72\" height=\"34\" role=\"img\" aria-label=\"x^2+1\" data-latex=\"x^{2}+1\" data-px-per-em=\"24\" data-left-pad=\"0.2\" data-right-pad=\"0.2\" data-top-pad=\"0.2\"><title>x^2+1</title><desc>x^{2}+1</desc><style></style><g transform=\"translate(4.8 25.152)\" fill=\"#111827\" color=\"#111827\"><text x=\"0\" y=\"0\" font-size=\"24\" fill=\"#111827\" font-family=\"'STIX Two Math', 'Latin Modern Math', 'Cambria Math', 'STIX Two Text', serif\">𝑥</text><rect x=\"13.2\" y=\"-9.6\" width=\"10.08\" height=\"12.48\" rx=\"1.92\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.28\" stroke-width=\"0.6\" stroke-dasharray=\"2.16 1.68\" class=\"eqe-placeholder-rect\"/><text x=\"14.4\" y=\"-9.6\" font-size=\"16.8\" fill=\"#111827\" font-family=\"'STIX Two Math', 'Latin Modern Math', 'Cambria Math', 'STIX Two Text', serif\">2</text><text x=\"28.613\" y=\"0\" font-size=\"24\" fill=\"#111827\" font-family=\"'STIX Two Math', 'Latin Modern Math', 'Cambria Math', 'STIX Two Text', serif\">+</text><text x=\"50.267\" y=\"0\" font-size=\"24\" fill=\"#111827\" font-family=\"'STIX Two Math', 'Latin Modern Math', 'Cambria Math', 'STIX Two Text', serif\">1</text></g></svg>",
+  "layout": {
+    "w": 2.5944444444444446,
+    "h": 0.848,
+    "d": 0.16
+  },
+  "payloadJson": "{\"anchor\":{\"paragraph\":2},\"assets\":{},\"ast\":{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"slots\":[[],[],[{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}]],\"template\":\"scripts\",\"type\":\"template\"},{\"role\":\"operator\",\"type\":\"char\",\"value\":\"+\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"1\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1},\"ast_sha256\":\"51c6caaa5ffcce6ae2bf7bf564ffc92d4353ef31de5767f69b592b28fb6a15f7\",\"created\":\"2026-01-01T00:00:00Z\",\"extra\":{\"description\":\"x squared plus one\",\"title\":\"Sample\"},\"format\":\"formularly-equation\",\"format_hash\":\"fmt-2\",\"id\":\"eq_JSFIXTURE001\",\"kind\":\"display\",\"latex\":\"x^2+1\",\"metadata\":{\"alt\":\"x squared plus one\",\"description\":\"x squared plus one\",\"lang\":\"en\",\"title\":\"Sample\"},\"numbering\":null,\"render\":{\"baseline_from_top_pt\":10.176,\"baseline_record_16ths\":31,\"color\":\"#111827\",\"depth_em\":0.16,\"depth_pt\":1.92,\"dpi\":150,\"engine\":\"formularly-eqrender\",\"engine_version\":\"1\",\"font\":\"STIXGeneral\",\"font_size_pt\":12,\"height_em\":1.008,\"height_emu\":153619,\"height_pt\":12.096,\"height_twips\":242,\"padding_em\":0,\"position_halfpoints\":-4,\"px_height\":25,\"px_width\":65,\"width_em\":2.5944,\"width_emu\":395387,\"width_pt\":31.1328,\"width_twips\":623},\"rev\":2,\"schema\":\"formularly.equation.picture/1\",\"semantic_hash\":\"sem-2\",\"sha256\":\"70a03bedd5d0810812801992b49a5464c201c497563caceae4e711d398612256\",\"source\":\"editor\",\"style\":{\"color\":\"#111827\",\"font_size\":12},\"updated\":\"2026-01-02T00:00:00Z\",\"version\":1}",
+  "sha256": "70a03bedd5d0810812801992b49a5464c201c497563caceae4e711d398612256",
+  "astSha256": "51c6caaa5ffcce6ae2bf7bf564ffc92d4353ef31de5767f69b592b28fb6a15f7"
+}

@@ -1,0 +1,170 @@
+{
+  "description": "Shared equation identity, alt-text and payload vectors for the editor, native services and Office add-ins.",
+  "canonicalId": "eq_0123456789AB",
+  "legacyUuid": "0f0c4a3e-2a7b-4d2e-9a1b-7c9d1e2f3a4b",
+  "ids": [
+    {
+      "id": "eq_0123456789AB",
+      "canonical": true,
+      "accepted": true,
+      "legacy": false
+    },
+    {
+      "id": "eq_ZZZZZZZZZZZZ",
+      "canonical": true,
+      "accepted": true,
+      "legacy": false
+    },
+    {
+      "id": "eq_0123456789ab",
+      "canonical": false,
+      "accepted": false,
+      "legacy": false
+    },
+    {
+      "id": "eq_0123456789AI",
+      "canonical": false,
+      "accepted": false,
+      "legacy": false
+    },
+    {
+      "id": "eq_0123456789AL",
+      "canonical": false,
+      "accepted": false,
+      "legacy": false
+    },
+    {
+      "id": "eq_0123456789A",
+      "canonical": false,
+      "accepted": false,
+      "legacy": false
+    },
+    {
+      "id": "not-an-id",
+      "canonical": false,
+      "accepted": false,
+      "legacy": false
+    },
+    {
+      "id": "0f0c4a3e-2a7b-4d2e-9a1b-7c9d1e2f3a4b",
+      "canonical": false,
+      "accepted": true,
+      "legacy": true
+    }
+  ],
+  "altText": [
+    {
+      "text": "Formularly equation eq_0123456789AB rev 3",
+      "id": "eq_0123456789AB",
+      "rev": 3,
+      "format": "native"
+    },
+    {
+      "text": "Formularly equation eq_0123456789AB",
+      "id": "eq_0123456789AB",
+      "rev": null,
+      "format": "native"
+    },
+    {
+      "text": "x squared plus one [eqe:v1:eq_0123456789AB#r2]",
+      "id": "eq_0123456789AB",
+      "rev": 2,
+      "format": "anchor"
+    },
+    {
+      "text": "[meq:eq_0123456789AB#r4]",
+      "id": "eq_0123456789AB",
+      "rev": 4,
+      "format": "anchor"
+    },
+    {
+      "text": "formularly:eq:eq_0123456789AB",
+      "id": "eq_0123456789AB",
+      "rev": null,
+      "format": "marker"
+    },
+    {
+      "text": "Formularly equation 0f0c4a3e-2a7b-4d2e-9a1b-7c9d1e2f3a4b rev 5",
+      "id": "0f0c4a3e-2a7b-4d2e-9a1b-7c9d1e2f3a4b",
+      "rev": 5,
+      "format": "native"
+    },
+    {
+      "text": "plain picture description",
+      "id": null,
+      "rev": null,
+      "format": null
+    }
+  ],
+  "payload": {
+    "ast": {
+      "children": [
+        {
+          "role": "variable",
+          "type": "char",
+          "value": "x"
+        },
+        {
+          "role": "relation",
+          "type": "char",
+          "value": "="
+        },
+        {
+          "role": "number",
+          "type": "char",
+          "value": "2"
+        }
+      ],
+      "style": "display",
+      "type": "math",
+      "version": 1
+    },
+    "created": "2026-01-02T03:04:05Z",
+    "format": "formularly-equation",
+    "hashes": {
+      "ast": "ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563",
+      "format": "5cccfcaafc4131d2c3e40e9485ba398f0a90bdee3574f56b0e3622391a0f3715",
+      "payload": "e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24",
+      "semantic": "ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563"
+    },
+    "id": "eq_0123456789AB",
+    "kind": "display",
+    "latex": "x = 2",
+    "metadata": {
+      "description": "x equals two",
+      "title": "Sample"
+    },
+    "render": {
+      "baseline_half_points": -24,
+      "color": "#000000",
+      "depth_emu": 152400,
+      "depth_pt": 12,
+      "depth_twips": 240,
+      "dpi": 600,
+      "font_size_pt": 12,
+      "height_emu": 444500,
+      "height_pt": 35,
+      "height_twips": 700,
+      "pixel_height": 292,
+      "pixel_width": 800,
+      "width_emu": 1219200,
+      "width_pt": 96,
+      "width_twips": 1920
+    },
+    "rev": 1,
+    "source": "editor",
+    "style": {
+      "color": "#111827",
+      "fontSize": 12
+    },
+    "updated": "2026-01-02T03:04:05Z",
+    "version": 1
+  },
+  "canonicalJson": "{\"ast\":{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"role\":\"relation\",\"type\":\"char\",\"value\":\"=\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1},\"created\":\"2026-01-02T03:04:05Z\",\"format\":\"formularly-equation\",\"hashes\":{\"ast\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\",\"format\":\"5cccfcaafc4131d2c3e40e9485ba398f0a90bdee3574f56b0e3622391a0f3715\",\"payload\":\"e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24\",\"semantic\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\"},\"id\":\"eq_0123456789AB\",\"kind\":\"display\",\"latex\":\"x = 2\",\"metadata\":{\"description\":\"x equals two\",\"title\":\"Sample\"},\"render\":{\"baseline_half_points\":-24,\"color\":\"#000000\",\"depth_emu\":152400,\"depth_pt\":12,\"depth_twips\":240,\"dpi\":600,\"font_size_pt\":12,\"height_emu\":444500,\"height_pt\":35,\"height_twips\":700,\"pixel_height\":292,\"pixel_width\":800,\"width_emu\":1219200,\"width_pt\":96,\"width_twips\":1920},\"rev\":1,\"source\":\"editor\",\"style\":{\"color\":\"#111827\",\"fontSize\":12},\"updated\":\"2026-01-02T03:04:05Z\",\"version\":1}",
+  "astSha256": "ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563",
+  "payloadHash": "e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24",
+  "metaXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><eqe:equation xmlns:eqe=\"urn:eqe:equation:v1:eq_0123456789AB\" id=\"eq_0123456789AB\" rev=\"1\" schema=\"eqe.equation/1\" host=\"word\" display=\"true\" source=\"editor\" origin=\"editor\" updatedAt=\"2026-01-02T03:04:05Z\"><eqe:ast format=\"eqe-json/1\">{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"role\":\"relation\",\"type\":\"char\",\"value\":\"=\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1}</eqe:ast><eqe:latex>x = 2</eqe:latex><eqe:language>x equals two</eqe:language><eqe:metrics format=\"eqe-metrics/1\">{\"baseline_pt\":12.0,\"dpi\":600,\"font_size_pt\":12.0,\"height_pt\":35.0,\"width_pt\":96.0}</eqe:metrics><eqe:extra format=\"eqe-json/1\">{\"created\":\"2026-01-02T03:04:05Z\",\"hashes\":{\"ast\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\",\"format\":\"5cccfcaafc4131d2c3e40e9485ba398f0a90bdee3574f56b0e3622391a0f3715\",\"payload\":\"e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24\",\"semantic\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\"},\"metadata\":{\"description\":\"x equals two\",\"title\":\"Sample\"},\"picture_schema\":null,\"render\":{\"baseline_half_points\":-24,\"color\":\"#000000\",\"depth_emu\":152400,\"depth_pt\":12,\"depth_twips\":240,\"dpi\":600,\"font_size_pt\":12,\"height_emu\":444500,\"height_pt\":35,\"height_twips\":700,\"pixel_height\":292,\"pixel_width\":800,\"width_emu\":1219200,\"width_pt\":96,\"width_twips\":1920},\"style\":{\"color\":\"#111827\",\"fontSize\":12}}</eqe:extra><eqe:sha256>ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563</eqe:sha256><eqe:payload format=\"formularly-equation/1\">{\"ast\":{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"role\":\"relation\",\"type\":\"char\",\"value\":\"=\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1},\"created\":\"2026-01-02T03:04:05Z\",\"format\":\"formularly-equation\",\"hashes\":{\"ast\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\",\"format\":\"5cccfcaafc4131d2c3e40e9485ba398f0a90bdee3574f56b0e3622391a0f3715\",\"payload\":\"e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24\",\"semantic\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\"},\"id\":\"eq_0123456789AB\",\"kind\":\"display\",\"latex\":\"x = 2\",\"metadata\":{\"description\":\"x equals two\",\"title\":\"Sample\"},\"render\":{\"baseline_half_points\":-24,\"color\":\"#000000\",\"depth_emu\":152400,\"depth_pt\":12,\"depth_twips\":240,\"dpi\":600,\"font_size_pt\":12,\"height_emu\":444500,\"height_pt\":35,\"height_twips\":700,\"pixel_height\":292,\"pixel_width\":800,\"width_emu\":1219200,\"width_pt\":96,\"width_twips\":1920},\"rev\":1,\"source\":\"editor\",\"style\":{\"color\":\"#111827\",\"fontSize\":12},\"updated\":\"2026-01-02T03:04:05Z\",\"version\":1}</eqe:payload></eqe:equation>",
+  "legacyMetaXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><eqe:equation xmlns:eqe=\"urn:eqe:equation:v1:0f0c4a3e-2a7b-4d2e-9a1b-7c9d1e2f3a4b\" id=\"0f0c4a3e-2a7b-4d2e-9a1b-7c9d1e2f3a4b\" rev=\"2\" schema=\"eqe.equation/1\" host=\"word\" display=\"true\" origin=\"editor\" updatedAt=\"2026-01-01T00:00:00Z\"><eqe:ast format=\"eqe-json/1\">{\"version\":1,\"type\":\"math\",\"style\":\"display\",\"children\":[{\"type\":\"char\",\"value\":\"x\",\"role\":\"variable\"},{\"type\":\"char\",\"value\":\"=\",\"role\":\"relation\"},{\"type\":\"char\",\"value\":\"2\",\"role\":\"number\"}]}</eqe:ast><eqe:ommlSha256>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</eqe:ommlSha256></eqe:equation>",
+  "nativeStoreXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<feq:equations xmlns:feq=\"urn:formularly:equation:1\" version=\"1\" generator=\"Formularly 0.4.1.0\">\n  <feq:equation id=\"eq_0123456789AB\" rev=\"1\" kind=\"display\" source=\"editor\" hash=\"e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24\">\n    <feq:payload><![CDATA[{\"ast\":{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"role\":\"relation\",\"type\":\"char\",\"value\":\"=\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1},\"created\":\"2026-01-02T03:04:05Z\",\"format\":\"formularly-equation\",\"hashes\":{\"ast\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\",\"format\":\"5cccfcaafc4131d2c3e40e9485ba398f0a90bdee3574f56b0e3622391a0f3715\",\"payload\":\"e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24\",\"semantic\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\"},\"id\":\"eq_0123456789AB\",\"kind\":\"display\",\"latex\":\"x = 2\",\"metadata\":{\"description\":\"x equals two\",\"title\":\"Sample\"},\"render\":{\"baseline_half_points\":-24,\"color\":\"#000000\",\"depth_emu\":152400,\"depth_pt\":12,\"depth_twips\":240,\"dpi\":600,\"font_size_pt\":12,\"height_emu\":444500,\"height_pt\":35,\"height_twips\":700,\"pixel_height\":292,\"pixel_width\":800,\"width_emu\":1219200,\"width_pt\":96,\"width_twips\":1920},\"rev\":1,\"source\":\"editor\",\"style\":{\"color\":\"#111827\",\"fontSize\":12},\"updated\":\"2026-01-02T03:04:05Z\",\"version\":1}]]></feq:payload>\n  </feq:equation>\n</feq:equations>\n",
+  "nativeStoreTemplate": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<feq:equations xmlns:feq=\"urn:formularly:equation:1\" version=\"1\" generator=\"Formularly 0.4.1.0\">\n  <feq:equation id=\"eq_0123456789AB\" rev=\"1\" kind=\"display\" source=\"editor\" hash=\"e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24\">\n    <feq:payload><![CDATA[{\"ast\":{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"role\":\"relation\",\"type\":\"char\",\"value\":\"=\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1},\"created\":\"2026-01-02T03:04:05Z\",\"format\":\"formularly-equation\",\"hashes\":{\"ast\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\",\"format\":\"5cccfcaafc4131d2c3e40e9485ba398f0a90bdee3574f56b0e3622391a0f3715\",\"payload\":\"e0a2e410c6ebaf9633fa362ecf1a102bcd6955f42233cda4aa6c8761e353de24\",\"semantic\":\"ea1d1b69e9bdf38f888b19e106dae8bfad7d60d1939351d48304ba7b4e7b8563\"},\"id\":\"eq_0123456789AB\",\"kind\":\"display\",\"latex\":\"x = 2\",\"metadata\":{\"description\":\"x equals two\",\"title\":\"Sample\"},\"render\":{\"baseline_half_points\":-24,\"color\":\"#000000\",\"depth_emu\":152400,\"depth_pt\":12,\"depth_twips\":240,\"dpi\":600,\"font_size_pt\":12,\"height_emu\":444500,\"height_pt\":35,\"height_twips\":700,\"pixel_height\":292,\"pixel_width\":800,\"width_emu\":1219200,\"width_pt\":96,\"width_twips\":1920},\"rev\":1,\"source\":\"editor\",\"style\":{\"color\":\"#111827\",\"fontSize\":12},\"updated\":\"2026-01-02T03:04:05Z\",\"version\":1}]]></feq:payload>\n  </feq:equation>\n</feq:equations>\n"
+}

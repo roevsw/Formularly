@@ -1,0 +1,662 @@
+{
+  "description": "Editor AST snapshots for chemistry notation, used to verify the Python document bridge against the browser parser output.",
+  "cases": {
+    "Fe2+": {
+      "latex": "\\ce{Fe^{2+}}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "F",
+                    "role": "chem"
+                  },
+                  {
+                    "type": "char",
+                    "value": "e",
+                    "role": "chem"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "+",
+                    "role": "chem"
+                  }
+                ]
+              ],
+              "props": {
+                "hasSub": false,
+                "hasSup": true
+              }
+            }
+          ]
+        ],
+        "props": {
+          "source": "Fe2+",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "Fe^{2+}"
+    },
+    "Fe^{2+}": {
+      "latex": "\\ce{Fe^{2+}}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "F",
+                    "role": "chem"
+                  },
+                  {
+                    "type": "char",
+                    "value": "e",
+                    "role": "chem"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "+",
+                    "role": "chem"
+                  }
+                ]
+              ],
+              "props": {
+                "hasSub": false,
+                "hasSup": true
+              }
+            }
+          ]
+        ],
+        "props": {
+          "source": "Fe^{2+}",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "Fe^{2+}"
+    },
+    "5Fe2+": {
+      "latex": "\\ce{5Fe^{2+}}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "5",
+              "role": "number"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "F",
+                    "role": "chem"
+                  },
+                  {
+                    "type": "char",
+                    "value": "e",
+                    "role": "chem"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "+",
+                    "role": "chem"
+                  }
+                ]
+              ],
+              "props": {
+                "hasSub": false,
+                "hasSup": true
+              }
+            }
+          ]
+        ],
+        "props": {
+          "source": "5Fe2+",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "5Fe^{2+}"
+    },
+    "MnO4^-": {
+      "latex": "\\ce{MnO_{4}^{-}}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "M",
+              "role": "chem"
+            },
+            {
+              "type": "char",
+              "value": "n",
+              "role": "chem"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "O",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "4",
+                    "role": "number"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "−",
+                    "role": "chem"
+                  }
+                ]
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": true
+              }
+            }
+          ]
+        ],
+        "props": {
+          "source": "MnO4^-",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "MnO_{4}^{-}"
+    },
+    "NH4+": {
+      "latex": "\\ce{NH_{4}^{+}}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "N",
+              "role": "chem"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "H",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "4",
+                    "role": "number"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "+",
+                    "role": "chem"
+                  }
+                ]
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": true
+              }
+            }
+          ]
+        ],
+        "props": {
+          "source": "NH4+",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "NH_{4}^{+}"
+    },
+    "[Fe(CN)6]^{3-}": {
+      "latex": "\\ce{[Fe(CN)_{6}]^{3-}}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "[",
+                    "role": "open"
+                  },
+                  {
+                    "type": "char",
+                    "value": "F",
+                    "role": "chem"
+                  },
+                  {
+                    "type": "char",
+                    "value": "e",
+                    "role": "chem"
+                  },
+                  {
+                    "type": "template",
+                    "template": "scripts",
+                    "slots": [
+                      [
+                        {
+                          "type": "char",
+                          "value": "(",
+                          "role": "open"
+                        },
+                        {
+                          "type": "char",
+                          "value": "C",
+                          "role": "chem"
+                        },
+                        {
+                          "type": "char",
+                          "value": "N",
+                          "role": "chem"
+                        },
+                        {
+                          "type": "char",
+                          "value": ")",
+                          "role": "close"
+                        }
+                      ],
+                      [
+                        {
+                          "type": "char",
+                          "value": "6",
+                          "role": "number"
+                        }
+                      ],
+                      []
+                    ],
+                    "props": {
+                      "hasSub": true,
+                      "hasSup": false
+                    }
+                  },
+                  {
+                    "type": "char",
+                    "value": "]",
+                    "role": "close"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "type": "char",
+                    "value": "3",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "−",
+                    "role": "chem"
+                  }
+                ]
+              ],
+              "props": {
+                "hasSub": false,
+                "hasSup": true
+              }
+            }
+          ]
+        ],
+        "props": {
+          "source": "[Fe(CN)6]^{3-}",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "[Fe(CN)_{6}]^{3-}"
+    },
+    "^{238}_{92}U": {
+      "latex": "\\ce{^{238}_{92}U}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "U",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "9",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "3",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "8",
+                    "role": "number"
+                  }
+                ]
+              ],
+              "props": {
+                "pre": true,
+                "hasSub": true,
+                "hasSup": true
+              }
+            }
+          ]
+        ],
+        "props": {
+          "source": "^{238}_{92}U",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "^{238}_{92}U"
+    },
+    "2H2 + O2 -> 2H2O": {
+      "latex": "\\ce{2H_{2} + O_{2} -> 2H_{2}O}",
+      "ast": {
+        "type": "template",
+        "template": "chem-equation",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "H",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "char",
+              "value": "+",
+              "role": "operator"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "O",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "template",
+              "template": "arrow",
+              "slots": [
+                [],
+                []
+              ],
+              "props": {
+                "kind": "rightarrow"
+              }
+            },
+            {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "H",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "char",
+              "value": "O",
+              "role": "chem"
+            }
+          ]
+        ],
+        "props": {
+          "source": "2H2 + O2 -> 2H2O"
+        }
+      },
+      "layoutTexts": null,
+      "display": "2H_{2} + O_{2} -> 2H_{2}O"
+    },
+    "CuSO4·5H2O": {
+      "latex": "\\ce{CuSO_{4}·5H_{2}O}",
+      "ast": {
+        "type": "template",
+        "template": "chem-formula",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "C",
+              "role": "chem"
+            },
+            {
+              "type": "char",
+              "value": "u",
+              "role": "chem"
+            },
+            {
+              "type": "char",
+              "value": "S",
+              "role": "chem"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "O",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "4",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "char",
+              "value": "·",
+              "role": "symbol"
+            },
+            {
+              "type": "char",
+              "value": "5",
+              "role": "number"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "H",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "char",
+              "value": "O",
+              "role": "chem"
+            }
+          ]
+        ],
+        "props": {
+          "source": "CuSO4·5H2O",
+          "mode": "formula"
+        }
+      },
+      "layoutTexts": null,
+      "display": "CuSO_{4}·5H_{2}O"
+    }
+  }
+}

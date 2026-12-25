@@ -1,0 +1,895 @@
+[
+  {
+    "id": "balance_ch4",
+    "fn": "balance_reaction",
+    "args": [
+      "CH4 + O2 -> CO2 + H2O"
+    ]
+  },
+  {
+    "id": "balance_redox",
+    "fn": "balance_reaction",
+    "args": [
+      "MnO4- + Fe2+ + H+ -> Mn2+ + Fe3+ + H2O"
+    ]
+  },
+  {
+    "id": "balance_carbonate",
+    "fn": "balance_reaction",
+    "args": [
+      "CaCO3 -> CaO + CO2"
+    ]
+  },
+  {
+    "id": "balance_fraction",
+    "fn": "balance_reaction",
+    "args": [
+      "H2 + 1/2 O2 -> H2O"
+    ]
+  },
+  {
+    "id": "balance_ions",
+    "fn": "balance_reaction",
+    "args": [
+      "Fe2+ + Cl2 -> Fe3+ + Cl-"
+    ]
+  },
+  {
+    "id": "balance_conditions",
+    "fn": "balance_reaction",
+    "args": [
+      "N2 + H2 ->[catalyst][heat] NH3"
+    ]
+  },
+  {
+    "id": "species_water",
+    "fn": "species_data",
+    "args": [
+      "water"
+    ]
+  },
+  {
+    "id": "species_methane",
+    "fn": "species_data",
+    "args": [
+      "CH4"
+    ]
+  },
+  {
+    "id": "species_gypsum",
+    "fn": "species_data",
+    "args": [
+      "CaSO4\u00b72H2O"
+    ]
+  },
+  {
+    "id": "enthalpy_ch4",
+    "fn": "reaction_enthalpy",
+    "args": [
+      "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)"
+    ]
+  },
+  {
+    "id": "enthalpy_caco3",
+    "fn": "reaction_enthalpy",
+    "args": [
+      "CaCO3(s) -> CaO(s) + CO2(g)"
+    ]
+  },
+  {
+    "id": "enthalpy_nh3",
+    "fn": "reaction_enthalpy",
+    "args": [
+      "N2(g) + 3H2(g) -> 2NH3(g)"
+    ]
+  },
+  {
+    "id": "enthalpy_neutralisation",
+    "fn": "reaction_enthalpy",
+    "args": [
+      "HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)"
+    ]
+  },
+  {
+    "id": "enthalpy_ethanol",
+    "fn": "reaction_enthalpy",
+    "args": [
+      "C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)"
+    ]
+  },
+  {
+    "id": "entropy_ch4",
+    "fn": "reaction_entropy",
+    "args": [
+      "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)"
+    ]
+  },
+  {
+    "id": "entropy_nh3",
+    "fn": "reaction_entropy",
+    "args": [
+      "N2(g) + 3H2(g) -> 2NH3(g)"
+    ]
+  },
+  {
+    "id": "gibbs_ch4",
+    "fn": "reaction_gibbs",
+    "args": [
+      "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)"
+    ]
+  },
+  {
+    "id": "gibbs_caco3",
+    "fn": "reaction_gibbs",
+    "args": [
+      "CaCO3(s) -> CaO(s) + CO2(g)"
+    ]
+  },
+  {
+    "id": "gibbs_nh3",
+    "fn": "reaction_gibbs",
+    "args": [
+      "N2(g) + 3H2(g) -> 2NH3(g)"
+    ]
+  },
+  {
+    "id": "gibbs_caco3_1200",
+    "fn": "reaction_gibbs",
+    "args": [
+      "CaCO3(s) -> CaO(s) + CO2(g)",
+      1200
+    ]
+  },
+  {
+    "id": "gibbs_dh_ds_1",
+    "fn": "gibbs_from_delta_h_delta_s",
+    "args": [
+      -890.36,
+      -243.0,
+      298.15
+    ]
+  },
+  {
+    "id": "gibbs_dh_ds_2",
+    "fn": "gibbs_from_delta_h_delta_s",
+    "args": [
+      178.32,
+      160.59,
+      298.15
+    ]
+  },
+  {
+    "id": "gibbs_dh_ds_3",
+    "fn": "gibbs_from_delta_h_delta_s",
+    "args": [
+      100.0,
+      -50.0,
+      298.15
+    ]
+  },
+  {
+    "id": "k_from_thermo_nh3",
+    "fn": "equilibrium_constant_from_thermo",
+    "args": [
+      "N2(g) + 3H2(g) -> 2NH3(g)"
+    ]
+  },
+  {
+    "id": "k_from_thermo_h2o",
+    "fn": "equilibrium_constant_from_thermo",
+    "args": [
+      "H2(g) + 1/2 O2(g) -> H2O(l)"
+    ]
+  },
+  {
+    "id": "dg_from_k",
+    "fn": "delta_g_from_k",
+    "args": [
+      100000.0,
+      298.15
+    ]
+  },
+  {
+    "id": "kexpr_nh3",
+    "fn": "equilibrium_expression",
+    "args": [
+      "N2(g) + 3H2(g) <=> 2NH3(g)"
+    ]
+  },
+  {
+    "id": "kexpr_caco3",
+    "fn": "equilibrium_expression",
+    "args": [
+      "CaCO3(s) <=> CaO(s) + CO2(g)"
+    ]
+  },
+  {
+    "id": "kexpr_hac",
+    "fn": "equilibrium_expression",
+    "args": [
+      "CH3COOH(aq) <=> H+(aq) + CH3COO-(aq)"
+    ]
+  },
+  {
+    "id": "kexpr_water_gas",
+    "fn": "equilibrium_expression",
+    "args": [
+      "2H2(g) + O2(g) <=> 2H2O(g)"
+    ]
+  },
+  {
+    "id": "kp_from_kc",
+    "fn": "kp_from_kc",
+    "args": [
+      1.0,
+      -2,
+      298.15
+    ]
+  },
+  {
+    "id": "kc_from_kp",
+    "fn": "kc_from_kp",
+    "args": [
+      0.0016706875157152697,
+      -2,
+      298.15
+    ]
+  },
+  {
+    "id": "kp_from_kc_bar",
+    "fn": "kp_from_kc",
+    "args": [
+      2.5,
+      1,
+      500.0,
+      "bar"
+    ]
+  },
+  {
+    "id": "quotient_nh3",
+    "fn": "reaction_quotient",
+    "args": [
+      "N2(g) + 3H2(g) <=> 2NH3(g)",
+      {
+        "N2": 1.0,
+        "H2": 3.0,
+        "NH3": 0.5
+      }
+    ]
+  },
+  {
+    "id": "quotient_hac",
+    "fn": "reaction_quotient",
+    "args": [
+      "CH3COOH(aq) <=> H+(aq) + CH3COO-(aq)",
+      {
+        "CH3COOH": 0.1,
+        "H+": 0.001,
+        "CH3COO-": 0.001
+      }
+    ]
+  },
+  {
+    "id": "direction_forward",
+    "fn": "equilibrium_direction",
+    "args": [
+      0.01,
+      0.5
+    ]
+  },
+  {
+    "id": "direction_reverse",
+    "fn": "equilibrium_direction",
+    "args": [
+      2.0,
+      0.5
+    ]
+  },
+  {
+    "id": "direction_eq",
+    "fn": "equilibrium_direction",
+    "args": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "id": "ice_hi",
+    "fn": "solve_ice",
+    "args": [
+      "H2(g) + I2(g) <=> 2HI(g)",
+      50.0,
+      {
+        "H2": 1.0,
+        "I2": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ice_pcl5",
+    "fn": "solve_ice",
+    "args": [
+      "PCl5(g) <=> PCl3(g) + Cl2(g)",
+      0.042,
+      {
+        "PCl5": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ice_hac",
+    "fn": "solve_ice",
+    "args": [
+      "CH3COOH(aq) <=> H+(aq) + CH3COO-(aq)",
+      1.8e-05,
+      {
+        "CH3COOH": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ice_nh3",
+    "fn": "solve_ice",
+    "args": [
+      "N2(g) + 3H2(g) <=> 2NH3(g)",
+      0.1,
+      {
+        "N2": 1.0,
+        "H2": 3.0
+      }
+    ]
+  },
+  {
+    "id": "ice_reverse",
+    "fn": "solve_ice",
+    "args": [
+      "H2(g) + I2(g) <=> 2HI(g)",
+      50.0,
+      {
+        "HI": 2.0
+      }
+    ]
+  },
+  {
+    "id": "ice_solid",
+    "fn": "solve_ice",
+    "args": [
+      "CaCO3(s) <=> CaO(s) + CO2(g)",
+      0.005,
+      {
+        "CO2": 0.02
+      }
+    ]
+  },
+  {
+    "id": "vanthoff_k2",
+    "fn": "van_t_hoff",
+    "kwargs": {
+      "K1": 580000.0,
+      "T1": 298.15,
+      "T2": 500.0,
+      "dH_kJ": -91.88
+    }
+  },
+  {
+    "id": "vanthoff_t2",
+    "fn": "van_t_hoff",
+    "kwargs": {
+      "K1": 580000.0,
+      "K2": 0.1841613318620255,
+      "T1": 298.15,
+      "dH_kJ": -91.88
+    }
+  },
+  {
+    "id": "hess_co",
+    "fn": "hess_law",
+    "args": [
+      [
+        {
+          "equation": "C(s) + O2(g) -> CO2(g)",
+          "dH_kJ": -393.51,
+          "factor": 2
+        },
+        {
+          "equation": "CO(g) + 1/2 O2(g) -> CO2(g)",
+          "dH_kJ": -283.0,
+          "factor": -2
+        }
+      ],
+      "2C(s) + O2(g) -> 2CO(g)"
+    ]
+  },
+  {
+    "id": "hess_no_target",
+    "fn": "hess_law",
+    "args": [
+      [
+        {
+          "equation": "C(s) + O2(g) -> CO2(g)",
+          "dH_kJ": -393.51,
+          "factor": 2
+        },
+        {
+          "equation": "CO(g) + 1/2 O2(g) -> CO2(g)",
+          "dH_kJ": -283.0,
+          "factor": -2
+        }
+      ]
+    ]
+  },
+  {
+    "id": "calorimetry_q",
+    "fn": "calorimetry",
+    "kwargs": {
+      "mass_g": 100.0,
+      "cp_J_per_g_K": 4.184,
+      "delta_T_K": 25.0
+    }
+  },
+  {
+    "id": "calorimetry_mass",
+    "fn": "calorimetry",
+    "kwargs": {
+      "q_J": 10460.0,
+      "cp_J_per_g_K": 4.184,
+      "delta_T_K": 25.0
+    }
+  },
+  {
+    "id": "calorimetry_cp",
+    "fn": "calorimetry",
+    "kwargs": {
+      "q_J": 10460.0,
+      "mass_g": 100.0,
+      "delta_T_K": 25.0
+    }
+  },
+  {
+    "id": "calorimetry_dT",
+    "fn": "calorimetry",
+    "kwargs": {
+      "q_J": 10460.0,
+      "mass_g": 100.0,
+      "cp_J_per_g_K": 4.184
+    }
+  },
+  {
+    "id": "calorimetry_C",
+    "fn": "calorimetry",
+    "kwargs": {
+      "q_J": 10460.0,
+      "heat_capacity_J_per_K": 418.4
+    }
+  },
+  {
+    "id": "reaction_calorimetry",
+    "fn": "reaction_calorimetry",
+    "kwargs": {
+      "mass_g": 100.0,
+      "cp_J_per_g_K": 4.184,
+      "delta_T_K": 5.0,
+      "moles": 0.05
+    }
+  },
+  {
+    "id": "cell_zncu",
+    "fn": "cell_from_notation",
+    "args": [
+      "Zn | Zn2+ || Cu2+ | Cu"
+    ]
+  },
+  {
+    "id": "cell_zncu_states",
+    "fn": "cell_from_notation",
+    "args": [
+      "Zn(s) | Zn2+(aq) || Cu2+(aq) | Cu(s)"
+    ]
+  },
+  {
+    "id": "cell_cuag",
+    "fn": "cell_potential",
+    "args": [
+      "Ag+/Ag",
+      "Cu2+/Cu"
+    ]
+  },
+  {
+    "id": "cell_alcu",
+    "fn": "cell_potential",
+    "args": [
+      "Cu2+/Cu",
+      "Al3+/Al"
+    ]
+  },
+  {
+    "id": "cell_feag",
+    "fn": "cell_from_notation",
+    "args": [
+      "Pt | Fe2+, Fe3+ || Ag+ | Ag"
+    ]
+  },
+  {
+    "id": "nernst_basic",
+    "fn": "nernst",
+    "kwargs": {
+      "E0": 1.1037,
+      "n": 2,
+      "Q": 0.0001,
+      "T": 298.15
+    }
+  },
+  {
+    "id": "nernst_reaction",
+    "fn": "nernst",
+    "kwargs": {
+      "E0": 1.1037,
+      "n": 2,
+      "equation": "Zn(s) + Cu2+(aq) -> Zn2+(aq) + Cu(s)",
+      "concentrations": {
+        "Zn2+": 0.1,
+        "Cu2+": 1.0
+      }
+    }
+  },
+  {
+    "id": "nernst_310",
+    "fn": "nernst",
+    "kwargs": {
+      "E0": 0.4577,
+      "n": 2,
+      "Q": 0.01,
+      "T": 310.0
+    }
+  },
+  {
+    "id": "dG_from_E",
+    "fn": "delta_g_from_e",
+    "kwargs": {
+      "n": 2,
+      "E": 1.1037
+    }
+  },
+  {
+    "id": "faraday_forward",
+    "fn": "faraday",
+    "kwargs": {
+      "current_A": 2.0,
+      "time_s": 3600.0,
+      "n": 2,
+      "molarMass_g_per_mol": 63.546
+    }
+  },
+  {
+    "id": "faraday_mass",
+    "fn": "faraday",
+    "kwargs": {
+      "mass_g": 1.0,
+      "molarMass_g_per_mol": 63.546,
+      "n": 2,
+      "current_A": 1.0
+    }
+  },
+  {
+    "id": "faraday_charge",
+    "fn": "faraday",
+    "kwargs": {
+      "charge_C": 96485.33212,
+      "n": 2,
+      "molarMass_g_per_mol": 63.546
+    }
+  },
+  {
+    "id": "electrolysis_min",
+    "fn": "electrolysis",
+    "kwargs": {
+      "current_A": 0.5,
+      "time_min": 10.0,
+      "n": 1,
+      "molarMass_g_per_mol": 107.8682
+    }
+  },
+  {
+    "id": "balance_compact",
+    "fn": "balance_reaction",
+    "args": [
+      "H2+O2->H2O"
+    ]
+  },
+  {
+    "id": "balance_compact_ions",
+    "fn": "balance_reaction",
+    "args": [
+      "Fe2++Cl2->Fe3++Cl-"
+    ]
+  },
+  {
+    "id": "balance_neutralisation_ions",
+    "fn": "balance_reaction",
+    "args": [
+      "H+ + OH- -> H2O"
+    ]
+  },
+  {
+    "id": "cell_permanganate_iron",
+    "fn": "cell_potential",
+    "args": [
+      "MnO4-/Mn2+",
+      "Fe3+/Fe2+"
+    ]
+  },
+  {
+    "id": "cell_dichromate_iron",
+    "fn": "cell_potential",
+    "args": [
+      "Cr2O7^2-/Cr3+",
+      "Fe3+/Fe2+"
+    ]
+  },
+  {
+    "id": "cell_silver_iron",
+    "fn": "cell_potential",
+    "args": [
+      "Ag+/Ag",
+      "Fe3+/Fe2+"
+    ]
+  },
+  {
+    "id": "cell_reversed",
+    "fn": "cell_from_notation",
+    "args": [
+      "Cu | Cu2+ || Zn2+ | Zn"
+    ]
+  },
+  {
+    "id": "ice_acid_dilute",
+    "fn": "solve_ice",
+    "args": [
+      "CH3COOH(aq) <=> H+(aq) + CH3COO-(aq)",
+      1e-10,
+      {
+        "CH3COOH": 0.1
+      }
+    ]
+  },
+  {
+    "id": "ice_hi_huge_k",
+    "fn": "solve_ice",
+    "args": [
+      "H2(g) + I2(g) <=> 2HI(g)",
+      10000000000.0,
+      {
+        "H2": 1.0,
+        "I2": 1.0
+      }
+    ]
+  },
+  {
+    "id": "quotient_with_solid",
+    "fn": "reaction_quotient",
+    "args": [
+      "Zn(s) + Cu2+(aq) <=> Zn2+(aq) + Cu(s)",
+      {
+        "Zn2+": 0.1,
+        "Cu2+": 1.0
+      }
+    ]
+  },
+  {
+    "id": "hess_caco3",
+    "fn": "hess_law",
+    "args": [
+      [
+        {
+          "equation": "CaCO3(s) -> CaO(s) + CO2(g)",
+          "dH_kJ": 178.32
+        }
+      ]
+    ]
+  },
+  {
+    "id": "gibbs_ethanol",
+    "fn": "reaction_gibbs",
+    "args": [
+      "C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)"
+    ]
+  },
+  {
+    "id": "vanthoff_t1",
+    "fn": "van_t_hoff",
+    "kwargs": {
+      "K2": 0.1841613318620255,
+      "T1": 500.0,
+      "T2": 298.15,
+      "dH_kJ": -91.88
+    }
+  },
+  {
+    "id": "vanthoff_zero_dh",
+    "fn": "van_t_hoff",
+    "kwargs": {
+      "K1": 2.0,
+      "T1": 300.0,
+      "T2": 400.0,
+      "dH_kJ": 0.0
+    }
+  },
+  {
+    "id": "calorimetry_heat_capacity",
+    "fn": "calorimetry",
+    "kwargs": {
+      "heat_capacity_J_per_K": 418.4,
+      "delta_T_K": 25.0
+    }
+  },
+  {
+    "id": "species_acetate",
+    "fn": "species_data",
+    "args": [
+      "CH3COO-"
+    ]
+  },
+  {
+    "id": "species_permanganate",
+    "fn": "species_data",
+    "args": [
+      "MnO4-"
+    ]
+  },
+  {
+    "id": "coupled_solubility_complex",
+    "fn": "solve_coupled_equilibria",
+    "args": [
+      [
+        {
+          "label": "dissolution",
+          "equation": "AgCl(s) <=> Ag+(aq) + Cl-(aq)",
+          "K": 1.8e-10
+        },
+        {
+          "label": "complex",
+          "equation": "Ag+(aq) + 2NH3(aq) <=> Ag(NH3)2^+(aq)",
+          "K": 17000000.0
+        }
+      ],
+      {
+        "NH3": 0.1
+      }
+    ]
+  },
+  {
+    "id": "coupled_acid_complex",
+    "fn": "solve_coupled_equilibria",
+    "args": [
+      [
+        {
+          "label": "complex",
+          "equation": "Ag+(aq) + 2NH3(aq) <=> Ag(NH3)2^+(aq)",
+          "K": 17000000.0
+        },
+        {
+          "label": "base",
+          "equation": "NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)",
+          "K": 1.8e-05
+        }
+      ],
+      {
+        "Ag+": 0.01,
+        "NH3": 0.1
+      }
+    ]
+  },
+  {
+    "id": "coupled_diprotic",
+    "fn": "solve_coupled_equilibria",
+    "args": [
+      [
+        {
+          "equation": "H2CO3(aq) <=> H+(aq) + HCO3-(aq)",
+          "K": 4.3e-07
+        },
+        {
+          "equation": "HCO3-(aq) <=> H+(aq) + CO3^2-(aq)",
+          "K": 4.7e-11
+        }
+      ],
+      {
+        "H2CO3": 0.1
+      }
+    ]
+  },
+  {
+    "id": "coupled_inactive",
+    "fn": "solve_coupled_equilibria",
+    "args": [
+      [
+        {
+          "label": "iodine",
+          "equation": "H2(g) + I2(g) <=> 2HI(g)",
+          "K": 50.0
+        },
+        {
+          "label": "bromine",
+          "equation": "H2(g) + Br2(g) <=> 2HBr(g)",
+          "K": 1000000.0
+        }
+      ],
+      {
+        "H2": 1.0,
+        "I2": 1.0
+      }
+    ]
+  },
+  {
+    "id": "coupled_water",
+    "fn": "solve_coupled_equilibria",
+    "args": [
+      [
+        {
+          "equation": "H2O(l) <=> H+(aq) + OH-(aq)",
+          "K": 1e-14
+        }
+      ]
+    ]
+  },
+  {
+    "id": "coupled_single",
+    "fn": "solve_coupled_equilibria",
+    "args": [
+      [
+        {
+          "equation": "H2(g) + I2(g) <=> 2HI(g)",
+          "K": 50.0
+        }
+      ],
+      {
+        "H2": 1.0,
+        "I2": 1.0
+      }
+    ]
+  },
+  {
+    "id": "coupled_triprotic",
+    "fn": "solve_coupled_equilibria",
+    "args": [
+      [
+        {
+          "equation": "H3PO4(aq) <=> H+(aq) + H2PO4-(aq)",
+          "K": 0.0071
+        },
+        {
+          "equation": "H2PO4-(aq) <=> H+(aq) + HPO4^2-(aq)",
+          "K": 6.3e-08
+        },
+        {
+          "equation": "HPO4^2-(aq) <=> H+(aq) + PO4^3-(aq)",
+          "K": 4.5e-13
+        }
+      ],
+      {
+        "H3PO4": 0.1
+      }
+    ]
+  },
+  {
+    "id": "balance_underdetermined_no_no2",
+    "fn": "balance_reaction",
+    "args": [
+      "Cu + HNO3 -> Cu(NO3)2 + NO + NO2 + H2O"
+    ]
+  },
+  {
+    "id": "balance_underdetermined_oxides",
+    "fn": "balance_reaction",
+    "args": [
+      "Fe + O2 -> FeO + Fe2O3 + Fe3O4"
+    ]
+  },
+  {
+    "id": "balance_underdetermined_peroxide",
+    "fn": "balance_reaction",
+    "args": [
+      "H2O2 + MnO4^- + H+ -> Mn^2+ + O2 + H2O"
+    ]
+  }
+]

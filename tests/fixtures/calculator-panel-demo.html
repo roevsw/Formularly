@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calculator panel harness</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .calc-panel { max-width: 960px; }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <script type="module">
+    import { mountCalculatorPanel } from '../../app/js/ui/calculator-panel.js';
+    const inserted = [];
+    const copied = [];
+    const controller = mountCalculatorPanel(document.getElementById('host'), {
+      editor: { insertLatex(latex) { inserted.push(latex); } },
+      copyText: async text => { copied.push(text); return true; },
+    });
+    window.__calc = controller;
+    window.__inserted = inserted;
+    window.__copied = copied;
+    window.__ready = true;
+  </script>
+</body>
+</html>

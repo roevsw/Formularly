@@ -1,0 +1,23 @@
+{
+  "name": "formularly",
+  "version": "0.4.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Formularly \u2014 free, open-source WYSIWYG mathematical and chemical equation editor",
+  "license": "MIT",
+  "scripts": {
+    "serve": "cargo run --release -p formularly-cli -- serve --port 8000",
+    "serve:https": "cargo run --release -p formularly-cli -- serve --https --port 8443 --mcp-port 8765",
+    "mcp": "cargo run --release -p formularly-cli -- mcp --stdio",
+    "desktop": "cargo run --release -p formularly-desktop",
+    "test": "node --test tests/js/*.test.mjs",
+    "test:js": "node --test tests/js/*.test.mjs",
+    "test:py": "node scripts/run_py.mjs -m unittest discover -s tests -p \"test_*.py\" -v",
+    "test:e2e": "node scripts/run_py.mjs tests/e2e/test_browser.py",
+    "build:data": "node scripts/run_py.mjs scripts/build_data.py",
+    "build:examples": "node scripts/build_examples.mjs --out examples"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "format": "equation-editor",
+  "version": 1,
+  "title": "Matrix determinant",
+  "description": "A singular three by three matrix and its determinant",
+  "latex": "A=\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix},\\quad \\det(A)=0",
+  "ast": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+      {
+        "type": "char",
+        "value": "A",
+        "role": "variable"
+      },
+      {
+        "type": "char",
+        "value": "=",
+        "role": "relation"
+      },
+      {
+        "type": "matrix",
+        "rows": [
+          {
+            "cells": [
+              [
+                {
+                  "type": "char",
+                  "value": "1",
+                  "role": "number"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "2",
+                  "role": "number"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "3",
+                  "role": "number"
+                }
+              ]
+            ]
+          },
+          {
+            "cells": [
+              [
+                {
+                  "type": "char",
+                  "value": "4",
+                  "role": "number"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "5",
+                  "role": "number"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "6",
+                  "role": "number"
+                }
+              ]
+            ]
+          },
+          {
+            "cells": [
+              [
+                {
+                  "type": "char",
+                  "value": "7",
+                  "role": "number"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "8",
+                  "role": "number"
+                }
+              ],
+              [
+                {
+                  "type": "char",
+                  "value": "9",
+                  "role": "number"
+                }
+              ]
+            ]
+          }
+        ],
+        "props": {
+          "align": "c",
+          "fence": "paren"
+        }
+      },
+      {
+        "type": "char",
+        "value": ",",
+        "role": "punctuation"
+      },
+      {
+        "type": "space",
+        "width": "quad"
+      },
+      {
+        "type": "text",
+        "text": "det",
+        "role": "function"
+      },
+      {
+        "type": "char",
+        "value": "(",
+        "role": "open"
+      },
+      {
+        "type": "char",
+        "value": "A",
+        "role": "variable"
+      },
+      {
+        "type": "char",
+        "value": ")",
+        "role": "close"
+      },
+      {
+        "type": "char",
+        "value": "=",
+        "role": "relation"
+      },
+      {
+        "type": "char",
+        "value": "0",
+        "role": "number"
+      }
+    ]
+  }
+}

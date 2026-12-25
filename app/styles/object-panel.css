@@ -1,0 +1,87 @@
+/* Equation object panel (equation-object session + panel). Uses app theme vars. */
+.frm-object-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border, #dbe3ee);
+  border-radius: var(--radius, 12px);
+  background: var(--surface-2, #f8fafc);
+  color: var(--text, #0f172a);
+  font-size: 13px;
+}
+
+.frm-object-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.frm-object-title { font-weight: 650; }
+
+.frm-object-status {
+  color: var(--muted, #64748b);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.frm-object-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.frm-object-btn {
+  border: 1px solid var(--border-strong, #c5d0df);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.frm-object-btn:hover:not(:disabled) { border-color: var(--primary, #2557d6); }
+.frm-object-btn:disabled { opacity: 0.5; cursor: default; }
+
+.frm-object-btn.secondary {
+  background: transparent;
+  color: var(--text-2, #334155);
+}
+
+.frm-object-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border, #dbe3ee);
+}
+
+.frm-object-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2, #334155);
+}
+
+.frm-object-field select {
+  margin-left: auto;
+  font: inherit;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--border, #dbe3ee);
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+}
+
+.frm-object-check input { accent-color: var(--primary, #2557d6); }
+
+.frm-object-message {
+  min-height: 1.2em;
+  color: var(--muted, #64748b);
+  font-size: 12px;
+}
+
+.frm-object-panel[data-state="dirty"] .frm-object-status { color: var(--primary, #2557d6); }

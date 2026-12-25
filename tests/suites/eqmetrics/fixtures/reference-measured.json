@@ -1,0 +1,290 @@
+{
+  "files": {
+    "blank-equation.docx": {
+      "document_part": "word/document.xml",
+      "objects": [
+        {
+          "dxa_orig": 180,
+          "dxa_orig_pt": 9.0,
+          "dya_orig": 279,
+          "dya_orig_pt": 13.95,
+          "embedding_part": "word/embeddings/oleObject1.bin",
+          "identities": {
+            "dxa_minus_wmf_pt": 0.0,
+            "dya_minus_wmf_pt": -0.05,
+            "position_matches_baseline": true,
+            "wmf_height_pt": 14.0,
+            "wmf_width_pt": 9.0
+          },
+          "media_part": "word/media/image1.wmf",
+          "ole_prog_id": "Equation.DSMT4",
+          "paragraph_text": "",
+          "position_halfpoints": -4,
+          "position_pt": -2.0,
+          "vml_style": {
+            "height_pt": 14.05,
+            "width_pt": 9.35
+          },
+          "wmf": {
+            "baseline_16ths": 32,
+            "baseline_pt": 2.0,
+            "frame_rect": {
+              "bottom": 358,
+              "height_units": 448,
+              "left": -64,
+              "marker": 4294967295,
+              "right": 224,
+              "sixteen": 16,
+              "top": -90,
+              "width_units": 288,
+              "zero": 0,
+              "zero2": 0
+            },
+            "frame_rect_matches_bounds": true,
+            "has_mtef_copy": true,
+            "has_placeable_header": true,
+            "height_pt": 14.0,
+            "placeable": {
+              "bounds_units": {
+                "bottom": 448,
+                "left": 0,
+                "right": 288,
+                "top": 0
+              },
+              "checksum": 24309,
+              "height_units": 448,
+              "hmf": 0,
+              "reserved": 0,
+              "units_per_inch": 2308,
+              "width_units": 288
+            },
+            "record_count": 10,
+            "size_bytes": 416,
+            "width_pt": 9.0,
+            "wmf_header": {
+              "header_words": 9,
+              "max_record_words": 121,
+              "objects": 0,
+              "params": 0,
+              "size_words": 197,
+              "type": 1,
+              "version": 768
+            }
+          },
+          "wmf_anchor": {
+            "ascent_pt": 12.0,
+            "baseline_16ths": 32,
+            "baseline_offset_pt": 2.0,
+            "depth_pt": 2.0,
+            "descent_pt": 2.0,
+            "dxa_orig": 180,
+            "dya_orig": 280,
+            "exact_baseline": true,
+            "font_size_pt": 12.0,
+            "height_emu": 177800,
+            "height_pt": 12.0,
+            "pad_bottom_em": 0.0,
+            "pad_bottom_pt": 0.0,
+            "picture_height_pt": 14.0,
+            "position_halfpoints": -4,
+            "position_pt": -2.0,
+            "quantize": "ceil",
+            "residual_pt": 0.0,
+            "vml_style": "width:9pt;height:14pt",
+            "width_emu": 114300,
+            "width_pt": 9.0
+          }
+        }
+      ],
+      "section": {
+        "centre_tab_twips": 4320,
+        "column_space_twips": 720,
+        "columns": 1,
+        "gutter_twips": 0,
+        "margin_left_twips": 1800,
+        "margin_right_twips": 1800,
+        "page_height_twips": 15840,
+        "page_width_twips": 12240,
+        "right_tab_twips": 8640,
+        "text_width_twips": 8640
+      }
+    },
+    "quadratic-inline.docx": {
+      "document_part": "word/document.xml",
+      "objects": [
+        {
+          "dxa_orig": 1920,
+          "dxa_orig_pt": 96.0,
+          "dya_orig": 700,
+          "dya_orig_pt": 35.0,
+          "embedding_part": "word/embeddings/oleObject1.bin",
+          "identities": {
+            "dxa_minus_wmf_pt": 0.0,
+            "dya_minus_wmf_pt": 0.0,
+            "position_matches_baseline": true,
+            "wmf_height_pt": 35.0,
+            "wmf_width_pt": 96.0
+          },
+          "media_part": "word/media/image1.wmf",
+          "ole_prog_id": "Equation.DSMT4",
+          "paragraph_text": "The roots are  for any a.",
+          "position_halfpoints": -24,
+          "position_pt": -12.0,
+          "vml_style": {
+            "height_pt": 34.6,
+            "width_pt": 96.3
+          },
+          "wmf": {
+            "baseline_16ths": 192,
+            "baseline_pt": 12.0,
+            "frame_rect": {
+              "bottom": 1053,
+              "height_units": 1120,
+              "left": -64,
+              "marker": 4294967295,
+              "right": 3008,
+              "sixteen": 16,
+              "top": -67,
+              "width_units": 3072,
+              "zero": 0,
+              "zero2": 0
+            },
+            "frame_rect_matches_bounds": true,
+            "has_mtef_copy": true,
+            "has_placeable_header": true,
+            "height_pt": 35.0,
+            "placeable": {
+              "bounds_units": {
+                "bottom": 1120,
+                "left": 0,
+                "right": 3072,
+                "top": 0
+              },
+              "checksum": 22128,
+              "height_units": 1120,
+              "hmf": 0,
+              "reserved": 0,
+              "units_per_inch": 2305,
+              "width_units": 3072
+            },
+            "record_count": 71,
+            "size_bytes": 1638,
+            "width_pt": 96.0,
+            "wmf_header": {
+              "header_words": 9,
+              "max_record_words": 189,
+              "objects": 8,
+              "params": 0,
+              "size_words": 808,
+              "type": 1,
+              "version": 768
+            }
+          },
+          "wmf_anchor": {
+            "ascent_pt": 23.0,
+            "baseline_16ths": 192,
+            "baseline_offset_pt": 12.0,
+            "depth_pt": 12.0,
+            "descent_pt": 12.0,
+            "dxa_orig": 1920,
+            "dya_orig": 700,
+            "exact_baseline": true,
+            "font_size_pt": 12.0,
+            "height_emu": 444500,
+            "height_pt": 23.0,
+            "pad_bottom_em": 0.0,
+            "pad_bottom_pt": 0.0,
+            "picture_height_pt": 35.0,
+            "position_halfpoints": -24,
+            "position_pt": -12.0,
+            "quantize": "ceil",
+            "residual_pt": 0.0,
+            "vml_style": "width:96pt;height:35pt",
+            "width_emu": 1219200,
+            "width_pt": 96.0
+          }
+        }
+      ],
+      "section": {
+        "centre_tab_twips": 4680,
+        "column_space_twips": 720,
+        "columns": 1,
+        "gutter_twips": 0,
+        "margin_left_twips": 1440,
+        "margin_right_twips": 1440,
+        "page_height_twips": 15840,
+        "page_width_twips": 12240,
+        "right_tab_twips": 9360,
+        "text_width_twips": 9360
+      }
+    },
+    "quadratic-slide.pptx": {
+      "frames": [
+        {
+          "ext_emu": {
+            "cx": 1219200,
+            "cy": 444500
+          },
+          "ext_pt": {
+            "cx": 96.0,
+            "cy": 35.0
+          },
+          "identities": {
+            "ext_matches_wmf": true,
+            "img_from_himetric_floor": {
+              "h": 444240,
+              "w": 1218960
+            },
+            "img_matches_himetric_floor": true
+          },
+          "media_part": "ppt/media/image1.wmf",
+          "off_emu": {
+            "x": 2387600,
+            "y": 1782763
+          },
+          "ole_img_h": 444240,
+          "ole_img_w": 1218960,
+          "ole_prog_id": "Equation.DSMT4",
+          "pic_ext_emu": {
+            "cx": 1219200,
+            "cy": 444500
+          },
+          "wmf": {
+            "baseline_16ths": 192,
+            "baseline_pt": 12.0,
+            "frame_rect": {
+              "bottom": 1051,
+              "height_units": 1120,
+              "left": -64,
+              "marker": 4294967295,
+              "right": 3008,
+              "sixteen": 16,
+              "top": -69,
+              "width_units": 3072,
+              "zero": 0,
+              "zero2": 0
+            },
+            "has_mtef_copy": true,
+            "has_placeable_header": false,
+            "height_pt": 35.0,
+            "record_count": 71,
+            "size_bytes": 1616,
+            "size_source": "frame_rect",
+            "width_pt": 96.0,
+            "wmf_header": {
+              "header_words": 9,
+              "max_record_words": 189,
+              "objects": 8,
+              "params": 0,
+              "size_words": 808,
+              "type": 1,
+              "version": 768
+            }
+          }
+        }
+      ],
+      "slide_part": "ppt/slides/slide1.xml"
+    }
+  },
+  "source": "reference-word-samples"
+}

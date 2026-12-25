@@ -1,0 +1,36 @@
+{
+  "schema": "formularly.solution-constants/1",
+  "note": "Physical constants and solvent data used by the solutions engine. Values are exact SI definitions where marked.",
+  "constants": {
+    "R_SI": {
+      "value": "8.31446261815324",
+      "unit": "J/(mol·K)",
+      "source": "SI exact (2019 revision); CODATA 2018"
+    },
+    "R_L_atm": {
+      "value": "0.082057366080960",
+      "unit": "L·atm/(mol·K)",
+      "source": "R_SI divided by 101.325 J/L·atm, quoted to 15 significant digits"
+    },
+    "N_A": {
+      "value": "6.02214076e23",
+      "unit": "1/mol",
+      "source": "SI exact (2019 revision)"
+    },
+    "Kb_water": {
+      "value": "0.512",
+      "unit": "°C·kg/mol",
+      "source": "CRC Handbook of Chemistry and Physics, 97th ed. (2016), ebullioscopic constant of water"
+    },
+    "Kf_water": {
+      "value": "1.86",
+      "unit": "°C·kg/mol",
+      "source": "CRC Handbook of Chemistry and Physics, 97th ed. (2016), cryoscopic constant of water"
+    },
+    "density_water_25C": {
+      "value": "0.997",
+      "unit": "g/mL",
+      "source": "CRC Handbook of Chemistry and Physics, 97th ed. (2016)"
+    }
+  }
+}

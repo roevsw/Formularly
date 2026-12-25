@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:formularly:equation:1",
+  "title": "Formularly embedded equation payload",
+  "description": "The JSON stored in the 'Formularly Equation' stream of an embedded equation object. baseline_pt is the distance from the bottom of the picture to the text baseline and must not exceed height_pt.",
+  "type": "object",
+  "required": ["format", "format_version", "id", "kind", "rev", "ast"],
+  "properties": {
+    "format": {"const": "formularly-equation"},
+    "format_version": {"const": 1},
+    "id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "kind": {"enum": ["inline", "display"]},
+    "rev": {"type": "integer", "minimum": 1},
+    "ast": {"type": "object"},
+    "latex": {"type": ["string", "null"]},
+    "style": {"type": "object"},
+    "numbering": {"type": ["object", "null"]},
+    "source": {"type": "string"},
+    "semantic_hash": {"type": "string"},
+    "format_hash": {"type": "string"},
+    "created": {"type": "string"},
+    "updated": {"type": "string"},
+    "anchor": {"type": "object"},
+    "assets": {"type": "object"},
+    "extra": {"type": "object"},
+    "render": {
+      "type": "object",
+      "properties": {
+        "width_pt": {"type": "number", "minimum": 0},
+        "height_pt": {"type": "number", "minimum": 0},
+        "baseline_pt": {"type": "number", "minimum": 0},
+        "preview": {"type": "string"},
+        "preview_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "preview_bytes": {"type": "integer", "minimum": 0},
+        "dpi": {"type": "number", "exclusiveMinimum": 0},
+        "width_px": {"type": "integer", "minimum": 0},
+        "height_px": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

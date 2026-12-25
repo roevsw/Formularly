@@ -1,0 +1,4 @@
+# Labels for GitHub-hosted runners that actionlint's bundled list predates.
+self-hosted-runner:
+  labels:
+    - macos-15-intel

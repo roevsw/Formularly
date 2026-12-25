@@ -1,0 +1,1221 @@
+[
+ {
+  "name": "solve_equation",
+  "description": "Solve single equations, polynomial/transcendental equations, or systems of equations symbolically, returning exact solutions, LaTeX and step-by-step reasoning.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string",
+     "description": "Equation in LaTeX, plain text or Unicode (e.g. x^2 - 5x + 6 = 0)"
+    },
+    "latex": {
+     "type": "string"
+    },
+    "variable": {
+     "type": "string"
+    },
+    "equations": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "equation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "simplify_expression",
+  "description": "Algebraically simplify a mathematical expression.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "expand_expression",
+  "description": "Expand products, powers and rational expressions.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "factor_expression",
+  "description": "Factor a polynomial or expression over the rationals.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "differentiate",
+  "description": "Differentiate an expression or equation with rule-by-rule step traces and verification.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    },
+    "variable": {
+     "type": "string",
+     "default": "x"
+    },
+    "order": {
+     "type": "integer",
+     "default": 1
+    }
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "integrate",
+  "description": "Compute indefinite/definite/improper integrals with strategy traces and numeric verification.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    },
+    "variable": {
+     "type": "string"
+    },
+    "lower": {},
+    "upper": {}
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "latex_to_equation",
+  "description": "Parse LaTeX or Unicode math into a JSON AST, canonical LaTeX, Presentation MathML, OpenMath and/or SymPy.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "latex": {
+     "type": "string"
+    },
+    "output_format": {
+     "type": "string",
+     "enum": [
+      "all",
+      "ast",
+      "latex",
+      "mathml",
+      "openmath_json",
+      "openmath_xml",
+      "sympy"
+     ]
+    },
+    "display": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "latex"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "equation_to_latex",
+  "description": "Serialize an equation AST, MathML or OpenMath representation to canonical LaTeX.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {},
+    "latex": {
+     "type": "string"
+    },
+    "ast": {
+     "type": "object"
+    },
+    "input_format": {
+     "type": "string"
+    },
+    "wrap": {
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "natural_language_to_equation",
+  "description": "Convert English mathematical phrasing (word numbers/fractions, operators, integrals, derivatives, limits, sums, roots, fractions, ratios, logarithms, binomials, percentages) into LaTeX.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "natural_language": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "equation_to_natural_language",
+  "description": "Describe an equation or LaTeX expression in plain English for accessibility and learning.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "latex": {
+     "type": "string"
+    },
+    "equation": {
+     "type": "string"
+    },
+    "ast": {
+     "type": "object"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "handwriting_to_equation",
+  "description": "Recognize handwritten strokes or an image of an equation into LaTeX + AST using the offline recognizer or pluggable providers.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "strokes": {
+     "type": "array"
+    },
+    "image_base64": {
+     "type": "string"
+    },
+    "image_data_url": {
+     "type": "string"
+    },
+    "svg": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "check_equation",
+  "description": "Verify whether an equation/identity is true, with symbolic and numeric checks; equations with explicit quantities are also checked for dimensional consistency.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "equation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "balance_chemical_equation",
+  "description": "Balance chemical reactions including polyatomic ions, hydration dots, phases and charge conservation (redox).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string"
+    },
+    "input": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "equation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "suggest_next_step",
+  "description": "Suggest the next pedagogical step and alternatives for solving or simplifying an equation.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string"
+    },
+    "latex": {
+     "type": "string"
+    },
+    "variable": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "equation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "graph_equation",
+  "description": "Plot explicit, implicit, parametric and polar equations offline, returning SVG/PNG and numeric analysis (roots, extrema, intersections, asymptotes, integrals).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {},
+    "equation_type": {
+     "type": "string"
+    },
+    "xmin": {
+     "type": "number"
+    },
+    "xmax": {
+     "type": "number"
+    },
+    "ymin": {
+     "type": "number"
+    },
+    "ymax": {
+     "type": "number"
+    },
+    "format": {
+     "type": "string",
+     "enum": [
+      "svg",
+      "png",
+      "both"
+     ]
+    },
+    "width": {
+     "type": "integer"
+    },
+    "height": {
+     "type": "integer"
+    },
+    "theme": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "equation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "convert_units",
+  "description": "Convert physical units with dimensional analysis (SI, imperial, temperatures, data, angles).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    },
+    "value": {
+     "type": "number"
+    },
+    "from_unit": {
+     "type": "string"
+    },
+    "to_unit": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "matrix_operations",
+  "description": "Exact matrix operations: determinant, inverse, transpose, rank, RREF, eigenvalues, eigenvectors, multiply, solve, nullspace, charpoly, trace, adjugate, power.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "operation": {
+     "type": "string"
+    },
+    "matrix": {},
+    "b": {},
+    "exponent": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "operation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "ocr_equation",
+  "description": "Recognize an equation image (PNG/PNM/BMP/SVG; JPEG via Pillow) into LaTeX + AST with the offline OCR pipeline, including lighting, skew and noise correction plus multi-line selection.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "image_base64": {
+     "type": "string"
+    },
+    "image_data_url": {
+     "type": "string"
+    },
+    "svg": {
+     "type": "string"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "limit",
+  "description": "Compute symbolic limits and one-sided limits.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "variable": {
+     "type": "string"
+    },
+    "point": {
+     "type": "string"
+    },
+    "direction": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "series",
+  "description": "Compute Taylor/Laurent series expansions.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string"
+    },
+    "variable": {
+     "type": "string"
+    },
+    "point": {
+     "type": "string"
+    },
+    "order": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "render_equation",
+  "description": "Render LaTeX or editor AST to self-contained SVG with glyph outlines.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "latex": {
+     "type": "string"
+    },
+    "ast": {
+     "type": "object"
+    },
+    "color": {
+     "type": "string"
+    },
+    "font_size": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "search_symbols",
+  "description": "Search the bundled Unicode math/chemistry symbol database by name, LaTeX command or character.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "validate_equation",
+  "description": "Validate LaTeX/equation input and report syntax diagnostics.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "latex": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "latex"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "normalize_equation",
+  "description": "Normalize/repair LaTeX or Unicode math input.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "latex": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "latex"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "convert_equation_format",
+  "description": "Convert LaTeX into AST/MathML/OpenMath/SymPy representations.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "latex": {
+     "type": "string"
+    },
+    "output_format": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "latex"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "list_handwriting_providers",
+  "description": "List available handwriting/OCR providers and capabilities.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "calculate",
+  "description": "Evaluate a scientific calculator expression exactly and in decimal: arithmetic with exact rationals (0.1 + 0.2 = 0.3), powers/roots, factorials, nCr/nPr, trig/inverse/hyperbolic with an angle mode, logs, complex numbers, number-base literals, statistics, distributions and random numbers. Offline; returns result, exact and decimal forms, LaTeX and steps.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "expression": {
+     "type": "string",
+     "description": "Expression to evaluate, e.g. \"1/3 + 1/6\", \"sin(30)\", \"0xFF\", \"(1+2i)(3-i)\"."
+    },
+    "expressions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Evaluate several expressions in one call."
+    },
+    "angle_mode": {
+     "type": "string",
+     "enum": [
+      "rad",
+      "deg",
+      "grad"
+     ],
+     "default": "rad"
+    },
+    "complex_mode": {
+     "type": "boolean",
+     "default": true,
+     "description": "Allow complex results such as √(−4) = 2i."
+    },
+    "precision": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50,
+     "default": 10,
+     "description": "Significant digits for the decimal result."
+    },
+    "number_format": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "scientific",
+      "engineering"
+     ],
+     "default": "auto"
+    },
+    "variables": {
+     "type": "object",
+     "description": "Named values/expressions substituted into the input."
+    },
+    "ans": {
+     "description": "Previous answer, addressable as \"ans\" or \"Ans\"."
+    },
+    "seed": {
+     "type": "integer",
+     "description": "Deterministic seed for rand()/randint()."
+    }
+   },
+   "required": [
+    "expression"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "base_convert",
+  "description": "Convert an integer between bases 2–36 (binary, octal, decimal, hexadecimal and arbitrary bases), accepting 0x/0b/0o prefixes.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "description": "Value to convert, e.g. \"FF\" or \"0xFF\" or 255."
+    },
+    "from_base": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 36,
+     "default": 10,
+     "description": "Input base; 0 auto-detects 0x/0b/0o prefixes."
+    },
+    "to_base": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 36,
+     "default": 10
+    }
+   },
+   "required": [
+    "value"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "physical_constants",
+  "description": "Look up CODATA 2018 / SI physical constants (speed of light, Planck constant, Avogadro constant, gas constant, Faraday constant, …) with symbols, values and units.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "Name, symbol or substring to search for; omit to list all constants."
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "molar_mass",
+  "description": "Compute the molar mass and percent composition of any chemical formula, including parentheses, polyatomic ions, charges and hydrates such as CuSO4·5H2O, using IUPAC/CIAAW 2021 standard atomic weights.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "formula": {
+     "type": "string",
+     "description": "Chemical formula, e.g. \"H2O\", \"Ca(OH)2\", \"CuSO4·5H2O\", \"Fe^2+\"."
+    },
+    "formulas": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Several formulas in one call."
+    }
+   },
+   "required": [
+    "formula"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "percent_composition",
+  "description": "Return the percent by mass of each element in a chemical formula, sorted by percentage.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "formula": {
+     "type": "string",
+     "description": "Chemical formula, e.g. \"H2O\"."
+    }
+   },
+   "required": [
+    "formula"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "empirical_formula",
+  "description": "Determine the empirical formula from percent composition or masses, and the molecular formula when a molar mass is supplied (e.g. 40.0% C, 6.7% H, 53.3% O → CH2O).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "composition": {
+     "description": "Object like {'C': 40.0, 'H': 6.7, 'O': 53.3}, a list of {element, percent|mass}, or text 'C 40%, H 6.7%, O 53.3%'."
+    },
+    "molar_mass": {
+     "type": "number",
+     "description": "Optional molecular molar mass to select the molecular formula."
+    },
+    "masses": {
+     "type": "boolean",
+     "default": false,
+     "description": "Treat composition values as masses rather than percentages."
+    }
+   },
+   "required": [
+    "composition"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "predict_products",
+  "description": "Predict and balance the products of a reaction from its reactants using offline chemical rules: combustion, synthesis, decomposition, single replacement (activity series, including no reaction), double replacement (precipitation, gas formation, solubility rules), acid–base neutralisation, and common redox reactions (permanganate, dichromate, metals with acids). Reports reaction type, states, certainty and net ionic equation; refuses to invent products outside the rules.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "reactants": {
+     "type": "string",
+     "description": "Reactants or incomplete reaction, e.g. 'CH4 + O2', 'CH4 + O2 ->' or '\\ce{CaCO3}'."
+    },
+    "equation": {
+     "type": "string",
+     "description": "Alias for reactants; can also be a full equation to balance."
+    },
+    "conditions": {
+     "type": "string",
+     "description": "Optional conditions such as 'heat', 'electrolysis', 'catalyst'."
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "stoichiometry",
+  "description": "Stoichiometry for any balanced or unbalanced reaction: converts grams, moles, particles or gas volume; identifies the limiting reagent, excess left over, theoretical yield and percent yield.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string",
+     "description": "Reaction equation, e.g. '2H2 + O2 -> 2H2O' or 'H2 + O2 -> H2O'."
+    },
+    "given": {
+     "description": "Amounts: {'H2': {'grams': 4.0}} or [{'species': 'H2', 'grams': 10.0}, {'species': 'O2', 'grams': 32.0}]."
+    },
+    "species": {
+     "type": "string",
+     "description": "Shorthand species with a top-level amount (grams/mass_g/moles/particles/volume_l)."
+    },
+    "target": {
+     "type": "string",
+     "description": "Species to compute the amount of, e.g. \"H2O\"."
+    },
+    "actual_yield_g": {
+     "type": "number",
+     "description": "Actual yield in grams to compute percent yield."
+    },
+    "temperature_k": {
+     "type": "number",
+     "description": "Gas temperature for volume conversion (default 273.15 K)."
+    },
+    "pressure_atm": {
+     "type": "number",
+     "description": "Gas pressure in atm for volume conversion (default 1 atm)."
+    }
+   },
+   "required": [
+    "equation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "ph",
+  "description": "Acid–base pH calculations: strong and weak acids/bases (exact quadratic for weak equilibria, with the √(KaC) approximation labelled when valid), buffers via Henderson–Hasselbalch, and pH → [H⁺]/[OH⁻]. Reports pH, pOH, concentrations, percent dissociation and steps.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "substance": {
+     "type": "string",
+     "description": "Formula or name, e.g. 'HCl', 'CH3COOH', 'NH3', 'NaOH'."
+    },
+    "concentration_m": {
+     "type": "number",
+     "description": "Analytical concentration in mol/L."
+    },
+    "ka": {
+     "type": "number",
+     "description": "Acid dissociation constant (overrides built-in table)."
+    },
+    "kb": {
+     "type": "number",
+     "description": "Base dissociation constant (overrides built-in table)."
+    },
+    "pka": {
+     "type": "number"
+    },
+    "pkb": {
+     "type": "number"
+    },
+    "ph": {
+     "type": "number",
+     "description": "Given pH to convert to [H⁺], [OH⁻] and pOH."
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "strong_acid",
+      "weak_acid",
+      "strong_base",
+      "weak_base",
+      "buffer"
+     ]
+    },
+    "acid_concentration_m": {
+     "type": "number"
+    },
+    "base_concentration_m": {
+     "type": "number"
+    },
+    "ratio": {
+     "type": "number",
+     "description": "Conjugate base / acid ratio for a buffer."
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "gas_law",
+  "description": "Gas calculations offline: ideal gas law PV = nRT for any unknown, combined gas law, partial pressures from mole fractions, gas density and molar mass; accepts atm/Pa/kPa/bar/mmHg, L/mL/m³, °C/K.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "pressure": {
+     "type": "number"
+    },
+    "volume": {
+     "type": "number"
+    },
+    "moles": {
+     "type": "number"
+    },
+    "temperature": {
+     "type": "number"
+    },
+    "pressure_unit": {
+     "type": "string"
+    },
+    "volume_unit": {
+     "type": "string"
+    },
+    "temperature_unit": {
+     "type": "string"
+    },
+    "solve_for": {
+     "type": "string",
+     "enum": [
+      "P",
+      "V",
+      "n",
+      "T"
+     ]
+    },
+    "p1": {
+     "type": "number"
+    },
+    "v1": {
+     "type": "number"
+    },
+    "t1": {
+     "type": "number"
+    },
+    "p2": {
+     "type": "number"
+    },
+    "v2": {
+     "type": "number"
+    },
+    "t2": {
+     "type": "number"
+    },
+    "total_pressure": {
+     "type": "number"
+    },
+    "mole_fractions": {
+     "type": "object"
+    },
+    "density": {
+     "type": "number"
+    },
+    "molar_mass": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "oxidation_states",
+  "description": "Assign oxidation states to every element in a formula or ion using electronegativity and charge rules (e.g. Mn in KMnO4 is +7, Cr in Cr2O7^2− is +6), and analyse reactions to identify what is oxidised and reduced.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "formula": {
+     "type": "string",
+     "description": "Formula or ion, e.g. \"KMnO4\", \"MnO4^-\", \"Fe^2+\"."
+    },
+    "element": {
+     "type": "string",
+     "description": "Optional element to report as a single value, e.g. \"Mn\"."
+    },
+    "equation": {
+     "type": "string",
+     "description": "Reaction equation for redox analysis."
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "solution",
+  "description": "Solution calculations: dilution (C₁V₁ = C₂V₂), molarity (c = n/V), molality, mass percent and ppm.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": "string",
+     "enum": [
+      "dilution",
+      "molarity",
+      "molality",
+      "mass_percent",
+      "ppm"
+     ]
+    },
+    "c1": {
+     "type": "number"
+    },
+    "v1": {
+     "type": "number"
+    },
+    "c2": {
+     "type": "number"
+    },
+    "v2": {
+     "type": "number"
+    },
+    "volume_unit": {
+     "type": "string",
+     "enum": [
+      "mL",
+      "L"
+     ],
+     "default": "mL"
+    },
+    "mass_g": {
+     "type": "number"
+    },
+    "molar_mass": {
+     "type": "number"
+    },
+    "moles": {
+     "type": "number"
+    },
+    "volume": {
+     "type": "number"
+    },
+    "solvent_mass_kg": {
+     "type": "number"
+    },
+    "solute_mass_g": {
+     "type": "number"
+    },
+    "solution_mass_g": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "net_ionic_equation",
+  "description": "Split a balanced molecular equation into its complete ionic and net ionic equations and list the spectator ions (e.g. AgNO3 + NaCl → AgCl(s) + NaNO3 gives Ag⁺ + Cl⁻ → AgCl(s)).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string",
+     "description": "Complete equation with arrow, e.g. 'AgNO3 + NaCl -> AgNO3 + NaCl'."
+    }
+   },
+   "required": [
+    "equation"
+   ],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "electrochemistry",
+  "description": "Electrochemistry offline: standard cell potential from cell notation (e.g. Zn | Zn²⁺ ‖ Cu²⁺ | Cu → 1.10 V), half-cell potentials, Nernst equation with concentrations or Q, ΔG° = −nFE°, and Faraday electrolysis calculations.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "cell": {
+     "type": "string",
+     "description": "Cell notation, e.g. 'Zn | Zn2+ || Cu2+ | Cu'."
+    },
+    "anode": {
+     "type": "string"
+    },
+    "cathode": {
+     "type": "string"
+    },
+    "half_reaction": {
+     "type": "string",
+     "description": "Single half-cell to look up its standard potential."
+    },
+    "concentrations": {
+     "type": "object",
+     "description": "Ion concentrations in mol/L for the Nernst equation."
+    },
+    "q": {
+     "type": "number",
+     "description": "Reaction quotient Q for the Nernst equation."
+    },
+    "temperature_k": {
+     "type": "number",
+     "default": 298.15
+    },
+    "current_a": {
+     "type": "number"
+    },
+    "time_s": {
+     "type": "number"
+    },
+    "charge_c": {
+     "type": "number"
+    },
+    "electrons": {
+     "type": "number"
+    },
+    "molar_mass": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "element_info",
+  "description": "Periodic-table data for an element: symbol, name, atomic number, atomic weight, group, period, block, electron configuration, electronegativity, common oxidation states and phase at STP; all=true returns the full table.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "Element symbol, name or atomic number."
+    },
+    "all": {
+     "type": "boolean",
+     "description": "Return all 118 elements."
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "thermochemistry",
+  "description": "Thermochemistry offline: reaction enthalpy from standard formation enthalpies (Hess’s law), Gibbs energy and equilibrium constant from ΔH/ΔS/T or ΔG/T, and calorimetry q = mcΔT.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string",
+     "description": "Complete reaction for a standard enthalpy of reaction."
+    },
+    "formation_enthalpies": {
+     "type": "object",
+     "description": "Overrides for ΔH°f values in kJ/mol."
+    },
+    "delta_h": {
+     "type": "number"
+    },
+    "delta_s": {
+     "type": "number"
+    },
+    "delta_g": {
+     "type": "number"
+    },
+    "temperature_k": {
+     "type": "number"
+    },
+    "mass_g": {
+     "type": "number"
+    },
+    "specific_heat": {
+     "type": "number"
+    },
+    "delta_t": {
+     "type": "number"
+    },
+    "t_initial_c": {
+     "type": "number"
+    },
+    "t_final_c": {
+     "type": "number"
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ },
+ {
+  "name": "equilibrium",
+  "description": "Chemical equilibrium: build the equilibrium constant expression from a balanced reaction, evaluate the reaction quotient Q and predict the shift against K, convert between Kp and Kc via Kp = Kc(RT)^Δn, solve an ICE table from initial concentrations, and solve several coupled equilibria simultaneously (for example solubility with complexation and acid-base equilibria).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "equation": {
+     "type": "string",
+     "description": "Reversible reaction, e.g. 'N2 + 3H2 <=> 2NH3'."
+    },
+    "concentrations": {
+     "type": "object",
+     "description": "Species concentrations (or partial pressures) for Q."
+    },
+    "kc": {
+     "type": "number"
+    },
+    "kp": {
+     "type": "number"
+    },
+    "delta_n": {
+     "type": "number"
+    },
+    "temperature_k": {
+     "type": "number",
+     "default": 298.15
+    },
+    "initial": {
+     "type": "object",
+     "description": "Initial concentrations in mol/L for an ICE solve, e.g. {'H2': 1.0, 'I2': 1.0}."
+    },
+    "equilibria": {
+     "type": "array",
+     "description": "Coupled equilibria solved together: [{'equation': 'AgCl(s) <=> Ag+(aq) + Cl-(aq)', 'K': 1.8e-10}, ...].",
+     "items": {
+      "type": "object",
+      "properties": {
+       "equation": {
+        "type": "string"
+       },
+       "K": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "equation",
+       "K"
+      ]
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  }
+ }
+]

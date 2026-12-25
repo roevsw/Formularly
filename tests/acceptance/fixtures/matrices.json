@@ -1,0 +1,950 @@
+[
+  {
+    "id": "matrices.det.two-by-two",
+    "description": "Determinant of [[1,2],[3,4]] is -2.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "det",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "-2"
+      }
+    }
+  },
+  {
+    "id": "matrices.det.three-by-three",
+    "description": "Determinant of [[2,1,0],[1,3,2],[1,1,1]] is 3.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "det",
+      "a": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "matrices.det.singular",
+    "description": "A singular matrix has determinant zero.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "det",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "matrices.inverse.two-by-two",
+    "description": "Inverse of [[1,2],[3,4]] is [[-2,1],[3/2,-1/2]].",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "inverse",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            "-2",
+            "1"
+          ],
+          [
+            "3/2",
+            "-1/2"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.adjugate.two-by-two",
+    "description": "Adjugate of [[1,2],[3,4]] is [[4,-2],[-3,1]].",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "adjugate",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            "4",
+            "-2"
+          ],
+          [
+            "-3",
+            "1"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.inverse.three-by-three",
+    "description": "Inverse of a three-by-three integer matrix.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "inverse",
+      "a": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            "1/3",
+            "-1/3",
+            "2/3"
+          ],
+          [
+            "1/3",
+            "2/3",
+            "-4/3"
+          ],
+          [
+            "-2/3",
+            "-1/3",
+            "5/3"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.adjugate.three-by-three",
+    "description": "Adjugate of the three-by-three integer matrix.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "adjugate",
+      "a": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            1,
+            -1,
+            2
+          ],
+          [
+            1,
+            2,
+            -4
+          ],
+          [
+            -2,
+            -1,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.transpose.two-by-two",
+    "description": "Transpose swaps rows and columns.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "transpose",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.trace.three-by-three",
+    "description": "Trace is the sum of the diagonal entries.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "trace",
+      "a": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "6"
+      }
+    }
+  },
+  {
+    "id": "matrices.rank.full",
+    "description": "The three-by-three matrix has rank 3.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "rank",
+      "a": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "matrices.rank.deficient",
+    "description": "[[1,2,3],[2,4,6],[0,1,0]] has rank 2.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "rank",
+      "a": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "2"
+      }
+    }
+  },
+  {
+    "id": "matrices.rref.deficient",
+    "description": "Reduced row echelon form of the rank-2 matrix.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "rref",
+      "a": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.power.fifth",
+    "description": "[[1,1],[0,1]]^5 = [[1,5],[0,1]].",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "power",
+      "a": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "exponent": 5
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.add.two-by-two",
+    "description": "Matrix addition.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "add",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "b": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            6,
+            8
+          ],
+          [
+            10,
+            12
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.subtract.two-by-two",
+    "description": "Matrix subtraction.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "subtract",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "b": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            -4,
+            -4
+          ],
+          [
+            -4,
+            -4
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.multiply.two-by-two",
+    "description": "Matrix multiplication.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "multiply",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "b": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            19,
+            22
+          ],
+          [
+            43,
+            50
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.scalar.two-by-two",
+    "description": "Scalar multiplication.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "scalar",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "scalar": 3
+    },
+    "expect": {
+      "result": {
+        "matrix": [
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            12
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.solve.two-by-two",
+    "description": "Solve [[2,1],[1,-1]] x = [5,1]; the solution is [2,1].",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "solve",
+      "a": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "b": [
+        5,
+        1
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          "2",
+          "1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.solve.three-by-three",
+    "description": "Solve a three-by-three linear system with a fractional coefficient.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "solve",
+      "a": [
+        [
+          3,
+          2,
+          -1
+        ],
+        [
+          2,
+          -2,
+          4
+        ],
+        [
+          -1,
+          "1/2",
+          -1
+        ]
+      ],
+      "b": [
+        1,
+        -2,
+        0
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          "1",
+          "-2",
+          "-2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.eigenvalues.symmetric",
+    "description": "Eigenvalues of [[2,1],[1,2]] are 1 and 3.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "eigenvalues",
+      "a": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "set": [
+          "1",
+          "3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.eigenvalues.rotation",
+    "description": "Eigenvalues of the 90-degree rotation are i and -i.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "eigenvalues",
+      "a": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "set": [
+          "i",
+          "-i"
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.nullspace.two-rows",
+    "description": "A basis for the nullspace of [[1,2,0],[0,1,1]] is (2,-1,1).",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "nullspace",
+      "a": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "anyOf": [
+          {
+            "matrix": [
+              [
+                2,
+                -1,
+                1
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                -2,
+                1,
+                -1
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.nullspace.rank-two",
+    "description": "A basis for the nullspace of the rank-2 matrix is (-3,0,1).",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "nullspace",
+      "a": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "anyOf": [
+          {
+            "matrix": [
+              [
+                -3,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                3,
+                0,
+                -1
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.vector.dot",
+    "description": "The dot product of [1,2,3] and [4,5,6] is 32.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "dot",
+      "a": [
+        1,
+        2,
+        3
+      ],
+      "b": [
+        4,
+        5,
+        6
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "32"
+      }
+    }
+  },
+  {
+    "id": "matrices.vector.cross",
+    "description": "The cross product of [1,2,3] and [4,5,6] is [-3,6,-3].",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "cross",
+      "a": [
+        1,
+        2,
+        3
+      ],
+      "b": [
+        4,
+        5,
+        6
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          "-3",
+          "6",
+          "-3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrices.vector.norm",
+    "description": "The norm of [3,4] is 5.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "norm",
+      "a": [
+        3,
+        4
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 5.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "matrices.vector.angle-deg",
+    "description": "The angle between [1,0] and [1,1] is 45 degrees.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "angle",
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "angleMode": "deg"
+    },
+    "expect": {
+      "result": {
+        "approx": 45.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "matrices.vector.angle-right-deg",
+    "description": "The angle between [1,0] and [0,1] is 90 degrees.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "angle",
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        0,
+        1
+      ],
+      "angleMode": "deg"
+    },
+    "expect": {
+      "result": {
+        "approx": 90.0,
+        "tolerance": 1e-12
+      }
+    }
+  }
+]

@@ -1,0 +1,819 @@
+[
+  {
+    "id": "arith.acceptance.precedence",
+    "description": "Multiplication binds tighter than addition in 2+3×4.",
+    "op": "evaluate",
+    "input": "2+3×4",
+    "expect": {
+      "result": {
+        "exact": "14",
+        "decimal": "14"
+      }
+    },
+    "acceptance": "math-01",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "arith.precedence.power-before-mul",
+    "description": "Powers are evaluated before multiplication and addition.",
+    "op": "evaluate",
+    "input": "2+3*4^2",
+    "expect": {
+      "result": {
+        "exact": "50"
+      }
+    }
+  },
+  {
+    "id": "arith.precedence.power-right-assoc",
+    "description": "Powers associate to the right.",
+    "op": "evaluate",
+    "input": "2^3^2",
+    "expect": {
+      "result": {
+        "exact": "512"
+      }
+    }
+  },
+  {
+    "id": "arith.precedence.unary-minus-power",
+    "description": "A leading minus applies to the whole power.",
+    "op": "evaluate",
+    "input": "-3^2",
+    "expect": {
+      "result": {
+        "exact": "-9"
+      }
+    }
+  },
+  {
+    "id": "arith.precedence.parenthesized-negative",
+    "description": "Parentheses override unary-minus precedence.",
+    "op": "evaluate",
+    "input": "(-3)^2",
+    "expect": {
+      "result": {
+        "exact": "9"
+      }
+    }
+  },
+  {
+    "id": "arith.precedence.div-left-assoc",
+    "description": "Division associates from left to right.",
+    "op": "evaluate",
+    "input": "8/4/2",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "arith.precedence.sub-left-assoc",
+    "description": "Subtraction associates from left to right.",
+    "op": "evaluate",
+    "input": "1-2-3",
+    "expect": {
+      "result": {
+        "exact": "-4"
+      }
+    }
+  },
+  {
+    "id": "arith.implicit.number-paren",
+    "description": "A number before a parenthesis multiplies implicitly.",
+    "op": "evaluate",
+    "input": "2(3+4)",
+    "expect": {
+      "result": {
+        "exact": "14"
+      }
+    }
+  },
+  {
+    "id": "arith.implicit.paren-paren",
+    "description": "Adjacent parentheses multiply implicitly.",
+    "op": "evaluate",
+    "input": "(1+2)(3+4)",
+    "expect": {
+      "result": {
+        "exact": "21"
+      }
+    }
+  },
+  {
+    "id": "arith.implicit.constant",
+    "description": "A coefficient before pi multiplies implicitly.",
+    "op": "evaluate",
+    "input": "2π",
+    "expect": {
+      "result": {
+        "approx": 6.283185307179586,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.unicode.ops",
+    "description": "Unicode division, multiplication and minus signs are accepted.",
+    "op": "evaluate",
+    "input": "6÷2×3−1",
+    "expect": {
+      "result": {
+        "exact": "8"
+      }
+    }
+  },
+  {
+    "id": "arith.percent.fifty",
+    "description": "A postfix percent divides by one hundred.",
+    "op": "evaluate",
+    "input": "50%",
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "arith.percent.of",
+    "description": "Percent in a product applies to the whole expression.",
+    "op": "evaluate",
+    "input": "200*15%",
+    "expect": {
+      "result": {
+        "exact": "30"
+      }
+    }
+  },
+  {
+    "id": "arith.acceptance.decimal-sum",
+    "description": "Decimal addition is exact: 0.1+0.2 is 0.3, not 0.30000000000000004.",
+    "op": "evaluate",
+    "input": "0.1+0.2",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "decimal": "0.3",
+        "approx": 0.3,
+        "tolerance": 0,
+        "value": "0.3"
+      },
+      "notContains": [
+        "0.30000000000000004"
+      ]
+    },
+    "acceptance": "math-02",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "arith.decimal.sum-exact-rational",
+    "description": "The same sum has the exact rational value 3/10.",
+    "op": "evaluate",
+    "input": "0.1+0.2",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "3/10",
+        "decimal": "0.3"
+      }
+    }
+  },
+  {
+    "id": "arith.acceptance.exact-fraction",
+    "description": "Exact fraction arithmetic gives 1/2 for 1/3+1/6 and exposes 0.5 as the decimal.",
+    "op": "evaluate",
+    "input": "1/3 + 1/6",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    },
+    "acceptance": "math-03",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "arith.fraction.decimal-toggle",
+    "description": "The decimal toggle shows 0.5 for 1/3+1/6.",
+    "op": "evaluate",
+    "input": "1/3 + 1/6",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "decimal": "0.5",
+        "value": "0.5"
+      }
+    }
+  },
+  {
+    "id": "arith.decimal.sub",
+    "description": "Decimal subtraction is exact.",
+    "op": "evaluate",
+    "input": "0.3-0.1",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "decimal": "0.2",
+        "value": "0.2"
+      }
+    }
+  },
+  {
+    "id": "arith.decimal.mul",
+    "description": "Decimal multiplication is exact.",
+    "op": "evaluate",
+    "input": "0.1*0.2",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "decimal": "0.02",
+        "value": "0.02"
+      }
+    }
+  },
+  {
+    "id": "arith.decimal.one-point-oh-five",
+    "description": "Multiplying 1.005 by 100 gives exactly 100.5.",
+    "op": "evaluate",
+    "input": "1.005*100",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "decimal": "100.5",
+        "value": "100.5"
+      }
+    }
+  },
+  {
+    "id": "arith.decimal.third-precision",
+    "description": "One third to twelve significant digits.",
+    "op": "evaluate",
+    "input": "1/3",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "value": "0.333333333333",
+        "sigFigs": 12,
+        "approx": 0.3333333333333333,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.decimal.two-thirds-precision",
+    "description": "Two thirds rounded to six significant digits.",
+    "op": "evaluate",
+    "input": "2/3",
+    "options": {
+      "exact": false,
+      "precision": 6
+    },
+    "expect": {
+      "result": {
+        "value": "0.666667",
+        "sigFigs": 6,
+        "approx": 0.666667,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.decimal.seventh-precision",
+    "description": "One seventh to ten significant digits.",
+    "op": "evaluate",
+    "input": "1/7",
+    "options": {
+      "exact": false,
+      "precision": 10
+    },
+    "expect": {
+      "result": {
+        "value": "0.1428571429",
+        "sigFigs": 10,
+        "approx": 0.1428571429,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.format.normal",
+    "description": "Normal format with four significant digits.",
+    "op": "evaluate",
+    "input": "12.345",
+    "options": {
+      "exact": false,
+      "precision": 4,
+      "format": "normal"
+    },
+    "expect": {
+      "result": {
+        "value": "12.35",
+        "sigFigs": 4,
+        "scientific": false,
+        "engineering": false,
+        "approx": 12.35,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.format.scientific",
+    "description": "Scientific format uses one digit before the decimal point.",
+    "op": "evaluate",
+    "input": "12345",
+    "options": {
+      "exact": false,
+      "precision": 4,
+      "format": "scientific"
+    },
+    "expect": {
+      "result": {
+        "scientific": true,
+        "sigFigs": 4,
+        "approx": 12350,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.format.engineering",
+    "description": "Engineering format uses exponents that are multiples of three.",
+    "op": "evaluate",
+    "input": "12345",
+    "options": {
+      "exact": false,
+      "precision": 4,
+      "format": "engineering"
+    },
+    "expect": {
+      "result": {
+        "engineering": true,
+        "scientific": false,
+        "sigFigs": 4,
+        "approx": 12350,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.format.scientific-small",
+    "description": "Scientific format for a small number.",
+    "op": "evaluate",
+    "input": "0.0001234",
+    "options": {
+      "exact": false,
+      "precision": 3,
+      "format": "scientific"
+    },
+    "expect": {
+      "result": {
+        "scientific": true,
+        "sigFigs": 3,
+        "approx": 0.000123,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.format.engineering-small",
+    "description": "Engineering format for a small number.",
+    "op": "evaluate",
+    "input": "0.0001234",
+    "options": {
+      "exact": false,
+      "precision": 3,
+      "format": "engineering"
+    },
+    "expect": {
+      "result": {
+        "engineering": true,
+        "scientific": false,
+        "sigFigs": 3,
+        "approx": 0.000123,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.rounding.half-away",
+    "description": "Half-way values round away from zero by default.",
+    "op": "evaluate",
+    "input": "1.25",
+    "options": {
+      "exact": false,
+      "precision": 2,
+      "rounding": "halfAwayFromZero"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.3,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.rounding.half-even-down",
+    "description": "Round-half-even sends 1.25 to 1.2.",
+    "op": "evaluate",
+    "input": "1.25",
+    "options": {
+      "exact": false,
+      "precision": 2,
+      "rounding": "halfEven"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.2,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.rounding.half-even-up",
+    "description": "Round-half-even sends 1.35 to 1.4.",
+    "op": "evaluate",
+    "input": "1.35",
+    "options": {
+      "exact": false,
+      "precision": 2,
+      "rounding": "halfEven"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.4,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.rounding.half-even-odd-down",
+    "description": "Round-half-even sends 1.45 to 1.4.",
+    "op": "evaluate",
+    "input": "1.45",
+    "options": {
+      "exact": false,
+      "precision": 2,
+      "rounding": "halfEven"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.4,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.rounding.truncate",
+    "description": "Truncation drops digits without rounding up.",
+    "op": "evaluate",
+    "input": "1.29",
+    "options": {
+      "exact": false,
+      "precision": 2,
+      "rounding": "truncate"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.2,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.rounding.negative-half-away",
+    "description": "Negative half-way values round away from zero.",
+    "op": "evaluate",
+    "input": "-1.25",
+    "options": {
+      "exact": false,
+      "precision": 2,
+      "rounding": "halfAwayFromZero"
+    },
+    "expect": {
+      "result": {
+        "approx": -1.3,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.bigint.power-2-64",
+    "description": "Two to the sixty-fourth is exact.",
+    "op": "evaluate",
+    "input": "2^64",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "18446744073709551616"
+      }
+    }
+  },
+  {
+    "id": "arith.bigint.power-2-100",
+    "description": "Two to the hundredth is exact.",
+    "op": "evaluate",
+    "input": "2^100",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1267650600228229401496703205376"
+      }
+    }
+  },
+  {
+    "id": "arith.bigint.product",
+    "description": "A nine-digit product is exact.",
+    "op": "evaluate",
+    "input": "123456789*987654321",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "121932631112635269"
+      }
+    }
+  },
+  {
+    "id": "arith.acceptance.factorial-10",
+    "description": "Ten factorial is 3628800.",
+    "op": "evaluate",
+    "input": "10!",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "3628800"
+      }
+    },
+    "acceptance": "math-06",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "arith.factorial.zero",
+    "description": "Zero factorial is one.",
+    "op": "evaluate",
+    "input": "0!",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "arith.factorial.twenty",
+    "description": "Twenty factorial is exact.",
+    "op": "evaluate",
+    "input": "20!",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "2432902008176640000"
+      }
+    }
+  },
+  {
+    "id": "arith.factorial.hundred",
+    "description": "One hundred factorial has all 158 digits.",
+    "op": "evaluate",
+    "input": "100!",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000"
+      }
+    }
+  },
+  {
+    "id": "arith.combinatorics.ncr-edge-zero",
+    "description": "Choosing zero items gives one.",
+    "op": "evaluate",
+    "input": "nCr(10,0)",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "arith.combinatorics.ncr-edge-all",
+    "description": "Choosing all items gives one.",
+    "op": "evaluate",
+    "input": "nCr(10,10)",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "arith.combinatorics.ncr-symmetry",
+    "description": "nCr(10,7) equals nCr(10,3).",
+    "op": "evaluate",
+    "input": "nCr(10,7)",
+    "expect": {
+      "result": {
+        "exact": "120"
+      }
+    }
+  },
+  {
+    "id": "arith.combinatorics.ncr-52-5",
+    "description": "Five-card hands from a 52-card deck.",
+    "op": "evaluate",
+    "input": "nCr(52,5)",
+    "expect": {
+      "result": {
+        "exact": "2598960"
+      }
+    }
+  },
+  {
+    "id": "arith.combinatorics.npr",
+    "description": "Permutations of three from ten.",
+    "op": "evaluate",
+    "input": "nPr(10,3)",
+    "expect": {
+      "result": {
+        "exact": "720"
+      }
+    }
+  },
+  {
+    "id": "arith.round.floor-negative",
+    "description": "Floor of -1.5 is -2.",
+    "op": "evaluate",
+    "input": "floor(-1.5)",
+    "expect": {
+      "result": {
+        "exact": "-2"
+      }
+    }
+  },
+  {
+    "id": "arith.round.ceil-negative",
+    "description": "Ceiling of -1.5 is -1.",
+    "op": "evaluate",
+    "input": "ceil(-1.5)",
+    "expect": {
+      "result": {
+        "exact": "-1"
+      }
+    }
+  },
+  {
+    "id": "arith.round.round-half-up",
+    "description": "Round half away from zero: round(2.5) is 3.",
+    "op": "evaluate",
+    "input": "round(2.5)",
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "arith.round.round-negative-half",
+    "description": "Round half away from zero: round(-2.5) is -3.",
+    "op": "evaluate",
+    "input": "round(-2.5)",
+    "expect": {
+      "result": {
+        "exact": "-3"
+      }
+    }
+  },
+  {
+    "id": "arith.number.mod",
+    "description": "Seven modulo three is one.",
+    "op": "evaluate",
+    "input": "mod(7,3)",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "arith.number.gcd",
+    "description": "Greatest common divisor of 12 and 18.",
+    "op": "evaluate",
+    "input": "gcd(12,18)",
+    "expect": {
+      "result": {
+        "exact": "6"
+      }
+    }
+  },
+  {
+    "id": "arith.number.gcd-zero",
+    "description": "gcd(0,5) is 5.",
+    "op": "evaluate",
+    "input": "gcd(0,5)",
+    "expect": {
+      "result": {
+        "exact": "5"
+      }
+    }
+  },
+  {
+    "id": "arith.number.lcm",
+    "description": "Least common multiple of 4 and 6.",
+    "op": "evaluate",
+    "input": "lcm(4,6)",
+    "expect": {
+      "result": {
+        "exact": "12"
+      }
+    }
+  },
+  {
+    "id": "arith.number.lcm-zero",
+    "description": "lcm(0,5) is 0.",
+    "op": "evaluate",
+    "input": "lcm(0,5)",
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "arith.power.negative-exponent",
+    "description": "A negative exponent produces a reciprocal.",
+    "op": "evaluate",
+    "input": "2^-3",
+    "expect": {
+      "result": {
+        "exact": "1/8",
+        "decimal": "0.125"
+      }
+    }
+  },
+  {
+    "id": "arith.root.rational-exponent",
+    "description": "Nine to the one half is three.",
+    "op": "evaluate",
+    "input": "9^(1/2)",
+    "expect": {
+      "result": {
+        "approx": 3.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "arith.root.fractional-power",
+    "description": "Eight twenty-sevenths to the two thirds is four ninths.",
+    "op": "evaluate",
+    "input": "(8/27)^(2/3)",
+    "expect": {
+      "result": {
+        "approx": 0.4444444444444444,
+        "tolerance": 1e-12
+      }
+    }
+  }
+]

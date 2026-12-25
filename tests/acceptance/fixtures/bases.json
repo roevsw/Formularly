@@ -1,0 +1,445 @@
+[
+  {
+    "id": "bases.acceptance.hex-ff",
+    "description": "0xFF in decimal is 255.",
+    "op": "evaluate",
+    "input": "0xFF",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "255",
+        "decimal": "255"
+      }
+    },
+    "acceptance": "math-10",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "bases.prefix.binary",
+    "description": "0b1010 in decimal is 10.",
+    "op": "evaluate",
+    "input": "0b1010",
+    "expect": {
+      "result": {
+        "exact": "10"
+      }
+    }
+  },
+  {
+    "id": "bases.prefix.octal",
+    "description": "0o17 in decimal is 15.",
+    "op": "evaluate",
+    "input": "0o17",
+    "expect": {
+      "result": {
+        "exact": "15"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.dec-to-hex",
+    "description": "255 in hexadecimal is FF.",
+    "op": "convertBase",
+    "input": "255",
+    "options": {
+      "from": "dec",
+      "to": "hex"
+    },
+    "expect": {
+      "result": {
+        "value": "FF"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.dec-to-bin",
+    "description": "255 in binary is 11111111.",
+    "op": "convertBase",
+    "input": "255",
+    "options": {
+      "from": "dec",
+      "to": "bin"
+    },
+    "expect": {
+      "result": {
+        "value": "11111111"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.dec-to-oct",
+    "description": "255 in octal is 377.",
+    "op": "convertBase",
+    "input": "255",
+    "options": {
+      "from": "dec",
+      "to": "oct"
+    },
+    "expect": {
+      "result": {
+        "value": "377"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.hex-to-dec",
+    "description": "FF in decimal is 255.",
+    "op": "convertBase",
+    "input": "FF",
+    "options": {
+      "from": "hex",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "255"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.hex-prefix-to-dec",
+    "description": "0xFF in decimal is 255.",
+    "op": "convertBase",
+    "input": "0xFF",
+    "options": {
+      "from": "auto",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "255"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.bin-to-dec",
+    "description": "1010 in decimal is 10.",
+    "op": "convertBase",
+    "input": "1010",
+    "options": {
+      "from": "bin",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.oct-to-dec",
+    "description": "17 in decimal is 15.",
+    "op": "convertBase",
+    "input": "17",
+    "options": {
+      "from": "oct",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "15"
+      }
+    }
+  },
+  {
+    "id": "bases.convert.dec-to-hex-ten",
+    "description": "10 in hexadecimal is A.",
+    "op": "convertBase",
+    "input": "10",
+    "options": {
+      "from": "dec",
+      "to": "hex"
+    },
+    "expect": {
+      "result": {
+        "value": "A"
+      }
+    }
+  },
+  {
+    "id": "bases.fraction.dec-to-bin-half",
+    "description": "0.5 in binary is 0.1.",
+    "op": "convertBase",
+    "input": "0.5",
+    "options": {
+      "from": "dec",
+      "to": "bin"
+    },
+    "expect": {
+      "result": {
+        "value": "0.1"
+      }
+    }
+  },
+  {
+    "id": "bases.fraction.dec-to-bin-three-eighths",
+    "description": "0.375 in binary is 0.011.",
+    "op": "convertBase",
+    "input": "0.375",
+    "options": {
+      "from": "dec",
+      "to": "bin"
+    },
+    "expect": {
+      "result": {
+        "value": "0.011"
+      }
+    }
+  },
+  {
+    "id": "bases.fraction.dec-to-bin-five-eighths",
+    "description": "0.625 in binary is 0.101.",
+    "op": "convertBase",
+    "input": "0.625",
+    "options": {
+      "from": "dec",
+      "to": "bin"
+    },
+    "expect": {
+      "result": {
+        "value": "0.101"
+      }
+    }
+  },
+  {
+    "id": "bases.fraction.dec-to-bin-quarter",
+    "description": "0.25 in binary is 0.01.",
+    "op": "convertBase",
+    "input": "0.25",
+    "options": {
+      "from": "dec",
+      "to": "bin"
+    },
+    "expect": {
+      "result": {
+        "value": "0.01"
+      }
+    }
+  },
+  {
+    "id": "bases.fraction.hex-to-dec",
+    "description": "A.8 in decimal is 10.5.",
+    "op": "convertBase",
+    "input": "A.8",
+    "options": {
+      "from": "hex",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "10.5"
+      }
+    }
+  },
+  {
+    "id": "bases.fraction.hex-to-dec-fraction",
+    "description": "0.8 in decimal is 0.5.",
+    "op": "convertBase",
+    "input": "0.8",
+    "options": {
+      "from": "hex",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "0.5"
+      }
+    }
+  },
+  {
+    "id": "bases.fraction.dec-to-hex",
+    "description": "0.5 in hexadecimal is 0.8.",
+    "op": "convertBase",
+    "input": "0.5",
+    "options": {
+      "from": "dec",
+      "to": "hex"
+    },
+    "expect": {
+      "result": {
+        "value": "0.8"
+      }
+    }
+  },
+  {
+    "id": "bases.twos-complement.minus-one-8",
+    "description": "-1 in an 8-bit word is FF.",
+    "op": "convertBase",
+    "input": "-1",
+    "options": {
+      "from": "dec",
+      "to": "hex",
+      "wordSize": 8
+    },
+    "expect": {
+      "result": {
+        "value": "FF"
+      }
+    }
+  },
+  {
+    "id": "bases.twos-complement.minus-two-16",
+    "description": "-2 in a 16-bit word is FFFE.",
+    "op": "convertBase",
+    "input": "-2",
+    "options": {
+      "from": "dec",
+      "to": "hex",
+      "wordSize": 16
+    },
+    "expect": {
+      "result": {
+        "value": "FFFE"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.and",
+    "description": "12 AND 10 is 8.",
+    "op": "evaluate",
+    "input": "12 and 10",
+    "options": {
+      "base": "dec"
+    },
+    "expect": {
+      "result": {
+        "exact": "8"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.or",
+    "description": "12 OR 10 is 14.",
+    "op": "evaluate",
+    "input": "12 or 10",
+    "options": {
+      "base": "dec"
+    },
+    "expect": {
+      "result": {
+        "exact": "14"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.xor",
+    "description": "12 XOR 10 is 6.",
+    "op": "evaluate",
+    "input": "12 xor 10",
+    "options": {
+      "base": "dec"
+    },
+    "expect": {
+      "result": {
+        "exact": "6"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.not-zero-8",
+    "description": "NOT 0 in an 8-bit word is 255.",
+    "op": "evaluate",
+    "input": "not 0",
+    "options": {
+      "base": "dec",
+      "wordSize": 8
+    },
+    "expect": {
+      "result": {
+        "exact": "255"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.not-zero-16",
+    "description": "NOT 0 in a 16-bit word is 65535.",
+    "op": "evaluate",
+    "input": "not 0",
+    "options": {
+      "base": "dec",
+      "wordSize": 16
+    },
+    "expect": {
+      "result": {
+        "exact": "65535"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.shl",
+    "description": "1 shifted left by 10 is 1024.",
+    "op": "evaluate",
+    "input": "1 shl 10",
+    "options": {
+      "base": "dec"
+    },
+    "expect": {
+      "result": {
+        "exact": "1024"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.shr",
+    "description": "8 shifted right by 1 is 4.",
+    "op": "evaluate",
+    "input": "8 shr 1",
+    "options": {
+      "base": "dec"
+    },
+    "expect": {
+      "result": {
+        "exact": "4"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.shr-negative",
+    "description": "An arithmetic shift keeps the sign of -8.",
+    "op": "evaluate",
+    "input": "-8 shr 1",
+    "options": {
+      "base": "dec",
+      "wordSize": 8
+    },
+    "expect": {
+      "result": {
+        "exact": "-4"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.rotate-left-8",
+    "description": "Rotating 10000001 left once in 8 bits gives 00000011.",
+    "op": "evaluate",
+    "input": "0x81 rol 1",
+    "options": {
+      "base": "dec",
+      "wordSize": 8
+    },
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "bases.bitwise.rotate-right-8",
+    "description": "Rotating 10000001 right once in 8 bits gives 11000000.",
+    "op": "evaluate",
+    "input": "0x81 ror 1",
+    "options": {
+      "base": "dec",
+      "wordSize": 8
+    },
+    "expect": {
+      "result": {
+        "exact": "192"
+      }
+    }
+  }
+]

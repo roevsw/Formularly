@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "name": "Reaction prediction breadth cases",
+    "description": "Redox and coordination prediction cases with explicit cannot-predict classifications; shared by the JavaScript and Python test suites.",
+    "version": "1.0.0"
+  },
+  "redox": [
+    {
+      "input": "Fe^3+ + I^-",
+      "options": {},
+      "equation": "2Fe^3+ + 2I^- → 2Fe^2+ + I2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "FeCl3 + KI",
+      "options": {},
+      "equation": "2FeCl3 + 2KI → 2FeCl2 + 2KCl + I2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Fe2(SO4)3 + KI",
+      "options": {},
+      "equation": "Fe2(SO4)3 + 2KI → 2FeSO4 + K2SO4 + I2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "FeCl3 + HI",
+      "options": {},
+      "equation": "2FeCl3 + 2HI → 2FeCl2 + 2HCl + I2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Fe^3+ + Cu",
+      "options": {},
+      "equation": "2Fe^3+ + Cu → 2Fe^2+ + Cu^2+",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "FeCl3 + Cu",
+      "options": {},
+      "equation": "2FeCl3 + Cu → 2FeCl2 + CuCl2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Fe2(SO4)3 + Cu",
+      "options": {},
+      "equation": "Fe2(SO4)3 + Cu → 2FeSO4 + CuSO4",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Cu^2+ + I^-",
+      "options": {},
+      "equation": "2Cu^2+ + 4I^- → 2CuI + I2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "CuSO4 + KI",
+      "options": {},
+      "equation": "2CuSO4 + 4KI → 2CuI + I2 + 2K2SO4",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "CuCl2 + KI",
+      "options": {},
+      "equation": "2CuCl2 + 4KI → 2CuI + I2 + 4KCl",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "FeCl3 + H2S",
+      "options": {},
+      "equation": "2FeCl3 + H2S → 2FeCl2 + S + 2HCl",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Fe2(SO4)3 + H2S",
+      "options": {},
+      "equation": "Fe2(SO4)3 + H2S → 2FeSO4 + S + H2SO4",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "MnO2 + HCl",
+      "options": {},
+      "equation": "MnO2 + 4HCl → MnCl2 + Cl2 + 2H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "MnO2 + HBr",
+      "options": {},
+      "equation": "MnO2 + 4HBr → MnBr2 + Br2 + 2H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "MnO2 + H2SO4",
+      "options": {},
+      "equation": "2MnO2 + 2H2SO4 → 2MnSO4 + O2 + 2H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "KIO3 + KI + H2SO4",
+      "options": {},
+      "equation": "KIO3 + 5KI + 3H2SO4 → 3I2 + 3K2SO4 + 3H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "KIO3 + KI + HCl",
+      "options": {},
+      "equation": "KIO3 + 5KI + 6HCl → 3I2 + 6KCl + 3H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "KBrO3 + KBr + H2SO4",
+      "options": {},
+      "equation": "KBrO3 + 5KBr + 3H2SO4 → 3Br2 + 3K2SO4 + 3H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "KClO3 + HCl",
+      "options": {},
+      "equation": "KClO3 + 6HCl → KCl + 3Cl2 + 3H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "IO3^- + I^- + H^+",
+      "options": {},
+      "equation": "IO3^- + 5I^- + 6H^+ → 3I2 + 3H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "IO3^- + Br^- + H^+",
+      "options": {},
+      "equation": "2IO3^- + 10Br^- + 12H^+ → I2 + 5Br2 + 6H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "BrO3^- + Br^- + H^+",
+      "options": {},
+      "equation": "BrO3^- + 5Br^- + 6H^+ → 3Br2 + 3H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "NaClO + 2KI",
+      "options": {},
+      "equation": "NaClO + 2KI + H2O → I2 + NaCl + 2KOH",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "NaClO + 2KI + H2SO4",
+      "options": {},
+      "equation": "NaClO + 2KI + H2SO4 → I2 + NaCl + K2SO4 + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "NaClO + 2KI + 2HCl",
+      "options": {},
+      "equation": "NaClO + 2KI + 2HCl → I2 + NaCl + 2KCl + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "NaClO + 2HI",
+      "options": {},
+      "equation": "NaClO + 2HI → NaCl + I2 + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "ClO^- + I^- + H^+",
+      "options": {},
+      "equation": "ClO^- + 2I^- + 2H^+ → Cl^- + I2 + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "ClO^- + I^-",
+      "options": {},
+      "equation": "ClO^- + 2I^- + H2O → Cl^- + I2 + 2OH^-",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "NaClO + Na2SO3",
+      "options": {},
+      "equation": "NaClO + Na2SO3 → NaCl + Na2SO4",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "ClO^- + SO3^2-",
+      "options": {},
+      "equation": "ClO^- + SO3^2- → Cl^- + SO4^2-",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "NaClO + NaNO2",
+      "options": {},
+      "equation": "NaClO + NaNO2 → NaCl + NaNO3",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "NaClO + Na2S",
+      "options": {},
+      "equation": "NaClO + Na2S + H2O → S + NaCl + 2NaOH",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "ClO^- + S^2-",
+      "options": {},
+      "equation": "ClO^- + S^2- + H2O → S + Cl^- + 2OH^-",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "ClO^- + Fe^2+ + H^+",
+      "options": {},
+      "equation": "ClO^- + 2Fe^2+ + 2H^+ → 2Fe^3+ + Cl^- + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "I2 + 2Na2S2O3",
+      "options": {},
+      "equation": "I2 + 2Na2S2O3 → 2NaI + Na2S4O6",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "I2 + S2O3^2-",
+      "options": {},
+      "equation": "I2 + 2S2O3^2- → 2I^- + S4O6^2-",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Na2S2O3 + 2HCl",
+      "options": {},
+      "equation": "Na2S2O3 + 2HCl → 2NaCl + S + SO2 + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Na2S2O3 + H2SO4",
+      "options": {},
+      "equation": "Na2S2O3 + H2SO4 → Na2SO4 + S + SO2 + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "S2O3^2- + H^+",
+      "options": {},
+      "equation": "S2O3^2- + 2H^+ → S + SO2 + H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Cl2 + H2S",
+      "options": {},
+      "equation": "Cl2 + H2S → S + 2HCl",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Cl2 + Na2S",
+      "options": {},
+      "equation": "Cl2 + Na2S → S + 2NaCl",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Cl2 + H2O2",
+      "options": {},
+      "equation": "Cl2 + H2O2 → 2HCl + O2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "SO2 + Cl2 + H2O",
+      "options": {},
+      "equation": "SO2 + Cl2 + 2H2O → H2SO4 + 2HCl",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "SO2 + Br2 + H2O",
+      "options": {},
+      "equation": "SO2 + Br2 + 2H2O → H2SO4 + 2HBr",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "H2S + SO2",
+      "options": {},
+      "equation": "2H2S + SO2 → 3S + 2H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "S + NaOH",
+      "options": {},
+      "equation": "3S + 6NaOH → 2Na2S + Na2SO3 + 3H2O",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "P4 + NaOH",
+      "options": {},
+      "equation": "P4 + 3NaOH + 3H2O → PH3 + 3NaH2PO2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "Al + NaOH + H2O",
+      "options": {},
+      "equation": "2Al + 2NaOH + 6H2O → 2Na[Al(OH)4] + 3H2",
+      "reaction_type": "redox"
+    },
+    {
+      "input": "2CrO4^2- + 2H^+",
+      "options": {},
+      "equation": "2CrO4^2- + 2H^+ ⇌ Cr2O7^2- + H2O",
+      "reaction_type": "acid_base"
+    },
+    {
+      "input": "Cr2O7^2- + 2OH^-",
+      "options": {},
+      "equation": "Cr2O7^2- + 2OH^- → 2CrO4^2- + H2O",
+      "reaction_type": "acid_base"
+    },
+    {
+      "input": "K2CrO4 + H2SO4",
+      "options": {},
+      "equation": "2K2CrO4 + H2SO4 ⇌ K2Cr2O7 + K2SO4 + H2O",
+      "reaction_type": "acid_base"
+    },
+    {
+      "input": "K2Cr2O7 + KOH",
+      "options": {},
+      "equation": "K2Cr2O7 + 2KOH → 2K2CrO4 + H2O",
+      "reaction_type": "acid_base"
+    },
+    {
+      "input": "CO2 + NaOH",
+      "options": {
+        "excess": true
+      },
+      "equation": "CO2 + NaOH → NaHCO3",
+      "reaction_type": "neutralisation"
+    },
+    {
+      "input": "NO2 + NaOH",
+      "options": {},
+      "equation": "2NO2 + 2NaOH → NaNO3 + NaNO2 + H2O",
+      "reaction_type": "redox"
+    }
+  ],
+  "coordination": [
+    {
+      "input": "CuSO4 + NH3",
+      "options": {},
+      "equation": "CuSO4 + 4NH3 → [Cu(NH3)4]SO4",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Cu^2+ + NH3",
+      "options": {},
+      "equation": "Cu^2+ + 4NH3 → [Cu(NH3)4]^2+",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "CuCl2 + NH3",
+      "options": {},
+      "equation": "CuCl2 + 4NH3 → [Cu(NH3)4]Cl2",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Cu(OH)2 + NH3",
+      "options": {},
+      "equation": "Cu(OH)2 + 4NH3 → [Cu(NH3)4](OH)2",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "ZnSO4 + NH3",
+      "options": {},
+      "equation": "ZnSO4 + 4NH3 → [Zn(NH3)4]SO4",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "NiSO4 + NH3",
+      "options": {},
+      "equation": "NiSO4 + 6NH3 → [Ni(NH3)6]SO4",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "AgNO3 + NH3",
+      "options": {},
+      "equation": "AgNO3 + 2NH3 → [Ag(NH3)2]NO3",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "AgCl + NH3",
+      "options": {},
+      "equation": "AgCl + 2NH3 → [Ag(NH3)2]Cl",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "AgBr + NH3",
+      "options": {},
+      "equation": "AgBr + 2NH3 → [Ag(NH3)2]Br",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Al(OH)3 + NaOH",
+      "options": {},
+      "equation": "Al(OH)3 + NaOH → Na[Al(OH)4]",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Zn(OH)2 + NaOH",
+      "options": {},
+      "equation": "Zn(OH)2 + 2NaOH → Na2[Zn(OH)4]",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Zn(OH)2 + KOH",
+      "options": {},
+      "equation": "Zn(OH)2 + 2KOH → K2[Zn(OH)4]",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Pb(OH)2 + NaOH",
+      "options": {},
+      "equation": "Pb(OH)2 + 2NaOH → Na2[Pb(OH)4]",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "FeCl3 + KSCN",
+      "options": {},
+      "equation": "FeCl3 + 3KSCN → Fe(SCN)3 + 3KCl",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Fe^3+ + SCN^-",
+      "options": {},
+      "equation": "Fe^3+ + SCN^- → [Fe(SCN)]^2+",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Fe2(SO4)3 + KSCN",
+      "options": {},
+      "equation": "Fe2(SO4)3 + 6KSCN → 2Fe(SCN)3 + 3K2SO4",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "K4[Fe(CN)6] + FeCl3",
+      "options": {},
+      "equation": "K4[Fe(CN)6] + FeCl3 → KFe[Fe(CN)6] + 3KCl",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "K3[Fe(CN)6] + FeCl2",
+      "options": {},
+      "equation": "K3[Fe(CN)6] + FeCl2 → KFe[Fe(CN)6] + 2KCl",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "K4[Fe(CN)6] + CuSO4",
+      "options": {},
+      "equation": "K4[Fe(CN)6] + 2CuSO4 → Cu2[Fe(CN)6] + 2K2SO4",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "AgCl + Na2S2O3",
+      "options": {},
+      "equation": "AgCl + 2Na2S2O3 → Na3[Ag(S2O3)2] + NaCl",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "AgBr + Na2S2O3",
+      "options": {},
+      "equation": "AgBr + 2Na2S2O3 → Na3[Ag(S2O3)2] + NaBr",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "AgCl + S2O3^2-",
+      "options": {},
+      "equation": "AgCl + 2S2O3^2- → [Ag(S2O3)2]^3- + Cl^-",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "AgNO3 + KCN",
+      "options": {
+        "excess": true
+      },
+      "equation": "AgNO3 + 2KCN → K[Ag(CN)2] + KNO3",
+      "reaction_type": "complexation"
+    },
+    {
+      "input": "Ag^+ + CN^-",
+      "options": {},
+      "equation": "Ag^+ + 2CN^- → [Ag(CN)2]^-",
+      "reaction_type": "complexation"
+    }
+  ],
+  "no_reaction": [
+    {
+      "input": "AgI + NH3",
+      "options": {},
+      "reason_code": "silver_iodide_insoluble_in_ammonia"
+    },
+    {
+      "input": "AgI + Na2S2O3",
+      "options": {},
+      "reason_code": "silver_iodide_insoluble_in_thiosulfate"
+    },
+    {
+      "input": "Mg(OH)2 + NaOH",
+      "options": {},
+      "reason_code": "same_class"
+    },
+    {
+      "input": "Cu + HCl",
+      "options": {},
+      "reason_code": "metal_below_hydrogen"
+    }
+  ],
+  "cannot_predict": [
+    {
+      "input": "KIO3 + KI",
+      "options": {},
+      "reason_code": "halate_needs_acidic_medium"
+    },
+    {
+      "input": "IO3^- + I^-",
+      "options": {},
+      "reason_code": "halate_needs_acidic_medium"
+    },
+    {
+      "input": "IO3^- + I^- + OH^-",
+      "options": {},
+      "reason_code": "halate_basic_unsupported"
+    },
+    {
+      "input": "KIO3 + KI + KOH",
+      "options": {},
+      "reason_code": "halate_basic_unsupported"
+    },
+    {
+      "input": "KClO + KBr",
+      "options": {},
+      "reason_code": "hypochlorite_bromide_conditions"
+    },
+    {
+      "input": "C2H4 + Br2",
+      "options": {},
+      "reason_code": "organic_reaction_unsupported"
+    },
+    {
+      "input": "CH4 + Cl2",
+      "options": {},
+      "reason_code": "organic_reaction_unsupported"
+    },
+    {
+      "input": "C2H5OH + Na",
+      "options": {},
+      "reason_code": "organic_reaction_unsupported"
+    },
+    {
+      "input": "CoCl2 + NH3",
+      "options": {},
+      "reason_code": "coordination_unsupported"
+    },
+    {
+      "input": "Fe^2+ + CN^-",
+      "options": {},
+      "reason_code": "coordination_unsupported"
+    },
+    {
+      "input": "NaCl + H2O",
+      "options": {},
+      "reason_code": "dissolution_only"
+    },
+    {
+      "input": "KNO3 + H2O",
+      "options": {},
+      "reason_code": "dissolution_only"
+    },
+    {
+      "input": "Xe + F2",
+      "options": {},
+      "reason_code": "noble_gas_chemistry"
+    },
+    {
+      "input": "H2 + O2 + N2 + CO2",
+      "options": {},
+      "reason_code": "too_many_reactants"
+    },
+    {
+      "input": "CH4",
+      "options": {},
+      "reason_code": "no_decomposition_rule"
+    },
+    {
+      "input": "C2H5OH",
+      "options": {},
+      "reason_code": "no_decomposition_rule"
+    },
+    {
+      "input": "KMnO4 + FeSO4",
+      "options": {},
+      "reason_code": "redox_needs_medium"
+    },
+    {
+      "input": "Na2CO3",
+      "options": {
+        "heat": true
+      },
+      "reason_code": "stable_alkali_carbonate"
+    },
+    {
+      "input": "Fe2O3 + H2O + NaCl",
+      "options": {},
+      "reason_code": "no_matching_rule"
+    },
+    {
+      "input": "CaO + SiO2",
+      "options": {},
+      "reason_code": "no_matching_rule"
+    }
+  ]
+}

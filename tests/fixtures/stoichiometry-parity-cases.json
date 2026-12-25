@@ -1,0 +1,2737 @@
+{
+  "meta": {
+    "description": "Shared expected values for the JavaScript and Python stoichiometry suites. Values follow IUPAC CIAAW Abridged Standard Atomic Weights 2024.",
+    "note": "formatted strings are exact; numeric values are compared with a relative tolerance of 1e-9."
+  },
+  "formulas": [
+    {
+      "input": "H2O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 3,
+      "key": "H2O1^0",
+      "state": null
+    },
+    {
+      "input": "NaCl",
+      "elements": {
+        "Na": 1,
+        "Cl": 1
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 2,
+      "key": "Cl1Na1^0",
+      "state": null
+    },
+    {
+      "input": "CaCO3",
+      "elements": {
+        "Ca": 1,
+        "C": 1,
+        "O": 3
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 5,
+      "key": "C1Ca1O3^0",
+      "state": null
+    },
+    {
+      "input": "Ca(OH)2",
+      "elements": {
+        "Ca": 1,
+        "O": 2,
+        "H": 2
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 5,
+      "key": "Ca1H2O2^0",
+      "state": null
+    },
+    {
+      "input": "Al2(SO4)3",
+      "elements": {
+        "Al": 2,
+        "S": 3,
+        "O": 12
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 17,
+      "key": "Al2O12S3^0",
+      "state": null
+    },
+    {
+      "input": "K4[Fe(CN)6]",
+      "elements": {
+        "K": 4,
+        "Fe": 1,
+        "C": 6,
+        "N": 6
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 17,
+      "key": "C6Fe1K4N6^0",
+      "state": null
+    },
+    {
+      "input": "CuSO4\u00b75H2O",
+      "elements": {
+        "Cu": 1,
+        "S": 1,
+        "O": 9,
+        "H": 10
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 21,
+      "key": "Cu1H10O9S1^0",
+      "state": null
+    },
+    {
+      "input": "CuSO4.5H2O",
+      "elements": {
+        "Cu": 1,
+        "S": 1,
+        "O": 9,
+        "H": 10
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 21,
+      "key": "Cu1H10O9S1^0",
+      "state": null
+    },
+    {
+      "input": "Fe2(SO4)3",
+      "elements": {
+        "Fe": 2,
+        "S": 3,
+        "O": 12
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 17,
+      "key": "Fe2O12S3^0",
+      "state": null
+    },
+    {
+      "input": "C6H12O6",
+      "elements": {
+        "C": 6,
+        "H": 12,
+        "O": 6
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 24,
+      "key": "C6H12O6^0",
+      "state": null
+    },
+    {
+      "input": "NH4+",
+      "elements": {
+        "N": 1,
+        "H": 4
+      },
+      "charge": 1,
+      "coefficient": 1,
+      "atomCount": 5,
+      "key": "H4N1^1",
+      "state": null
+    },
+    {
+      "input": "Fe2+",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "coefficient": 1,
+      "atomCount": 1,
+      "key": "Fe1^2",
+      "state": null
+    },
+    {
+      "input": "Fe^2+",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "coefficient": 1,
+      "atomCount": 1,
+      "key": "Fe1^2",
+      "state": null
+    },
+    {
+      "input": "Fe^{2+}",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "coefficient": 1,
+      "atomCount": 1,
+      "key": "Fe1^2",
+      "state": null
+    },
+    {
+      "input": "MnO4^-",
+      "elements": {
+        "Mn": 1,
+        "O": 4
+      },
+      "charge": -1,
+      "coefficient": 1,
+      "atomCount": 5,
+      "key": "Mn1O4^-1",
+      "state": null
+    },
+    {
+      "input": "SO4^2-",
+      "elements": {
+        "S": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "coefficient": 1,
+      "atomCount": 5,
+      "key": "O4S1^-2",
+      "state": null
+    },
+    {
+      "input": "[Fe(CN)6]3-",
+      "elements": {
+        "Fe": 1,
+        "C": 6,
+        "N": 6
+      },
+      "charge": -3,
+      "coefficient": 1,
+      "atomCount": 13,
+      "key": "C6Fe1N6^-3",
+      "state": null
+    },
+    {
+      "input": "Cr2O7^2-",
+      "elements": {
+        "Cr": 2,
+        "O": 7
+      },
+      "charge": -2,
+      "coefficient": 1,
+      "atomCount": 9,
+      "key": "Cr2O7^-2",
+      "state": null
+    },
+    {
+      "input": "O2^2-",
+      "elements": {
+        "O": 2
+      },
+      "charge": -2,
+      "coefficient": 1,
+      "atomCount": 2,
+      "key": "O2^-2",
+      "state": null
+    },
+    {
+      "input": "H3O+",
+      "elements": {
+        "H": 3,
+        "O": 1
+      },
+      "charge": 1,
+      "coefficient": 1,
+      "atomCount": 4,
+      "key": "H3O1^1",
+      "state": null
+    },
+    {
+      "input": "^{238}_{92}U",
+      "elements": {
+        "U": 1
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 1,
+      "key": "U1^0",
+      "state": null
+    },
+    {
+      "input": "D2O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 3,
+      "key": "H2O1^0",
+      "state": null
+    },
+    {
+      "input": "H\u2082O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 3,
+      "key": "H2O1^0",
+      "state": null
+    },
+    {
+      "input": "SO\u2084\u00b2\u207b",
+      "elements": {
+        "S": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "coefficient": 1,
+      "atomCount": 5,
+      "key": "O4S1^-2",
+      "state": null
+    },
+    {
+      "input": "Fe\u00b2\u207a",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "coefficient": 1,
+      "atomCount": 1,
+      "key": "Fe1^2",
+      "state": null
+    },
+    {
+      "input": "\\ce{MnO4^-}",
+      "elements": {
+        "Mn": 1,
+        "O": 4
+      },
+      "charge": -1,
+      "coefficient": 1,
+      "atomCount": 5,
+      "key": "Mn1O4^-1",
+      "state": null
+    },
+    {
+      "input": "2H2O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "coefficient": 2,
+      "atomCount": 3,
+      "key": "H2O1^0",
+      "state": null
+    },
+    {
+      "input": "CuSO4\u00b75H2O(s)",
+      "elements": {
+        "Cu": 1,
+        "S": 1,
+        "O": 9,
+        "H": 10
+      },
+      "charge": 0,
+      "coefficient": 1,
+      "atomCount": 21,
+      "key": "Cu1H10O9S1^0",
+      "state": "s"
+    },
+    {
+      "input": "e-",
+      "elements": {},
+      "charge": -1,
+      "coefficient": 1,
+      "atomCount": 0,
+      "key": "e1^-1",
+      "state": null
+    }
+  ],
+  "formulaErrors": [
+    "Xx2",
+    "H2O(",
+    "H2O)",
+    "2",
+    "",
+    "NaCl)",
+    "Ca(OH"
+  ],
+  "molarMasses": [
+    {
+      "formula": "H2O",
+      "value": 18.015,
+      "formatted": "18.015",
+      "percentFormatted": [
+        "11.19 %",
+        "88.81 %"
+      ],
+      "percents": {
+        "H": 11.19067443796836,
+        "O": 88.80932556203163
+      }
+    },
+    {
+      "formula": "NaCl",
+      "value": 58.44,
+      "formatted": "58.44",
+      "percentFormatted": [
+        "39.34 %",
+        "60.66 %"
+      ],
+      "percents": {
+        "Na": 39.33949349760438,
+        "Cl": 60.66050650239563
+      }
+    },
+    {
+      "formula": "CaCO3",
+      "value": 100.086,
+      "formatted": "100.09",
+      "percentFormatted": [
+        "40.04 %",
+        "12.00 %",
+        "47.96 %"
+      ],
+      "percents": {
+        "Ca": 40.04356253621886,
+        "C": 12.000679415702495,
+        "O": 47.95575804807865
+      }
+    },
+    {
+      "formula": "H2SO4",
+      "value": 98.072,
+      "formatted": "98.072",
+      "percentFormatted": [
+        "2.06 %",
+        "32.69 %",
+        "65.25 %"
+      ],
+      "percents": {
+        "H": 2.0556325964597435,
+        "S": 32.69026837425565,
+        "O": 65.2540990292846
+      }
+    },
+    {
+      "formula": "C6H12O6",
+      "value": 180.156,
+      "formatted": "180.16",
+      "percentFormatted": [
+        "40.00 %",
+        "6.71 %",
+        "53.28 %"
+      ],
+      "percents": {
+        "C": 40.00199826816759,
+        "H": 6.714181043095984,
+        "O": 53.28382068873643
+      }
+    },
+    {
+      "formula": "CuSO4\u00b75H2O",
+      "value": 249.67700000000002,
+      "formatted": "249.68",
+      "percentFormatted": [
+        "25.45 %",
+        "12.84 %",
+        "57.67 %",
+        "4.04 %"
+      ],
+      "percents": {
+        "Cu": 25.45128305771056,
+        "S": 12.840590042334696,
+        "O": 57.670910816775276,
+        "H": 4.037216083179468
+      }
+    },
+    {
+      "formula": "Ca(OH)2",
+      "value": 74.09200000000001,
+      "formatted": "74.092",
+      "percentFormatted": [
+        "54.09 %",
+        "43.19 %",
+        "2.72 %"
+      ],
+      "percents": {
+        "Ca": 54.092209685256165,
+        "O": 43.18684878259461,
+        "H": 2.7209415321492196
+      }
+    },
+    {
+      "formula": "KMnO4",
+      "value": 158.032,
+      "formatted": "158.03",
+      "percentFormatted": [
+        "24.74 %",
+        "34.76 %",
+        "40.50 %"
+      ],
+      "percents": {
+        "K": 24.740558874152068,
+        "Mn": 34.76384529715501,
+        "O": 40.49559582869292
+      }
+    },
+    {
+      "formula": "NH4NO3",
+      "value": 80.043,
+      "formatted": "80.043",
+      "percentFormatted": [
+        "35.00 %",
+        "5.04 %",
+        "59.96 %"
+      ],
+      "percents": {
+        "N": 34.99868820508976,
+        "H": 5.0372924553052725,
+        "O": 59.96401933960496
+      }
+    },
+    {
+      "formula": "Fe2(SO4)3",
+      "value": 399.858,
+      "formatted": "399.86",
+      "percentFormatted": [
+        "27.93 %",
+        "24.05 %",
+        "48.01 %"
+      ],
+      "percents": {
+        "Fe": 27.932416007682725,
+        "S": 24.053539006347254,
+        "O": 48.01404498597002
+      }
+    },
+    {
+      "formula": "D2O",
+      "value": 19.999000000000002,
+      "formatted": "19.999",
+      "percentFormatted": [
+        "20.00 %",
+        "80.00 %"
+      ],
+      "percents": {
+        "H": 20.0010000500025,
+        "O": 79.9989999499975
+      }
+    },
+    {
+      "formula": "^{238}U",
+      "value": 238,
+      "formatted": "238",
+      "percentFormatted": [
+        "100.00 %"
+      ],
+      "percents": {
+        "U": 100
+      }
+    }
+  ],
+  "balancing": [
+    {
+      "input": "H2 + O2 -> H2O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "elements": [
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "2H2 + O2 -> 2H2O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "elements": [
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "CH4 + O2 -> CO2 + H2O",
+      "coefficients": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "equation": "CH4 + 2O2 \u2192 CO2 + 2H2O",
+      "latex": "\\ce{CH4 + 2O2 -> CO2 + 2H2O}",
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "C3H8 + O2 -> CO2 + H2O",
+      "coefficients": [
+        1,
+        5,
+        3,
+        4
+      ],
+      "equation": "C3H8 + 5O2 \u2192 3CO2 + 4H2O",
+      "latex": "\\ce{C3H8 + 5O2 -> 3CO2 + 4H2O}",
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Fe + Cl2 -> FeCl3",
+      "coefficients": [
+        2,
+        3,
+        2
+      ],
+      "equation": "2Fe + 3Cl2 \u2192 2FeCl3",
+      "latex": "\\ce{2Fe + 3Cl2 -> 2FeCl3}",
+      "elements": [
+        "Cl",
+        "Fe"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "MnO4- + Fe2+ + H+ -> Mn2+ + Fe3+ + H2O",
+      "coefficients": [
+        1,
+        5,
+        8,
+        1,
+        5,
+        4
+      ],
+      "equation": "MnO4- + 5Fe2+ + 8H+ \u2192 Mn2+ + 5Fe3+ + 4H2O",
+      "latex": "\\ce{MnO4- + 5Fe2+ + 8H+ -> Mn2+ + 5Fe3+ + 4H2O}",
+      "elements": [
+        "Fe",
+        "H",
+        "Mn",
+        "O"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "CuSO4\u00b75H2O -> CuSO4 + H2O",
+      "coefficients": [
+        1,
+        1,
+        5
+      ],
+      "equation": "CuSO4\u00b75H2O \u2192 CuSO4 + 5H2O",
+      "latex": "\\ce{CuSO4\u00b75H2O -> CuSO4 + 5H2O}",
+      "elements": [
+        "Cu",
+        "H",
+        "O",
+        "S"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "NH4+ + OH- -> NH3 + H2O",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "equation": "NH4+ + OH- \u2192 NH3 + H2O",
+      "latex": "\\ce{NH4+ + OH- -> NH3 + H2O}",
+      "elements": [
+        "H",
+        "N",
+        "O"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "C6H12O6 + O2 -> CO2 + H2O",
+      "coefficients": [
+        1,
+        6,
+        6,
+        6
+      ],
+      "equation": "C6H12O6 + 6O2 \u2192 6CO2 + 6H2O",
+      "latex": "\\ce{C6H12O6 + 6O2 -> 6CO2 + 6H2O}",
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "N2 + 3H2 <=> 2NH3",
+      "coefficients": [
+        1,
+        3,
+        2
+      ],
+      "equation": "N2 + 3H2 \u21cc 2NH3",
+      "latex": "\\ce{N2 + 3H2 <=> 2NH3}",
+      "elements": [
+        "H",
+        "N"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "N2 + H2 ->[catalyst][heat] NH3",
+      "coefficients": [
+        1,
+        3,
+        2
+      ],
+      "equation": "N2 + 3H2 \u2192[catalyst][heat] 2NH3",
+      "latex": "\\ce{N2 + 3H2 ->[catalyst][heat] 2NH3}",
+      "elements": [
+        "H",
+        "N"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Zn + CuSO4 -> ZnSO4 + Cu",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "equation": "Zn + CuSO4 \u2192 ZnSO4 + Cu",
+      "latex": "\\ce{Zn + CuSO4 -> ZnSO4 + Cu}",
+      "elements": [
+        "Cu",
+        "O",
+        "S",
+        "Zn"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "AgNO3 + NaCl -> AgCl(s) + NaNO3",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "equation": "AgNO3 + NaCl \u2192 AgCl(s) + NaNO3",
+      "latex": "\\ce{AgNO3 + NaCl -> AgCl(s) + NaNO3}",
+      "elements": [
+        "Ag",
+        "Cl",
+        "N",
+        "Na",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Na + H2O -> NaOH + H2",
+      "coefficients": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "equation": "2Na + 2H2O \u2192 2NaOH + H2",
+      "latex": "\\ce{2Na + 2H2O -> 2NaOH + H2}",
+      "elements": [
+        "H",
+        "Na",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "\\ce{2H2 + O2 -> 2H2O}",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "elements": [
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "2H2 + O2 \\rightarrow 2H2O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "elements": [
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "H2 + O2 = H2O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "elements": [
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "CH4+O2->CO2+2H2O",
+      "coefficients": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "equation": "CH4 + 2O2 \u2192 CO2 + 2H2O",
+      "latex": "\\ce{CH4 + 2O2 -> CO2 + 2H2O}",
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Cr2O7^2- + Fe^2+ + H^+ -> Cr^3+ + Fe^3+ + H2O",
+      "coefficients": [
+        1,
+        6,
+        14,
+        2,
+        6,
+        7
+      ],
+      "equation": "Cr2O7^2- + 6Fe^2+ + 14H^+ \u2192 2Cr^3+ + 6Fe^3+ + 7H2O",
+      "latex": "\\ce{Cr2O7^2- + 6Fe^2+ + 14H^+ -> 2Cr^3+ + 6Fe^3+ + 7H2O}",
+      "elements": [
+        "Cr",
+        "Fe",
+        "H",
+        "O"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "Cu + HNO3 -> Cu(NO3)2 + NO + H2O",
+      "coefficients": [
+        3,
+        8,
+        3,
+        2,
+        4
+      ],
+      "equation": "3Cu + 8HNO3 \u2192 3Cu(NO3)2 + 2NO + 4H2O",
+      "latex": "\\ce{3Cu + 8HNO3 -> 3Cu(NO3)2 + 2NO + 4H2O}",
+      "elements": [
+        "Cu",
+        "H",
+        "N",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O",
+      "coefficients": [
+        2,
+        16,
+        2,
+        2,
+        5,
+        8
+      ],
+      "equation": "2KMnO4 + 16HCl \u2192 2KCl + 2MnCl2 + 5Cl2 + 8H2O",
+      "latex": "\\ce{2KMnO4 + 16HCl -> 2KCl + 2MnCl2 + 5Cl2 + 8H2O}",
+      "elements": [
+        "Cl",
+        "H",
+        "K",
+        "Mn",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "C4H10 + O2 -> CO2 + H2O",
+      "coefficients": [
+        2,
+        13,
+        8,
+        10
+      ],
+      "equation": "2C4H10 + 13O2 \u2192 8CO2 + 10H2O",
+      "latex": "\\ce{2C4H10 + 13O2 -> 8CO2 + 10H2O}",
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Fe2O3 + CO -> Fe + CO2",
+      "coefficients": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "equation": "Fe2O3 + 3CO \u2192 2Fe + 3CO2",
+      "latex": "\\ce{Fe2O3 + 3CO -> 2Fe + 3CO2}",
+      "elements": [
+        "C",
+        "Fe",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "H2O2 -> H2O + O2",
+      "coefficients": [
+        2,
+        2,
+        1
+      ],
+      "equation": "2H2O2 \u2192 2H2O + O2",
+      "latex": "\\ce{2H2O2 -> 2H2O + O2}",
+      "elements": [
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "KClO3 -> KCl + O2",
+      "coefficients": [
+        2,
+        2,
+        3
+      ],
+      "equation": "2KClO3 \u2192 2KCl + 3O2",
+      "latex": "\\ce{2KClO3 -> 2KCl + 3O2}",
+      "elements": [
+        "Cl",
+        "K",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "C2H5OH + O2 -> CO2 + H2O",
+      "coefficients": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "equation": "C2H5OH + 3O2 \u2192 2CO2 + 3H2O",
+      "latex": "\\ce{C2H5OH + 3O2 -> 2CO2 + 3H2O}",
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "NH3 + O2 -> NO + H2O",
+      "coefficients": [
+        4,
+        5,
+        4,
+        6
+      ],
+      "equation": "4NH3 + 5O2 \u2192 4NO + 6H2O",
+      "latex": "\\ce{4NH3 + 5O2 -> 4NO + 6H2O}",
+      "elements": [
+        "H",
+        "N",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "P4 + O2 -> P4O10",
+      "coefficients": [
+        1,
+        5,
+        1
+      ],
+      "equation": "P4 + 5O2 \u2192 P4O10",
+      "latex": "\\ce{P4 + 5O2 -> P4O10}",
+      "elements": [
+        "O",
+        "P"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Ca3(PO4)2 + H2SO4 -> CaSO4 + H3PO4",
+      "coefficients": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "equation": "Ca3(PO4)2 + 3H2SO4 \u2192 3CaSO4 + 2H3PO4",
+      "latex": "\\ce{Ca3(PO4)2 + 3H2SO4 -> 3CaSO4 + 2H3PO4}",
+      "elements": [
+        "Ca",
+        "H",
+        "O",
+        "P",
+        "S"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "CaCO3 ->[\u0394] CaO + CO2",
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "equation": "CaCO3 \u2192[\u0394] CaO + CO2",
+      "latex": "\\ce{CaCO3 ->[\u0394] CaO + CO2}",
+      "elements": [
+        "C",
+        "Ca",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "H\u2082 + O\u2082 \u2192 H\u2082O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "elements": [
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Ag+ + Cl- -> AgCl(s)",
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "equation": "Ag+ + Cl- \u2192 AgCl(s)",
+      "latex": "\\ce{Ag+ + Cl- -> AgCl(s)}",
+      "elements": [
+        "Ag",
+        "Cl"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "CH3COOH + NaOH -> CH3COONa + H2O",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "equation": "CH3COOH + NaOH \u2192 CH3COONa + H2O",
+      "latex": "\\ce{CH3COOH + NaOH -> CH3COONa + H2O}",
+      "elements": [
+        "C",
+        "H",
+        "Na",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Fe2+ + 2OH- -> Fe(OH)2(s)",
+      "coefficients": [
+        1,
+        2,
+        1
+      ],
+      "equation": "Fe2+ + 2OH- \u2192 Fe(OH)2(s)",
+      "latex": "\\ce{Fe2+ + 2OH- -> Fe(OH)2(s)}",
+      "elements": [
+        "Fe",
+        "H",
+        "O"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "NH3 + HCl -> NH4Cl",
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "equation": "NH3 + HCl \u2192 NH4Cl",
+      "latex": "\\ce{NH3 + HCl -> NH4Cl}",
+      "elements": [
+        "Cl",
+        "H",
+        "N"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O",
+      "coefficients": [
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "equation": "Cu + 2H2SO4 \u2192 CuSO4 + SO2 + 2H2O",
+      "latex": "\\ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}",
+      "elements": [
+        "Cu",
+        "H",
+        "O",
+        "S"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O",
+      "coefficients": [
+        5,
+        1,
+        8,
+        5,
+        1,
+        4
+      ],
+      "equation": "5Fe2+ + MnO4- + 8H+ \u2192 5Fe3+ + Mn2+ + 4H2O",
+      "latex": "\\ce{5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O}",
+      "elements": [
+        "Fe",
+        "H",
+        "Mn",
+        "O"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "2MnO4^- + 5C2O4^2- + 16H+ -> 2Mn2+ + 10CO2 + 8H2O",
+      "coefficients": [
+        2,
+        5,
+        16,
+        2,
+        10,
+        8
+      ],
+      "equation": "2MnO4^- + 5C2O4^2- + 16H+ \u2192 2Mn2+ + 10CO2 + 8H2O",
+      "latex": "\\ce{2MnO4^- + 5C2O4^2- + 16H+ -> 2Mn2+ + 10CO2 + 8H2O}",
+      "elements": [
+        "C",
+        "H",
+        "Mn",
+        "O"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "2S2O3^2- + I2 -> S4O6^2- + 2I-",
+      "coefficients": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "equation": "2S2O3^2- + I2 \u2192 S4O6^2- + 2I-",
+      "latex": "\\ce{2S2O3^2- + I2 -> S4O6^2- + 2I-}",
+      "elements": [
+        "I",
+        "O",
+        "S"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "BrO3- + 5Br- + 6H+ -> 3Br2 + 3H2O",
+      "coefficients": [
+        1,
+        5,
+        6,
+        3,
+        3
+      ],
+      "equation": "BrO3- + 5Br- + 6H+ \u2192 3Br2 + 3H2O",
+      "latex": "\\ce{BrO3- + 5Br- + 6H+ -> 3Br2 + 3H2O}",
+      "elements": [
+        "Br",
+        "H",
+        "O"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "4FeS2 + 11O2 -> 2Fe2O3 + 8SO2",
+      "coefficients": [
+        4,
+        11,
+        2,
+        8
+      ],
+      "equation": "4FeS2 + 11O2 \u2192 2Fe2O3 + 8SO2",
+      "latex": "\\ce{4FeS2 + 11O2 -> 2Fe2O3 + 8SO2}",
+      "elements": [
+        "Fe",
+        "O",
+        "S"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Al4C3 + 12H2O -> 4Al(OH)3 + 3CH4",
+      "coefficients": [
+        1,
+        12,
+        4,
+        3
+      ],
+      "equation": "Al4C3 + 12H2O \u2192 4Al(OH)3 + 3CH4",
+      "latex": "\\ce{Al4C3 + 12H2O -> 4Al(OH)3 + 3CH4}",
+      "elements": [
+        "Al",
+        "C",
+        "H",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Fe3+ + 6CN- -> [Fe(CN)6]3-",
+      "coefficients": [
+        1,
+        6,
+        1
+      ],
+      "equation": "Fe3+ + 6CN- \u2192 [Fe(CN)6]3-",
+      "latex": "\\ce{Fe3+ + 6CN- -> [Fe(CN)6]3-}",
+      "elements": [
+        "C",
+        "Fe",
+        "N"
+      ],
+      "charged": true,
+      "verified": true
+    },
+    {
+      "input": "N2 + H2 -> [catalyst][heat] NH3",
+      "coefficients": [
+        1,
+        3,
+        2
+      ],
+      "equation": "N2 + 3H2 \u2192[catalyst][heat] 2NH3",
+      "latex": "\\ce{N2 + 3H2 ->[catalyst][heat] 2NH3}",
+      "elements": [
+        "H",
+        "N"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "CaCO3 -> [\u0394] CaO + CO2",
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "equation": "CaCO3 \u2192[\u0394] CaO + CO2",
+      "latex": "\\ce{CaCO3 ->[\u0394] CaO + CO2}",
+      "elements": [
+        "C",
+        "Ca",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Cu + HNO3 -> Cu(NO3)2 + NO + NO2 + H2O",
+      "coefficients": [
+        2,
+        6,
+        2,
+        1,
+        1,
+        3
+      ],
+      "equation": "2Cu + 6HNO3 \u2192 2Cu(NO3)2 + NO + NO2 + 3H2O",
+      "latex": "\\ce{2Cu + 6HNO3 -> 2Cu(NO3)2 + NO + NO2 + 3H2O}",
+      "elements": [
+        "Cu",
+        "H",
+        "N",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    },
+    {
+      "input": "Fe + O2 -> FeO + Fe2O3 + Fe3O4",
+      "coefficients": [
+        6,
+        4,
+        1,
+        1,
+        1
+      ],
+      "equation": "6Fe + 4O2 \u2192 FeO + Fe2O3 + Fe3O4",
+      "latex": "\\ce{6Fe + 4O2 -> FeO + Fe2O3 + Fe3O4}",
+      "elements": [
+        "Fe",
+        "O"
+      ],
+      "charged": false,
+      "verified": true
+    }
+  ],
+  "balancingErrors": [
+    "NaCl + H2O -> NaOH + Cl2",
+    "H2 + O2 H2O",
+    "H2 + O2 ->",
+    "-> H2O",
+    "H2 + O2 -> H2O + H2O",
+    "Xx2 + O2 -> XxO"
+  ],
+  "parseEquations": [
+    {
+      "input": "AgNO3 + NaCl -> AgCl(s) + NaNO3",
+      "equation": "AgNO3 + NaCl \u2192 AgCl(s) + NaNO3",
+      "balanced": true,
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "AgNO3",
+        "NaCl"
+      ],
+      "products": [
+        "AgCl",
+        "NaNO3"
+      ],
+      "states": [
+        null,
+        null,
+        "s",
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "N2 + 3H2 <=> 2NH3",
+      "equation": "N2 + 3H2 \u21cc 2NH3",
+      "balanced": true,
+      "coefficients": [
+        1,
+        3,
+        2
+      ],
+      "reactants": [
+        "N2",
+        "H2"
+      ],
+      "products": [
+        "NH3"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "N2 + H2 ->[catalyst][heat] NH3",
+      "equation": "N2 + H2 \u2192[catalyst][heat] NH3",
+      "balanced": false,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "N2",
+        "H2"
+      ],
+      "products": [
+        "NH3"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": "catalyst",
+        "below": "heat"
+      }
+    },
+    {
+      "input": "H2 + O2 -> H2O",
+      "equation": "H2 + O2 \u2192 H2O",
+      "balanced": false,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "H2",
+        "O2"
+      ],
+      "products": [
+        "H2O"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "2H2 + O2 -> 2H2O",
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "balanced": true,
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "reactants": [
+        "H2",
+        "O2"
+      ],
+      "products": [
+        "H2O"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "MnO4- + Fe2+ + H+ -> Mn2+ + Fe3+ + H2O",
+      "equation": "MnO4- + Fe2+ + H+ \u2192 Mn2+ + Fe3+ + H2O",
+      "balanced": false,
+      "coefficients": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "MnO4-",
+        "Fe2+",
+        "H+"
+      ],
+      "products": [
+        "Mn2+",
+        "Fe3+",
+        "H2O"
+      ],
+      "states": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "\\ce{2H2 + O2 -> 2H2O}",
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "balanced": true,
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "reactants": [
+        "H2",
+        "O2"
+      ],
+      "products": [
+        "H2O"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "H2 + O2 = H2O",
+      "equation": "H2 + O2 \u2192 H2O",
+      "balanced": false,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "H2",
+        "O2"
+      ],
+      "products": [
+        "H2O"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "Fe^2+ + Cl^- -> FeCl2",
+      "equation": "Fe^2+ + Cl^- \u2192 FeCl2",
+      "balanced": false,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "Fe^2+",
+        "Cl^-"
+      ],
+      "products": [
+        "FeCl2"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "Na+ + Cl- -> NaCl",
+      "equation": "Na+ + Cl- \u2192 NaCl",
+      "balanced": true,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "Na+",
+        "Cl-"
+      ],
+      "products": [
+        "NaCl"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "H+ + OH- -> H2O",
+      "equation": "H+ + OH- \u2192 H2O",
+      "balanced": true,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "H+",
+        "OH-"
+      ],
+      "products": [
+        "H2O"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "SO4^2- + Ba^2+ -> BaSO4(s)",
+      "equation": "SO4^2- + Ba^2+ \u2192 BaSO4(s)",
+      "balanced": true,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "SO4^2-",
+        "Ba^2+"
+      ],
+      "products": [
+        "BaSO4"
+      ],
+      "states": [
+        null,
+        null,
+        "s"
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "CH4+O2->CO2+2H2O",
+      "equation": "CH4 + O2 \u2192 CO2 + 2H2O",
+      "balanced": false,
+      "coefficients": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "reactants": [
+        "CH4",
+        "O2"
+      ],
+      "products": [
+        "CO2",
+        "H2O"
+      ],
+      "states": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": null,
+        "below": null
+      }
+    },
+    {
+      "input": "CaCO3 ->[\u0394] CaO + CO2",
+      "equation": "CaCO3 \u2192[\u0394] CaO + CO2",
+      "balanced": true,
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "reactants": [
+        "CaCO3"
+      ],
+      "products": [
+        "CaO",
+        "CO2"
+      ],
+      "states": [
+        null,
+        null,
+        null
+      ],
+      "conditions": {
+        "above": "\u0394",
+        "below": null
+      }
+    }
+  ],
+  "stoichiometry": [
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "mass": 4
+        },
+        "find": "H2O"
+      },
+      "value": 35.74404761904762,
+      "moles": 1.9841269841269842,
+      "mass": 35.74404761904762,
+      "unit": "g",
+      "formatted": "35.7 g",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "mass": 4
+        },
+        "find": {
+          "species": "H2O",
+          "kind": "moles"
+        }
+      },
+      "value": 1.9841269841269842,
+      "moles": 1.9841269841269842,
+      "mass": 35.74404761904762,
+      "unit": "mol",
+      "formatted": "1.98 mol",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "mass": 4
+        },
+        "find": {
+          "species": "H2O",
+          "kind": "particles"
+        }
+      },
+      "value": 1.1948691984126985e+24,
+      "moles": 1.9841269841269842,
+      "mass": 35.74404761904762,
+      "unit": "particles",
+      "formatted": "1.19\u00d710^24 particles",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "mass": 4
+        },
+        "find": {
+          "species": "O2",
+          "kind": "volume"
+        }
+      },
+      "value": 22.23608089783148,
+      "moles": 0.9920634920634921,
+      "mass": 31.74404761904762,
+      "unit": "L",
+      "formatted": "22.2 L",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "mass": 4
+        },
+        "find": {
+          "species": "O2",
+          "unit": "mL"
+        }
+      },
+      "value": 22236.08089783148,
+      "moles": 0.9920634920634921,
+      "mass": 31.74404761904762,
+      "unit": "mL",
+      "formatted": "22200 mL",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "mass": 4
+        },
+        "find": {
+          "species": "H2O",
+          "unit": "kg"
+        }
+      },
+      "value": 0.03574404761904762,
+      "moles": 1.9841269841269842,
+      "mass": 35.74404761904762,
+      "unit": "kg",
+      "formatted": "0.0357 kg",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "moles": 2
+        },
+        "find": "H2O"
+      },
+      "value": 36.03,
+      "moles": 2,
+      "mass": 36.03,
+      "unit": "g",
+      "formatted": "36.0 g",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "H2",
+          "particles": 6.02214076e+23
+        },
+        "find": "H2O"
+      },
+      "value": 18.015,
+      "moles": 1,
+      "mass": 18.015,
+      "unit": "g",
+      "formatted": "18.0 g",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "O2",
+          "volume": 22.4,
+          "unit": "L"
+        },
+        "find": "H2O"
+      },
+      "value": 36.007544240619744,
+      "moles": 1.9987534965650704,
+      "mass": 36.007544240619744,
+      "unit": "g",
+      "formatted": "36.0 g",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": {
+          "species": "O2",
+          "volume": 24.465,
+          "unit": "L",
+          "temperature": 25,
+          "temperatureUnit": "C"
+        },
+        "find": "H2O"
+      },
+      "value": 39.32698972530188,
+      "moles": 2.1830135845296628,
+      "mass": 39.32698972530188,
+      "unit": "g",
+      "formatted": "39.3 g",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "CH4 + O2 -> CO2 + H2O",
+        "given": {
+          "species": "CH4",
+          "mass": 16.04
+        },
+        "find": "H2O"
+      },
+      "value": 36.02326248207942,
+      "moles": 1.9996260051112635,
+      "mass": 36.02326248207942,
+      "unit": "g",
+      "formatted": "36.0 g",
+      "wasBalanced": false,
+      "equation": "CH4 + 2O2 \u2192 CO2 + 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "CH4 + O2 -> CO2 + H2O",
+        "given": {
+          "species": "CH4",
+          "mass": 16.04
+        },
+        "find": "CO2"
+      },
+      "value": 44.0007704294708,
+      "moles": 0.9998130025556318,
+      "mass": 44.0007704294708,
+      "unit": "g",
+      "formatted": "44.0 g",
+      "wasBalanced": false,
+      "equation": "CH4 + 2O2 \u2192 CO2 + 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "CaCO3 -> CaO + CO2",
+        "given": {
+          "species": "CaCO3",
+          "mass": 100
+        },
+        "find": "CaO"
+      },
+      "value": 56.02881521891174,
+      "moles": 0.9991407389644905,
+      "mass": 56.02881521891174,
+      "unit": "g",
+      "formatted": "56.0 g",
+      "wasBalanced": true,
+      "equation": "CaCO3 \u2192 CaO + CO2",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "CaCO3 -> CaO + CO2",
+        "given": {
+          "species": "CaCO3",
+          "mass": 100
+        },
+        "find": "CO2"
+      },
+      "value": 43.97118478108826,
+      "moles": 0.9991407389644905,
+      "mass": 43.97118478108826,
+      "unit": "g",
+      "formatted": "44.0 g",
+      "wasBalanced": true,
+      "equation": "CaCO3 \u2192 CaO + CO2",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "Zn + 2HCl -> ZnCl2 + H2",
+        "given": {
+          "species": "Zn",
+          "mass": 6.54
+        },
+        "find": "H2"
+      },
+      "value": 0.20166167023554604,
+      "moles": 0.10003059039461609,
+      "mass": 0.20166167023554604,
+      "unit": "g",
+      "formatted": "0.202 g",
+      "wasBalanced": true,
+      "equation": "Zn + 2HCl \u2192 ZnCl2 + H2",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "Zn + 2HCl -> ZnCl2 + H2",
+        "given": {
+          "species": "Zn",
+          "mass": 6.54
+        },
+        "find": {
+          "species": "H2",
+          "kind": "volume"
+        }
+      },
+      "value": 2.242082606674708,
+      "moles": 0.10003059039461609,
+      "mass": 0.20166167023554604,
+      "unit": "L",
+      "formatted": "2.24 L",
+      "wasBalanced": true,
+      "equation": "Zn + 2HCl \u2192 ZnCl2 + H2",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "N2 + 3H2 -> 2NH3",
+        "given": {
+          "species": "N2",
+          "volume": 10,
+          "unit": "L"
+        },
+        "find": "NH3"
+      },
+      "value": 15.1967726785713,
+      "moles": 0.8923006681094064,
+      "mass": 15.1967726785713,
+      "unit": "g",
+      "formatted": "15.2 g",
+      "wasBalanced": true,
+      "equation": "N2 + 3H2 \u2192 2NH3",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "N2 + 3H2 -> 2NH3",
+        "given": {
+          "species": "N2",
+          "volume": 10,
+          "unit": "L"
+        },
+        "find": "H2"
+      },
+      "value": 2.698317220362845,
+      "moles": 1.3384510021641096,
+      "mass": 2.698317220362845,
+      "unit": "g",
+      "formatted": "2.70 g",
+      "wasBalanced": true,
+      "equation": "N2 + 3H2 \u2192 2NH3",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2Na + 2H2O -> 2NaOH + H2",
+        "given": {
+          "species": "Na",
+          "mass": 2.3
+        },
+        "find": "NaOH"
+      },
+      "value": 4.0014397564158335,
+      "moles": 0.10004349717268378,
+      "mass": 4.0014397564158335,
+      "unit": "g",
+      "formatted": "4.00 g",
+      "wasBalanced": true,
+      "equation": "2Na + 2H2O \u2192 2NaOH + H2",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2Na + 2H2O -> 2NaOH + H2",
+        "given": {
+          "species": "Na",
+          "mass": 2.3
+        },
+        "find": "H2"
+      },
+      "value": 0.10084384515006525,
+      "moles": 0.05002174858634189,
+      "mass": 0.10084384515006525,
+      "unit": "g",
+      "formatted": "0.101 g",
+      "wasBalanced": true,
+      "equation": "2Na + 2H2O \u2192 2NaOH + H2",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": "4.0 g H2",
+        "find": "H2O"
+      },
+      "value": 35.74404761904762,
+      "moles": 1.9841269841269842,
+      "mass": 35.74404761904762,
+      "unit": "g",
+      "formatted": "35.7 g",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "given": "H2: 4.0 g",
+        "find": "H2O:mol"
+      },
+      "value": 1.9841269841269842,
+      "moles": 1.9841269841269842,
+      "mass": 35.74404761904762,
+      "unit": "mol",
+      "formatted": "1.98 mol",
+      "wasBalanced": true,
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "steps": 5
+    }
+  ],
+  "limiting": [
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "reactants": [
+          {
+            "species": "H2",
+            "mass": 10
+          },
+          {
+            "species": "O2",
+            "mass": 32
+          }
+        ],
+        "product": "H2O"
+      },
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "limiting": [
+        "O2"
+      ],
+      "tied": false,
+      "productValue": 36.032252015750984,
+      "productUnit": "g",
+      "productFormatted": "36.0 g",
+      "excess": [
+        {
+          "species": "H2",
+          "formatted": "5.97 g",
+          "remainingMass": 5.967747984249016
+        }
+      ],
+      "yieldPercent": null,
+      "yieldFormatted": null,
+      "assumedExcess": []
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "reactants": {
+          "H2": "10.0 g",
+          "O2": "32.0 g"
+        },
+        "product": "H2O"
+      },
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "limiting": [
+        "O2"
+      ],
+      "tied": false,
+      "productValue": 36.032252015750984,
+      "productUnit": "g",
+      "productFormatted": "36.0 g",
+      "excess": [
+        {
+          "species": "H2",
+          "formatted": "5.97 g",
+          "remainingMass": 5.967747984249016
+        }
+      ],
+      "yieldPercent": null,
+      "yieldFormatted": null,
+      "assumedExcess": []
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "reactants": [
+          {
+            "species": "H2",
+            "mass": 10
+          },
+          {
+            "species": "O2",
+            "mass": 32
+          }
+        ],
+        "product": "H2O",
+        "actualYield": "30.0 g"
+      },
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "limiting": [
+        "O2"
+      ],
+      "tied": false,
+      "productValue": 36.032252015750984,
+      "productUnit": "g",
+      "productFormatted": "36.0 g",
+      "excess": [
+        {
+          "species": "H2",
+          "formatted": "5.97 g",
+          "remainingMass": 5.967747984249016
+        }
+      ],
+      "yieldPercent": 83.25874271440466,
+      "yieldFormatted": "83.3 %",
+      "assumedExcess": []
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "reactants": [
+          {
+            "species": "H2",
+            "mass": 10
+          },
+          {
+            "species": "O2",
+            "mass": 32
+          }
+        ],
+        "product": "H2O",
+        "percentYield": 85
+      },
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "limiting": [
+        "O2"
+      ],
+      "tied": false,
+      "productValue": 36.032252015750984,
+      "productUnit": "g",
+      "productFormatted": "36.0 g",
+      "excess": [
+        {
+          "species": "H2",
+          "formatted": "5.97 g",
+          "remainingMass": 5.967747984249016
+        }
+      ],
+      "yieldPercent": 85,
+      "yieldFormatted": "85.0 %",
+      "assumedExcess": []
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "reactants": [
+          {
+            "species": "H2",
+            "mass": 4
+          }
+        ]
+      },
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "limiting": [
+        "H2"
+      ],
+      "tied": false,
+      "productValue": 35.74404761904762,
+      "productUnit": "g",
+      "productFormatted": "35.7 g",
+      "excess": [],
+      "yieldPercent": null,
+      "yieldFormatted": null,
+      "assumedExcess": [
+        "O2"
+      ]
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "reactants": {
+          "H2": "4.032 g",
+          "O2": "31.998 g"
+        }
+      },
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "limiting": [
+        "H2",
+        "O2"
+      ],
+      "tied": true,
+      "productValue": 36.03,
+      "productUnit": "g",
+      "productFormatted": "36.0 g",
+      "excess": [],
+      "yieldPercent": null,
+      "yieldFormatted": null,
+      "assumedExcess": []
+    },
+    {
+      "input": {
+        "equation": "N2 + 3H2 -> 2NH3",
+        "reactants": {
+          "N2": "28.0 g",
+          "H2": "6.0 g"
+        },
+        "product": "NH3"
+      },
+      "equation": "N2 + 3H2 \u2192 2NH3",
+      "limiting": [
+        "H2"
+      ],
+      "tied": false,
+      "productValue": 33.791666666666664,
+      "productUnit": "g",
+      "productFormatted": "33.8 g",
+      "excess": [
+        {
+          "species": "N2",
+          "formatted": "0.208 g",
+          "remainingMass": 0.2083333333333327
+        }
+      ],
+      "yieldPercent": null,
+      "yieldFormatted": null,
+      "assumedExcess": []
+    },
+    {
+      "input": {
+        "equation": "CH4 + 2O2 -> CO2 + 2H2O",
+        "reactants": [
+          {
+            "species": "CH4",
+            "mass": 3.2
+          },
+          {
+            "species": "O2",
+            "mass": 12.8
+          }
+        ],
+        "product": "CO2"
+      },
+      "equation": "CH4 + 2O2 \u2192 CO2 + 2H2O",
+      "limiting": [
+        "CH4"
+      ],
+      "tied": false,
+      "productValue": 8.778208564482952,
+      "productUnit": "g",
+      "productFormatted": "8.78 g",
+      "excess": [
+        {
+          "species": "O2",
+          "formatted": "0.0351 g",
+          "remainingMass": 0.03510565355606745
+        }
+      ],
+      "yieldPercent": null,
+      "yieldFormatted": null,
+      "assumedExcess": []
+    },
+    {
+      "input": {
+        "equation": "2H2 + O2 -> 2H2O",
+        "reactants": {
+          "H2": "10.0 g",
+          "O2": "32.0 g"
+        },
+        "product": {
+          "species": "H2O",
+          "kind": "volume"
+        }
+      },
+      "equation": "2H2 + O2 \u2192 2H2O",
+      "limiting": [
+        "O2"
+      ],
+      "tied": false,
+      "productValue": 44.83074101134147,
+      "productUnit": "L",
+      "productFormatted": "44.8 L",
+      "excess": [
+        {
+          "species": "H2",
+          "formatted": "5.97 g",
+          "remainingMass": 5.967747984249016
+        }
+      ],
+      "yieldPercent": null,
+      "yieldFormatted": null,
+      "assumedExcess": []
+    }
+  ],
+  "conversions": [
+    {
+      "input": {
+        "formula": "H2O",
+        "value": 18.015,
+        "from": "g",
+        "to": "mol"
+      },
+      "value": 1,
+      "unit": "mol",
+      "formatted": "1.00 mol",
+      "moles": 1
+    },
+    {
+      "input": {
+        "formula": "O2",
+        "value": 1,
+        "from": "mol",
+        "to": "L"
+      },
+      "value": 22.413969545014133,
+      "unit": "L",
+      "formatted": "22.4 L",
+      "moles": 1
+    },
+    {
+      "input": {
+        "formula": "O2",
+        "value": 1,
+        "from": "mol",
+        "to": "L",
+        "standard": "SATP"
+      },
+      "value": 24.78957029602388,
+      "unit": "L",
+      "formatted": "24.8 L",
+      "moles": 1
+    },
+    {
+      "input": {
+        "formula": "O2",
+        "value": 1,
+        "from": "mol",
+        "to": "L",
+        "temperature": 25,
+        "temperatureUnit": "C"
+      },
+      "value": 24.465403697038127,
+      "unit": "L",
+      "formatted": "24.5 L",
+      "moles": 1
+    },
+    {
+      "input": {
+        "formula": "O2",
+        "value": 1,
+        "from": "mol",
+        "to": "L",
+        "pressure": 1,
+        "pressureUnit": "bar"
+      },
+      "value": 22.71095464148557,
+      "unit": "L",
+      "formatted": "22.7 L",
+      "moles": 1
+    },
+    {
+      "input": {
+        "formula": "H2O",
+        "value": 18.015,
+        "from": "g",
+        "to": "particles"
+      },
+      "value": 6.02214076e+23,
+      "unit": "particles",
+      "formatted": "6.02\u00d710^23 particles",
+      "moles": 1
+    },
+    {
+      "input": {
+        "formula": "H2O",
+        "value": 3.011e+23,
+        "from": "particles",
+        "to": "mol"
+      },
+      "value": 0.49998831312604525,
+      "unit": "mol",
+      "formatted": "0.500 mol",
+      "moles": 0.49998831312604525
+    },
+    {
+      "input": {
+        "formula": "O2",
+        "value": 32,
+        "from": "g",
+        "to": "L"
+      },
+      "value": 22.415370505670737,
+      "unit": "L",
+      "formatted": "22.4 L",
+      "moles": 1.000062503906494
+    },
+    {
+      "input": {
+        "formula": "CO2",
+        "value": 250,
+        "from": "mL",
+        "to": "mol"
+      },
+      "value": 0.01115375835136758,
+      "unit": "mol",
+      "formatted": "0.0112 mol",
+      "moles": 0.01115375835136758
+    },
+    {
+      "input": {
+        "formula": "NaCl",
+        "value": 2.5,
+        "from": "kg",
+        "to": "mol"
+      },
+      "value": 42.77891854893908,
+      "unit": "mol",
+      "formatted": "42.8 mol",
+      "moles": 42.77891854893908
+    },
+    {
+      "input": {
+        "formula": "H2O",
+        "value": 1,
+        "from": "mol",
+        "to": "mL"
+      },
+      "value": 22413.969545014133,
+      "unit": "mL",
+      "formatted": "22400 mL",
+      "moles": 1
+    },
+    {
+      "input": {
+        "formula": "H2O",
+        "value": 1,
+        "from": "mol",
+        "to": "kg"
+      },
+      "value": 0.018015,
+      "unit": "kg",
+      "formatted": "0.0180 kg",
+      "moles": 1
+    }
+  ],
+  "percentYields": [
+    {
+      "input": {
+        "theoretical": 36,
+        "actual": 30
+      },
+      "percent": 83.33333333333334,
+      "formatted": "83.3 %",
+      "exceedsTheoretical": false
+    },
+    {
+      "input": {
+        "theoretical": 100,
+        "actual": 85.5
+      },
+      "percent": 85.5,
+      "formatted": "85.5 %",
+      "exceedsTheoretical": false
+    },
+    {
+      "input": {
+        "theoretical": {
+          "mass": 36
+        },
+        "actual": {
+          "mass": 30
+        }
+      },
+      "percent": 83.33333333333334,
+      "formatted": "83.3 %",
+      "exceedsTheoretical": false
+    },
+    {
+      "input": {
+        "theoretical": 50,
+        "actual": 60
+      },
+      "percent": 120,
+      "formatted": "120 %",
+      "exceedsTheoretical": true
+    }
+  ],
+  "formatting": [
+    {
+      "value": 35.744,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "35.7"
+    },
+    {
+      "value": 36.032,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "36.0"
+    },
+    {
+      "value": 22.41397,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "22.4"
+    },
+    {
+      "value": 200,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "200"
+    },
+    {
+      "value": 6.022e+23,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "6.02\u00d710^23"
+    },
+    {
+      "value": 0.0001234,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "0.000123"
+    },
+    {
+      "value": 1.234e-05,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "1.23\u00d710^-5"
+    },
+    {
+      "value": 58.44,
+      "sigFigs": 5,
+      "trim": true,
+      "expected": "58.44"
+    },
+    {
+      "value": 18.015,
+      "sigFigs": 5,
+      "trim": true,
+      "expected": "18.015"
+    },
+    {
+      "value": 100.086,
+      "sigFigs": 5,
+      "trim": true,
+      "expected": "100.09"
+    },
+    {
+      "value": 1234.5,
+      "sigFigs": 4,
+      "trim": false,
+      "expected": "1235"
+    },
+    {
+      "value": 9.9999,
+      "sigFigs": 3,
+      "trim": false,
+      "expected": "10.0"
+    }
+  ]
+}

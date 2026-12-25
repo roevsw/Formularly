@@ -1,0 +1,119 @@
+{
+  "source": "examples/quadratic-formula.eqe",
+  "styles": {
+    "display": {
+      "anchors": {
+        "11pt": {
+          "ascent_pt": 18.59,
+          "baseline_16ths": 128,
+          "baseline_offset_pt": 8.0,
+          "depth_pt": 7.986000000000001,
+          "descent_pt": 8.0,
+          "dxa_orig": 1968,
+          "dya_orig": 532,
+          "exact_baseline": true,
+          "font_size_pt": 11.0,
+          "height_emu": 337693,
+          "height_pt": 18.59,
+          "pad_bottom_em": 0.0012727272727272134,
+          "pad_bottom_pt": 0.013999999999999346,
+          "picture_height_pt": 26.59,
+          "position_halfpoints": -16,
+          "position_pt": -8.0,
+          "quantize": "ceil",
+          "residual_pt": 0.0,
+          "vml_style": "width:98.389pt;height:26.59pt",
+          "width_emu": 1249539,
+          "width_pt": 98.38888888888891
+        },
+        "12pt": {
+          "ascent_pt": 20.28,
+          "baseline_16ths": 144,
+          "baseline_offset_pt": 9.0,
+          "depth_pt": 8.712000000000002,
+          "descent_pt": 9.0,
+          "dxa_orig": 2147,
+          "dya_orig": 586,
+          "exact_baseline": true,
+          "font_size_pt": 12.0,
+          "height_emu": 371856,
+          "height_pt": 20.28,
+          "pad_bottom_em": 0.023999999999999872,
+          "pad_bottom_pt": 0.2879999999999985,
+          "picture_height_pt": 29.28,
+          "position_halfpoints": -18,
+          "position_pt": -9.0,
+          "quantize": "ceil",
+          "residual_pt": 0.0,
+          "vml_style": "width:107.333pt;height:29.28pt",
+          "width_emu": 1363133,
+          "width_pt": 107.33333333333336
+        }
+      },
+      "display": true,
+      "layout_em": {
+        "d": 0.7260000000000001,
+        "h": 1.69,
+        "w": 8.944444444444446
+      },
+      "level": "D"
+    },
+    "inline": {
+      "anchors": {
+        "11pt": {
+          "ascent_pt": 14.542000000000002,
+          "baseline_16ths": 88,
+          "baseline_offset_pt": 5.5,
+          "depth_pt": 5.346,
+          "descent_pt": 5.5,
+          "dxa_orig": 1528,
+          "dya_orig": 401,
+          "exact_baseline": true,
+          "font_size_pt": 11.0,
+          "height_emu": 254533,
+          "height_pt": 14.542000000000002,
+          "pad_bottom_em": 0.013999999999999992,
+          "pad_bottom_pt": 0.15399999999999991,
+          "picture_height_pt": 20.042,
+          "position_halfpoints": -11,
+          "position_pt": -5.5,
+          "quantize": "ceil",
+          "residual_pt": 0.0,
+          "vml_style": "width:76.404pt;height:20.042pt",
+          "width_emu": 970325,
+          "width_pt": 76.40355555555556
+        },
+        "12pt": {
+          "ascent_pt": 15.864,
+          "baseline_16ths": 96,
+          "baseline_offset_pt": 6.0,
+          "depth_pt": 5.832,
+          "descent_pt": 6.0,
+          "dxa_orig": 1667,
+          "dya_orig": 437,
+          "exact_baseline": true,
+          "font_size_pt": 12.0,
+          "height_emu": 277673,
+          "height_pt": 15.864,
+          "pad_bottom_em": 0.014000000000000012,
+          "pad_bottom_pt": 0.16800000000000015,
+          "picture_height_pt": 21.864,
+          "position_halfpoints": -12,
+          "position_pt": -6.0,
+          "quantize": "ceil",
+          "residual_pt": 0.0,
+          "vml_style": "width:83.349pt;height:21.864pt",
+          "width_emu": 1058537,
+          "width_pt": 83.34933333333333
+        }
+      },
+      "display": false,
+      "layout_em": {
+        "d": 0.486,
+        "h": 1.322,
+        "w": 6.945777777777778
+      },
+      "level": "T"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!--
+  Formularly scientific keypad — HTML integration fragment.
+
+  1. Add the stylesheet to <head> (after ./styles/main.css):
+       <link rel="stylesheet" href="./styles/calculator-keypad.css">
+
+  2. Place this mount element in the Calculator workspace panel, below the
+     calculator entry line. The keypad controller renders its mode bar, tabs
+     and keys inside this element. data-keypad-target points at the element
+     that receives insertions and keeps keyboard focus while keys are clicked.
+-->
+<link rel="stylesheet" href="./styles/calculator-keypad.css">
+
+<div
+  id="calculator-keypad"
+  class="calculator-keypad-mount"
+  data-calculator-keypad
+  data-keypad-target="#calculator-entry"
+  aria-label="Scientific keypad"
+></div>
+
+<!--
+  Optional entry field for hosts that use the built-in InputHostAdapter
+  (plain text or LaTeX notation). A natural-display entry line can replace
+  this element and supply its own host adapter instead.
+
+  <div id="calculator-entry-wrap" class="calculator-entry-wrap">
+    <label class="sr-only" for="calculator-entry">Calculator entry</label>
+    <input id="calculator-entry" class="calculator-entry" type="text"
+           inputmode="text" autocomplete="off" autocapitalize="off"
+           spellcheck="false" placeholder="Type an expression or build it with the keypad">
+  </div>
+-->
+
+<!--
+  Initialisation in app.js (module scope):
+
+    import { CalculatorKeypad } from './ui/calculator-keypad.js';
+
+    // Option A — built-in input adapter, LaTeX key templates:
+    const keypad = new CalculatorKeypad('#calculator-keypad', {
+      target: '#calculator-entry',
+      notation: 'latex',
+      onModeChange: state => { // state: angle, exact, format, precision, base, complex
+      },
+      onCommand: (name, payload) => {
+        if (name === 'calc.evaluate') { /* evaluate the entry */ return true; }
+        return false;
+      },
+    });
+
+    // Option B — a natural-display entry line with its own API:
+    const keypad = new CalculatorKeypad('#calculator-keypad', {
+      notation: 'latex',
+      host: {
+        insertText(text, { caret }) { entry.insertText(text, caret); },
+        command(name, payload) { return entry.command(name, payload); },
+        getValue() { return entry.getValue(); },
+      },
+    });
+
+  Option C — insert into the WYSIWYG editor as real AST nodes:
+    import { createEditorHost } from './ui/calculator-keypad-hosts.js';
+    const keypad = new CalculatorKeypad('#calculator-keypad', {
+      notation: 'latex',
+      host: createEditorHost(editor, { onEvaluate: () => { /* ... */ return true; } }),
+    });
+
+  See README.md for the complete adapter, event and command reference.
+-->

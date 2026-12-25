@@ -1,0 +1,141 @@
+{
+  "product": "Formularly",
+  "title": "Preferences and tools settings catalog",
+  "dialogs": [
+    {
+      "id": "define-spacing",
+      "title": "Define Spacing",
+      "menu": "Format → Define Spacing",
+      "controls": [
+        { "id": "spacing.values", "label": "Define Spacing", "type": "fields", "summary": "Sixty-one spacing and placement values in eleven groups, each with a plain name, a unit and a picture." },
+        { "id": "spacing.useForNew", "label": "Use for new equations", "type": "checkbox", "summary": "Applies the values to this equation and to new ones." },
+        { "id": "spacing.factory", "label": "Factory settings", "type": "button", "summary": "Restores the factory values." },
+        { "id": "spacing.apply", "label": "Apply", "type": "button", "summary": "Applies and saves the values." }
+      ]
+    },
+    {
+      "id": "define-sizes",
+      "title": "Define Sizes",
+      "menu": "Size → Define",
+      "controls": [
+        { "id": "sizes.full", "label": "Full", "type": "field", "summary": "Full size in points, 12 pt at the factory." },
+        { "id": "sizes.script", "label": "Subscript/Superscript", "type": "field", "summary": "Script size, 58 % at the factory." },
+        { "id": "sizes.scriptscript", "label": "Sub-Subscript/Superscript", "type": "field", "summary": "Scripts of scripts, 42 % at the factory." },
+        { "id": "sizes.symbol", "label": "Symbol", "type": "field", "summary": "Big operators, 150 % at the factory." },
+        { "id": "sizes.subsymbol", "label": "Sub-Symbol", "type": "field", "summary": "Limits beside a sign, 100 % at the factory." },
+        { "id": "sizes.user1", "label": "User 1", "type": "field", "summary": "User 1 typesize, 75 % at the factory." },
+        { "id": "sizes.user2", "label": "User 2", "type": "field", "summary": "User 2 typesize, 150 % at the factory." },
+        { "id": "sizes.step", "label": "Smaller / Larger step", "type": "field", "summary": "Step of the Smaller and Larger commands, 1 pt at the factory." }
+      ]
+    },
+    {
+      "id": "define-styles",
+      "title": "Define Styles",
+      "menu": "Style → Define",
+      "controls": [
+        { "id": "styles.views", "label": "Simple", "type": "tabs", "options": ["Advanced"], "summary": "Simple and Advanced views of the eleven styles." },
+        { "id": "styles.bold", "label": "Bold", "type": "checkbox", "summary": "Bold box of a style." },
+        { "id": "styles.italic", "label": "Italic", "type": "checkbox", "summary": "Italic box of a style." }
+      ]
+    },
+    {
+      "id": "fence-alignment",
+      "title": "Fence Alignment",
+      "menu": "Format → Fence Alignment",
+      "controls": [
+        { "id": "fence.placements", "label": "Fence Alignment", "type": "radio", "options": ["Fence centred on the axis", "Fence covers the contents", "Fence and contents centred on the axis", "Top of the fence at the line", "Bottom of the fence on the baseline"], "summary": "Placement of a fence around its contents." },
+        { "id": "fence.cycle", "label": "Ctrl+Shift+A", "type": "shortcut", "summary": "Cycles the fence at the cursor through the three standard placements." }
+      ]
+    },
+    {
+      "id": "cut-copy",
+      "title": "Cut and Copy Preferences",
+      "menu": "Preferences → Cut and Copy Preferences",
+      "controls": [
+        { "id": "cutcopy.modes", "label": "Equation object", "type": "radio", "options": ["Translation", "Translation for an application or website"], "summary": "What Cut, Copy and dragging out of the editor put on the clipboard." },
+        { "id": "cutcopy.name", "label": "Include translator name", "type": "checkbox", "summary": "Adds the translator name above the translation." },
+        { "id": "cutcopy.data", "label": "Include the equation data so it pastes back as an editable equation", "type": "checkbox", "summary": "Keeps the equation data inside a text translation." },
+        { "id": "cutcopy.formularly", "label": "Plain-text format", "type": "select", "summary": "Formularly's plain-text format." }
+      ]
+    },
+    {
+      "id": "insert-symbol",
+      "title": "Insert Symbol",
+      "menu": "Edit → Insert Symbol…",
+      "controls": [
+        { "id": "symbol.views", "label": "Font", "type": "tabs", "options": ["Style", "Description"], "summary": "Ways to browse the symbol table." },
+        { "id": "symbol.code", "label": "Unicode", "type": "static", "summary": "Unicode code of the selected symbol." },
+        { "id": "symbol.keys", "label": "Current keys", "type": "list", "summary": "Shortcuts assigned to the symbol." },
+        { "id": "symbol.assign", "label": "Assign", "type": "button", "summary": "Assigns the typed shortcut to the symbol." },
+        { "id": "symbol.remove", "label": "Remove", "type": "button", "summary": "Removes a shortcut from the symbol." },
+        { "id": "symbol.insert", "label": "Insert", "type": "button", "summary": "Inserts the symbol and keeps the dialog open." },
+        { "id": "symbol.close", "label": "Close", "type": "button", "summary": "Closes the dialog." }
+      ]
+    },
+    {
+      "id": "zoom",
+      "title": "Zoom",
+      "menu": "View → Zoom",
+      "controls": [
+        { "id": "zoom.entries", "label": "Zoom In", "type": "menu", "options": ["Zoom Out", "Reset to 100%", "100%", "150%", "200%", "300%", "400%", "800%", "Other…"], "summary": "Zoom presets and commands." },
+        { "id": "zoom.shortcuts", "label": "Ctrl+1", "type": "shortcut", "options": ["Ctrl+2", "Ctrl+4", "Ctrl+8"], "summary": "Zoom shortcuts for 100 %, 200 %, 400 % and 800 %." },
+        { "id": "zoom.other", "label": "Zoom percentage", "type": "field", "summary": "Free zoom value in the Other… dialog." }
+      ]
+    },
+    {
+      "id": "web-gif-preferences",
+      "title": "Web and GIF Preferences",
+      "menu": "Preferences → Web and GIF Preferences",
+      "controls": [
+        { "id": "web.pngScale", "label": "PNG resolution (× device pixels)", "type": "number", "summary": "Resolution multiplier of saved PNG pictures." },
+        { "id": "web.transparent", "label": "Transparent PNG background", "type": "checkbox", "summary": "Saves PNG pictures with a transparent background." },
+        { "id": "web.embedFont", "label": "Embed the STIX font in SVG files", "type": "checkbox", "summary": "Embeds the font in saved SVG pictures." },
+        { "id": "web.html", "label": "HTML fragment for saved pictures", "type": "textarea", "summary": "HTML written around copied or saved pictures." }
+      ]
+    },
+    {
+      "id": "functions-recognized",
+      "title": "Functions Recognized",
+      "menu": "Preferences → Functions Recognized",
+      "controls": [
+        { "id": "functions.list", "label": "Recognised functions", "type": "textarea", "summary": "Function names set upright while typing." },
+        { "id": "functions.factory", "label": "Factory list", "type": "button", "summary": "Restores the factory function list." }
+      ]
+    },
+    {
+      "id": "workspace-preferences",
+      "title": "Workspace Preferences",
+      "menu": "Preferences → Workspace Preferences",
+      "controls": [
+        { "id": "workspace.theme", "label": "Theme", "type": "select", "options": ["Light", "Dark"], "summary": "Light or dark colour theme." },
+        { "id": "workspace.font", "label": "Math font", "type": "select", "options": ["STIX Two Math", "Latin Modern Math"], "summary": "Font used to draw mathematics." },
+        { "id": "workspace.size", "label": "Equation size (px)", "type": "number", "summary": "Base display size of the equation in the editor." },
+        { "id": "workspace.contrast", "label": "High contrast", "type": "switch", "summary": "High contrast colours." },
+        { "id": "workspace.motion", "label": "Reduce motion", "type": "switch", "summary": "Reduces animations." },
+        { "id": "workspace.language", "label": "User interface language", "type": "static", "summary": "Static note: English (United States) — English; no language selector is offered." }
+      ]
+    },
+    {
+      "id": "object-editing-preferences",
+      "title": "Object Editing Preferences",
+      "menu": "Preferences → Object Editing Preferences",
+      "controls": [
+        { "id": "object.openMode", "label": "Open equations in", "type": "select", "options": ["Panel beside the document", "Separate window"], "summary": "Where equations opened from Office appear." },
+        { "id": "object.kind", "label": "New equation display", "type": "select", "options": ["Display", "Inline"], "summary": "Display or inline for a new equation." },
+        { "id": "object.fontSize", "label": "Default font size (pt)", "type": "number", "summary": "Default font size of an equation object." },
+        { "id": "object.color", "label": "Default colour", "type": "text", "summary": "Default colour of an equation object." },
+        { "id": "object.confirmConvert", "label": "Confirm before converting to a Word equation", "type": "checkbox", "summary": "Asks before a conversion to a Word equation." },
+        { "id": "object.revisions", "label": "Show revision details of an equation object", "type": "checkbox", "summary": "Shows object revision details." },
+        { "id": "object.draft", "label": "Save a draft while editing", "type": "checkbox", "summary": "Saves a draft while editing." }
+      ]
+    },
+    {
+      "id": "customize-keyboard",
+      "title": "Customize Keyboard",
+      "menu": "Preferences → Customize Keyboard",
+      "controls": [
+        { "id": "keyboard.commands", "label": "Customize Keyboard", "type": "dialog", "summary": "Shortcut editor for application commands, with assign and reset." }
+      ]
+    }
+  ]
+}

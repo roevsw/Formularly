@@ -1,0 +1,2827 @@
+{
+ "acceptance": [
+  {
+   "name": "precedence",
+   "input": "2+3*4",
+   "options": {},
+   "expect": {
+    "exact": "14",
+    "decimal": "14"
+   }
+  },
+  {
+   "name": "unicode multiplication",
+   "input": "2+3×4",
+   "options": {},
+   "expect": {
+    "exact": "14",
+    "decimal": "14"
+   }
+  },
+  {
+   "name": "decimal exact addition",
+   "input": "0.1+0.2",
+   "options": {},
+   "expect": {
+    "exact": "3/10",
+    "decimal": "0.3"
+   }
+  },
+  {
+   "name": "rational addition exact",
+   "input": "1/3 + 1/6",
+   "options": {},
+   "expect": {
+    "exact": "1/2",
+    "decimal": "0.5",
+    "latex": "\\frac{1}{2}"
+   }
+  },
+  {
+   "name": "exact trig degrees",
+   "input": "sin(30)",
+   "options": {
+    "angleMode": "deg"
+   },
+   "expect": {
+    "exact": "1/2",
+    "decimal": "0.5"
+   }
+  },
+  {
+   "name": "log simplifies exactly",
+   "input": "ln(e^2)",
+   "options": {},
+   "expect": {
+    "exact": "2",
+    "decimal": "2"
+   }
+  },
+  {
+   "name": "factorial",
+   "input": "10!",
+   "options": {},
+   "expect": {
+    "exact": "3628800",
+    "decimal": "3628800"
+   }
+  },
+  {
+   "name": "combinations",
+   "input": "nCr(10,3)",
+   "options": {},
+   "expect": {
+    "exact": "120",
+    "decimal": "120"
+   }
+  },
+  {
+   "name": "complex product",
+   "input": "(1+2i)(3-i)",
+   "options": {},
+   "expect": {
+    "kind": "complex",
+    "exact": "5+5i",
+    "decimal": "5+5i"
+   }
+  },
+  {
+   "name": "complex product unicode",
+   "input": "(1+2i)(3−i)",
+   "options": {},
+   "expect": {
+    "kind": "complex",
+    "exact": "5+5i",
+    "decimal": "5+5i"
+   }
+  },
+  {
+   "name": "complex square root",
+   "input": "sqrt(-4)",
+   "options": {
+    "complex": true
+   },
+   "expect": {
+    "kind": "complex",
+    "exact": "2i",
+    "decimal": "2i"
+   }
+  },
+  {
+   "name": "complex square root unicode",
+   "input": "√(−4)",
+   "options": {
+    "complex": true
+   },
+   "expect": {
+    "kind": "complex",
+    "exact": "2i",
+    "decimal": "2i"
+   }
+  },
+  {
+   "name": "hex literal",
+   "input": "0xFF",
+   "options": {},
+   "expect": {
+    "exact": "255",
+    "decimal": "255"
+   }
+  },
+  {
+   "name": "quadratic solve steps",
+   "input": "x^2-5x+6=0",
+   "options": {},
+   "expect": {
+    "kind": "solution",
+    "exact": "x = 2, x = 3",
+    "decimal": "x = 2, x = 3",
+    "steps_min": 5,
+    "steps_contains": [
+     "\\Delta = b^{2} - 4ac = 1",
+     "x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}"
+    ]
+   }
+  },
+  {
+   "name": "quadratic unicode",
+   "input": "x²−5x+6=0",
+   "options": {},
+   "expect": {
+    "kind": "solution",
+    "exact": "x = 2, x = 3"
+   }
+  },
+  {
+   "name": "linear system",
+   "input": "2x+y=5, x-y=1",
+   "options": {},
+   "expect": {
+    "kind": "solution",
+    "exact": "x = 2, y = 1",
+    "decimal": "x = 2, y = 1",
+    "steps_min": 4
+   }
+  },
+  {
+   "name": "definite integral",
+   "input": "integrate(x^2, x, 0, 1)",
+   "options": {},
+   "expect": {
+    "exact": "1/3",
+    "decimal": "0.333333333333",
+    "steps_min": 1
+   }
+  },
+  {
+   "name": "definite integral latex",
+   "input": "\\int_0^1 x^2 dx",
+   "options": {},
+   "expect": {
+    "exact": "1/3",
+    "decimal": "0.333333333333"
+   }
+  },
+  {
+   "name": "definite integral unicode",
+   "input": "∫₀¹ x² dx",
+   "options": {},
+   "expect": {
+    "exact": "1/3",
+    "decimal": "0.333333333333"
+   }
+  },
+  {
+   "name": "derivative product rule",
+   "input": "d/dx (x*sin(x))",
+   "options": {},
+   "expect": {
+    "kind": "symbolic",
+    "exact": "sin(x) + x*cos(x)",
+    "decimal": null
+   }
+  },
+  {
+   "name": "derivative unicode operator",
+   "input": "d/dx (x·sin x)",
+   "options": {},
+   "expect": {
+    "kind": "symbolic",
+    "exact": "sin(x) + x*cos(x)"
+   }
+  },
+  {
+   "name": "latex fraction input",
+   "input": "\\frac{1}{3}+\\frac{1}{6}",
+   "options": {},
+   "expect": {
+    "exact": "1/2",
+    "decimal": "0.5"
+   }
+  },
+  {
+   "name": "latex derivative input",
+   "input": "\\frac{d}{dx}(x\\sin x)",
+   "options": {},
+   "expect": {
+    "kind": "symbolic",
+    "exact": "sin(x) + x*cos(x)"
+   }
+  },
+  {
+   "name": "quadratic irrational roots",
+   "input": "x^2-2=0",
+   "options": {},
+   "expect": {
+    "kind": "solution",
+    "exact": "x = -sqrt(2), x = sqrt(2)",
+    "decimal": "x = -1.41421356237, x = 1.41421356237"
+   }
+  },
+  {
+   "name": "complex roots",
+   "input": "solve(x^2+1=0)",
+   "options": {
+    "complex": true
+   },
+   "expect": {
+    "kind": "solution",
+    "exact": "x = -i, x = i"
+   }
+  },
+  {
+   "name": "cubic solve",
+   "input": "x^3-6x^2+11x-6=0",
+   "options": {},
+   "expect": {
+    "kind": "solution",
+    "exact": "x = 1, x = 2, x = 3"
+   }
+  },
+  {
+   "name": "matrix determinant",
+   "input": "det([[1,2],[3,4]])",
+   "options": {},
+   "expect": {
+    "exact": "-2",
+    "decimal": "-2"
+   }
+  },
+  {
+   "name": "matrix inverse",
+   "input": "inv([[1,2],[3,4]])",
+   "options": {},
+   "expect": {
+    "kind": "matrix",
+    "exact": "[[-2, 1], [3/2, -1/2]]",
+    "decimal": "[[-2, 1], [1.5, -0.5]]"
+   }
+  },
+  {
+   "name": "statistics mean",
+   "input": "mean([1,2,3,4])",
+   "options": {},
+   "expect": {
+    "exact": "5/2",
+    "decimal": "2.5"
+   }
+  },
+  {
+   "name": "statistics population stdev",
+   "input": "stdevp(2,4,4,4,5,5,7,9)",
+   "options": {},
+   "expect": {
+    "exact": "2",
+    "decimal": "2"
+   }
+  },
+  {
+   "name": "factor polynomial",
+   "input": "factor(x^2-5x+6)",
+   "options": {},
+   "expect": {
+    "kind": "symbolic",
+    "exact": "(x - 2)*(x - 3)"
+   }
+  },
+  {
+   "name": "expand square",
+   "input": "expand((x+1)^2)",
+   "options": {},
+   "expect": {
+    "kind": "symbolic",
+    "exact": "x^2 + 2*x + 1"
+   }
+  },
+  {
+   "name": "limit exact",
+   "input": "limit(sin(x)/x, x, 0)",
+   "options": {},
+   "expect": {
+    "exact": "1",
+    "decimal": "1"
+   }
+  },
+  {
+   "name": "sum finite",
+   "input": "sum(k^2, k, 1, 5)",
+   "options": {},
+   "expect": {
+    "exact": "55",
+    "decimal": "55"
+   }
+  },
+  {
+   "name": "scientific format",
+   "input": "1/3",
+   "options": {
+    "precision": 5,
+    "numberFormat": "scientific"
+   },
+   "expect": {
+    "decimal": "3.3333e-1"
+   }
+  },
+  {
+   "name": "engineering format",
+   "input": "12345",
+   "options": {
+    "precision": 4,
+    "numberFormat": "engineering"
+   },
+   "expect": {
+    "decimal": "12.35e+3"
+   }
+  },
+  {
+   "name": "degree mode inverse trig",
+   "input": "asin(1/2)",
+   "options": {
+    "angleMode": "deg"
+   },
+   "expect": {
+    "exact": "30",
+    "decimal": "30"
+   }
+  },
+  {
+   "name": "radian mode exact inverse trig",
+   "input": "asin(1/2)",
+   "options": {
+    "angleMode": "rad"
+   },
+   "expect": {
+    "kind": "symbolic",
+    "exact": "(1/6)*pi"
+   }
+  },
+  {
+   "name": "binary literal",
+   "input": "0b1011",
+   "options": {},
+   "expect": {
+    "exact": "11",
+    "decimal": "11"
+   }
+  },
+  {
+   "name": "base conversion",
+   "input": "hex(255)",
+   "options": {},
+   "expect": {
+    "kind": "text",
+    "exact": "0xFF",
+    "decimal": "0xFF"
+   }
+  },
+  {
+   "name": "percent",
+   "input": "50%",
+   "options": {},
+   "expect": {
+    "exact": "1/2",
+    "decimal": "0.5"
+   }
+  },
+  {
+   "name": "partial fractions distinct linear factors",
+   "input": "partfrac(1/(x^2-1), x)",
+   "options": {},
+   "expect": {
+    "kind": "symbolic",
+    "exact": "1/2/(x - 1) - 1/2/(x + 1)",
+    "latex": "\\frac{\\frac{1}{2}}{x - 1} - \\frac{\\frac{1}{2}}{x + 1}"
+   }
+  },
+  {
+   "name": "partial fractions alias apart",
+   "input": "apart((3x+2)/(x^2-1), x)",
+   "options": {},
+   "expect": {
+    "kind": "symbolic",
+    "exact": "5/2/(x - 1) + 1/2/(x + 1)"
+   }
+  },
+  {
+   "name": "partial fractions improper",
+   "input": "partial_fraction(x^2/(x^2+1), x)",
+   "options": {},
+   "expect": {
+    "exact": "-1/(x^2 + 1) + 1"
+   }
+  },
+  {
+   "name": "partial fractions repeated factor",
+   "input": "partial_fractions(x/(x-1)^2, x)",
+   "options": {},
+   "expect": {
+    "exact": "1/(x - 1)^2 + 1/(x - 1)"
+   }
+  },
+  {
+   "name": "partial fractions cancels to polynomial",
+   "input": "partfrac((x^2-1)/(x-1))",
+   "options": {},
+   "expect": {
+    "exact": "x + 1"
+   }
+  }
+ ],
+ "errors": [
+  {
+   "input": "1/0",
+   "options": {},
+   "code": "division_by_zero"
+  },
+  {
+   "input": "foo(2)",
+   "options": {},
+   "code": "unknown_function"
+  },
+  {
+   "input": "(1+2",
+   "options": {},
+   "code": "unbalanced_parenthesis"
+  },
+  {
+   "input": "1+",
+   "options": {},
+   "code": "syntax_error"
+  },
+  {
+   "input": "sqrt(-1)",
+   "options": {
+    "complex": false
+   },
+   "code": "complex_not_enabled"
+  },
+  {
+   "input": "solve(x^2+1=0)",
+   "options": {
+    "complex": false
+   },
+   "code": "no_solution"
+  },
+  {
+   "input": "solve(0=0)",
+   "options": {},
+   "code": "infinite_solutions"
+  },
+  {
+   "input": "solve(1=0)",
+   "options": {},
+   "code": "no_solution"
+  },
+  {
+   "input": "inv([[1,2],[2,4]])",
+   "options": {},
+   "code": "singular_matrix"
+  },
+  {
+   "input": "[1,2]+[1,2,3]",
+   "options": {},
+   "code": "dimension_mismatch"
+  },
+  {
+   "input": "ln(0)",
+   "options": {},
+   "code": "domain_error"
+  },
+  {
+   "input": "tan(90)",
+   "options": {
+    "angleMode": "deg"
+   },
+   "code": "domain_error"
+  },
+  {
+   "input": "fact(-1)",
+   "options": {},
+   "code": "domain_error"
+  },
+  {
+   "input": "mod(5,0)",
+   "options": {},
+   "code": "division_by_zero"
+  },
+  {
+   "input": "solve(x+y=1)",
+   "options": {},
+   "code": "not_supported"
+  },
+  {
+   "input": "partfrac(1/(x+y), x)",
+   "code": "not_supported"
+  },
+  {
+   "input": "partfrac(1/(x^2-1), 2)",
+   "code": "syntax_error"
+  },
+  {
+   "input": "partfrac(1/(x^2-1), x, 2)",
+   "code": "wrong_arity"
+  }
+ ],
+ "parity": [
+  {
+   "input": "2+3*4"
+  },
+  {
+   "input": "0.1+0.2"
+  },
+  {
+   "input": "1/3+1/6"
+  },
+  {
+   "input": "2^3^2"
+  },
+  {
+   "input": "-2^2"
+  },
+  {
+   "input": "50%"
+  },
+  {
+   "input": "10!"
+  },
+  {
+   "input": "5!"
+  },
+  {
+   "input": "nPr(5,2)"
+  },
+  {
+   "input": "nCr(10,3)"
+  },
+  {
+   "input": "gcd(12,18)"
+  },
+  {
+   "input": "lcm(4,6)"
+  },
+  {
+   "input": "mod(7,3)"
+  },
+  {
+   "input": "abs(-5)"
+  },
+  {
+   "input": "floor(2.7)"
+  },
+  {
+   "input": "ceil(2.1)"
+  },
+  {
+   "input": "round(2.5)"
+  },
+  {
+   "input": "round(-2.5)"
+  },
+  {
+   "input": "10 nCr 3"
+  },
+  {
+   "input": "20%3"
+  },
+  {
+   "input": "int(2.5)"
+  },
+  {
+   "input": "sin(0)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(90)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(180)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(270)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(0)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(90)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(180)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(270)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "tan(0)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "tan(30)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "tan(60)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "tan(180)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(45)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(45)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(135)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(120)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(210)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(300)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cos(1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "tan(1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sec(60)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "csc(30)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cot(45)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "asin(0)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "asin(1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "asin(-1/2)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "acos(1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "acos(0)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "acos(-1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "atan(0)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "atan(1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "atan(sqrt(3))",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "asin(sqrt(2)/2)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "acos(1/2)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "atan(sqrt(3)/3)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sin(0)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "sin(pi/2)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "sin(pi)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "sin(pi/6)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "cos(pi/3)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "tan(pi/4)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "sin(1)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "cos(1)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "tan(1)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "sec(pi/3)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "csc(pi/6)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "cot(pi/4)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "asin(1)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "asin(1/2)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "acos(1/2)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "atan(1)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "atan(sqrt(3))",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "asin(2)",
+   "options": {
+    "angleMode": "rad"
+   }
+  },
+  {
+   "input": "sin(100)",
+   "options": {
+    "angleMode": "grad"
+   }
+  },
+  {
+   "input": "cos(100)",
+   "options": {
+    "angleMode": "grad"
+   }
+  },
+  {
+   "input": "tan(50)",
+   "options": {
+    "angleMode": "grad"
+   }
+  },
+  {
+   "input": "sin(200)",
+   "options": {
+    "angleMode": "grad"
+   }
+  },
+  {
+   "input": "sinh(1)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "cosh(1)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "tanh(1)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "asinh(1)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "acosh(2)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "atanh(1/2)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "exp(0)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "exp(1)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "exp(-1)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "exp(2)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "ln(1)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "ln(e)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "ln(e^3)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "ln(10)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "ln(2)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "log(100)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "log(1000)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "log(2,8)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "log2(1024)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "log10(0.01)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "log(27,3)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "log2(32)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "sqrt(8)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "sqrt(2)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "sqrt(25)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "sqrt(-4)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "2^(1/2)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "8^(1/3)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "16^(3/4)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "(2+3i)+(4-5i)"
+  },
+  {
+   "input": "(2+3i)-(4-5i)"
+  },
+  {
+   "input": "(2+3i)*(4-5i)"
+  },
+  {
+   "input": "(2+3i)/(4-5i)"
+  },
+  {
+   "input": "(1+i)^2"
+  },
+  {
+   "input": "(1+i)^8"
+  },
+  {
+   "input": "i^4"
+  },
+  {
+   "input": "i^3"
+  },
+  {
+   "input": "i^2"
+  },
+  {
+   "input": "i^7"
+  },
+  {
+   "input": "abs(5+12i)"
+  },
+  {
+   "input": "abs(-3)"
+  },
+  {
+   "input": "conj(2-3i)"
+  },
+  {
+   "input": "re(4+5i)"
+  },
+  {
+   "input": "im(4+5i)"
+  },
+  {
+   "input": "arg(1+i)"
+  },
+  {
+   "input": "arg(-1)"
+  },
+  {
+   "input": "arg(-i)"
+  },
+  {
+   "input": "1/i"
+  },
+  {
+   "input": "(3+4i)*(1-2i)"
+  },
+  {
+   "input": "1/(1+i)"
+  },
+  {
+   "input": "(1+2i)(3-i)"
+  },
+  {
+   "input": "arg(1+i)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "arg(-1)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "arg(-i)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cis(45)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "cis(90)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "polar(1+i)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sqrt(-9)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "sqrt(-2)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "(-4)^(1/2)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "(-8)^(1/3)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "(1+i)^(1/2)",
+   "options": {
+    "angleMode": "deg"
+   }
+  },
+  {
+   "input": "0xFF"
+  },
+  {
+   "input": "0b1011"
+  },
+  {
+   "input": "0o17"
+  },
+  {
+   "input": "hex(255)"
+  },
+  {
+   "input": "bin(10)"
+  },
+  {
+   "input": "oct(64)"
+  },
+  {
+   "input": "base(255,16)"
+  },
+  {
+   "input": "xor(12,10)"
+  },
+  {
+   "input": "and(12,10)"
+  },
+  {
+   "input": "or(12,10)"
+  },
+  {
+   "input": "not(0)"
+  },
+  {
+   "input": "shl(1,4)"
+  },
+  {
+   "input": "shr(32,2)"
+  },
+  {
+   "input": "det([[1,2],[3,4]])"
+  },
+  {
+   "input": "det([[1,2,3],[4,5,6],[7,8,10]])"
+  },
+  {
+   "input": "inv([[1,2],[3,4]])"
+  },
+  {
+   "input": "inv([[1,2,3],[0,1,4],[5,6,0]])"
+  },
+  {
+   "input": "transpose([[1,2,3],[4,5,6]])"
+  },
+  {
+   "input": "rank([[1,2],[2,4]])"
+  },
+  {
+   "input": "rank([[1,2,3],[4,5,6],[7,8,9]])"
+  },
+  {
+   "input": "trace([[1,2],[3,4]])"
+  },
+  {
+   "input": "identity(3)"
+  },
+  {
+   "input": "zeros(2,3)"
+  },
+  {
+   "input": "[[1,2],[3,4]]^2"
+  },
+  {
+   "input": "[[1,2],[3,4]]^-1"
+  },
+  {
+   "input": "eigenvalues([[2,0],[0,3]])"
+  },
+  {
+   "input": "eigenvalues([[4,1],[2,3]])"
+  },
+  {
+   "input": "eigenvalues([[1,2],[3,4]])"
+  },
+  {
+   "input": "solve_linear([[2,1],[1,-1]],[5,1])"
+  },
+  {
+   "input": "solve_linear([[2,1,1],[1,-1,1],[3,2,-1]],[8,1,3])"
+  },
+  {
+   "input": "dot([1,2,3],[4,5,6])"
+  },
+  {
+   "input": "cross([1,0,0],[0,1,0])"
+  },
+  {
+   "input": "norm([3,4])"
+  },
+  {
+   "input": "[1,2;3,4]"
+  },
+  {
+   "input": "[[1,2],[3,4]]*[[5,6],[7,8]]"
+  },
+  {
+   "input": "[1,2,3]*[4,5,6]"
+  },
+  {
+   "input": "[[1,2],[3,4]]+[[5,6],[7,8]]"
+  },
+  {
+   "input": "2*[1,2,3]"
+  },
+  {
+   "input": "[1,2,3]/2"
+  },
+  {
+   "input": "[1, 2, 3]"
+  },
+  {
+   "input": "mean(1,2,3,4,5)"
+  },
+  {
+   "input": "mean([1,2,3,4])"
+  },
+  {
+   "input": "median(5,1,3)"
+  },
+  {
+   "input": "median(1,2,3,4)"
+  },
+  {
+   "input": "mode(1,2,2,3)"
+  },
+  {
+   "input": "mode(1,1,2,2,3)"
+  },
+  {
+   "input": "mode(7,7,7)"
+  },
+  {
+   "input": "variance(2,4,4,4,5,5,7,9)"
+  },
+  {
+   "input": "varp(2,4,4,4,5,5,7,9)"
+  },
+  {
+   "input": "stdev(2,4,4,4,5,5,7,9)"
+  },
+  {
+   "input": "stdevp(2,4,4,4,5,5,7,9)"
+  },
+  {
+   "input": "sum(1,2,3,4)"
+  },
+  {
+   "input": "sum([1,2,3,4])"
+  },
+  {
+   "input": "product(1,2,3,4)"
+  },
+  {
+   "input": "linreg([1,2,3],[3,5,7])"
+  },
+  {
+   "input": "linreg([1,2,3,4],[2,4,6,8])"
+  },
+  {
+   "input": "normalpdf(0)"
+  },
+  {
+   "input": "normalpdf(1,0,2)"
+  },
+  {
+   "input": "normalcdf(0)"
+  },
+  {
+   "input": "normalcdf(1)"
+  },
+  {
+   "input": "normalcdf(1.96)"
+  },
+  {
+   "input": "binompdf(2,4,0.5)"
+  },
+  {
+   "input": "binompdf(3,5,0.5)"
+  },
+  {
+   "input": "binomcdf(3,5,0.5)"
+  },
+  {
+   "input": "poissonpdf(2,3)"
+  },
+  {
+   "input": "poissoncdf(2,3)"
+  },
+  {
+   "input": "x+1"
+  },
+  {
+   "input": "2x + 3x"
+  },
+  {
+   "input": "simplify((x+1)^2)"
+  },
+  {
+   "input": "simplify(x+x)"
+  },
+  {
+   "input": "expand((x+1)^2)"
+  },
+  {
+   "input": "expand((x+2)^3)"
+  },
+  {
+   "input": "expand((x-1)*(x+1))"
+  },
+  {
+   "input": "factor(x^2-5x+6)"
+  },
+  {
+   "input": "factor(2x^2-3x+1)"
+  },
+  {
+   "input": "factor(x^3-6x^2+11x-6)"
+  },
+  {
+   "input": "factor(x^2-1)"
+  },
+  {
+   "input": "factor(x^3+x^2+x+1)"
+  },
+  {
+   "input": "factor(4x^2-9)"
+  },
+  {
+   "input": "factor(6x^2+5x+1)"
+  },
+  {
+   "input": "substitute(x^2+1, x, 3)"
+  },
+  {
+   "input": "substitute(2x^2+y, x, 3)"
+  },
+  {
+   "input": "d/dx (x*sin(x))"
+  },
+  {
+   "input": "diff(x^2*sin(x), x)"
+  },
+  {
+   "input": "diff(sin(x^2), x)"
+  },
+  {
+   "input": "diff(exp(x)*x, x)"
+  },
+  {
+   "input": "diff(x^5, x)"
+  },
+  {
+   "input": "diff(1/x, x)"
+  },
+  {
+   "input": "diff(sqrt(x), x)"
+  },
+  {
+   "input": "diff(ln(x), x)"
+  },
+  {
+   "input": "diff(exp(x), x)"
+  },
+  {
+   "input": "diff(tan(x), x)"
+  },
+  {
+   "input": "diff(cos(x)*sin(x), x)"
+  },
+  {
+   "input": "diff((x^2+1)/(x-1), x)"
+  },
+  {
+   "input": "diff(x^x, x)"
+  },
+  {
+   "input": "diff(x^3, x, 2)"
+  },
+  {
+   "input": "diff(x^3, x, 3)"
+  },
+  {
+   "input": "d^2/dx^2 (x^3)"
+  },
+  {
+   "input": "integrate(x^2, x, 0, 1)"
+  },
+  {
+   "input": "integrate(2x+1, x)"
+  },
+  {
+   "input": "integrate(sin(x), x)"
+  },
+  {
+   "input": "integrate(exp(x), x, 0, 1)"
+  },
+  {
+   "input": "integrate(x*sin(x), x)"
+  },
+  {
+   "input": "integrate(1/x, x)"
+  },
+  {
+   "input": "integrate(x^3+2x, x)"
+  },
+  {
+   "input": "integrate(x^2, x, 1, 2)"
+  },
+  {
+   "input": "integrate(1/x, x, 1, 5)"
+  },
+  {
+   "input": "integrate(cos(x), x, 0, pi/2)"
+  },
+  {
+   "input": "integrate(1/(1+x^2), x, 0, 1)"
+  },
+  {
+   "input": "limit(sin(x)/x, x, 0)"
+  },
+  {
+   "input": "limit((x^2-1)/(x-1), x, 1)"
+  },
+  {
+   "input": "limit((x^2-9)/(x-3), x, 3)"
+  },
+  {
+   "input": "limit(sin(2x)/x, x, 0)"
+  },
+  {
+   "input": "limit(1/x^2, x, 0)"
+  },
+  {
+   "input": "series(exp(x), x, 0, 4)"
+  },
+  {
+   "input": "series(sin(x), x, 0, 5)"
+  },
+  {
+   "input": "series(1/(1-x), x, 0, 4)"
+  },
+  {
+   "input": "sum(k^2, k, 1, 5)"
+  },
+  {
+   "input": "sum(k, k, 1, n)"
+  },
+  {
+   "input": "sum(k, k, 1, 100)"
+  },
+  {
+   "input": "sum(k^3, k, 1, 3)"
+  },
+  {
+   "input": "sum(k^2, k, 1, n)"
+  },
+  {
+   "input": "product(k, k, 1, 5)"
+  },
+  {
+   "input": "product(k^2, k, 1, 4)"
+  },
+  {
+   "input": "x^2-5x+6=0"
+  },
+  {
+   "input": "solve(x^2-5x+6, x)"
+  },
+  {
+   "input": "solve(3x+6=0)"
+  },
+  {
+   "input": "solve(x^2-4x+4=0)"
+  },
+  {
+   "input": "solve(x^2+2x+5=0)"
+  },
+  {
+   "input": "solve(2x^2-3x-2=0)"
+  },
+  {
+   "input": "solve(x^2-x-1=0)"
+  },
+  {
+   "input": "solve(x^3-3x^2+2x=0)"
+  },
+  {
+   "input": "solve(x^3-1=0)"
+  },
+  {
+   "input": "solve(x^4-5x^2+4=0)"
+  },
+  {
+   "input": "x^3-6x^2+11x-6=0"
+  },
+  {
+   "input": "x^4-1=0"
+  },
+  {
+   "input": "x^3=8"
+  },
+  {
+   "input": "x^2=9"
+  },
+  {
+   "input": "2x+3=7"
+  },
+  {
+   "input": "2x+y=5, x-y=1"
+  },
+  {
+   "input": "solve(2x+y=5, x-y=1)"
+  },
+  {
+   "input": "solve([x+y=3, x-y=1], [x,y])"
+  },
+  {
+   "input": "solve(x+y=4, x-y=2)"
+  },
+  {
+   "input": "solve(2x+3y=7, x-y=1)"
+  },
+  {
+   "input": "solve([x+y+z=6, x-y=1, y-z=1], [x,y,z])"
+  },
+  {
+   "input": "solve(exp(x)=1)"
+  },
+  {
+   "input": "x^2=16"
+  },
+  {
+   "input": "x(x-2)=0"
+  },
+  {
+   "input": "2(x+1)=10"
+  },
+  {
+   "input": "x/2+1=3"
+  },
+  {
+   "input": "2^x=8"
+  },
+  {
+   "input": "solve(x^2+1=0)",
+   "options": {
+    "complex": true
+   }
+  },
+  {
+   "input": "solve(x^2+1=0)",
+   "options": {
+    "complex": false
+   }
+  },
+  {
+   "input": "x^2-5x+6=0",
+   "options": {
+    "solve": false
+   }
+  },
+  {
+   "input": "1/3",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "1/3",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "1/3",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "2/3",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "2/3",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "2/3",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "1/7",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "1/7",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "1/7",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "22/7",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "22/7",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "22/7",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "1000000000000000000000",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "1000000000000000000000",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "1000000000000000000000",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "0.0000000001",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "0.0000000001",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "0.0000000001",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "0.000001",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "0.000001",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "0.000001",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "123456789.123456789",
+   "options": {
+    "precision": 10,
+    "numberFormat": "normal"
+   }
+  },
+  {
+   "input": "123456789.123456789",
+   "options": {
+    "precision": 10,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "123456789.123456789",
+   "options": {
+    "precision": 10,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "sin(30)",
+   "options": {
+    "angleMode": "deg",
+    "precision": 6
+   }
+  },
+  {
+   "input": "1/3",
+   "options": {
+    "precision": 2
+   }
+  },
+  {
+   "input": "1/3",
+   "options": {
+    "precision": 30
+   }
+  },
+  {
+   "input": "1/3",
+   "options": {
+    "precision": 20
+   }
+  },
+  {
+   "input": "1/3",
+   "options": {
+    "precision": 5,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "12345",
+   "options": {
+    "precision": 4,
+    "numberFormat": "engineering"
+   }
+  },
+  {
+   "input": "12345",
+   "options": {
+    "precision": 4,
+    "numberFormat": "scientific"
+   }
+  },
+  {
+   "input": "pi",
+   "options": {
+    "precision": 5
+   }
+  },
+  {
+   "input": "a = 5; 2a"
+  },
+  {
+   "input": "f(x) = x^2+1; f(3)"
+  },
+  {
+   "input": "b = 1/3; b + 1/6"
+  },
+  {
+   "input": "x=5; x^2"
+  },
+  {
+   "input": "f(x,y)=x^2+y^2; f(3,4)"
+  },
+  {
+   "input": "g(x)=2x+1; g(g(2))"
+  },
+  {
+   "input": "2x+3",
+   "options": {
+    "variables": {
+     "x": 4
+    }
+   }
+  },
+  {
+   "input": "f(3)",
+   "options": {
+    "functions": {
+     "f": {
+      "params": [
+       "x"
+      ],
+      "body": "x^2+1"
+     }
+    }
+   }
+  },
+  {
+   "input": "2 < 3"
+  },
+  {
+   "input": "3>=3"
+  },
+  {
+   "input": "1!=2"
+  },
+  {
+   "input": "2<1"
+  },
+  {
+   "input": "1/0"
+  },
+  {
+   "input": "(1+2"
+  },
+  {
+   "input": "2+*3"
+  },
+  {
+   "input": "1+"
+  },
+  {
+   "input": "foo(2)"
+  },
+  {
+   "input": "1/(2-2)"
+  },
+  {
+   "input": "sqrt(-1)"
+  },
+  {
+   "input": "ln(0)"
+  },
+  {
+   "input": "ln(-1)"
+  },
+  {
+   "input": "asin(2)"
+  },
+  {
+   "input": "det([[1,2],[2,4]])"
+  },
+  {
+   "input": "inv([[1,2],[2,4]])"
+  },
+  {
+   "input": "[[1,2],[3]]"
+  },
+  {
+   "input": "[1,2]+[1,2,3]"
+  },
+  {
+   "input": "[[1,2],[3,4]]*[[1,2,3]]"
+  },
+  {
+   "input": "nCr(5,-1)"
+  },
+  {
+   "input": "fact(-1)"
+  },
+  {
+   "input": "solve(0=0)"
+  },
+  {
+   "input": "solve(1=0)"
+  },
+  {
+   "input": "solve(x+y=1)"
+  },
+  {
+   "input": "tan(90)"
+  },
+  {
+   "input": "\\frac{1}{3}+\\frac{1}{6}",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\int_0^1 x^2 dx",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\frac{d}{dx}(x\\sin x)",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\binom{10}{3}",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\sqrt{25}",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\sqrt{-4}",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\ln(e^2)",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\frac{12}{5}",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "x^{2}-5x+6=0",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\begin{pmatrix}12&34\\\\56&78\\end{pmatrix}",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "\\sin(30)",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "10!",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "2\\times 3+4",
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "input": "i",
+   "options": {
+    "complex": false
+   }
+  },
+  {
+   "input": "partfrac(1/(x^2-1), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^2-1))",
+   "options": {}
+  },
+  {
+   "input": "apart(1/(x^2-1), x)",
+   "options": {}
+  },
+  {
+   "input": "partial_fraction((3x+2)/(x^2-1), x)",
+   "options": {}
+  },
+  {
+   "input": "partial_fractions(x/(x-1)^2, x)",
+   "options": {}
+  },
+  {
+   "input": "partialfractions((x^2-1)/(x-1))",
+   "options": {}
+  },
+  {
+   "input": "partfractions(x^2/(x^2+1), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^2+1)^2, x)",
+   "options": {}
+  },
+  {
+   "input": "partialfraction(1/(x^3-1), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^4+5x^2+4), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^4+1), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(y^2-1), y)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(5)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(0, x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(-x/(x^2+1), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac((x+5)/(x-2)^3, x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^2*(x+1)), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^5-1), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x+y))",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x+y), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^2-1), 2)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(sin(x)/(x^2-1), x)",
+   "options": {}
+  },
+  {
+   "input": "partfrac(1/(x^2-1), x, 2)",
+   "options": {}
+  }
+ ],
+ "asts": [
+  {
+   "label": "\\frac{1}{3}+\\frac{1}{6}",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "6",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "x^2-5x+6=0",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     },
+     {
+      "type": "char",
+      "value": "-",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "5",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "6",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "\\sqrt{-4}",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "root",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "-",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "4",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "index": false
+      }
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "\\int_0^1 x^2\\,dx",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        },
+        {
+         "type": "space",
+         "width": "thin"
+        },
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∫",
+       "limits": "scripts",
+       "integral": true
+      }
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "\\frac{d}{dx}(x\\sin x)",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "text",
+      "text": "sin",
+      "role": "function"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "\\begin{pmatrix}12&34\\\\56&78\\end{pmatrix}",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          },
+          {
+           "type": "char",
+           "value": "2",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "3",
+           "role": "number"
+          },
+          {
+           "type": "char",
+           "value": "4",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "5",
+           "role": "number"
+          },
+          {
+           "type": "char",
+           "value": "6",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "7",
+           "role": "number"
+          },
+          {
+           "type": "char",
+           "value": "8",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "paren"
+      }
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "\\sin(30)",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "text",
+      "text": "sin",
+      "role": "function"
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "10!",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "!",
+      "role": "symbol"
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "\\binom{10}{3}",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "binom",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {}
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  },
+  {
+   "label": "2\\times 3+4",
+   "doc": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "×",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "4",
+      "role": "number"
+     }
+    ]
+   },
+   "options": {
+    "angleMode": "deg",
+    "complex": true
+   }
+  }
+ ],
+ "state": [
+  {
+   "assign": "a = 1/3",
+   "next": "a + 1/6",
+   "expect": {
+    "exact": "1/2",
+    "decimal": "0.5"
+   }
+  },
+  {
+   "assign": "f(x) = x^2 + 1",
+   "next": "f(3)",
+   "expect": {
+    "exact": "10",
+    "decimal": "10"
+   }
+  }
+ ]
+}

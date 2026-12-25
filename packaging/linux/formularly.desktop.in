@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Formularly
+GenericName=Equation Editor
+Comment=Create and edit mathematical and chemical equations
+Exec=@EXEC@ open %u
+Icon=formularly
+Terminal=false
+Categories=Education;Science;Math;
+Keywords=equation;formula;mathematics;chemistry;latex;editor;
+StartupNotify=true
+StartupWMClass=Formularly
+MimeType=application/x-formularly-eqe;x-scheme-handler/formularly;

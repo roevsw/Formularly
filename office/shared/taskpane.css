@@ -1,0 +1,84 @@
+@font-face { font-family: 'STIX Two Math'; src: url('/assets/fonts/STIXTwoMath-Regular.ttf') format('truetype'); font-display: swap; }
+:root { --bg:#f4f6fa; --surface:#fff; --surface2:#f8fafc; --border:#dbe3ee; --text:#0f172a; --muted:#556478; --primary:#2557d6; --primary-soft:#e8effd; --green:#059669; --red:#b42318; --amber:#b45309; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b1120; --surface:#111a2e; --surface2:#16213a; --border:#253352; --text:#edf2fb; --muted:#93a4c0; --primary:#6c9cff; --primary-soft:#1c2c54; --green:#34d399; --red:#fca5a5; --amber:#fbbf24; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 'Segoe UI', system-ui, -apple-system, sans-serif; }
+main { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+header { display: flex; align-items: center; gap: 9px; }
+.brand { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(140deg,#2f63e8,#1741a8); color: white; display: flex; align-items: center; justify-content: center; font: italic 21px 'STIX Two Math', Georgia, serif; flex: none; }
+h1 { font-size: 15px; margin: 0; line-height: 1.2; }
+h2 { font-size: 12.5px; margin: 0; line-height: 1.25; letter-spacing: .01em; }
+.sub { font-size: 10.5px; color: var(--muted); }
+.badge { margin-left: auto; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hint { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+label { font-size: 11px; font-weight: 650; color: var(--muted); }
+textarea { width: 100%; min-height: 86px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; font: 12px/1.5 'Consolas', 'SFMono-Regular', monospace; background: var(--surface2); color: var(--text); outline: none; }
+textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,87,214,.2); }
+select { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: 12px 'Segoe UI', system-ui, sans-serif; background: var(--surface2); color: var(--text); outline: none; }
+select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,87,214,.2); }
+.preview { min-height: 96px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface2); display: flex; align-items: center; justify-content: center; padding: 10px; overflow: auto; }
+.preview svg { max-width: 100%; max-height: 140px; width: auto !important; height: auto !important; stroke: none; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 7px 10px; font: 600 12px 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
+button:hover { border-color: var(--primary); color: var(--primary); }
+button.primary { background: var(--primary); border-color: var(--primary); color: white; }
+button.primary:hover { filter: brightness(1.08); color: white; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.status { font-size: 11.5px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; min-height: 32px; }
+.status.error { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, var(--border)); }
+.status.ok { color: var(--green); }
+.msg { font-size: 11.5px; color: var(--muted); min-height: 16px; }
+.msg.error { color: var(--red); }
+.msg.ok { color: var(--green); }
+.msg.warn { color: var(--amber); }
+.meta { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--muted); flex-wrap: wrap; }
+code { font-family: 'Consolas', monospace; font-size: 10.5px; background: var(--surface2); border: 1px solid var(--border); padding: 1px 4px; border-radius: 4px; }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 11px; color: var(--muted); }
+summary { cursor: pointer; font-weight: 650; color: var(--text); }
+ul { margin: 6px 0 0 16px; padding: 0; }
+li { margin-bottom: 3px; }
+
+/* Calculate card --------------------------------------------------------- */
+.calc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.calc-input { min-height: 60px; }
+.calc-preview { min-height: 64px; }
+.calc-preview svg { max-width: 100%; max-height: 110px; width: auto !important; height: auto !important; stroke: none; }
+.calc-placeholder { color: var(--muted); font-size: 11px; }
+.calc-preview-error { color: var(--red); font-size: 11px; }
+.calc-result { display: flex; flex-direction: column; gap: 8px; }
+.calc-result:empty { display: none; }
+.calc-result-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.calc-result-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.calc-badge { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+.calc-badge.ok { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.calc-badge.warn { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.calc-result-math { border: 1px solid var(--border); border-radius: 9px; background: var(--surface2); padding: 9px 10px; overflow: auto; display: flex; align-items: center; justify-content: center; }
+.calc-result-math svg { max-width: 100%; max-height: 170px; width: auto !important; height: auto !important; stroke: none; }
+.calc-result-decimal { font-size: 12px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.calc-result-summary { font-size: 11.5px; color: var(--muted); }
+.calc-steps-block { display: flex; flex-direction: column; gap: 5px; }
+.calc-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--text); font-size: 11.5px; }
+.calc-step { margin: 0; }
+.calc-step-rule { font-weight: 650; }
+.calc-step-detail { color: var(--muted); font-size: 11px; }
+.calc-step-math { margin-top: 2px; overflow-x: auto; }
+.calc-step-math svg { max-height: 72px; width: auto !important; height: auto !important; stroke: none; }
+.calc-step-warning { color: var(--amber); font-size: 10.5px; }
+.calc-error { border: 1px solid color-mix(in srgb, var(--red) 45%, var(--border)); border-radius: 9px; background: color-mix(in srgb, var(--red) 8%, var(--surface2)); padding: 8px 10px; color: var(--text); }
+.calc-error-title { font-weight: 700; color: var(--red); font-size: 12px; }
+.calc-error-body { font-size: 11.5px; margin-top: 2px; }
+.calc-error-detail { font-size: 10px; color: var(--muted); margin-top: 3px; word-break: break-word; }
+.calc-actions { margin-top: 2px; }
+.calc-hint { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  .card, .preview, .calc-result-math, .status, button, select, textarea { border: 1px solid CanvasText; }
+  button.primary { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

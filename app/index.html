@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formularly — a free, open-source WYSIWYG mathematical and chemical equation editor with Word, PowerPoint, Google Docs and LibreOffice integration.">
+  <meta name="color-scheme" content="light dark">
+  <title>Formularly — Mathematical Equation Editor</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/element-picker.css">
+  <link rel="stylesheet" href="./styles/calc-entry.css">
+  <link rel="stylesheet" href="./styles/calculator-tape.css">
+  <link rel="stylesheet" href="./styles/calculator-keypad.css">
+  <link rel="stylesheet" href="./styles/a11y.css">
+  <link rel="stylesheet" href="./styles/chemistry-calculator.css">
+  <link rel="stylesheet" href="./styles/solve-steps.css">
+  <link rel="stylesheet" href="./styles/presentation.css">
+  <link rel="stylesheet" href="./styles/calculator-bridge.css">
+  <link rel="stylesheet" href="./styles/calculator.css">
+  <link rel="stylesheet" href="./styles/theme-contrast.css">
+  <link rel="stylesheet" href="./styles/calculator-theme.css">
+  <link rel="stylesheet" href="./styles/object-panel.css">
+  <link rel="stylesheet" href="./styles/classic-toolbar.css">
+  <link rel="stylesheet" href="./styles/focus-window.css">
+  <link rel="stylesheet" href="./styles/menubar.css">
+  <link rel="stylesheet" href="./styles/preference-dialogs.css">
+</head>
+<body>
+<a class="skip-link" href="#equation-editor">Skip to equation editor</a>
+
+<!-- Icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v6h8V3M7 21v-8h10v8"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7H5V3"/><path d="M5 7a9 9 0 1 1-1.5 9"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7h4V3"/><path d="M19 7a9 9 0 1 0 1.5 9"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-.9.6-1.7 1.2-1.7 2.5M12 17.5v.1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 4H6l6 8-6 8h12"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><path d="M4 3v18h18"/><path d="M6 16c2-8 4-10 6-6s4 4 6-4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7v-3a2 2 0 0 1 3-1.7"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM10 4h4v16h-4zM15 5l4-1 4 15-4 1z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-a11y" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.7"/><path d="M5 8h14M12 8v5M12 13l-3 8M12 13l3 8"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 13h6M7 17h10"/></symbol>
+    <symbol id="i-periodic" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="5" height="5" rx="1"/><rect x="9.5" y="4" width="5" height="5" rx="1"/><rect x="16" y="4" width="5" height="5" rx="1"/>
+    <rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/>
+    <rect x="3" y="15" width="5" height="5" rx="1"/><rect x="9.5" y="15" width="5" height="5" rx="1"/><rect x="16" y="15" width="5" height="5" rx="1"/>
+  </symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3c-2 0-3 1-3 3v3c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v3c0 2 1 3 3 3M16 3c2 0 3 1 3 3v3c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v3c0 2-1 3-3 3"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2 0-1.5-1-2-1-3 0-1 .8-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.2-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></symbol>
+    <symbol id="i-popout" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h1M12 11h1M15.5 11h.01M8.5 14.5h1M12 14.5h1M15.5 14.5h.01M8.5 18h1M12 18h1M15.5 18h.01"/></symbol>
+  </defs>
+</svg>
+
+<div id="app" class="app">
+  <h1 class="sr-only">Formularly — mathematical equation editor</h1>
+  <header class="focus-bar" id="focus-bar" hidden>
+    <div class="focus-bar-title">
+      <svg aria-hidden="true"><use id="focus-bar-icon" href="#i-braces"/></svg>
+      <h2 id="focus-bar-title">Focus window</h2>
+    </div>
+    <div class="focus-bar-actions">
+      <button type="button" class="focus-bar-btn" id="focus-theme-btn" data-focus-action="theme" aria-label="Theme" title="Switch theme (this window only)"><svg aria-hidden="true"><use id="focus-theme-icon" href="#i-moon"/></svg><span>Theme</span></button>
+      <button type="button" class="focus-bar-btn" id="focus-contrast-btn" data-focus-action="contrast" aria-label="High contrast" aria-pressed="false" title="High contrast (this window only)"><svg aria-hidden="true"><use href="#i-a11y"/></svg><span>High contrast</span></button>
+    </div>
+  </header>
+  <nav id="menubar" class="menubar" role="menubar" aria-label="Application menu"></nav>
+  <header class="topbar">
+    <div class="brand" title="Formularly">
+      <div class="brand-mark" aria-hidden="true"><span>e</span><sup>iπ</sup></div>
+      <div class="brand-text">
+        <strong>Formularly</strong>
+        <span class="brand-sub">Math &amp; Chemistry · MIT</span>
+      </div>
+    </div>
+    <div class="mode-tabs-wrap" id="mode-tabs-wrap">
+      <nav class="mode-tabs" role="tablist" aria-label="Workspace modes">
+        <button class="mode-tab active" data-panel="equation" id="tab-equation" role="tab" aria-selected="true" aria-controls="panel-equation"><svg><use href="#i-braces"/></svg>Editor</button>
+        <button class="mode-tab" data-panel="calculator" id="tab-calculator" role="tab" aria-selected="false" aria-controls="panel-calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h1M12 11h1M15.5 11h.01M8.5 14.5h1M12 14.5h1M15.5 14.5h.01M8.5 18h1M12 18h1M15.5 18h.01"/></svg>Calculator</button>
+        <button class="mode-tab" data-panel="chemistry" id="tab-chemistry" role="tab" aria-selected="false" aria-controls="panel-chemistry"><svg><use href="#i-flask"/></svg>Chemistry</button>
+        <button class="mode-tab" data-panel="solve" id="tab-solve" role="tab" aria-selected="false" aria-controls="panel-solve"><svg><use href="#i-sigma"/></svg>Solve &amp; Steps</button>
+        <button class="mode-tab" data-panel="graph" id="tab-graph" role="tab" aria-selected="false" aria-controls="panel-graph"><svg><use href="#i-graph"/></svg>Graph</button>
+        <button class="mode-tab" data-panel="handwriting" id="tab-handwriting" role="tab" aria-selected="false" aria-controls="panel-handwriting"><svg><use href="#i-hand"/></svg>Handwriting</button>
+        <button class="mode-tab" data-panel="library" id="tab-library" role="tab" aria-selected="false" aria-controls="panel-library"><svg><use href="#i-library"/></svg>Library</button>
+        <button class="mode-tab" data-panel="periodic" id="tab-periodic" role="tab" aria-selected="false" aria-controls="panel-periodic"><svg><use href="#i-periodic"/></svg>Periodic table</button>
+        <button class="mode-tab" data-panel="history" id="tab-history" role="tab" aria-selected="false" aria-controls="panel-history"><svg><use href="#i-history"/></svg>History</button>
+      </nav>
+      <button class="mode-tabs-more" id="mode-tabs-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-tabs-menu" aria-label="More workspace tabs" hidden><svg aria-hidden="true"><use href="#i-chevron"/></svg><span>More</span></button>
+      <div class="mode-tabs-menu" id="mode-tabs-menu" role="menu" aria-label="All workspace modes" hidden></div>
+    </div>
+    <div class="topbar-actions">
+      <div class="btn-group">
+        <button class="icon-btn" id="btn-new" data-shortcut="app.new" title="New equation (Ctrl+N)" aria-label="New equation"><svg><use href="#i-new"/></svg></button>
+        <button class="icon-btn" id="btn-open" data-shortcut="app.open" title="Open .eqe, .tex, .json or image" aria-label="Open file"><svg><use href="#i-open"/></svg></button>
+        <button class="icon-btn" id="btn-save" data-shortcut="app.save" title="Save equation (Ctrl+S)" aria-label="Save equation"><svg><use href="#i-save"/></svg></button>
+      </div>
+      <div class="btn-group">
+        <button class="icon-btn" id="btn-undo" data-shortcut="editor.undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg><use href="#i-undo"/></svg></button>
+        <button class="icon-btn" id="btn-redo" data-shortcut="editor.redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg><use href="#i-redo"/></svg></button>
+      </div>
+      <button class="btn primary" id="btn-export"><svg><use href="#i-export"/></svg><span>Export</span></button>
+      <button class="icon-btn" id="btn-share" title="Collaborate / share session" aria-label="Share"><svg><use href="#i-share"/></svg></button>
+      <button class="icon-btn" id="btn-plugins" title="Plugins" aria-label="Plugins"><svg><use href="#i-spark"/></svg></button>
+      <button class="icon-btn" id="btn-settings" title="Preferences" aria-label="Preferences"><svg><use href="#i-settings"/></svg></button>
+      <button class="icon-btn theme-btn" id="btn-theme" title="Switch to dark theme" aria-label="Switch to dark theme"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-label">Theme</span></button>
+      <button class="icon-btn" id="btn-help" title="Help & shortcuts" aria-label="Help"><svg><use href="#i-help"/></svg></button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- LEFT: Templates + symbols -->
+    <aside class="palette-panel" aria-label="Templates and symbols">
+      <div id="template-palette" class="palette-section" data-view-part="template-palettes">
+        <div class="panel-title-row">
+          <h2>Template palette</h2>
+          <span class="pill" id="template-count">136</span>
+        </div>
+        <div class="category-tabs" id="template-tabs" role="tablist" aria-label="Template categories"></div>
+        <div class="template-grid" id="template-grid" aria-live="polite"></div>
+      </div>
+
+      <div class="palette-divider" data-view-part="palette-divider"></div>
+
+      <div id="symbol-palette" class="palette-section" data-view-part="symbol-palettes">
+        <div class="panel-title-row symbol-title-row">
+          <h2>Symbols</h2>
+          <span class="pill subtle" id="symbol-count">3,357</span>
+        </div>
+        <div class="search-box">
+          <svg><use href="#i-search"/></svg>
+          <input id="symbol-search" type="search" placeholder="Search name, LaTeX, Unicode…" autocomplete="off" aria-label="Search symbols">
+        </div>
+        <div class="symbol-filters" id="symbol-filters"></div>
+        <div class="symbol-grid" id="symbol-grid" aria-live="polite"></div>
+        <div class="symbol-more"><button class="link-btn" id="symbol-more-btn" hidden>Show more symbols</button></div>
+      </div>
+    </aside>
+
+    <!-- CENTER -->
+    <main class="editor-column">
+      <div class="document-bar">
+        <div class="doc-title-wrap">
+          <input id="doc-title" class="doc-title" value="Untitled equation" aria-label="Equation title" spellcheck="false">
+          <span class="save-state" id="save-state">Saved locally</span>
+        </div>
+        <div class="doc-controls">
+          <div class="segmented" role="group" aria-label="Equation display style">
+            <button id="style-display" class="active" aria-pressed="true" title="Display style (limits above/below, full-size fractions)">Display</button>
+            <button id="style-inline" aria-pressed="false" title="Inline equation: sits on the text line, with the sizes of a display equation">Inline</button>
+          </div>
+          <div class="zoom-control" title="Zoom">
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+            <input id="zoom-range" type="range" min="25" max="800" value="100" aria-label="Zoom">
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+            <span id="zoom-label">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="editor-card" aria-label="Equation editor">
+        <div id="classic-toolbar" class="classic-toolbar-host" data-classic-toolbar></div>
+        <div class="editor-toolbar" data-view-part="toolbar" role="toolbar" aria-label="Formatting and quick insert">
+          <div class="tool-group">
+            <button class="tool-btn text-btn" id="btn-bold" data-shortcut="editor.bold" title="Toggle bold vector style (Ctrl+B)"><b>B</b></button>
+            <button class="tool-btn text-btn" id="btn-italic" data-shortcut="editor.italic" title="Toggle italic variable style (Ctrl+I)"><i>I</i></button>
+            <button class="tool-btn text-btn" id="btn-blackboard" title="Blackboard bold"><span style="font-family:serif">ℝ</span></button>
+            <label class="color-pick" title="Text color"><input type="color" id="color-pick" value="#111827" aria-label="Equation color"><span>Color</span></label>
+          </div>
+          <span class="tool-sep"></span>
+          <div class="tool-group">
+            <button class="tool-btn text-btn" id="btn-clear" title="Clear equation" aria-label="Clear equation"><svg><use href="#i-trash"/></svg></button>
+            <button class="tool-btn text-btn" id="btn-voice" title="Voice input"><svg><use href="#i-mic"/></svg><span>Voice</span></button>
+            <button class="tool-btn text-btn" id="btn-save-template" title="Save current equation as custom template"><svg><use href="#i-plus"/></svg><span>Template</span></button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="history-indicator" id="history-indicator" title="Auto-saved in this browser">●</div>
+        </div>
+        <div id="ruler" class="equation-ruler" aria-hidden="true"></div>
+        <div id="equation-editor" class="equation-editor" aria-label="WYSIWYG equation editing area"></div>
+        <div class="editor-footer">
+          <div class="status-items">
+            <span><b>Style</b> <span id="status-style">Variable</span></span>
+            <span><b>Size</b> <span id="status-size">32px</span></span>
+            <span><b>Mode</b> <span id="status-mode">Display</span></span>
+            <span class="sr-status" id="sr-status" aria-live="polite"></span>
+          </div>
+          <div class="status-items right">
+            <span id="status-nodes">0 nodes</span>
+            <span id="status-render">0.0 ms</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="live-latex-card" aria-label="Live LaTeX input and output">
+        <div class="card-header">
+          <div class="card-title"><span class="dot blue"></span>Live LaTeX <span class="badge" id="latex-sync-badge">synchronized</span></div>
+          <div class="card-actions">
+            <button class="small-btn" id="btn-copy-latex"><svg><use href="#i-copy"/></svg>Copy LaTeX</button>
+            <button class="small-btn" id="btn-apply-latex">Apply</button>
+            <button class="small-btn" id="btn-latex-examples">Examples</button>
+          </div>
+        </div>
+        <div class="latex-body">
+          <textarea id="latex-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type LaTeX here — e.g. \frac{-b \pm \sqrt{b^2-4ac}}{2a}" aria-label="LaTeX editor"></textarea>
+          <div class="latex-warnings" id="latex-warnings" role="status"></div>
+        </div>
+      </section>
+
+      <!-- Context panels -->
+      <section id="context-panel" class="context-panel" aria-label="Tools">
+        <!-- Equation tips panel -->
+        <div class="panel-content active" data-panel-content="equation" id="panel-equation" role="tabpanel" aria-labelledby="tab-equation">
+          <div class="card-header compact"><div class="card-title"><svg><use href="#i-spark"/></svg>Tips</div></div>
+          <div class="tips-row">
+            <div class="tip"><kbd>Tab</kbd> moves between template slots</div>
+            <div class="tip"><kbd>^</kbd> and <kbd>_</kbd> create scripts on the previous atom</div>
+            <div class="tip">Paste LaTeX or MathML directly into the editor</div>
+          </div>
+          <div id="object-panel-mount"></div>
+        </div>
+
+        <div class="panel-content" data-panel-content="calculator" id="panel-calculator" role="tabpanel" aria-labelledby="tab-calculator">
+        <div class="calc-panel" data-calc-root role="region" aria-label="Scientific calculator">
+          <div class="calc-head">
+            <div class="calc-title">
+              <span class="calc-brand" aria-hidden="true">e<sup>iπ</sup></span>
+              <div class="calc-title-text">
+                <strong>Scientific calculator</strong>
+                <span class="calc-sub">Exact arithmetic · works offline</span>
+              </div>
+            </div>
+            <div class="calc-modes" role="group" aria-label="Calculator modes">
+              <div class="calc-seg" role="group" aria-label="Angle mode">
+                <button type="button" class="calc-seg-btn" data-calc-angle="deg" aria-pressed="true" title="Degrees">DEG</button>
+                <button type="button" class="calc-seg-btn" data-calc-angle="rad" aria-pressed="false" title="Radians">RAD</button>
+                <button type="button" class="calc-seg-btn" data-calc-angle="grad" aria-pressed="false" title="Gradians">GRAD</button>
+              </div>
+              <div class="calc-seg" role="group" aria-label="Result representation">
+                <button type="button" class="calc-seg-btn" data-calc-exact="true" aria-pressed="true" title="Show exact fractions where possible">Exact</button>
+                <button type="button" class="calc-seg-btn" data-calc-exact="false" aria-pressed="false" title="Show decimal results">Decimal</button>
+              </div>
+              <button type="button" class="calc-chip" data-calc-complex aria-pressed="true" title="Allow complex results such as 2i">Complex</button>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <div class="calc-main">
+              <div class="calc-display" data-calc-display>
+                <div class="calc-preview" data-calc-preview aria-hidden="true"><span class="calc-preview-empty">Natural display preview</span></div>
+                <div class="calc-entry-row">
+                  <label class="sr-only" for="calc-entry">Calculator entry</label>
+                  <input id="calc-entry" class="calc-entry" data-calc-entry data-calc-input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                         placeholder="Type 2+3×4, 1/3+1/6 or \frac{1}{2}" aria-label="Calculator entry" aria-describedby="calc-hint">
+                  <button type="button" class="calc-eq-btn" data-calc-run="true" title="Evaluate (Enter)" aria-label="Evaluate expression">=</button>
+                </div>
+                <div class="calc-result" data-calc-result role="status" aria-live="polite" aria-atomic="true">
+                  <div class="calc-result-typeset" data-calc-result-typeset hidden></div>
+                  <div class="calc-result-main" data-calc-result-main>0</div>
+                  <div class="calc-result-alt" data-calc-result-alt></div>
+                </div>
+                <div class="calc-meta" data-calc-meta>
+                  <span class="meta-chip" data-calc-meta-angle>DEG</span>
+                  <span class="meta-chip" data-calc-meta-exact>Exact</span>
+                  <span class="meta-chip" data-calc-meta-precision>12 digits</span>
+                  <span class="meta-chip" data-calc-meta-format>Normal</span>
+                  <span class="meta-chip" data-calc-meta-memory>M = 0</span>
+                </div>
+                <div class="calc-error" data-calc-error role="alert" hidden></div>
+                <div class="calc-actions" role="group" aria-label="Result actions">
+                  <button type="button" class="small-btn" data-calc-action="copy" title="Copy the result">Copy result</button>
+                  <button type="button" class="small-btn" data-calc-action="copy-eq" title="Copy expression = result">Copy expression = result</button>
+                  <button type="button" class="small-btn primary-soft" data-calc-action="insert" title="Insert the result into the equation editor">Insert into editor</button>
+                  <button type="button" class="small-btn" data-calc-action="insert-eq" title="Insert expression = result into the equation editor">Insert expression = result</button>
+                  <button type="button" class="small-btn" data-calc-action="reuse" title="Put the result back into the entry">Reuse in entry</button>
+                </div>
+                <p class="fineprint" id="calc-hint">Plain text, Unicode maths (<code>×</code>, <code>÷</code>, <code>√</code>, <code>π</code>) and LaTeX (<code>\frac{1}{3}</code>) all work. Press <kbd>Enter</kbd> to calculate.</p>
+              </div>
+
+              <div class="calc-keypad" data-calc-keypad aria-label="Calculator keypad"></div>
+            </div>
+
+            <aside class="calc-side" aria-label="Calculator history and display options">
+              <div class="calc-side-block">
+                <div class="calc-side-title">
+                  <h3>History</h3>
+                  <button type="button" class="small-btn danger" data-calc-clear-history>Clear history</button>
+                </div>
+                <div class="calc-history" data-calc-history role="list" aria-label="Calculation history"></div>
+              </div>
+              <div class="calc-side-block">
+                <h3>Display options</h3>
+                <div class="calc-option-row">
+                  <label for="calc-precision">Precision (digits)</label>
+                  <input id="calc-precision" data-calc-precision type="number" min="1" max="15" step="1" value="12">
+                </div>
+                <div class="calc-option-row">
+                  <label for="calc-format">Number format</label>
+                  <select id="calc-format" data-calc-format>
+                    <option value="normal">Normal</option>
+                    <option value="scientific">Scientific</option>
+                    <option value="engineering">Engineering</option>
+                  </select>
+                </div>
+                <div class="calc-option-row">
+                  <span>Memory</span>
+                  <span class="calc-memory-value" data-calc-memory>0</span>
+                </div>
+                <button type="button" class="small-btn full" id="btn-periodic-table" style="margin-top:8px">Periodic table</button>
+                <div class="calc-status" data-calc-status role="status" aria-live="polite"></div>
+                <p class="fineprint">Variables such as <code>a = 5</code> and functions such as <code>f(x) = x^2 + 1</code> are remembered between calculations. <code>Ans</code>, <code>Ans1</code>, <code>Ans2</code> … refer to previous results.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+        </div>
+
+        <div class="panel-content" data-panel-content="periodic" id="panel-periodic" role="tabpanel" aria-labelledby="tab-periodic">
+          <div class="card-header compact"><div class="card-title"><svg><use href="#i-periodic"/></svg>Periodic table</div><span class="badge blue">118 elements</span></div>
+          <div id="element-picker-mount" class="element-picker-mount"></div>
+        </div>
+
+        <!-- Chemistry calculator workspace. Replaces the previous chemistry panel block in app/index.html. -->
+        <div class="panel-content" data-panel-content="chemistry" id="panel-chemistry" role="tabpanel" aria-labelledby="tab-chemistry">
+          <div id="chem-calc-root" class="chem-calc" data-chem-calculator></div>
+        </div>
+
+        <!-- Solve -->
+        <div class="panel-content" data-panel-content="solve" id="panel-solve" role="tabpanel" aria-labelledby="tab-solve">
+          <div class="card-header compact"><div class="card-title"><svg><use href="#i-sigma"/></svg>Solve &amp; compute</div><span class="badge blue">MCP-powered · offline</span></div>
+          <div class="tool-form-grid">
+            <div class="form-block wide">
+              <label for="solve-input">Expression or equation (LaTeX or plain text)</label>
+              <input id="solve-input" type="text" spellcheck="false" placeholder="e.g. x^2 - 5x + 6 = 0">
+            </div>
+            <div class="form-block">
+              <label for="solve-variable">Variable</label>
+              <input id="solve-variable" type="text" value="x" spellcheck="false">
+            </div>
+            <div class="form-block">
+              <label for="solve-action">Operation</label>
+              <select id="solve-action">
+                <option value="solve_equation">Solve equation</option>
+                <option value="simplify_expression">Simplify</option>
+                <option value="expand_expression">Expand</option>
+                <option value="factor_expression">Factor</option>
+                <option value="differentiate">Differentiate</option>
+                <option value="integrate">Integrate</option>
+                <option value="check_equation">Check equation / units</option>
+                <option value="suggest_next_step">Suggest next step</option>
+                <option value="matrix_operations">Matrix operations</option>
+                <option value="convert_units">Convert units</option>
+              </select>
+            </div>
+            <div class="form-block" id="solve-extra-wrap" hidden>
+              <label for="solve-extra">Extra options (e.g. matrix op, units)</label>
+              <input id="solve-extra" type="text" spellcheck="false" placeholder="det | inverse | eigenvalues | 10 km to miles">
+            </div>
+          </div>
+          <div class="form-actions inline">
+            <button class="btn primary" id="solve-run"><svg><use href="#i-play"/></svg>Run</button>
+            <button class="btn secondary" id="solve-use-current">Use editor equation</button>
+            <button class="btn secondary" id="solve-insert-result" disabled>Insert result</button>
+            <button class="btn secondary" id="solve-present" disabled title="Present the steps one at a time (Alt+P)" aria-keyshortcuts="Alt+P">Present steps</button>
+          </div>
+          <div id="solve-result" class="result-area"><p class="muted">Results, steps and verification appear here.</p></div>
+        </div>
+
+        <!-- Graph -->
+        <div class="panel-content" data-panel-content="graph" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph">
+          <div class="card-header compact"><div class="card-title"><svg><use href="#i-graph"/></svg>Equation graph</div><span class="badge purple">SVG · crisp at any DPI</span></div>
+          <div class="tool-form-grid">
+            <div class="form-block wide">
+              <label for="graph-input">Equation(s) — separate with commas or new lines</label>
+              <input id="graph-input" type="text" spellcheck="false" value="y = x^2 + 2x + 1">
+            </div>
+            <div class="form-block"><label for="graph-xmin">x min</label><input id="graph-xmin" type="number" value="-5" step="0.5"></div>
+            <div class="form-block"><label for="graph-xmax">x max</label><input id="graph-xmax" type="number" value="5" step="0.5"></div>
+            <div class="form-block"><label for="graph-ymin">y min (auto)</label><input id="graph-ymin" type="number" placeholder="auto" step="0.5"></div>
+            <div class="form-block"><label for="graph-ymax">y max (auto)</label><input id="graph-ymax" type="number" placeholder="auto" step="0.5"></div>
+          </div>
+          <div class="form-actions inline">
+            <button class="btn primary" id="graph-run"><svg><use href="#i-play"/></svg>Plot</button>
+            <button class="btn secondary" id="graph-use-current">Use editor equation</button>
+            <button class="btn secondary" id="graph-download-svg">Download SVG</button>
+          </div>
+          <div class="example-chips" id="graph-examples">
+            <button data-graph="y = x^2 + 2x + 1">Parabola</button>
+            <button data-graph="y = sin(x), y = cos(x)">Sine &amp; cosine</button>
+            <button data-graph="x^2 + y^2 = 25">Circle (implicit)</button>
+            <button data-graph="y = 1/(x-1)">Rational / asymptote</button>
+            <button data-graph="r = 2 cos(3 theta)">Polar rose</button>
+          </div>
+          <div id="graph-result" class="graph-wrap"></div>
+        </div>
+
+        <!-- Handwriting -->
+        <div class="panel-content" data-panel-content="handwriting" id="panel-handwriting" role="tabpanel" aria-labelledby="tab-handwriting">
+          <div class="card-header compact"><div class="card-title"><svg><use href="#i-hand"/></svg>Handwriting recognition</div><span class="badge amber">Offline recognizer</span></div>
+          <div class="handwriting-layout">
+            <div class="canvas-wrap">
+              <canvas id="hw-canvas" width="760" height="280" aria-label="Handwriting drawing canvas">Handwriting drawing area. Draw one symbol per stroke, then press Recognize.</canvas>
+              <div class="canvas-hint" id="hw-hint">Draw one symbol per stroke (e.g. 2, x, +, 1). Multi-stroke x and = are recognized automatically.</div>
+            </div>
+            <div class="hw-side">
+              <div class="hw-buttons">
+                <button class="btn secondary" id="hw-clear">Clear</button>
+                <button class="btn secondary" id="hw-undo">Undo stroke</button>
+                <button class="btn primary" id="hw-recognize"><svg><use href="#i-spark"/></svg>Recognize</button>
+                <button class="btn secondary" id="hw-insert" disabled>Insert</button>
+              </div>
+              <div id="hw-result" class="result-area small"><p class="muted">Recognized LaTeX appears here.</p></div>
+              <p class="fineprint">Tip: draw large and clearly; use the canvas area fully. External MyScript/OCR providers can be connected through the MCP server.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Library -->
+        <div class="panel-content" data-panel-content="library" id="panel-library" role="tabpanel" aria-labelledby="tab-library">
+          <div class="card-header compact"><div class="card-title"><svg><use href="#i-library"/></svg>Equation library</div><span class="muted" id="library-count"></span></div>
+          <div class="library-toolbar">
+            <div class="search-box wide"><svg><use href="#i-search"/></svg><input id="library-search" type="search" placeholder="Search equations by title, topic or LaTeX…" aria-label="Search equation library"></div>
+            <select id="library-category" aria-label="Filter category"><option value="all">All categories</option></select>
+          </div>
+          <div class="library-grid" id="library-grid"></div>
+          <div class="center-row"><button class="btn secondary" id="library-more">Load more</button></div>
+        </div>
+
+        <!-- History -->
+        <div class="panel-content" data-panel-content="history" id="panel-history" role="tabpanel" aria-labelledby="tab-history">
+          <div class="card-header compact"><div class="card-title"><svg><use href="#i-history"/></svg>Equation history</div><button class="small-btn danger" id="history-clear">Clear history</button></div>
+          <div class="library-toolbar"><div class="search-box wide"><svg><use href="#i-search"/></svg><input id="history-search" type="search" placeholder="Search your history…" aria-label="Search history"></div></div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+
+        <!-- Accessibility is a modal/panel accessible from inspector -->
+      </section>
+    </main>
+
+    <!-- RIGHT: Inspector -->
+    <aside class="inspector-panel" aria-label="Inspector">
+      <div class="panel-title-row"><h2>Equation output</h2><span class="pill subtle" id="format-badge">LaTeX</span></div>
+      <div class="inspector-section">
+        <label for="inspector-format" class="field-label">Format preview</label>
+        <select id="inspector-format" class="select full"></select>
+        <pre id="inspector-preview" class="code-preview" tabindex="0" aria-label="Output preview"></pre>
+        <div class="row-btns">
+          <button class="small-btn" id="inspector-copy"><svg><use href="#i-copy"/></svg>Copy</button>
+          <button class="small-btn" id="inspector-download"><svg><use href="#i-download"/></svg>Download</button>
+        </div>
+      </div>
+
+      <div class="inspector-divider"></div>
+
+      <div class="inspector-section">
+        <h3>Accessibility</h3>
+        <label for="alt-text" class="field-label">Screen-reader description</label>
+        <textarea id="alt-text" rows="3" placeholder="Describe the equation for screen readers…"></textarea>
+        <div class="row-btns">
+          <button class="small-btn" id="btn-describe"><svg><use href="#i-spark"/></svg>Describe</button>
+          <button class="small-btn" id="btn-speak"><svg><use href="#i-mic"/></svg>Read aloud</button>
+        </div>
+        <div class="toggle-row"><span>High contrast</span><button class="switch" id="toggle-contrast" role="switch" aria-checked="false" aria-label="High contrast mode"><span></span></button></div>
+        <div class="toggle-row"><span>Reduce motion</span><button class="switch" id="toggle-motion" role="switch" aria-checked="false" aria-label="Reduce motion"><span></span></button></div>
+      </div>
+
+      <div class="inspector-divider"></div>
+
+      <div class="inspector-section">
+        <h3>Quick actions</h3>
+        <div class="quick-actions">
+          <button class="quick-btn" id="qa-mathml"><span>MathML 3</span><small>Copy presentation markup</small></button>
+          <button class="quick-btn" id="qa-copy-equation"><span>Copy equation</span><small>Paste into Word or PowerPoint</small></button>
+          <button class="quick-btn" id="qa-omml"><span>OMML</span><small>Copy Word equation XML</small></button>
+          <button class="quick-btn" id="qa-png"><span>PNG image</span><small>Transparent high-DPI export</small></button>
+          <button class="quick-btn" id="qa-docx"><span>Word .docx</span><small>Round-trip editable equation</small></button>
+          <button class="quick-btn" id="qa-pptx"><span>PowerPoint .pptx</span><small>Formularly object + vector picture</small></button>
+          <button class="quick-btn" id="qa-print"><span>Print / PDF</span><small>Print-ready page</small></button>
+        </div>
+      </div>
+
+      <div class="inspector-divider"></div>
+      <div class="inspector-section">
+        <h3>Integration</h3>
+        <p class="fineprint">Equations created here are stored as Formularly's own embedded objects in Word and PowerPoint, with a vector picture and lossless data, so they reopen for editing days later.</p>
+        <button class="small-btn full" id="btn-office-guide">Word &amp; PowerPoint setup guide</button>
+      </div>
+      <div class="inspector-footer">
+        <span>v0.4.1.0 · MIT License</span>
+        <button class="link-btn" id="btn-shortcuts">Shortcuts</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <div class="sb-left"><span class="sb-dot ok"></span><span id="sb-engine">Engine ready</span><span class="sb-sep">·</span><span id="sb-mode">WYSIWYG visual editor</span></div>
+    <div class="sb-right"><span>STIX Two Math</span><span class="sb-sep">·</span><span>WCAG 2.1 AA</span><span class="sb-sep">·</span><span id="sb-handoff" data-state="connecting">Handoff: connecting…</span><span class="sb-sep">·</span><span id="sb-server">Local mode</span></div>
+  </footer>
+</div>
+
+<!-- Modals -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header"><h2 id="modal-title">Dialog</h2><button class="icon-btn" id="modal-close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- Export modal template (cloned) -->
+<template id="tpl-export">
+  <div class="export-grid">
+    <div>
+      <label class="field-label" for="export-format">Format</label>
+      <select id="export-format" class="select full"></select>
+      <label class="field-label" for="export-tdl-files">Translator files (.tdl)</label>
+      <input type="file" id="export-tdl-files" accept=".tdl" multiple>
+      <p class="fineprint">Choose an output translator file and the files it includes to add it to the format list.</p>
+      <div class="export-options">
+        <label><input type="checkbox" id="export-embed-font" checked> Embed STIX font in SVG</label>
+        <label><input type="checkbox" id="export-transparent"> Transparent PNG background</label>
+        <label><input type="checkbox" id="export-include-meta" checked> Include title &amp; descriptions</label>
+      </div>
+      <div class="row-btns">
+        <button class="btn primary" id="export-download"><svg><use href="#i-download"/></svg>Download</button>
+        <button class="btn secondary" id="export-copy"><svg><use href="#i-copy"/></svg>Copy</button>
+      </div>
+      <p class="fineprint">DOCX/PPTX exports embed Formularly's own equation objects with a vector picture and lossless data so the equation stays editable on reopen.</p>
+    </div>
+    <div>
+      <label class="field-label">Live preview</label>
+      <div id="export-preview" class="export-preview"></div>
+      <pre id="export-code" class="code-preview small"></pre>
+    </div>
+  </div>
+</template>
+
+<input type="file" id="file-input" accept=".eqe,.json,.tex,.latex,.txt,.xml,.mml,.eqp,.svg,image/*" hidden>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script type="module" src="./js/desktop-bridge.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

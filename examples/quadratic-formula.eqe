@@ -1,0 +1,127 @@
+{
+  "ast": {
+    "children": [
+      {
+        "role": "variable",
+        "type": "char",
+        "value": "x"
+      },
+      {
+        "role": "relation",
+        "type": "char",
+        "value": "="
+      },
+      {
+        "props": {
+          "variant": "bar"
+        },
+        "slots": [
+          [
+            {
+              "role": "operator",
+              "type": "char",
+              "value": "-"
+            },
+            {
+              "role": "variable",
+              "type": "char",
+              "value": "b"
+            },
+            {
+              "role": "operator",
+              "type": "char",
+              "value": "±"
+            },
+            {
+              "props": {
+                "index": false
+              },
+              "slots": [
+                [
+                  {
+                    "props": {
+                      "hasSub": false,
+                      "hasSup": true
+                    },
+                    "slots": [
+                      [
+                        {
+                          "role": "variable",
+                          "type": "char",
+                          "value": "b"
+                        }
+                      ],
+                      [],
+                      [
+                        {
+                          "role": "number",
+                          "type": "char",
+                          "value": "2"
+                        }
+                      ]
+                    ],
+                    "template": "scripts",
+                    "type": "template"
+                  },
+                  {
+                    "role": "operator",
+                    "type": "char",
+                    "value": "-"
+                  },
+                  {
+                    "role": "number",
+                    "type": "char",
+                    "value": "4"
+                  },
+                  {
+                    "role": "variable",
+                    "type": "char",
+                    "value": "a"
+                  },
+                  {
+                    "role": "variable",
+                    "type": "char",
+                    "value": "c"
+                  }
+                ]
+              ],
+              "template": "root",
+              "type": "template"
+            }
+          ],
+          [
+            {
+              "role": "number",
+              "type": "char",
+              "value": "2"
+            },
+            {
+              "role": "variable",
+              "type": "char",
+              "value": "a"
+            }
+          ]
+        ],
+        "template": "frac",
+        "type": "template"
+      }
+    ],
+    "style": "display",
+    "type": "math",
+    "version": 1
+  },
+  "description": "The two roots of a quadratic equation",
+  "format": "equation-editor",
+  "latex": "x=\\frac{-b\\pm \\sqrt{b^{2}-4ac}}{2a}",
+  "rendered": {
+    "ascent_pt": 43.5168,
+    "descent_pt": 22.224,
+    "dpi": 72,
+    "height_pt": 65.7408,
+    "height_px": 66,
+    "width_pt": 224.0531,
+    "width_px": 224
+  },
+  "title": "Quadratic formula",
+  "version": 1
+}

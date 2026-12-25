@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabEqe" label="Formularly">
+        <group id="grpEqe" label="Equations">
+          <button id="btnInsert" label="Insert Equation" size="large" onAction="OnInsertEquation" imageMso="EquationInsert" />
+          <button id="btnEdit" label="Edit Selected Equation" size="large" onAction="OnEditEquation" imageMso="EquationInsert" />
+          <button id="btnBatch" label="Format All Equations" onAction="OnFormatAll" imageMso="FontDialog" />
+          <button id="btnRenumber" label="Renumber Equations" onAction="OnRenumber" imageMso="Numbering" />
+          <button id="btnTogglePane" label="Toggle Editor Pane" onAction="OnTogglePane" imageMso="TaskPane" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

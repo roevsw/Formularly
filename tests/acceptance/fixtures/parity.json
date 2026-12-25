@@ -1,0 +1,607 @@
+{
+  "prng": {
+    "seed": 12345,
+    "values": [
+      3336926330,
+      1697253807,
+      2816511904,
+      1955480042,
+      718842323,
+      3283620450,
+      4285686168,
+      3680911160
+    ]
+  },
+  "literals": [
+    {
+      "input": "1/2",
+      "value": "1/2"
+    },
+    {
+      "input": "0.5",
+      "value": "1/2"
+    },
+    {
+      "input": "3/10",
+      "value": "3/10"
+    },
+    {
+      "input": "1.25e2",
+      "value": "125"
+    },
+    {
+      "input": "1.235×10^4",
+      "value": "12350"
+    },
+    {
+      "input": "−3/4",
+      "value": "-3/4"
+    },
+    {
+      "input": "0.1",
+      "value": "1/10"
+    },
+    {
+      "input": "12345678901234567890",
+      "value": "12345678901234567890"
+    }
+  ],
+  "complexLiterals": [
+    {
+      "input": "5+5i",
+      "re": "5",
+      "im": "5"
+    },
+    {
+      "input": "2i",
+      "re": "0",
+      "im": "2"
+    },
+    {
+      "input": "-i",
+      "re": "0",
+      "im": "-1"
+    },
+    {
+      "input": "i",
+      "re": "0",
+      "im": "1"
+    },
+    {
+      "input": "1/2-1/2i",
+      "re": "1/2",
+      "im": "-1/2"
+    },
+    {
+      "input": "-1+2i",
+      "re": "-1",
+      "im": "2"
+    },
+    {
+      "input": "1e-3-2e-4i",
+      "re": "1/1000",
+      "im": "-1/5000"
+    }
+  ],
+  "canonicalText": [
+    {
+      "input": " 5 + 5 i ",
+      "expected": "5+5i"
+    },
+    {
+      "input": "2 × 3 − 1",
+      "expected": "2*3-1"
+    },
+    {
+      "input": "a ** b",
+      "expected": "a^b"
+    },
+    {
+      "input": "2·π",
+      "expected": "2*pi"
+    }
+  ],
+  "expressions": [
+    {
+      "input": "2+3*4",
+      "env": {},
+      "value": 14
+    },
+    {
+      "input": "2^3^2",
+      "env": {},
+      "value": 512
+    },
+    {
+      "input": "-3^2",
+      "env": {},
+      "value": -9
+    },
+    {
+      "input": "2(3+4)",
+      "env": {},
+      "value": 14
+    },
+    {
+      "input": "10!",
+      "env": {},
+      "value": 3628800
+    },
+    {
+      "input": "50%",
+      "env": {},
+      "value": 0.5
+    },
+    {
+      "input": "|1-4|+sqrt(16)",
+      "env": {},
+      "value": 7
+    },
+    {
+      "input": "ln(e^2)",
+      "env": {},
+      "value": 2
+    },
+    {
+      "input": "sin(pi/6)",
+      "env": {},
+      "value": 0.5
+    },
+    {
+      "input": "x^2+2x+1",
+      "env": {
+        "x": 3
+      },
+      "value": 16
+    },
+    {
+      "input": "2√9",
+      "env": {},
+      "value": 6
+    },
+    {
+      "input": "cos(0)+cosh(0)",
+      "env": {},
+      "value": 2
+    },
+    {
+      "input": "nCr(10,3)",
+      "env": {},
+      "value": 120
+    },
+    {
+      "input": "1.5e2+0.5",
+      "env": {},
+      "value": 150.5
+    }
+  ],
+  "equivalenceVerdicts": [
+    {
+      "expected": "sin(x)^2+cos(x)^2",
+      "actual": "1",
+      "options": {},
+      "pass": true
+    },
+    {
+      "expected": "x^3/3",
+      "actual": "x^3/3+C",
+      "options": {
+        "upToConstant": true
+      },
+      "pass": true
+    },
+    {
+      "expected": "x^2",
+      "actual": "x^3",
+      "options": {},
+      "pass": false
+    },
+    {
+      "expected": "sin(x)+x*cos(x)",
+      "actual": "x*cos(x)+sin(x)",
+      "options": {},
+      "pass": true
+    },
+    {
+      "expected": "3x^2",
+      "actual": "3*x^2",
+      "options": {},
+      "pass": true
+    },
+    {
+      "expected": "x",
+      "actual": "x+1",
+      "options": {
+        "upToConstant": true
+      },
+      "pass": true
+    },
+    {
+      "expected": "x^2",
+      "actual": "x^2+x",
+      "options": {
+        "upToConstant": true
+      },
+      "pass": false
+    }
+  ],
+  "matcherVerdicts": [
+    {
+      "actual": {
+        "kind": "number",
+        "exact": "1/2",
+        "decimal": "0.5"
+      },
+      "matcher": {
+        "exact": "1/2"
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "exact": "1/2",
+        "decimal": "0.5"
+      },
+      "matcher": {
+        "exact": "2/4"
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "exact": "1/2",
+        "decimal": "0.5"
+      },
+      "matcher": {
+        "decimal": "0.5"
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "0.30000000000000004"
+      },
+      "matcher": {
+        "decimal": "0.3"
+      },
+      "pass": false
+    },
+    {
+      "actual": {
+        "kind": "complex",
+        "re": "5",
+        "im": "5"
+      },
+      "matcher": {
+        "approxComplex": {
+          "re": 5,
+          "im": 5
+        }
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "solutions",
+        "solutions": [
+          {
+            "x": "3"
+          },
+          {
+            "x": "2"
+          }
+        ]
+      },
+      "matcher": {
+        "solutions": {
+          "x": [
+            "2",
+            "3"
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "solutions",
+        "solutions": [
+          {
+            "x": "2"
+          },
+          {
+            "x": "4"
+          }
+        ]
+      },
+      "matcher": {
+        "solutions": {
+          "x": [
+            "2",
+            "3"
+          ]
+        }
+      },
+      "pass": false
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "1.235e4"
+      },
+      "matcher": {
+        "scientific": true,
+        "sigFigs": 4,
+        "approx": 12350,
+        "tolerance": 1e-12
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "12.35e3"
+      },
+      "matcher": {
+        "engineering": true,
+        "sigFigs": 4,
+        "approx": 12350,
+        "tolerance": 1e-12
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "0.333333"
+      },
+      "matcher": {
+        "sigFigs": 6,
+        "approx": 0.333333,
+        "tolerance": 1e-12
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "matrix",
+        "value": [
+          [
+            "0.9999999999",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "matcher": {
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "tolerance": 1e-09
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "matrix",
+        "value": [
+          [
+            "0.9999999999",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "matcher": {
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "pass": false
+    },
+    {
+      "actual": {
+        "kind": "expression",
+        "value": "x*cos(x)+sin(x)"
+      },
+      "matcher": {
+        "expression": "sin(x)+x*cos(x)"
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "expression",
+        "value": "x^3/3 + C"
+      },
+      "matcher": {
+        "expressionUpToConstant": "x^3/3"
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "12"
+      },
+      "matcher": {
+        "anyOf": [
+          {
+            "exact": "11"
+          },
+          {
+            "exact": "12"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "12"
+      },
+      "matcher": {
+        "not": {
+          "exact": "13"
+        }
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "exact": "3628800"
+      },
+      "matcher": {
+        "intDigits": 7,
+        "intPrefix": "362",
+        "intSuffix": "800"
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "list",
+        "value": [
+          5,
+          7,
+          35
+        ]
+      },
+      "matcher": {
+        "list": [
+          "5",
+          "7",
+          "35"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "list",
+        "value": [
+          5,
+          "f(x)=x^2+1",
+          26
+        ]
+      },
+      "matcher": {
+        "list": [
+          {
+            "exact": "5"
+          },
+          {
+            "regex": "f\\(x\\)=x\\^2\\+1"
+          },
+          {
+            "exact": "26"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "exact": "1/2"
+      },
+      "matcher": {
+        "exact": "1/3"
+      },
+      "pass": false
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "NaN"
+      },
+      "matcher": {
+        "approx": 0
+      },
+      "pass": false
+    },
+    {
+      "actual": {
+        "kind": "number",
+        "value": "3.25"
+      },
+      "matcher": {
+        "prefix": "3.2",
+        "suffix": "25",
+        "minLength": 4
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "regression",
+        "slope": "2",
+        "intercept": "1",
+        "r": "1"
+      },
+      "matcher": {
+        "fields": {
+          "slope": {
+            "exact": "2"
+          },
+          "intercept": {
+            "exact": "1"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "kind": "solutions",
+        "solutions": {
+          "x": [
+            "-0.5+0.866025403784i",
+            "-0.5-0.866025403784i"
+          ]
+        }
+      },
+      "matcher": {
+        "solutionsApprox": {
+          "x": [
+            {
+              "re": -0.5,
+              "im": 0.866025403784
+            },
+            {
+              "re": -0.5,
+              "im": -0.866025403784
+            }
+          ]
+        },
+        "tolerance": 1e-09
+      },
+      "pass": true
+    }
+  ]
+}

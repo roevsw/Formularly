@@ -1,0 +1,188 @@
+[
+  {
+    "id": "cas.simplify.cancel-common-factor",
+    "description": "simplify cancels (x^2-1)/(x-1) to x+1.",
+    "op": "simplify",
+    "input": "(x^2-1)/(x-1)",
+    "expect": {
+      "result": {
+        "expression": "x+1"
+      },
+      "notContainsResult": [
+        "^2"
+      ]
+    }
+  },
+  {
+    "id": "cas.simplify.pythagorean",
+    "description": "simplify reduces sin^2 x + cos^2 x to 1.",
+    "op": "simplify",
+    "input": "sin(x)^2+cos(x)^2",
+    "expect": {
+      "result": {
+        "expression": "1"
+      },
+      "notContainsResult": [
+        "sin",
+        "cos"
+      ]
+    }
+  },
+  {
+    "id": "cas.simplify.collect-like-terms",
+    "description": "simplify collects 2x+3x into 5x.",
+    "op": "simplify",
+    "input": "2x+3x",
+    "expect": {
+      "result": {
+        "expression": "5*x"
+      },
+      "notContainsResult": [
+        "2x",
+        "3x",
+        "2*x",
+        "3*x"
+      ]
+    }
+  },
+  {
+    "id": "cas.simplify.difference-of-squares",
+    "description": "simplify reduces (x+1)^2-(x-1)^2 to 4x.",
+    "op": "simplify",
+    "input": "(x+1)^2-(x-1)^2",
+    "expect": {
+      "result": {
+        "expression": "4*x"
+      },
+      "notContainsResult": [
+        "^2"
+      ]
+    }
+  },
+  {
+    "id": "cas.expand.binomial-square",
+    "description": "expand writes (x+1)^2 as x^2+2x+1.",
+    "op": "expand",
+    "input": "(x+1)^2",
+    "expect": {
+      "result": {
+        "expression": "x^2+2*x+1"
+      },
+      "notContainsResult": [
+        ")^2"
+      ]
+    }
+  },
+  {
+    "id": "cas.expand.quadratic-product",
+    "description": "expand writes (x-2)(x-3) as x^2-5x+6.",
+    "op": "expand",
+    "input": "(x-2)(x-3)",
+    "expect": {
+      "result": {
+        "expression": "x^2-5*x+6"
+      },
+      "notContainsResult": [
+        "(x-2)",
+        "(x-3)"
+      ]
+    }
+  },
+  {
+    "id": "cas.expand.two-variables",
+    "description": "expand writes (a+b)^2 as a^2+2ab+b^2.",
+    "op": "expand",
+    "input": "(a+b)^2",
+    "expect": {
+      "result": {
+        "expression": "a^2+2*a*b+b^2"
+      },
+      "notContainsResult": [
+        ")^2"
+      ]
+    }
+  },
+  {
+    "id": "cas.factor.quadratic",
+    "description": "factor writes x^2-5x+6 as (x-2)(x-3).",
+    "op": "factor",
+    "input": "x^2-5x+6",
+    "expect": {
+      "result": {
+        "expression": "(x-2)*(x-3)"
+      },
+      "notContainsResult": [
+        "x^2"
+      ]
+    }
+  },
+  {
+    "id": "cas.factor.difference-of-cubes",
+    "description": "factor writes x^3-1 as (x-1)(x^2+x+1).",
+    "op": "factor",
+    "input": "x^3-1",
+    "expect": {
+      "result": {
+        "expression": "(x-1)*(x^2+x+1)"
+      },
+      "notContainsResult": [
+        "x^3"
+      ]
+    }
+  },
+  {
+    "id": "cas.partial-fractions.simple",
+    "description": "partialFractions decomposes 1/(x^2-1).",
+    "op": "partialFractions",
+    "input": "1/(x^2-1)",
+    "expect": {
+      "result": {
+        "expression": "1/(2*(x-1)) - 1/(2*(x+1))"
+      }
+    }
+  },
+  {
+    "id": "cas.partial-fractions.numerator",
+    "description": "partialFractions decomposes (x+2)/(x^2-1).",
+    "op": "partialFractions",
+    "input": "(x+2)/(x^2-1)",
+    "expect": {
+      "result": {
+        "expression": "3/(2*(x-1)) - 1/(2*(x+1))"
+      }
+    }
+  },
+  {
+    "id": "cas.substitute.value",
+    "description": "substitute evaluates x^2+1 at x=2.",
+    "op": "substitute",
+    "input": "x^2+1",
+    "options": {
+      "variable": "x",
+      "value": "2"
+    },
+    "expect": {
+      "result": {
+        "exact": "5"
+      }
+    }
+  },
+  {
+    "id": "cas.substitute.expression",
+    "description": "substitute replaces x by y+1 in x^2.",
+    "op": "substitute",
+    "input": "x^2",
+    "options": {
+      "variable": "x",
+      "value": "y+1"
+    },
+    "expect": {
+      "result": {
+        "expression": "(y+1)^2"
+      },
+      "notContainsResult": [
+        "x"
+      ]
+    }
+  }
+]

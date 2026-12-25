@@ -1,0 +1,279 @@
+[
+  {
+    "id": "smoke.acceptance.precedence",
+    "description": "Multiplication before addition.",
+    "op": "evaluate",
+    "input": "2+3*4",
+    "expect": {
+      "result": {
+        "exact": "14",
+        "decimal": "14"
+      }
+    }
+  },
+  {
+    "id": "smoke.decimal.sum",
+    "description": "Exact decimal addition.",
+    "op": "evaluate",
+    "input": "0.1+0.2",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "value": "0.3",
+        "decimal": "0.3"
+      },
+      "notContains": [
+        "0.30000000000000004"
+      ]
+    }
+  },
+  {
+    "id": "smoke.fraction.sum",
+    "description": "Exact fraction addition.",
+    "op": "evaluate",
+    "input": "1/3 + 1/6",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "smoke.trig.sin-30-deg",
+    "description": "Special angle in degree mode.",
+    "op": "evaluate",
+    "input": "sin(30)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "smoke.factorial.ten",
+    "description": "Ten factorial.",
+    "op": "evaluate",
+    "input": "10!",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "3628800"
+      }
+    }
+  },
+  {
+    "id": "smoke.complex.product",
+    "description": "Complex multiplication.",
+    "op": "evaluate",
+    "input": "(1+2i)*(3-i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "5+5i"
+      }
+    }
+  },
+  {
+    "id": "smoke.complex.sqrt",
+    "description": "Square root of a negative number in complex mode.",
+    "op": "evaluate",
+    "input": "sqrt(-4)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "2i"
+      }
+    }
+  },
+  {
+    "id": "smoke.base.hex",
+    "description": "Hexadecimal prefix to decimal.",
+    "op": "convertBase",
+    "input": "0xFF",
+    "options": {
+      "from": "auto",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "255"
+      }
+    }
+  },
+  {
+    "id": "smoke.solve.quadratic",
+    "description": "Quadratic equation with two integer roots.",
+    "op": "solve",
+    "input": "x^2-5x+6=0",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "2",
+            "3"
+          ]
+        }
+      },
+      "steps": {
+        "minCount": 1,
+        "noRawLatex": true
+      }
+    }
+  },
+  {
+    "id": "smoke.calculus.derivative",
+    "description": "Product rule derivative.",
+    "op": "differentiate",
+    "input": "x*sin(x)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "sin(x)+x*cos(x)"
+      }
+    }
+  },
+  {
+    "id": "smoke.calculus.integral",
+    "description": "Definite power integral.",
+    "op": "integrate",
+    "input": "x^2",
+    "options": {
+      "variable": "x",
+      "lower": "0",
+      "upper": "1"
+    },
+    "expect": {
+      "result": {
+        "exact": "1/3",
+        "approx": 0.3333333333333333,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "smoke.matrix.det",
+    "description": "Two by two determinant.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "det",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "-2"
+      }
+    }
+  },
+  {
+    "id": "smoke.stat.mean",
+    "description": "Arithmetic mean.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "mean",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 5,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "smoke.error.position",
+    "description": "Syntax error position.",
+    "op": "evaluate",
+    "input": "2+*3",
+    "expectError": {
+      "code": "syntax_error",
+      "position": 2
+    }
+  },
+  {
+    "id": "smoke.session.chain",
+    "description": "Session assignments.",
+    "op": "session",
+    "input": null,
+    "options": {
+      "statements": [
+        "a=5",
+        "b=a+2",
+        "a*b"
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          "5",
+          "7",
+          "35"
+        ]
+      }
+    }
+  },
+  {
+    "id": "smoke.format.scientific",
+    "description": "Scientific formatting to four significant digits.",
+    "op": "evaluate",
+    "input": "12345",
+    "options": {
+      "exact": false,
+      "precision": 4,
+      "format": "scientific"
+    },
+    "expect": {
+      "result": {
+        "scientific": true,
+        "sigFigs": 4,
+        "approx": 12350,
+        "tolerance": 1e-12
+      }
+    }
+  }
+]

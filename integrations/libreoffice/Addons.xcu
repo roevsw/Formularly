@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Addons" oor:package="org.openoffice.Office">
+  <node oor:name="AddonUI">
+    <node oor:name="OfficeMenuBar">
+      <node oor:name="org.equationeditor.libreoffice" oor:op="replace">
+        <prop oor:name="Title" oor:type="xs:string"><value>~Formularly</value></prop>
+        <node oor:name="Submenu">
+          <node oor:name="m01" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string"><value>Insert Equation from Clipboard</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+            <prop oor:name="URL" oor:type="xs:string"><value>vnd.sun.star.script:formularly-libreoffice.oxt|Scripts|python|equation_editor_uno.py$insert_from_clipboard?language=Python&amp;location=user:uno_packages</value></prop>
+          </node>
+          <node oor:name="m02" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string"><value>Replace Selected Equation from Clipboard</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+            <prop oor:name="URL" oor:type="xs:string"><value>vnd.sun.star.script:formularly-libreoffice.oxt|Scripts|python|equation_editor_uno.py$replace_selected_from_clipboard?language=Python&amp;location=user:uno_packages</value></prop>
+          </node>
+          <node oor:name="m03" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string"><value>Edit Selected Equation in Formularly</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+            <prop oor:name="URL" oor:type="xs:string"><value>vnd.sun.star.script:formularly-libreoffice.oxt|Scripts|python|equation_editor_uno.py$edit_selected?language=Python&amp;location=user:uno_packages</value></prop>
+          </node>
+          <node oor:name="m04" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string"><value>Copy LaTeX of Selected Equation</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+            <prop oor:name="URL" oor:type="xs:string"><value>vnd.sun.star.script:formularly-libreoffice.oxt|Scripts|python|equation_editor_uno.py$copy_selected_latex?language=Python&amp;location=user:uno_packages</value></prop>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

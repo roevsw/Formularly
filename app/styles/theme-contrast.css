@@ -1,0 +1,487 @@
+/*
+ * Formularly theme contrast layer
+ * ---------------------------------------------------------------------------
+ * Defines the complete colour-token set for all four interface themes
+ * (light, dark, high-contrast light, high-contrast dark), repairs contrast
+ * failures in the base stylesheet and gives equation previews a colour that
+ * follows the active theme.
+ *
+ * Load this file after styles/main.css. Calculator components can rely on the
+ * --calc-* tokens declared here; the element-picker and browser
+ * accessibility tests check the theme contrast ratios.
+ */
+
+/* ------------------------------------------------------------------------- */
+/* Light theme (default)                                                     */
+/* ------------------------------------------------------------------------- */
+:root {
+  --bg: #eef2f7;
+  --bg-soft: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #f1f5f9;
+  --border: #dbe3ee;
+  --border-strong: #748194;
+  --border-control: #748194;
+
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #556478;
+  --faint: #5c6980;
+
+  --primary: #2557d6;
+  --primary-strong: #1b46b8;
+  --primary-soft: #e8effd;
+  --on-primary: #ffffff;
+  --focus-color: #1b46b8;
+  --focus-ring: 0 0 0 3px var(--focus-color);
+
+  --accent: #7c3aed;
+  --accent-ink: #7c3aed;
+  --accent-soft: #f0eafd;
+  --teal: #0f6f66;
+  --teal-ink: #0f6f66;
+  --teal-soft: #e3f4f1;
+  --green: #046b4f;
+  --green-ink: #046b4f;
+  --green-soft: #e3f3ec;
+  --amber: #9a5500;
+  --amber-ink: #9a5500;
+  --amber-soft: #fbf0df;
+  --red: #b91c1c;
+  --red-ink: #b91c1c;
+  --red-soft: #fce9e9;
+  --pink: #be185d;
+  --pink-ink: #be185d;
+  --pink-soft: #fbe8f0;
+
+  --math-color: #111827;
+  --selection: #dbeafe;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 1px rgba(15, 23, 42, .04);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, .08), 0 2px 6px rgba(15, 23, 42, .05);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, .18), 0 8px 20px rgba(15, 23, 42, .1);
+
+  /* Calculator design tokens (shared by keypad, display, history and chemistry) */
+  --calc-key-bg: var(--surface-2);
+  --calc-key-fg: var(--text);
+  --calc-key-border: var(--border-control);
+  --calc-key-muted: var(--muted);
+  --calc-display-bg: var(--surface-2);
+  --calc-display-fg: var(--math-color);
+  --calc-accent-bg: var(--primary);
+  --calc-accent-fg: var(--on-primary);
+  --calc-danger-bg: var(--surface-2);
+  --calc-danger-fg: var(--red-ink);
+  --calc-ok-bg: var(--surface-2);
+  --calc-ok-fg: var(--green-ink);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Dark theme                                                                */
+/* ------------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-soft: #0f172a;
+  --surface: #111a2e;
+  --surface-2: #16213a;
+  --surface-3: #1b2844;
+  --border: #253352;
+  --border-strong: #62779e;
+  --border-control: #62779e;
+
+  --text: #edf2fb;
+  --text-2: #c8d4e8;
+  --muted: #93a4c0;
+  --faint: #8ea1c0;
+
+  --primary: #6c9cff;
+  --primary-strong: #4d82f2;
+  --primary-soft: #1c2c54;
+  --on-primary: #0b1120;
+  --focus-color: #8ab4ff;
+  --focus-ring: 0 0 0 3px var(--focus-color);
+
+  --accent: #a78bfa;
+  --accent-ink: #a78bfa;
+  --accent-soft: #2a2145;
+  --teal: #2dd4bf;
+  --teal-ink: #2dd4bf;
+  --teal-soft: #12332f;
+  --green: #34d399;
+  --green-ink: #34d399;
+  --green-soft: #113228;
+  --amber: #fbbf24;
+  --amber-ink: #fbbf24;
+  --amber-soft: #3a2c10;
+  --red: #f87171;
+  --red-ink: #f87171;
+  --red-soft: #3a1c20;
+  --pink: #f472b6;
+  --pink-ink: #f472b6;
+  --pink-soft: #3a1f2e;
+
+  --math-color: #f1f5f9;
+  --selection: #1e3a8a;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
+
+  --calc-key-bg: var(--surface-2);
+  --calc-key-fg: var(--text);
+  --calc-key-border: var(--border-control);
+  --calc-key-muted: var(--muted);
+  --calc-display-bg: var(--surface-2);
+  --calc-display-fg: var(--math-color);
+  --calc-accent-bg: var(--primary);
+  --calc-accent-fg: var(--on-primary);
+  --calc-danger-bg: var(--surface-2);
+  --calc-danger-fg: var(--red-ink);
+  --calc-ok-bg: var(--surface-2);
+  --calc-ok-fg: var(--green-ink);
+}
+
+/* ------------------------------------------------------------------------- */
+/* High contrast — light                                                     */
+/* ------------------------------------------------------------------------- */
+html[data-contrast="high"] {
+  --bg: #ffffff;
+  --bg-soft: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #f2f2f2;
+  --border: #000000;
+  --border-strong: #000000;
+  --border-control: #000000;
+
+  --text: #000000;
+  --text-2: #000000;
+  --muted: #1f1f1f;
+  --faint: #333333;
+
+  --primary: #0037b3;
+  --primary-strong: #002680;
+  --primary-soft: #e5edff;
+  --on-primary: #ffffff;
+  --focus-color: #0037b3;
+  --focus-ring: 0 0 0 3px var(--focus-color);
+
+  --accent: #4c1d95;
+  --accent-ink: #4c1d95;
+  --accent-soft: #ffffff;
+  --teal: #07504a;
+  --teal-ink: #07504a;
+  --teal-soft: #ffffff;
+  --green: #03503b;
+  --green-ink: #03503b;
+  --green-soft: #ffffff;
+  --amber: #6f3d00;
+  --amber-ink: #6f3d00;
+  --amber-soft: #ffffff;
+  --red: #8f1717;
+  --red-ink: #8f1717;
+  --red-soft: #ffffff;
+  --pink: #831843;
+  --pink-ink: #831843;
+  --pink-soft: #ffffff;
+
+  --math-color: #000000;
+  --selection: #cce0ff;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  --calc-key-bg: var(--surface);
+  --calc-key-fg: var(--text);
+  --calc-key-border: var(--border-control);
+  --calc-key-muted: var(--muted);
+  --calc-display-bg: var(--surface);
+  --calc-display-fg: var(--math-color);
+  --calc-accent-bg: var(--primary);
+  --calc-accent-fg: var(--on-primary);
+  --calc-danger-bg: var(--surface);
+  --calc-danger-fg: var(--red-ink);
+  --calc-ok-bg: var(--surface);
+  --calc-ok-fg: var(--green-ink);
+}
+
+/* ------------------------------------------------------------------------- */
+/* High contrast — dark                                                      */
+/* ------------------------------------------------------------------------- */
+html[data-contrast="high"][data-theme="dark"] {
+  --bg: #000000;
+  --bg-soft: #000000;
+  --surface: #000000;
+  --surface-2: #0a0a0a;
+  --surface-3: #141414;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+  --border-control: #ffffff;
+
+  --text: #ffffff;
+  --text-2: #ffffff;
+  --muted: #eeeeee;
+  --faint: #cccccc;
+
+  --primary: #9ec1ff;
+  --primary-strong: #c3d8ff;
+  --primary-soft: #12213e;
+  --on-primary: #000000;
+  --focus-color: #9ec1ff;
+  --focus-ring: 0 0 0 3px var(--focus-color);
+
+  --accent: #c4b5fd;
+  --accent-ink: #c4b5fd;
+  --accent-soft: #000000;
+  --teal: #5eead4;
+  --teal-ink: #5eead4;
+  --teal-soft: #000000;
+  --green: #6ee7b7;
+  --green-ink: #6ee7b7;
+  --green-soft: #000000;
+  --amber: #fcd34d;
+  --amber-ink: #fcd34d;
+  --amber-soft: #000000;
+  --red: #fca5a5;
+  --red-ink: #fca5a5;
+  --red-soft: #000000;
+  --pink: #f9a8d4;
+  --pink-ink: #f9a8d4;
+  --pink-soft: #000000;
+
+  --math-color: #ffffff;
+  --selection: #0037b3;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  --calc-key-bg: var(--surface);
+  --calc-key-fg: var(--text);
+  --calc-key-border: var(--border-control);
+  --calc-key-muted: var(--muted);
+  --calc-display-bg: var(--surface);
+  --calc-display-fg: var(--math-color);
+  --calc-accent-bg: var(--primary);
+  --calc-accent-fg: var(--on-primary);
+  --calc-danger-bg: var(--surface);
+  --calc-danger-fg: var(--red-ink);
+  --calc-ok-bg: var(--surface);
+  --calc-ok-fg: var(--green-ink);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Base component repairs                                                    */
+/* ------------------------------------------------------------------------- */
+
+/* Filled controls use the dedicated on-primary ink in every theme. */
+.btn.primary,
+.btn.primary:hover,
+.cat-tab.active {
+  color: var(--on-primary);
+}
+.btn.primary {
+  box-shadow: 0 3px 8px rgba(37, 87, 214, .24);
+}
+html[data-contrast="high"] .btn.primary,
+html[data-contrast="high"] .cat-tab.active {
+  box-shadow: none;
+  border: 2px solid var(--border-strong);
+}
+
+/* Switch thumb stays visible on the filled track. */
+.switch[aria-checked="true"] span {
+  background: var(--on-primary);
+}
+
+/* Badges and status labels use ink tokens on opaque soft surfaces. */
+.badge {
+  color: var(--muted);
+  background: var(--surface-3);
+}
+.badge.blue {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.badge.teal {
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+}
+.badge.purple {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.badge.amber {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+.badge.green {
+  background: var(--green-soft);
+  color: var(--green-ink);
+}
+.pill {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.pill.subtle {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+.meta-chip {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+.chip,
+.tag {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+
+/* Form and diagnostic text. */
+.result-error {
+  color: var(--red-ink);
+}
+.latex-warnings {
+  color: var(--amber-ink);
+}
+.small-btn.danger {
+  color: var(--red-ink);
+}
+.history-indicator {
+  color: var(--green-ink);
+}
+.latex-warnings:empty {
+  display: none;
+}
+
+/* Form controls keep a 3:1 boundary in every theme. */
+input[type=text],
+input[type=number],
+input[type=search],
+select,
+textarea,
+.btn,
+.small-btn,
+.search-box input {
+  border-color: var(--border-control);
+}
+input[type=text]::placeholder,
+input[type=number]::placeholder,
+input[type=search]::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input[type=text]:focus,
+input[type=number]:focus,
+input[type=search]:focus,
+select:focus,
+textarea:focus,
+.search-box input:focus,
+.doc-title:focus {
+  border-color: var(--focus-color);
+  box-shadow: var(--focus-ring);
+}
+.equation-editor.focused {
+  box-shadow: inset 0 0 0 2px var(--focus-color);
+}
+
+/* High-contrast mode outlines flat controls that rely on fills elsewhere. */
+html[data-contrast="high"] .badge,
+html[data-contrast="high"] .pill,
+html[data-contrast="high"] .meta-chip,
+html[data-contrast="high"] .example-chips button,
+html[data-contrast="high"] .sym-chip {
+  border: 1px solid currentColor;
+}
+html[data-contrast="high"] .brand-mark {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: none;
+}
+
+/* The brand mark keeps white text on the blue gradient; every stop clears
+   the 4.5:1 normal-text threshold and the gradient stays above 5:1. */
+.brand-mark {
+  color: #ffffff;
+}
+
+/* Feature-card icons mix their accent towards the theme ink so the glyph
+   stays legible on both light and dark surfaces. */
+.fc-icon {
+  color: color-mix(in srgb, var(--c) 58%, var(--text));
+}
+
+/* ------------------------------------------------------------------------- */
+/* Equation previews and chemistry output                                    */
+/* ------------------------------------------------------------------------- */
+
+/* Every inline equation surface inherits the theme math colour so SVG text
+   drawn with currentColor follows light, dark and high-contrast themes. */
+.eqe-render,
+.result-area .eqe-render,
+.export-preview,
+.lib-preview,
+.template-preview {
+  color: var(--math-color);
+}
+
+/* Chemistry previews and result cards keep a readable surface and border. */
+.result-area {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.result-area .eqe-render {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.result-area .result-value,
+.result-value {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.code-preview {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-2);
+}
+
+/* The handwriting hint sits on an opaque plate so faint ink never lands on
+   the dotted canvas. */
+.canvas-hint {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Forced-colours (Windows contrast themes)                                  */
+/* ------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  .eqe-render,
+  .result-area .eqe-render,
+  .export-preview,
+  .lib-preview,
+  .template-preview {
+    color: CanvasText;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  .btn.primary,
+  .cat-tab.active,
+  .calc-key--equals {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .toast {
+    border: 1px solid CanvasText;
+  }
+}

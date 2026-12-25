@@ -1,0 +1,2870 @@
+{
+  "meta": {
+    "description": "Reference cases for the empirical and molecular formula engine. Expected values are hand-checked chemistry results; the same cases drive JS and Python tests and the cross-language parity check.",
+    "atomic_weights": {
+      "H": 1.008,
+      "C": 12.011,
+      "O": 15.999,
+      "Na": 22.99,
+      "Cl": 35.45,
+      "Ca": 40.078
+    }
+  },
+  "cases": [
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "H2O",
+        "formula_canonical": "H2O",
+        "formula_unicode": "H₂O",
+        "latex": "\\ce{H2O}",
+        "charge": 0,
+        "counts": {
+          "H": 2,
+          "O": 1
+        },
+        "molar_mass": 18.015,
+        "percent_composition": [
+          {
+            "symbol": "H",
+            "percent": 11.190674438
+          },
+          {
+            "symbol": "O",
+            "percent": 88.809325562
+          }
+        ],
+        "summary": "Molar mass of H2O is 18.015 g/mol."
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "NaCl"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NaCl",
+        "molar_mass": 58.44,
+        "counts": {
+          "Na": 1,
+          "Cl": 1
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "CaCO3"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CaCO3",
+        "formula_unicode": "CaCO₃",
+        "molar_mass": 100.086,
+        "counts": {
+          "Ca": 1,
+          "C": 1,
+          "O": 3
+        },
+        "percent_composition": [
+          {
+            "symbol": "Ca",
+            "percent": 40.043562536
+          },
+          {
+            "symbol": "C",
+            "percent": 12.000679416
+          },
+          {
+            "symbol": "O",
+            "percent": 47.955758048
+          }
+        ]
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "C6H12O6"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "molar_mass": 180.156,
+        "counts": {
+          "C": 6,
+          "H": 12,
+          "O": 6
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "CH3COOH"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH3COOH",
+        "molar_mass": 60.052,
+        "counts": {
+          "C": 2,
+          "H": 4,
+          "O": 2
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "CuSO4·5H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O",
+        "formula_unicode": "CuSO₄·5H₂O",
+        "latex": "\\ce{CuSO4·5H2O}",
+        "molar_mass": 249.677,
+        "counts": {
+          "Cu": 1,
+          "S": 1,
+          "O": 9,
+          "H": 10
+        },
+        "hydrate": {
+          "anhydrous_formula": "CuSO4",
+          "salt_coefficient": 1,
+          "water_coefficient": 5,
+          "water_mass": 90.075,
+          "water_percent": 36.076610981
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "CuSO4.5H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O",
+        "formula_canonical": "CuSO4·5H2O",
+        "molar_mass": 249.677
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "2CaSO4·H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "2CaSO4·H2O",
+        "formula_unicode": "2CaSO₄·H₂O",
+        "molar_mass": 290.283,
+        "counts": {
+          "Ca": 2,
+          "S": 2,
+          "O": 9,
+          "H": 2
+        },
+        "hydrate": {
+          "anhydrous_formula": "CaSO4",
+          "salt_coefficient": 2,
+          "water_coefficient": 1,
+          "water_percent": 6.206012753
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Fe2(SO4)3"
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 399.858,
+        "counts": {
+          "Fe": 2,
+          "S": 3,
+          "O": 12
+        },
+        "formula": "Fe2(SO4)3"
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Al2(SO4)3"
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 342.132,
+        "counts": {
+          "Al": 2,
+          "S": 3,
+          "O": 12
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Ca(OH)2"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Ca(OH)2",
+        "formula_unicode": "Ca(OH)₂",
+        "molar_mass": 74.092,
+        "counts": {
+          "Ca": 1,
+          "O": 2,
+          "H": 2
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "(NH4)2SO4"
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 132.134,
+        "counts": {
+          "N": 2,
+          "H": 8,
+          "S": 1,
+          "O": 4
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "K4[Fe(CN)6]"
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 368.345,
+        "counts": {
+          "K": 4,
+          "Fe": 1,
+          "C": 6,
+          "N": 6
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "[Cu(NH3)4]SO4"
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 227.726,
+        "counts": {
+          "Cu": 1,
+          "N": 4,
+          "H": 12,
+          "S": 1,
+          "O": 4
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Fe3+"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Fe^3+",
+        "formula_canonical": "Fe^3+",
+        "formula_unicode": "Fe³⁺",
+        "charge": 3,
+        "counts": {
+          "Fe": 1
+        },
+        "molar_mass": 55.845
+      },
+      "name": "charge notation Fe3+"
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Fe2+"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Fe^2+",
+        "formula_canonical": "Fe^2+",
+        "formula_unicode": "Fe²⁺",
+        "charge": 2,
+        "counts": {
+          "Fe": 1
+        },
+        "molar_mass": 55.845
+      },
+      "name": "charge notation Fe2+"
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Fe^2+"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Fe^2+",
+        "formula_canonical": "Fe^2+",
+        "formula_unicode": "Fe²⁺",
+        "charge": 2,
+        "counts": {
+          "Fe": 1
+        },
+        "molar_mass": 55.845
+      },
+      "name": "charge notation Fe^2+"
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Fe^{2+}"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Fe^2+",
+        "formula_canonical": "Fe^2+",
+        "formula_unicode": "Fe²⁺",
+        "charge": 2,
+        "counts": {
+          "Fe": 1
+        },
+        "molar_mass": 55.845
+      },
+      "name": "charge notation Fe^{2+}"
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Fe+3"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Fe^3+",
+        "formula_canonical": "Fe^3+",
+        "formula_unicode": "Fe³⁺",
+        "charge": 3,
+        "counts": {
+          "Fe": 1
+        },
+        "molar_mass": 55.845
+      },
+      "name": "charge notation Fe+3"
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "NH4+"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NH4^+",
+        "formula_canonical": "NH4^+",
+        "formula_unicode": "NH₄⁺",
+        "charge": 1,
+        "counts": {
+          "N": 1,
+          "H": 4
+        },
+        "molar_mass": 18.039
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "MnO4^-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "MnO4^-",
+        "formula_canonical": "MnO4^-",
+        "formula_unicode": "MnO₄⁻",
+        "charge": -1,
+        "counts": {
+          "Mn": 1,
+          "O": 4
+        },
+        "molar_mass": 118.934,
+        "latex": "\\ce{MnO4^-}"
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "MnO4-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "MnO4^-",
+        "formula_canonical": "MnO4^-",
+        "charge": -1,
+        "counts": {
+          "Mn": 1,
+          "O": 4
+        },
+        "molar_mass": 118.934
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "SO4^2-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "SO4^2-",
+        "formula_canonical": "SO4^2-",
+        "formula_unicode": "SO₄²⁻",
+        "charge": -2,
+        "counts": {
+          "S": 1,
+          "O": 4
+        },
+        "molar_mass": 96.056
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "SO42-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "SO4^2-",
+        "formula_canonical": "SO4^2-",
+        "charge": -2,
+        "counts": {
+          "S": 1,
+          "O": 4
+        },
+        "molar_mass": 96.056
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "CO32-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CO3^2-",
+        "formula_canonical": "CO3^2-",
+        "charge": -2,
+        "counts": {
+          "C": 1,
+          "O": 3
+        },
+        "molar_mass": 60.008
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "PO43-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "PO4^3-",
+        "formula_canonical": "PO4^3-",
+        "charge": -3,
+        "counts": {
+          "P": 1,
+          "O": 4
+        },
+        "molar_mass": 94.97
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Cr2O72-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Cr2O7^2-",
+        "formula_canonical": "Cr2O7^2-",
+        "formula_unicode": "Cr₂O₇²⁻",
+        "charge": -2,
+        "counts": {
+          "Cr": 2,
+          "O": 7
+        },
+        "molar_mass": 215.985
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "[Fe(CN)6]3-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "[Fe(CN)6]^3-",
+        "formula_canonical": "[Fe(CN)6]^3-",
+        "formula_unicode": "[Fe(CN)₆]³⁻",
+        "charge": -3,
+        "counts": {
+          "Fe": 1,
+          "C": 6,
+          "N": 6
+        },
+        "molar_mass": 211.953
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "H3O+"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "H3O^+",
+        "formula_canonical": "H3O^+",
+        "charge": 1,
+        "counts": {
+          "H": 3,
+          "O": 1
+        },
+        "molar_mass": 19.023
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "O2^2-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "O2^2-",
+        "formula_canonical": "O2^2-",
+        "charge": -2,
+        "counts": {
+          "O": 2
+        },
+        "molar_mass": 31.998
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Hg22+"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Hg2^2+",
+        "formula_canonical": "Hg2^2+",
+        "charge": 2,
+        "counts": {
+          "Hg": 2
+        },
+        "molar_mass": 401.18
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "P2O74-"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "P2O7^4-",
+        "formula_canonical": "P2O7^4-",
+        "charge": -4,
+        "counts": {
+          "P": 2,
+          "O": 7
+        },
+        "molar_mass": 173.941
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "H2O(l)"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "H2O",
+        "phases": [
+          "l"
+        ],
+        "molar_mass": 18.015
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "AgCl(s)"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "AgCl",
+        "phases": [
+          "s"
+        ],
+        "molar_mass": 143.32,
+        "counts": {
+          "Ag": 1,
+          "Cl": 1
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "NaCl(aq)"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NaCl",
+        "phases": [
+          "aq"
+        ],
+        "molar_mass": 58.44
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "^13C"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "^13C",
+        "molar_mass": 12.011,
+        "counts": {
+          "C": 1
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "^13C",
+        {
+          "isotopeMasses": {
+            "13": 13.003355
+          }
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 13.003355,
+        "counts": {
+          "C": 1
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "Xx"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "UNKNOWN_ELEMENT"
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "H2O("
+      ],
+      "expect": {
+        "ok": false,
+        "code": "BRACKET_MISMATCH"
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "ok": false,
+        "code": "EMPTY_FORMULA"
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "CuSO4·"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "INVALID_FORMULA"
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "C"
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 12.011,
+        "counts": {
+          "C": 1
+        }
+      }
+    },
+    {
+      "fn": "analyzeFormula",
+      "args": [
+        "H2O",
+        {
+          "unit": "ignored"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "molar_mass": 18.015
+      }
+    },
+    {
+      "fn": "molarMass",
+      "args": [
+        "H2O"
+      ],
+      "expect": {
+        "value": 18.015
+      }
+    },
+    {
+      "fn": "molarMass",
+      "args": [
+        "NaCl"
+      ],
+      "expect": {
+        "value": 58.44
+      }
+    },
+    {
+      "fn": "molarMass",
+      "args": [
+        "CaCO3"
+      ],
+      "expect": {
+        "value": 100.086
+      }
+    },
+    {
+      "fn": "molarMass",
+      "args": [
+        "C6H12O6"
+      ],
+      "expect": {
+        "value": 180.156
+      }
+    },
+    {
+      "fn": "molarMass",
+      "args": [
+        "CuSO4·5H2O"
+      ],
+      "expect": {
+        "value": 249.677
+      }
+    },
+    {
+      "fn": "molarMass",
+      "args": [
+        "(NH4)2SO4"
+      ],
+      "expect": {
+        "value": 132.134
+      }
+    },
+    {
+      "fn": "molarMass",
+      "args": [
+        "Ca(OH)2"
+      ],
+      "expect": {
+        "value": 74.092
+      }
+    },
+    {
+      "fn": "percentComposition",
+      "args": [
+        "H2O"
+      ],
+      "expect": {
+        "value": [
+          {
+            "symbol": "H",
+            "percent": 11.190674438
+          },
+          {
+            "symbol": "O",
+            "percent": 88.809325562
+          }
+        ]
+      }
+    },
+    {
+      "fn": "percentComposition",
+      "args": [
+        "CaCO3"
+      ],
+      "expect": {
+        "value": [
+          {
+            "symbol": "Ca",
+            "percent": 40.043562536
+          },
+          {
+            "symbol": "C",
+            "percent": 12.000679416
+          },
+          {
+            "symbol": "O",
+            "percent": 47.955758048
+          }
+        ]
+      }
+    },
+    {
+      "fn": "percentComposition",
+      "args": [
+        "C6H12O6"
+      ],
+      "expect": {
+        "value": [
+          {
+            "symbol": "C",
+            "percent": 40.001998268
+          },
+          {
+            "symbol": "H",
+            "percent": 6.714181043
+          },
+          {
+            "symbol": "O",
+            "percent": 53.283820689
+          }
+        ]
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "empirical_formula": "CH2O",
+        "mode": "percent",
+        "counts": {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        },
+        "multiplier": 1,
+        "empirical_mass": 30.026,
+        "formula_unicode": "CH₂O",
+        "latex": "\\ce{CH2O}",
+        "summary": "Empirical formula: CH2O"
+      },
+      "name": "CH2O percent"
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "C 40.0%, H 6.7%, O 53.3%"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "40.0% C, 6.7% H, 53.3% O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "C: 40.0, H: 6.7, O: 53.3"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "C 40.0% H 6.7% O 53.3%"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "Carbon 40.0%, Hydrogen 6.7%, Oxygen 53.3%"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "{\"C\":40.0,\"H\":6.7,\"O\":53.3}"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 1.2,
+          "H": 0.2,
+          "O": 1.6
+        },
+        {
+          "unit": "g"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "mode": "mass",
+        "counts": {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        }
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "1.20 g C, 0.20 g H, 1.60 g O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "mode": "mass"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "C 1.20 g, H 0.20 g, O 1.60 g"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "mode": "mass"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 1200,
+          "H": 200,
+          "O": 1600
+        },
+        {
+          "unit": "mg"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "mode": "mass",
+        "counts": {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        }
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 0.1,
+          "H": 0.2,
+          "O": 0.1
+        },
+        {
+          "unit": "mol"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "mode": "mole",
+        "counts": {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        }
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 100,
+          "H": 200,
+          "O": 100
+        },
+        {
+          "unit": "mmol"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "mode": "mole"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "0.100 mol C, 0.200 mol H, 0.100 mol O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "mode": "mole"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        [
+          [
+            "C",
+            40.0,
+            "%"
+          ],
+          [
+            "H",
+            6.7,
+            "%"
+          ],
+          [
+            "O",
+            53.3,
+            "%"
+          ]
+        ]
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        [
+          {
+            "element": "C",
+            "percent": 40.0
+          },
+          {
+            "element": "H",
+            "percent": 6.7
+          },
+          {
+            "element": "O",
+            "percent": 53.3
+          }
+        ]
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "percent": {
+            "C": 40.0,
+            "H": 6.7,
+            "O": 53.3
+          }
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "masses": {
+            "C": 1.2,
+            "H": 0.2,
+            "O": 1.6
+          }
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "composition": {
+            "C": 40.0,
+            "H": 6.7,
+            "O": 53.3
+          },
+          "unit": "%"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3,
+          "unit": "%"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "Fe": 69.94,
+          "O": 30.06
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Fe2O3",
+        "counts": {
+          "Fe": 2,
+          "O": 3
+        },
+        "multiplier": 2,
+        "empirical_mass": 159.687
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "P": 43.64,
+          "O": 56.36
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "P2O5",
+        "counts": {
+          "P": 2,
+          "O": 5
+        }
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 52.14,
+          "H": 13.13,
+          "O": 34.73
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C2H6O",
+        "counts": {
+          "C": 2,
+          "H": 6,
+          "O": 1
+        }
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "N": 30.45,
+          "O": 69.55
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NO2"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "N": 36.85,
+          "O": 63.15
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "N2O3"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "N": 25.94,
+          "O": 74.06
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "N2O5"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "S": 40.05,
+          "O": 59.95
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "SO3"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "Na": 39.34,
+          "Cl": 60.66
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NaCl"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "Ca": 40.04,
+          "C": 12.0,
+          "O": 47.96
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CaCO3"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "N": 26.17,
+          "H": 7.47,
+          "Cl": 66.36
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NH4Cl"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 92.26,
+          "H": 7.74
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 85.63,
+          "H": 14.37
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 1.0,
+          "H": 0.1259
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C2H3",
+        "multiplier": 2
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 1.0,
+          "H": 0.1049
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C4H5",
+        "multiplier": 4
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 1.0,
+          "H": 0.252
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH3"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 39.9,
+          "H": 6.7,
+          "O": 53.3
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3
+        },
+        {
+          "tolerance": 0.001
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "NO_INTEGER_RATIO",
+        "nearest_formula": "CH2O",
+        "mode": "percent"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3
+        },
+        {
+          "tolerance": 0.001,
+          "allow_approximate": true
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "approximate": true
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 1.0,
+          "H": 0.1259
+        },
+        {
+          "max_multiplier": 1
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "NO_INTEGER_RATIO"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "Xx": 50,
+          "H": 50
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "UNKNOWN_ELEMENT"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": -5,
+          "H": 105
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "INVALID_VALUE"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        ""
+      ],
+      "expect": {
+        "ok": false,
+        "code": "EMPTY_INPUT"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {}
+      ],
+      "expect": {
+        "ok": false,
+        "code": "EMPTY_INPUT"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "C 40 g, H 6.7%"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MIXED_UNITS"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        "C 40 zz, H 60 zz"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "UNKNOWN_UNIT"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3,
+          "unit": "zz"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "UNKNOWN_UNIT"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        [
+          [
+            "C",
+            20,
+            "%"
+          ],
+          [
+            "C",
+            20,
+            "%"
+          ],
+          [
+            "H",
+            6.7,
+            "%"
+          ],
+          [
+            "O",
+            53.3,
+            "%"
+          ]
+        ]
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O",
+        180.16
+      ],
+      "expect": {
+        "ok": true,
+        "empirical_formula": "CH2O",
+        "molecular_formula": "C6H12O6",
+        "formula": "C6H12O6",
+        "multiplier": 6,
+        "formula_unicode": "C₆H₁₂O₆",
+        "summary": "Molecular formula: C6H12O6 (6 × CH2O)"
+      },
+      "name": "glucose"
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH",
+        78.11
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H6",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O",
+        30.026
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "multiplier": 1
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "C6H12O6",
+        180.156
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "empirical_formula": "CH2O",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "C2H6",
+        30.07
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C2H6",
+        "multiplier": 2
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "S8",
+        256.52
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "S8",
+        "multiplier": 8
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "O2",
+        31.998
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "O2",
+        "multiplier": 2
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O",
+        100.0
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MOLAR_MASS_MISMATCH",
+        "nearest_multiplier": 3,
+        "nearest_formula": "C3H6O3",
+        "empirical_formula": "CH2O",
+        "deviation_percent": 9.922
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O",
+        100.0,
+        {
+          "allow_approximate": true
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C3H6O3",
+        "multiplier": 3
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O",
+        10.0
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MOLAR_MASS_TOO_SMALL"
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MOLAR_MASS_REQUIRED"
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O, 180.16 g/mol"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O 180.16"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        {
+          "empirical_formula": "CH2O",
+          "molar_mass": 180.16
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        {
+          "composition": {
+            "C": 40.0,
+            "H": 6.7,
+            "O": 53.3
+          },
+          "molar_mass": 180.16
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3
+        },
+        {
+          "molar_mass": 180.16
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        {
+          "C": 40.0,
+          "H": 6.7,
+          "O": 53.3
+        },
+        180.16
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "multiplier": 6
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "NO3^-",
+        62.004
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NO3^-",
+        "multiplier": 1
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "NH4^+",
+        18.039
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "NH4^+",
+        "multiplier": 1
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "NH4^+",
+        36.078
+      ],
+      "expect": {
+        "ok": false,
+        "code": "CHARGE_SCALING_UNSUPPORTED"
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CuSO4·5H2O",
+        249.677
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O",
+        "formula_unicode": "CuSO₄·5H₂O",
+        "multiplier": 1
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CuSO4·5H2O",
+        499.354
+      ],
+      "expect": {
+        "ok": false,
+        "code": "HYDRATE_SCALING_UNSUPPORTED"
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O",
+        180.16,
+        {
+          "tolerance_percent": 0.001
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MOLAR_MASS_MISMATCH"
+      }
+    },
+    {
+      "fn": "molecularFormula",
+      "args": [
+        "CH2O",
+        180.16,
+        {
+          "tolerance_percent": 0.01
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 1.0,
+          "co2": 1.4657,
+          "h2o": 0.6,
+          "molar_mass": 180.16
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "empirical_formula": "CH2O",
+        "molecular_formula": "C6H12O6",
+        "multiplier": 6,
+        "formula_unicode": "C₆H₁₂O₆",
+        "sample_mass": 1.0,
+        "co2_mass": 1.4657,
+        "h2o_mass": 0.6,
+        "given_molar_mass": 180.16,
+        "molar_mass": 180.16,
+        "combustion_equation": "CH2O + O2 → CO2 + H2O",
+        "molecular_combustion_equation": "C6H12O6 + 6O2 → 6CO2 + 6H2O",
+        "oxygen_by_difference": true
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 0.1,
+          "co2": 0.1463,
+          "h2o": 0.0599
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "empirical_formula": "CH2O",
+        "molecular_formula": null,
+        "multiplier": 1,
+        "molar_mass": 30.026,
+        "given_molar_mass": null,
+        "combustion_equation": "CH2O + O2 → CO2 + H2O"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 0.1,
+          "co2": 0.1463,
+          "h2o": 0.0599,
+          "molar_mass": 60.05
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C2H4O2",
+        "empirical_formula": "CH2O",
+        "molecular_formula": "C2H4O2",
+        "multiplier": 2
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 0.1,
+          "co2": 0.2743,
+          "h2o": 0.2246
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH4",
+        "empirical_formula": "CH4",
+        "molecular_formula": null,
+        "molar_mass": 16.043,
+        "oxygen_mass": 0
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 0.5,
+          "co2": 1.54104,
+          "h2o": 0.70967,
+          "molar_mass": 114.23
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C8H18",
+        "empirical_formula": "C4H9",
+        "molecular_formula": "C8H18",
+        "multiplier": 2
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 0.1,
+          "co2": 0.19106,
+          "h2o": 0.11731,
+          "molar_mass": 46.069
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C2H6O",
+        "empirical_formula": "C2H6O",
+        "molecular_formula": "C2H6O",
+        "multiplier": 1
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        "sample 0.1000 g, CO2 0.1463 g, H2O 0.0599 g"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        "0.1000 g sample; 0.1463 g CO2; 0.0599 g H2O; molar mass 60.05 g/mol"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C2H4O2",
+        "molecular_formula": "C2H4O2"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 1000,
+          "co2": 1465.7,
+          "h2o": 600,
+          "molar_mass": 180.16,
+          "unit": "mg"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6",
+        "sample_mass": 1.0,
+        "co2_mass": 1.4657,
+        "h2o_mass": 0.6
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 0.1,
+          "co2": 0.1463,
+          "h2o": 0.0599,
+          "o_mass": 0.0533
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "oxygen_by_difference": false
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 1.0,
+          "co2": 1.4657,
+          "h2o": 0.6,
+          "o2": 1.0657
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "o2_check": {
+          "consistent": true
+        }
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 1.0,
+          "co2": 1.4657,
+          "h2o": 0.6,
+          "o2": 1.0
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CH2O",
+        "o2_check": {
+          "consistent": false
+        }
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 1.0,
+          "co2": 4.0,
+          "h2o": 0.5
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "INCONSISTENT_MASSES"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "co2": 1.0,
+          "h2o": 0.5
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MISSING_SAMPLE_MASS"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 1.0
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MISSING_PRODUCT_MASS"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 1.0,
+          "co2": 1.4657,
+          "h2o": 0.6,
+          "molar_mass": 100.0
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MOLAR_MASS_MISMATCH"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample_mass": 1.0,
+          "co2_mass": 1.4657,
+          "h2o_mass": 0.6,
+          "molar_mass": 180.16
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C6H12O6"
+      }
+    },
+    {
+      "fn": "combustionAnalysis",
+      "args": [
+        {
+          "sample": 0.1,
+          "co2": 0.1463,
+          "h2o": 0.0599,
+          "molar_mass": 60.05,
+          "o_mass": 0.0533
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C2H4O2"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "CH4"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "CH4 + 2O2 → CO2 + 2H2O",
+        "formula": "CH4"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C2H5OH"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "C2H5OH + 3O2 → 2CO2 + 3H2O",
+        "formula": "C2H5OH"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C6H12O6"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "C6H12O6 + 6O2 → 6CO2 + 6H2O",
+        "formula": "C6H12O6"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C8H18"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "2C8H18 + 25O2 → 16CO2 + 18H2O",
+        "formula": "C8H18"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C2H2"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "2C2H2 + 5O2 → 4CO2 + 2H2O",
+        "formula": "C2H2"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "CH2O"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "CH2O + O2 → CO2 + H2O",
+        "formula": "CH2O"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C2H4O2"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "C2H4O2 + 2O2 → 2CO2 + 2H2O",
+        "formula": "C2H4O2"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "C + O2 → CO2",
+        "formula": "C"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "H2"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "2H2 + O2 → 2H2O",
+        "formula": "H2"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C6H6"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "2C6H6 + 15O2 → 12CO2 + 6H2O",
+        "formula": "C6H6"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C12H22O11"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "C12H22O11 + 12O2 → 12CO2 + 11H2O",
+        "formula": "C12H22O11"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "CH3CH2OH"
+      ],
+      "expect": {
+        "ok": true,
+        "equation": "CH3CH2OH + 3O2 → 2CO2 + 3H2O",
+        "formula": "CH3CH2OH"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "C2H5OH"
+      ],
+      "expect": {
+        "ok": true,
+        "coefficients": {
+          "fuel": 1,
+          "oxygen": 3,
+          "carbon_dioxide": 2,
+          "water": 3
+        }
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "H2O"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "NO_OXYGEN_CONSUMPTION"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "NaCl"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "UNSUPPORTED_ELEMENT"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "CH4+"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "CHARGED_SPECIES"
+      }
+    },
+    {
+      "fn": "combustionEquation",
+      "args": [
+        "H2O2"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "NO_OXYGEN_CONSUMPTION"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "anhydrous_mass": 0.6393,
+          "water_mass": 0.3607
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O",
+        "hydrate_formula": "CuSO4·5H2O",
+        "anhydrous_formula": "CuSO4",
+        "salt_coefficient": 1,
+        "water_coefficient": 5,
+        "water_per_salt": 5,
+        "molar_mass": 249.677,
+        "water_percent": 36.076610981,
+        "formula_unicode": "CuSO₄·5H₂O"
+      },
+      "name": "CuSO4 masses"
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "hydrate_mass": 1.0,
+          "anhydrous_mass": 0.6393
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O",
+        "water_coefficient": 5
+      },
+      "name": "CuSO4 hydrate and anhydrous"
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "water_percent": 36.08
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O",
+        "water_coefficient": 5,
+        "molar_mass": 249.677
+      },
+      "name": "CuSO4 percent"
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "MgSO4",
+          "water_percent": 51.17
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "MgSO4·7H2O",
+        "water_coefficient": 7,
+        "molar_mass": 246.466,
+        "water_percent": 51.165272289
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "BaCl2",
+          "anhydrous_mass": 0.85,
+          "water_mass": 0.15
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "BaCl2·2H2O",
+        "water_coefficient": 2
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CaSO4",
+          "anhydrous_mass": 0.9,
+          "water_mass": 0.0596
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "2CaSO4·H2O",
+        "salt_coefficient": 2,
+        "water_coefficient": 1,
+        "water_per_salt": 0.5,
+        "water_percent": 6.206012753,
+        "molar_mass": 290.283
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "hydrate_mass": 1.0,
+          "water_mass": 0.3607
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        "CuSO4, 36.08% water"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        "CuSO4: 0.6393 g anhydrous, 0.3607 g water"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        "1.000 g hydrate, 0.6393 g anhydrous, CuSO4"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "hydrate_mass": 1000,
+          "anhydrous_mass": 639.3,
+          "unit": "mg"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "MISSING_DATA"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "water_percent": 36.08,
+          "anhydrous_mass": 0.6393
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "AMBIGUOUS_INPUT"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4·5H2O",
+          "water_percent": 36.08
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "ANHYDROUS_FORMULA_REQUIRED"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CaSO4",
+          "anhydrous_mass": 0.9,
+          "water_mass": 0.1
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "NON_INTEGER_HYDRATE"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "water_percent": 0
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "INVALID_VALUE"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "hydrate_mass": 0.5,
+          "anhydrous_mass": 0.6
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "code": "INVALID_VALUE"
+      }
+    },
+    {
+      "fn": "hydrateFormula",
+      "args": [
+        {
+          "anhydrous": "CuSO4",
+          "anhydrous_mass": 0.6393,
+          "water_mass": 0.3607
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "ratio": 4.998560114,
+        "molar_mass": 249.677
+      }
+    },
+    {
+      "fn": "hydrateWaterPercent",
+      "args": [
+        "CuSO4·5H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "CuSO4·5H2O",
+        "formula_canonical": "CuSO4·5H2O",
+        "water_percent": 36.076610981,
+        "water_coefficient": 5,
+        "salt_coefficient": 1,
+        "water_per_salt": 5,
+        "anhydrous_formula": "CuSO4"
+      }
+    },
+    {
+      "fn": "hydrateWaterPercent",
+      "args": [
+        "MgSO4·7H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "MgSO4·7H2O",
+        "formula_canonical": "MgSO4·7H2O",
+        "water_percent": 51.165272289,
+        "water_coefficient": 7,
+        "salt_coefficient": 1,
+        "water_per_salt": 7,
+        "anhydrous_formula": "MgSO4"
+      }
+    },
+    {
+      "fn": "hydrateWaterPercent",
+      "args": [
+        "BaCl2·2H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "BaCl2·2H2O",
+        "formula_canonical": "BaCl2·2H2O",
+        "water_percent": 14.75067551,
+        "water_coefficient": 2,
+        "salt_coefficient": 1,
+        "water_per_salt": 2,
+        "anhydrous_formula": "BaCl2"
+      }
+    },
+    {
+      "fn": "hydrateWaterPercent",
+      "args": [
+        "Na2CO3·10H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "Na2CO3·10H2O",
+        "formula_canonical": "Na2CO3·10H2O",
+        "water_percent": 62.959131608,
+        "water_coefficient": 10,
+        "salt_coefficient": 1,
+        "water_per_salt": 10,
+        "anhydrous_formula": "Na2CO3"
+      }
+    },
+    {
+      "fn": "hydrateWaterPercent",
+      "args": [
+        "2CaSO4·H2O"
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "2CaSO4·H2O",
+        "formula_canonical": "2CaSO4·H2O",
+        "water_percent": 6.206012753,
+        "water_coefficient": 1,
+        "salt_coefficient": 2,
+        "water_per_salt": 0.5,
+        "anhydrous_formula": "CaSO4"
+      }
+    },
+    {
+      "fn": "hydrateWaterPercent",
+      "args": [
+        "CuSO4"
+      ],
+      "expect": {
+        "ok": false,
+        "code": "NOT_A_HYDRATE"
+      }
+    },
+    {
+      "fn": "formatFormula",
+      "args": [
+        {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        }
+      ],
+      "expect": {
+        "value": "CH2O"
+      }
+    },
+    {
+      "fn": "formatFormula",
+      "args": [
+        {
+          "P": 2,
+          "O": 5
+        }
+      ],
+      "expect": {
+        "value": "P2O5"
+      }
+    },
+    {
+      "fn": "formatFormula",
+      "args": [
+        {
+          "O": 5,
+          "P": 2
+        },
+        {
+          "order": "hill"
+        }
+      ],
+      "expect": {
+        "value": "O5P2"
+      }
+    },
+    {
+      "fn": "formatFormula",
+      "args": [
+        {
+          "C": 6,
+          "H": 12,
+          "O": 6
+        }
+      ],
+      "expect": {
+        "value": "C6H12O6"
+      }
+    },
+    {
+      "fn": "formatFormula",
+      "args": [
+        {
+          "C": 1,
+          "H": 4
+        }
+      ],
+      "expect": {
+        "value": "CH4"
+      }
+    },
+    {
+      "fn": "formatFormulaUnicode",
+      "args": [
+        "CuSO4·5H2O"
+      ],
+      "expect": {
+        "value": "CuSO₄·5H₂O"
+      }
+    },
+    {
+      "fn": "formatFormulaUnicode",
+      "args": [
+        "Fe^2+"
+      ],
+      "expect": {
+        "value": "Fe²⁺"
+      }
+    },
+    {
+      "fn": "formatFormulaUnicode",
+      "args": [
+        "2CaSO4·H2O"
+      ],
+      "expect": {
+        "value": "2CaSO₄·H₂O"
+      }
+    },
+    {
+      "fn": "formatFormulaUnicode",
+      "args": [
+        "Ca(OH)2"
+      ],
+      "expect": {
+        "value": "Ca(OH)₂"
+      }
+    },
+    {
+      "fn": "toLatex",
+      "args": [
+        "H2O"
+      ],
+      "expect": {
+        "value": "\\ce{H2O}"
+      }
+    },
+    {
+      "fn": "toLatex",
+      "args": [
+        "MnO4^-"
+      ],
+      "expect": {
+        "value": "\\ce{MnO4^-}"
+      }
+    },
+    {
+      "fn": "empiricalFormula",
+      "args": [
+        {
+          "C": 42.11,
+          "H": 6.48,
+          "O": 51.41
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "formula": "C12H22O11",
+        "counts": {
+          "C": 12,
+          "H": 22,
+          "O": 11
+        },
+        "multiplier": 11
+      },
+      "name": "sucrose percent composition"
+    }
+  ]
+}

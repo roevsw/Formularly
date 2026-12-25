@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularly for Word</title>
+  <link rel="stylesheet" href="../shared/taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand" aria-hidden="true">e</div>
+    <div><h1>Formularly for Word</h1><div class="sub">Formularly own equation object · vector picture + lossless data</div></div>
+    <span class="badge" id="host-badge">connecting…</span>
+  </header>
+
+  <section class="card" aria-labelledby="calc-heading">
+    <div class="card-head">
+      <h2 id="calc-heading">Calculate</h2>
+      <span class="hint">Selected equation, reaction or typed input</span>
+    </div>
+    <div class="calc-controls">
+      <div class="field">
+        <label for="calc-action">Action</label>
+        <select id="calc-action">
+          <option value="auto">Auto detect</option>
+          <option value="evaluate">Evaluate expression</option>
+          <option value="solve">Solve equation</option>
+          <option value="simplify">Simplify</option>
+          <option value="differentiate">Differentiate</option>
+          <option value="integrate">Integrate</option>
+          <option value="balance">Balance reaction</option>
+          <option value="predict">Predict products</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-angle">Angle mode</label>
+        <select id="calc-angle">
+          <option value="deg" selected>Degrees</option>
+          <option value="rad">Radians</option>
+          <option value="grad">Gradians</option>
+        </select>
+      </div>
+    </div>
+    <label for="calc-input">Equation, expression or reaction</label>
+    <textarea id="calc-input" class="calc-input" spellcheck="false" autocomplete="off" placeholder="x^2 - 5x + 6 = 0   ·   \frac{1}{3}+\frac{1}{6}   ·   CH4 + O2 ->"></textarea>
+    <div class="preview calc-preview" id="calc-input-preview" aria-live="polite"></div>
+    <div class="row">
+      <button class="primary" id="btn-calc-selection">Calculate selected equation</button>
+      <button id="btn-calc-run">Calculate input</button>
+    </div>
+    <div class="msg" id="calc-msg" role="status" aria-live="polite"></div>
+    <div class="calc-result" id="calc-result" aria-live="polite"></div>
+    <div class="row calc-actions">
+      <button id="btn-calc-insert" disabled>Insert result after selection</button>
+      <button id="btn-calc-replace" disabled>Replace selection with result</button>
+      <button id="btn-calc-use" disabled>Use in equation box</button>
+      <button id="btn-calc-copy" disabled>Copy LaTeX</button>
+      <button id="btn-calc-copy-plain" disabled>Copy result</button>
+    </div>
+    <p class="calc-hint">Select an equation in Word and choose <b>Calculate selected equation</b>. Results are inserted as Formularly own equations (object + vector picture on desktop; PNG picture carrier on Word for the web) with the same JSON metadata as the editor. Keyboard: Ctrl+Alt+C calculates the selection, Ctrl+Enter calculates the text box.</p>
+  </section>
+
+  <section class="card">
+    <label for="latex">LaTeX equation</label>
+    <textarea id="latex" spellcheck="false" autocomplete="off">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</textarea>
+    <div class="preview" id="preview" aria-live="polite"></div>
+    <div class="meta">
+      <label style="display:flex;align-items:center;gap:5px;font-weight:500"><input type="checkbox" id="display" checked> Display equation</label>
+      <span>ID: <code id="eq-id">—</code> <span id="rev"></span></span>
+    </div>
+    <div class="row">
+      <button class="primary" id="btn-insert">Insert equation</button>
+      <button id="btn-update">Update in place</button>
+      <button id="btn-load">Load equation at cursor</button>
+      <button id="btn-open">Open in Formularly</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+
+  <div class="status" id="status" role="status">Ready. Place the cursor in Word and insert, or click an equation to edit it.</div>
+
+  <details open>
+    <summary>How round-trip editing works</summary>
+    <ul>
+      <li>On Word desktop the equation is inserted as <b>Formularly's own equation</b>: an embedded <code>Formularly.Equation</code> object with a vector picture and the lossless editor data inside; Word's own equation editor does not open for it. On Word for the web, which does not embed OLE objects, the pane inserts the high-DPI PNG picture carrier with the same payload in its text chunks and in the picture alt text.</li>
+      <li>The full editor AST is kept in the equation object, in the picture payload, in the picture alt text (<code>Formularly equation &lt;id&gt; rev &lt;n&gt;</code>) and in a document <b>customXmlPart</b>; reopening days later restores the exact equation.</li>
+      <li>To edit: click inside an equation in Word, then press <b>Load equation at cursor</b>. On Mac and the web, select it and press <b>Open in Formularly</b>; a plain double-click on the picture cannot launch Formularly in the browser. Plain Word equations can also be loaded and are replaced by a Formularly own equation when updated.</li>
+      <li><b>Calculate selected equation</b> reads the equation at the cursor (or a native Word equation), solves, simplifies, differentiates, integrates, balances or predicts products, and writes the result back as a Formularly own equation or, in Word for the web, its PNG picture carrier.</li>
+      <li>Documents downloaded from the internet open in Word's <b>Protected View</b>, which blocks embedded-object activation and keeps add-ins from running: click <b>Enable Editing</b> in the yellow bar first, then double-click the equation and open the pane.</li>
+      <li>Ribbon buttons live in the <b>Equations</b> tab after sideloading <code>manifest.xml</code>.</li>
+    </ul>
+  </details>
+</main>
+<script type="module" src="taskpane.js"></script>
+</body>
+</html>

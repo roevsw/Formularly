@@ -1,0 +1,58 @@
+{
+  "equation": {
+    "id": "eq_QUADRATIC001",
+    "kind": "inline",
+    "rev": 3,
+    "sha256": "875c01440295fb6f71e9d6152850c2f9ed1911257de5690402987afdbf6c8277"
+  },
+  "flavours": {
+    "application/x-equation-editor+json": {
+      "bytes": 758,
+      "file": "equation.editor.json",
+      "sha256": "308a9ac649b4e4954fb1c617192ddd15b79aec60776495ca18ae6a0e193ab319"
+    },
+    "application/x-formularly-drag+json": {
+      "bytes": 1389,
+      "file": "drag.formularly.json",
+      "sha256": "fb0152cb2c1fe9f29958a53a34671a7370fc3bb2edecb8d8fa77ba71c37f1dd4"
+    },
+    "application/x-formularly-equation+json": {
+      "bytes": 1265,
+      "file": "equation.formularly.json",
+      "sha256": "3577d249236ac49182711cad6126dc22e6fd94bb73a0111edf958bb506071444"
+    },
+    "application/x-latex": {
+      "bytes": 34,
+      "file": "clipboard.latex",
+      "sha256": "6fb20542a8859a0616a0c607686f9dbc390b6fdca6a614d4406f1ed54f5cc280"
+    },
+    "image/png": {
+      "bytes": 1788,
+      "file": "equation.png",
+      "sha256": "fa6402bb96349503c222c9a8bc81e3179f026c47f31f6a269150a55a1d1a91dd"
+    },
+    "image/svg+xml": {
+      "bytes": 1952,
+      "file": "equation.svg",
+      "sha256": "86c36d5fb5e3ac78dbb95f06981e1188168d7a03a4ac47cecd7ddca06352bffb"
+    },
+    "text/html": {
+      "bytes": 6488,
+      "file": "clipboard.html",
+      "sha256": "b03eaf5bb3ec92e65a1bc50428e6f1e7bab1b91e96729dd6b74db4bac4fdcd08"
+    },
+    "text/plain": {
+      "bytes": 34,
+      "file": "clipboard.txt",
+      "sha256": "6fb20542a8859a0616a0c607686f9dbc390b6fdca6a614d4406f1ed54f5cc280"
+    },
+    "text/rtf": {
+      "bytes": 5519,
+      "file": "clipboard.rtf",
+      "sha256": "09adb67ede9531c96bb08d7b5ada1ebd3ba4e16c24b21d1e8143df3168f10bf4"
+    }
+  },
+  "format": "formularly-clipboard-manifest",
+  "system": "web",
+  "version": 1
+}

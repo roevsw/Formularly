@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabFormularlyPowerPoint" label="Formularly">
+        <group id="grpFormularlyPowerPoint" label="Equations">
+          <button id="btnPPInsert" label="Insert Equation" size="large" imageMso="EquationInsert" onAction="FormularlyInsertEquation" screentip="Insert the staged Formularly equation on a new picture on this slide" />
+          <button id="btnPPEdit" label="Edit Selected" size="large" imageMso="EditDocument" onAction="FormularlyEditSelected" screentip="Open the selected Formularly equation in Formularly and update it in place" />
+          <button id="btnPPPaste" label="Paste Equation" size="large" imageMso="Paste" onAction="FormularlyPasteEquation" screentip="Paste a Formularly equation copied from the Formularly editor" />
+          <button id="btnPPOpen" label="Open Formularly" onAction="FormularlyOpenEditor" imageMso="TaskPane" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

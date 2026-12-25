@@ -1,0 +1,50 @@
+/* Equation preference dialogs: Define Spacing, Define Sizes, Define Styles, Fence Alignment, Cut and Copy. */
+/* One scroll bar: the dialog body scrolls; the list does not scroll inside it. */
+.fmt-spacing-scroll { margin: 0 0 12px; }
+.fmt-spacing-rows { display: flex; flex-direction: column; gap: 8px; }
+.fmt-spacing-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.fmt-spacing-row:last-child { border-bottom: 0; }
+.fmt-spacing-pic { display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 44px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text-2); }
+/* main.css draws every svg as an 18 px icon; the pictures keep the size they are drawn for. */
+.fmt-pic { display: block; flex: none; width: 84px; height: 44px; }
+.fmt-fence-picture > svg { flex: none; width: 84px; height: 44px; }
+.fmt-pic-m { color: var(--accent, #2563eb); }
+.fmt-spacing-label { display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+.fmt-spacing-name { font-size: 13px; font-weight: 600; }
+.fmt-spacing-hint { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.fmt-spacing-field { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.fmt-spacing-input { width: 84px; text-align: right; }
+.fmt-spacing-unit { font-size: 11px; color: var(--muted); min-width: 40px; }
+.fmt-size-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.fmt-size-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.fmt-size-row:last-child { border-bottom: 0; }
+.fmt-size-pic { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--accent, #2563eb); opacity: 0.35; }
+.fmt-size-label { display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+.fmt-size-name { font-size: 13px; font-weight: 600; }
+.fmt-size-affects { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.fmt-size-pt { font-size: 11px; color: var(--muted); min-width: 96px; text-align: right; }
+.fmt-size-preview-wrap { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; background: var(--surface-2); }
+.fmt-size-preview-wrap h3 { margin: 0 0 6px; font: 650 11px/1.2 var(--font-ui); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fmt-sizes-preview { min-height: 64px; display: flex; align-items: center; overflow-x: auto; }
+.fmt-sizes-preview svg { max-height: 120px; height: auto; width: auto; }
+.fmt-style-rows { display: flex; flex-direction: column; gap: 8px; }
+.fmt-style-row { display: grid; grid-template-columns: 26px minmax(90px, 0.8fr) minmax(120px, 1.4fr) minmax(110px, 1fr) auto auto; align-items: center; gap: 8px; }
+.fmt-style-sample { font-family: 'STIX Two Text', serif; font-size: 15px; color: var(--text-2); }
+.fmt-style-name { font-size: 12px; font-weight: 600; }
+.fmt-style-list { min-width: 100px; }
+.fmt-check-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.fmt-view-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+.fmt-view-tab.is-active { border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); font-weight: 650; }
+.fmt-fence-picture { display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 44px; flex: none; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text-2); }
+.fmt-more { margin: 8px 0 10px; font-size: 12px; }
+.fmt-more summary { cursor: pointer; color: var(--muted); margin-bottom: 6px; }
+.fmt-cut-options { margin: 8px 0 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.fmt-cut-options[hidden] { display: none; }
+@media (max-width: 760px) {
+  .fmt-spacing-row { grid-template-columns: 64px minmax(0, 1fr); }
+  .fmt-spacing-pic { width: 64px; height: 38px; }
+  .fmt-spacing-pic .fmt-pic { width: 64px; height: 38px; }
+  .fmt-style-row { grid-template-columns: 1fr; }
+  .fmt-size-row { grid-template-columns: 12px minmax(0, 1fr) auto; }
+  .fmt-size-pt { grid-column: 2 / -1; text-align: left; }
+}

@@ -1,0 +1,413 @@
+/*
+ * Formularly — accessibility layer styles.
+ *
+ * Pairs with app/js/ui/a11y.js. Colours come from the app's existing theme
+ * tokens so the overlay, focus rings and shortcut hints follow light, dark and
+ * high-contrast themes. Safe to load on its own: every token has a fallback.
+ */
+
+:root {
+  --a11y-focus: var(--primary, #2557d6);
+  --a11y-overlay: rgba(15, 23, 42, .5);
+}
+
+/* Visually hidden text that stays available to assistive technology. */
+.sr-only,
+.a11y-live {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Skip links stay off-screen until focused. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 400;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 2px solid var(--primary, #2557d6);
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-md, 0 6px 18px rgba(15, 23, 42, .12));
+  transform: translateY(-160%);
+  transition: transform .15s ease;
+}
+.skip-link:focus-visible,
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--a11y-focus);
+  outline-offset: 2px;
+}
+
+/* Strong, consistent focus ring for every interactive control. */
+button:focus-visible,
+a[href]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="option"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[data-a11y-roving-item]:focus-visible {
+  outline: 3px solid var(--a11y-focus);
+  outline-offset: 2px;
+}
+
+/* Shortcut hint rendered inside text-labelled buttons. */
+.a11y-key-hint {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border: 1px solid var(--border, #dbe3ee);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface-2, #f8fafc);
+  color: var(--muted, #64748b);
+  font-family: var(--font-mono, 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Shortcut & command overlay                                               */
+/* ------------------------------------------------------------------------ */
+
+.a11y-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(16px, 6vh, 64px) 16px 24px;
+  background: var(--a11y-overlay);
+  backdrop-filter: blur(4px);
+  overscroll-behavior: contain;
+}
+.a11y-overlay[hidden] {
+  display: none !important;
+}
+
+.a11y-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: min(84vh, 760px);
+  overflow: hidden;
+  border: 1px solid var(--border-strong, var(--border, #c5d0df));
+  border-radius: 16px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  box-shadow: var(--shadow-lg, 0 24px 60px rgba(15, 23, 42, .22));
+}
+.a11y-dialog:focus {
+  outline: none;
+}
+
+.a11y-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border, #dbe3ee);
+  background: var(--surface-2, #f8fafc);
+}
+.a11y-dialog-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  color: var(--text, #0f172a);
+}
+.a11y-dialog-subtitle {
+  margin: 5px 0 0;
+  max-width: 56ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted, #64748b);
+}
+.a11y-close {
+  flex: none;
+}
+
+.a11y-search-row {
+  padding: 12px 18px 8px;
+}
+.a11y-search {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong, var(--border, #c5d0df));
+  border-radius: 10px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.a11y-search::placeholder {
+  color: var(--muted, #64748b);
+  opacity: 1;
+}
+
+.a11y-status {
+  margin: 0;
+  padding: 0 18px 6px;
+  min-height: 18px;
+  font-size: 11.5px;
+  color: var(--muted, #64748b);
+}
+
+.a11y-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 8px 10px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 120px;
+  overscroll-behavior: contain;
+}
+.a11y-group-wrap {
+  list-style: none;
+}
+.a11y-group-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.a11y-group {
+  padding: 10px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+}
+.a11y-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text, #0f172a);
+  background: transparent;
+}
+.a11y-option + .a11y-option {
+  margin-top: 2px;
+}
+.a11y-option:hover {
+  background: var(--surface-2, #f8fafc);
+}
+.a11y-option[aria-selected="true"] {
+  background: var(--primary-soft, #e8effd);
+  border-color: var(--primary, #2557d6);
+  box-shadow: inset 0 0 0 1px var(--primary, #2557d6);
+}
+.a11y-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.a11y-option-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text, #0f172a);
+}
+.a11y-option-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted, #64748b);
+}
+.a11y-option[aria-selected="true"] .a11y-option-desc {
+  color: var(--text-2, #334155);
+}
+.a11y-kbd-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: none;
+}
+.a11y-combo {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.a11y-or {
+  padding: 0 2px;
+  font-size: 10px;
+  color: var(--muted, #64748b);
+}
+.a11y-dialog kbd,
+.a11y-key-hint {
+  font-family: var(--font-mono, 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace);
+}
+.a11y-dialog kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 6px;
+  border: 1px solid var(--border, #dbe3ee);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2, #f8fafc);
+  color: var(--text-2, #334155);
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+.a11y-empty {
+  padding: 22px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted, #64748b);
+}
+
+.a11y-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--border, #dbe3ee);
+  background: var(--surface-2, #f8fafc);
+}
+.a11y-footer-hint {
+  font-size: 11.5px;
+  color: var(--muted, #64748b);
+}
+
+/* High-contrast themes: heavier borders and unmistakable selection. */
+html[data-contrast="high"] .a11y-dialog {
+  border-width: 2px;
+}
+html[data-contrast="high"] .a11y-option[aria-selected="true"] {
+  outline: 3px solid var(--primary, #0037b3);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+html[data-contrast="high"] .a11y-search,
+html[data-contrast="high"] .a11y-dialog kbd {
+  border-color: var(--border-strong, currentColor);
+}
+
+/* Dark theme keeps borders and hints readable against the dark surface. */
+html[data-theme="dark"] .a11y-overlay {
+  --a11y-overlay: rgba(2, 6, 23, .68);
+}
+html[data-theme="dark"] .a11y-dialog kbd,
+html[data-theme="dark"] .a11y-key-hint {
+  background: var(--surface-3, #1b2844);
+  color: var(--text-2, #c8d4e8);
+}
+
+/* Windows high-contrast / forced-colors mode. */
+@media (forced-colors: active) {
+  .a11y-dialog {
+    border: 2px solid CanvasText;
+  }
+  .a11y-option[aria-selected="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .a11y-option[aria-selected="true"] .a11y-option-label,
+  .a11y-option[aria-selected="true"] .a11y-option-desc {
+    color: HighlightText;
+  }
+  button:focus-visible,
+  a[href]:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible,
+  [data-a11y-roving-item]:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* Reduced motion: honour both the system query and the app's switch. */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .a11y-overlay,
+  .a11y-dialog,
+  .a11y-option {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+html[data-motion="reduce"] .skip-link,
+html[data-motion="reduce"] .a11y-overlay,
+html[data-motion="reduce"] .a11y-dialog,
+html[data-motion="reduce"] .a11y-option,
+html[data-reduce-motion="true"] .skip-link,
+html[data-reduce-motion="true"] .a11y-overlay,
+html[data-reduce-motion="true"] .a11y-dialog,
+html[data-reduce-motion="true"] .a11y-option {
+  transition: none !important;
+  animation: none !important;
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after,
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  scroll-behavior: auto !important;
+}
+
+/* Small screens: full-width dialog with wrapping shortcut hints. */
+@media (max-width: 600px) {
+  .a11y-overlay {
+    padding: 10px;
+  }
+  .a11y-dialog {
+    max-height: 92vh;
+    border-radius: 12px;
+  }
+  .a11y-dialog-header,
+  .a11y-search-row,
+  .a11y-status,
+  .a11y-dialog-footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .a11y-option {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .a11y-kbd-group {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+  .a11y-footer-hint {
+    display: none;
+  }
+}
+
+@media print {
+  .a11y-overlay,
+  .skip-link {
+    display: none !important;
+  }
+}

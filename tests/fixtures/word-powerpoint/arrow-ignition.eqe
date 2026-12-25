@@ -1,0 +1,37 @@
+{
+  "format": "equation-editor",
+  "version": 1,
+  "title": "Labelled arrow",
+  "description": "A right arrow with ignition written above it",
+  "latex": "\\overset{\\text{ignition}}{\\longrightarrow }",
+  "ast": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+      {
+        "type": "template",
+        "template": "overunder",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "⟶",
+              "role": "relation"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "ignition",
+              "role": "text"
+            }
+          ]
+        ],
+        "props": {
+          "kind": "overset"
+        }
+      }
+    ]
+  }
+}

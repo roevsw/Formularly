@@ -1,0 +1,654 @@
+[
+  {
+    "id": "calculus.derivative.power",
+    "description": "The derivative of x^3 is 3x^2.",
+    "op": "differentiate",
+    "input": "x^3",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "3*x^2"
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.sin",
+    "description": "The derivative of sin x is cos x.",
+    "op": "differentiate",
+    "input": "sin(x)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "cos(x)"
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.exp",
+    "description": "The derivative of e^x is e^x.",
+    "op": "differentiate",
+    "input": "e^x",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "e^x"
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.ln",
+    "description": "The derivative of ln x is 1/x.",
+    "op": "differentiate",
+    "input": "ln(x)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "1/x"
+      }
+    }
+  },
+  {
+    "id": "calculus.acceptance.derivative-product",
+    "description": "The product rule on x*sin x gives sin x + x cos x.",
+    "op": "differentiate",
+    "input": "x*sin(x)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "sin(x) + x*cos(x)"
+      }
+    },
+    "acceptance": "math-14",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "calculus.derivative.quotient",
+    "description": "The quotient rule on x/(1+x^2).",
+    "op": "differentiate",
+    "input": "x/(1+x^2)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "(1-x^2)/(1+x^2)^2"
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.chain-sqrt",
+    "description": "The chain rule on sqrt(1+x^2).",
+    "op": "differentiate",
+    "input": "sqrt(1+x^2)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "x/sqrt(1+x^2)"
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.chain-sin",
+    "description": "The chain rule on sin(x^2).",
+    "op": "differentiate",
+    "input": "sin(x^2)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expression": "2*x*cos(x^2)"
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.second-order",
+    "description": "The second derivative of x^4 is 12x^2.",
+    "op": "differentiate",
+    "input": "x^4",
+    "options": {
+      "variable": "x",
+      "order": 2
+    },
+    "expect": {
+      "result": {
+        "expression": "12*x^2"
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.at-point-three",
+    "description": "The derivative of x^2 at x=3 is 6.",
+    "op": "differentiate",
+    "input": "x^2",
+    "options": {
+      "variable": "x",
+      "at": "3"
+    },
+    "expect": {
+      "result": {
+        "exact": "6",
+        "approx": 6.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.at-point-zero",
+    "description": "The derivative of sin x at x=0 is 1.",
+    "op": "differentiate",
+    "input": "sin(x)",
+    "options": {
+      "variable": "x",
+      "at": "0"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "calculus.derivative.variable-t",
+    "description": "Differentiate t^2 with respect to t.",
+    "op": "differentiate",
+    "input": "t^2",
+    "options": {
+      "variable": "t"
+    },
+    "expect": {
+      "result": {
+        "expression": "2*t"
+      }
+    }
+  },
+  {
+    "id": "calculus.integral.indefinite-square",
+    "description": "The antiderivative of x^2 is x^3/3 + C.",
+    "op": "integrate",
+    "input": "x^2",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expressionUpToConstant": "x^3/3"
+      },
+      "contains": [
+        "C"
+      ]
+    }
+  },
+  {
+    "id": "calculus.integral.indefinite-x",
+    "description": "The antiderivative of x is x^2/2 + C.",
+    "op": "integrate",
+    "input": "x",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expressionUpToConstant": "x^2/2"
+      },
+      "contains": [
+        "C"
+      ]
+    }
+  },
+  {
+    "id": "calculus.integral.indefinite-sin",
+    "description": "The antiderivative of sin x is -cos x + C.",
+    "op": "integrate",
+    "input": "sin(x)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expressionUpToConstant": "-cos(x)"
+      },
+      "contains": [
+        "C"
+      ]
+    }
+  },
+  {
+    "id": "calculus.integral.indefinite-cos",
+    "description": "The antiderivative of cos x is sin x + C.",
+    "op": "integrate",
+    "input": "cos(x)",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expressionUpToConstant": "sin(x)"
+      },
+      "contains": [
+        "C"
+      ]
+    }
+  },
+  {
+    "id": "calculus.integral.indefinite-reciprocal",
+    "description": "The antiderivative of 1/x is ln|x| + C.",
+    "op": "integrate",
+    "input": "1/x",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expressionUpToConstant": "ln(abs(x))"
+      },
+      "contains": [
+        "C"
+      ]
+    }
+  },
+  {
+    "id": "calculus.integral.indefinite-exp",
+    "description": "The antiderivative of e^x is e^x + C.",
+    "op": "integrate",
+    "input": "e^x",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "expressionUpToConstant": "e^x"
+      },
+      "contains": [
+        "C"
+      ]
+    }
+  },
+  {
+    "id": "calculus.acceptance.integral-x2",
+    "description": "The definite integral of x^2 from 0 to 1 is exactly 1/3.",
+    "op": "integrate",
+    "input": "x^2",
+    "options": {
+      "variable": "x",
+      "lower": "0",
+      "upper": "1"
+    },
+    "expect": {
+      "result": {
+        "exact": "1/3",
+        "approx": 0.3333333333333333,
+        "tolerance": 1e-12
+      }
+    },
+    "acceptance": "math-13",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "calculus.integral.definite-sin",
+    "description": "The integral of sin x from 0 to pi is 2.",
+    "op": "integrate",
+    "input": "sin(x)",
+    "options": {
+      "variable": "x",
+      "lower": "0",
+      "upper": "pi"
+    },
+    "expect": {
+      "result": {
+        "approx": 2.0,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.integral.definite-reciprocal",
+    "description": "The integral of 1/x from 1 to e is 1.",
+    "op": "integrate",
+    "input": "1/x",
+    "options": {
+      "variable": "x",
+      "lower": "1",
+      "upper": "e"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.0,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.integral.definite-odd",
+    "description": "The integral of x^3 from -1 to 1 is 0.",
+    "op": "integrate",
+    "input": "x^3",
+    "options": {
+      "variable": "x",
+      "lower": "-1",
+      "upper": "1"
+    },
+    "expect": {
+      "result": {
+        "approx": 0.0,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.integral.definite-exp",
+    "description": "The integral of e^x from 0 to 1 is e-1.",
+    "op": "integrate",
+    "input": "e^x",
+    "options": {
+      "variable": "x",
+      "lower": "0",
+      "upper": "1"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.718281828459045,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.integral.definite-gaussian",
+    "description": "The integral of exp(-x^2) from 0 to 1 is 0.7468241328.",
+    "op": "integrate",
+    "input": "e^(-x^2)",
+    "options": {
+      "variable": "x",
+      "lower": "0",
+      "upper": "1"
+    },
+    "expect": {
+      "result": {
+        "approx": 0.746824132812427,
+        "tolerance": 1e-08
+      }
+    }
+  },
+  {
+    "id": "calculus.integral.definite-atan",
+    "description": "The integral of 4/(1+x^2) from 0 to 1 is pi.",
+    "op": "integrate",
+    "input": "4/(1+x^2)",
+    "options": {
+      "variable": "x",
+      "lower": "0",
+      "upper": "1"
+    },
+    "expect": {
+      "result": {
+        "approx": 3.141592653589793,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.integral.definite-cubic",
+    "description": "The integral of x^3 from 0 to 2 is 4.",
+    "op": "integrate",
+    "input": "x^3",
+    "options": {
+      "variable": "x",
+      "lower": "0",
+      "upper": "2"
+    },
+    "expect": {
+      "result": {
+        "exact": "4",
+        "approx": 4.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "calculus.limit.sin-x-over-x",
+    "description": "The limit of sin(x)/x as x approaches 0 is 1.",
+    "op": "limit",
+    "input": "sin(x)/x",
+    "options": {
+      "variable": "x",
+      "point": "0",
+      "direction": "both"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.0,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.limit.one-minus-cos",
+    "description": "The limit of (1-cos x)/x^2 as x approaches 0 is 1/2.",
+    "op": "limit",
+    "input": "(1-cos(x))/x^2",
+    "options": {
+      "variable": "x",
+      "point": "0",
+      "direction": "both"
+    },
+    "expect": {
+      "result": {
+        "approx": 0.5,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.limit.reciprocal-infinity",
+    "description": "The limit of 1/x as x tends to infinity is 0.",
+    "op": "limit",
+    "input": "1/x",
+    "options": {
+      "variable": "x",
+      "point": "infinity",
+      "direction": "both"
+    },
+    "expect": {
+      "result": {
+        "approx": 0.0,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.limit.factorable",
+    "description": "The limit of (x^2-4)/(x-2) as x approaches 2 is 4.",
+    "op": "limit",
+    "input": "(x^2-4)/(x-2)",
+    "options": {
+      "variable": "x",
+      "point": "2",
+      "direction": "both"
+    },
+    "expect": {
+      "result": {
+        "approx": 4.0,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.limit.compound-interest",
+    "description": "The limit of (1+1/x)^x as x tends to infinity is e.",
+    "op": "limit",
+    "input": "(1+1/x)^x",
+    "options": {
+      "variable": "x",
+      "point": "infinity",
+      "direction": "both"
+    },
+    "expect": {
+      "result": {
+        "approx": 2.718281828459045,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.sum.natural-numbers",
+    "description": "The sum of k from 1 to 10 is 55.",
+    "op": "sum",
+    "input": "k",
+    "options": {
+      "variable": "k",
+      "lower": "1",
+      "upper": "10"
+    },
+    "expect": {
+      "result": {
+        "exact": "55"
+      }
+    }
+  },
+  {
+    "id": "calculus.sum.squares-100",
+    "description": "The sum of k^2 from 1 to 100 is 338350.",
+    "op": "sum",
+    "input": "k^2",
+    "options": {
+      "variable": "k",
+      "lower": "1",
+      "upper": "100"
+    },
+    "expect": {
+      "result": {
+        "exact": "338350"
+      }
+    }
+  },
+  {
+    "id": "calculus.sum.powers-of-two",
+    "description": "The sum of 2^k from 0 to 10 is 2047.",
+    "op": "sum",
+    "input": "2^k",
+    "options": {
+      "variable": "k",
+      "lower": "0",
+      "upper": "10"
+    },
+    "expect": {
+      "result": {
+        "exact": "2047"
+      }
+    }
+  },
+  {
+    "id": "calculus.sum.inverse-squares",
+    "description": "The sum of 1/k^2 from 1 to 1000 is 1.6439345667.",
+    "op": "sum",
+    "input": "1/k^2",
+    "options": {
+      "variable": "k",
+      "lower": "1",
+      "upper": "1000"
+    },
+    "expect": {
+      "result": {
+        "approx": 1.64393456668156,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "calculus.product.factorial",
+    "description": "The product of k from 1 to 5 is 120.",
+    "op": "product",
+    "input": "k",
+    "options": {
+      "variable": "k",
+      "lower": "1",
+      "upper": "5"
+    },
+    "expect": {
+      "result": {
+        "exact": "120"
+      }
+    }
+  },
+  {
+    "id": "calculus.product.telescoping",
+    "description": "The product of (1+1/k) from 1 to 10 is 11.",
+    "op": "product",
+    "input": "1+1/k",
+    "options": {
+      "variable": "k",
+      "lower": "1",
+      "upper": "10"
+    },
+    "expect": {
+      "result": {
+        "exact": "11"
+      }
+    }
+  },
+  {
+    "id": "calculus.series.sin",
+    "description": "The Taylor series of sin x at 0 through order 5.",
+    "op": "series",
+    "input": "sin(x)",
+    "options": {
+      "variable": "x",
+      "at": "0",
+      "order": 5
+    },
+    "expect": {
+      "result": {
+        "expression": "x - x^3/6 + x^5/120"
+      }
+    }
+  },
+  {
+    "id": "calculus.series.exp",
+    "description": "The Taylor series of exp x at 0 through order 4.",
+    "op": "series",
+    "input": "exp(x)",
+    "options": {
+      "variable": "x",
+      "at": "0",
+      "order": 4
+    },
+    "expect": {
+      "result": {
+        "expression": "1 + x + x^2/2 + x^3/6 + x^4/24"
+      }
+    }
+  },
+  {
+    "id": "calculus.series.cos",
+    "description": "The Taylor series of cos x at 0 through order 4.",
+    "op": "series",
+    "input": "cos(x)",
+    "options": {
+      "variable": "x",
+      "at": "0",
+      "order": 4
+    },
+    "expect": {
+      "result": {
+        "expression": "1 - x^2/2 + x^4/24"
+      }
+    }
+  }
+]

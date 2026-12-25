@@ -1,0 +1,353 @@
+[
+  {
+    "id": "errors.syntax.unexpected-operator",
+    "description": "An unexpected operator points at its own position.",
+    "op": "evaluate",
+    "input": "2+*3",
+    "expectError": {
+      "code": "syntax_error",
+      "position": 2
+    }
+  },
+  {
+    "id": "errors.syntax.unclosed-paren",
+    "description": "An unclosed parenthesis points at the opening delimiter.",
+    "op": "evaluate",
+    "input": "(1+2",
+    "expectError": {
+      "code": "syntax_error",
+      "position": 0
+    }
+  },
+  {
+    "id": "errors.syntax.missing-operand",
+    "description": "A missing operand at the end points at the end of input.",
+    "op": "evaluate",
+    "input": "2 +",
+    "expectError": {
+      "code": "syntax_error",
+      "position": 3
+    }
+  },
+  {
+    "id": "errors.syntax.unclosed-function",
+    "description": "An unclosed function call points at its opening parenthesis.",
+    "op": "evaluate",
+    "input": "sin(",
+    "expectError": {
+      "code": "syntax_error",
+      "position": 3
+    }
+  },
+  {
+    "id": "errors.syntax.unexpected-close",
+    "description": "An unexpected closing parenthesis is reported at its position.",
+    "op": "evaluate",
+    "input": "2 + )",
+    "expectError": {
+      "code": "syntax_error",
+      "position": 4
+    }
+  },
+  {
+    "id": "errors.unknown-function",
+    "description": "An unknown function points at the start of its name.",
+    "op": "evaluate",
+    "input": "foo(1)",
+    "expectError": {
+      "code": "unknown_function",
+      "position": 0
+    }
+  },
+  {
+    "id": "errors.unknown-variable",
+    "description": "An undefined variable points at the start of its name.",
+    "op": "evaluate",
+    "input": "2y+1",
+    "expectError": {
+      "code": "unknown_variable",
+      "position": 1
+    }
+  },
+  {
+    "id": "errors.division.by-zero",
+    "description": "Division by zero is an error, not infinity.",
+    "op": "evaluate",
+    "input": "1/0",
+    "expectError": {
+      "code": "division_by_zero"
+    }
+  },
+  {
+    "id": "errors.division.by-zero-expression",
+    "description": "A denominator that evaluates to zero is caught.",
+    "op": "evaluate",
+    "input": "1/(2-2)",
+    "expectError": {
+      "code": "division_by_zero"
+    }
+  },
+  {
+    "id": "errors.domain.sqrt-negative-real",
+    "description": "sqrt(-1) is a domain error outside complex mode.",
+    "op": "evaluate",
+    "input": "sqrt(-1)",
+    "options": {
+      "complex": false
+    },
+    "expectError": {
+      "code": "domain_error"
+    }
+  },
+  {
+    "id": "errors.domain.ln-zero",
+    "description": "ln(0) is a domain error.",
+    "op": "evaluate",
+    "input": "ln(0)",
+    "expectError": {
+      "code": "domain_error"
+    }
+  },
+  {
+    "id": "errors.domain.ln-negative-real",
+    "description": "ln(-1) is a domain error outside complex mode.",
+    "op": "evaluate",
+    "input": "ln(-1)",
+    "options": {
+      "complex": false
+    },
+    "expectError": {
+      "code": "domain_error"
+    }
+  },
+  {
+    "id": "errors.domain.asin-out-of-range",
+    "description": "asin(2) has no real value.",
+    "op": "evaluate",
+    "input": "asin(2)",
+    "options": {
+      "angleMode": "deg"
+    },
+    "expectError": {
+      "code": "domain_error"
+    }
+  },
+  {
+    "id": "errors.domain.tan-90-deg",
+    "description": "tan(90) in degrees is undefined.",
+    "op": "evaluate",
+    "input": "tan(90)",
+    "options": {
+      "angleMode": "deg"
+    },
+    "expectError": {
+      "code": "domain_error"
+    }
+  },
+  {
+    "id": "errors.invalid.negative-factorial",
+    "description": "Factorial of a negative integer is invalid.",
+    "op": "evaluate",
+    "input": "(-1)!",
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.invalid.ncr-negative",
+    "description": "nCr rejects a negative selection count.",
+    "op": "evaluate",
+    "input": "nCr(5,-1)",
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.invalid.ncr-too-large",
+    "description": "nCr rejects k greater than n.",
+    "op": "evaluate",
+    "input": "nCr(3,5)",
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.invalid.root-index-zero",
+    "description": "A zeroth root is invalid.",
+    "op": "evaluate",
+    "input": "root(8,0)",
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.matrix.singular-inverse",
+    "description": "A singular matrix has no inverse.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "inverse",
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.matrix.non-square-det",
+    "description": "Determinant requires a square matrix.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "det",
+      "a": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.matrix.dimension-mismatch",
+    "description": "Adding matrices of different sizes is a dimension error.",
+    "op": "matrix",
+    "input": null,
+    "options": {
+      "operation": "add",
+      "a": [
+        [
+          1,
+          2
+        ]
+      ],
+      "b": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "expectError": {
+      "code": "dimension_error"
+    }
+  },
+  {
+    "id": "errors.solve.no-real-roots",
+    "description": "x^2+1=0 has no real roots in real mode.",
+    "op": "solve",
+    "input": "x^2+1=0",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expectError": {
+      "code": "no_solution"
+    }
+  },
+  {
+    "id": "errors.solve.inconsistent-system",
+    "description": "An inconsistent linear system has no solution.",
+    "op": "solve",
+    "input": "x+y=2, x+y=3",
+    "options": {
+      "domain": "real"
+    },
+    "expectError": {
+      "code": "no_solution"
+    }
+  },
+  {
+    "id": "errors.limit.does-not-exist",
+    "description": "The two-sided limit of 1/x at zero does not exist.",
+    "op": "limit",
+    "input": "1/x",
+    "options": {
+      "variable": "x",
+      "point": "0",
+      "direction": "both"
+    },
+    "expectError": {
+      "code": "limit_does_not_exist"
+    }
+  },
+  {
+    "id": "errors.stat.empty-data",
+    "description": "Statistical operations need at least one data point.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "mean",
+      "data": []
+    },
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.stat.sample-std-single",
+    "description": "Sample standard deviation needs at least two points.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "std",
+      "data": [
+        5
+      ],
+      "sample": true
+    },
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.distribution.zero-sd",
+    "description": "A normal distribution needs a positive standard deviation.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "cdf",
+      "x": 0,
+      "parameters": {
+        "mean": 0,
+        "sd": 0
+      }
+    },
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  },
+  {
+    "id": "errors.base.invalid-digit",
+    "description": "The digit 2 is not valid in binary.",
+    "op": "convertBase",
+    "input": "2",
+    "options": {
+      "from": "bin",
+      "to": "dec"
+    },
+    "expectError": {
+      "code": "invalid_argument"
+    }
+  }
+]

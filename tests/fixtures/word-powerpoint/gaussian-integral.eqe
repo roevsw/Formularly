@@ -1,0 +1,133 @@
+{
+  "format": "equation-editor",
+  "version": 1,
+  "title": "Gaussian integral",
+  "description": "The Gaussian integral equals the square root of pi",
+  "latex": "\\int_{-\\infty }^{\\infty } e^{-x^{2}}\\,dx=\\sqrt{\\pi }",
+  "ast": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+      {
+        "type": "template",
+        "template": "nary",
+        "slots": [
+          [
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "e",
+                    "role": "variable"
+                  }
+                ],
+                [],
+                [
+                  {
+                    "type": "char",
+                    "value": "-",
+                    "role": "operator"
+                  },
+                  {
+                    "type": "template",
+                    "template": "scripts",
+                    "slots": [
+                      [
+                        {
+                          "type": "char",
+                          "value": "x",
+                          "role": "variable"
+                        }
+                      ],
+                      [],
+                      [
+                        {
+                          "type": "char",
+                          "value": "2",
+                          "role": "number"
+                        }
+                      ]
+                    ],
+                    "props": {
+                      "hasSub": false,
+                      "hasSup": true
+                    }
+                  }
+                ]
+              ],
+              "props": {
+                "hasSub": false,
+                "hasSup": true
+              }
+            },
+            {
+              "type": "space",
+              "width": "thin"
+            },
+            {
+              "type": "char",
+              "value": "d",
+              "role": "variable"
+            },
+            {
+              "type": "char",
+              "value": "x",
+              "role": "variable"
+            }
+          ],
+          [
+            {
+              "type": "char",
+              "value": "-",
+              "role": "operator"
+            },
+            {
+              "type": "char",
+              "value": "∞",
+              "role": "symbol"
+            }
+          ],
+          [
+            {
+              "type": "char",
+              "value": "∞",
+              "role": "symbol"
+            }
+          ],
+          [],
+          []
+        ],
+        "props": {
+          "op": "∫",
+          "limits": "auto",
+          "integral": true
+        }
+      },
+      {
+        "type": "char",
+        "value": "=",
+        "role": "relation"
+      },
+      {
+        "type": "template",
+        "template": "root",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "π",
+              "role": "variable"
+            }
+          ]
+        ],
+        "props": {
+          "index": false
+        }
+      }
+    ]
+  }
+}

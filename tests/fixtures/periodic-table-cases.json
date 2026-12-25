@@ -1,0 +1,560 @@
+{
+  "search": [
+    {
+      "query": "",
+      "count": 118,
+      "first": "H",
+      "last": "Og"
+    },
+    {
+      "query": "Fe",
+      "symbols": [
+        "Fe",
+        "Fm"
+      ]
+    },
+    {
+      "query": "fe",
+      "symbols": [
+        "Fe",
+        "Fm"
+      ]
+    },
+    {
+      "query": "  fe  ",
+      "symbols": [
+        "Fe",
+        "Fm"
+      ]
+    },
+    {
+      "query": "iron",
+      "symbols": [
+        "Fe"
+      ]
+    },
+    {
+      "query": "26",
+      "symbols": [
+        "Fe"
+      ]
+    },
+    {
+      "query": "8",
+      "symbols": [
+        "O",
+        "Hg",
+        "Tl",
+        "Pb",
+        "Bi",
+        "Po",
+        "At",
+        "Rn",
+        "Fr",
+        "Ra",
+        "Ac"
+      ]
+    },
+    {
+      "query": "2",
+      "symbols": [
+        "He",
+        "Ca",
+        "Sc",
+        "Ti",
+        "V",
+        "Cr",
+        "Mn",
+        "Fe",
+        "Co",
+        "Ni",
+        "Cu"
+      ]
+    },
+    {
+      "query": "O",
+      "count": 54,
+      "first": "O",
+      "last": "Lv"
+    },
+    {
+      "query": "o",
+      "count": 54,
+      "first": "O",
+      "last": "Lv"
+    },
+    {
+      "query": "aluminium",
+      "symbols": [
+        "Al"
+      ]
+    },
+    {
+      "query": "aluminum",
+      "symbols": [
+        "Al"
+      ]
+    },
+    {
+      "query": "cesium",
+      "symbols": [
+        "Cs"
+      ]
+    },
+    {
+      "query": "caesium",
+      "symbols": [
+        "Cs"
+      ]
+    },
+    {
+      "query": "sulfur",
+      "symbols": [
+        "S"
+      ]
+    },
+    {
+      "query": "sulphur",
+      "symbols": [
+        "S"
+      ]
+    },
+    {
+      "query": "wolfram",
+      "symbols": [
+        "W"
+      ]
+    },
+    {
+      "query": "noble",
+      "symbols": [
+        "He",
+        "Ne",
+        "Ar",
+        "Kr",
+        "Xe",
+        "Rn",
+        "Og"
+      ]
+    },
+    {
+      "query": "noble gas",
+      "symbols": [
+        "He",
+        "Ne",
+        "Ar",
+        "Kr",
+        "Xe",
+        "Rn",
+        "Og"
+      ]
+    },
+    {
+      "query": "alkali metal",
+      "symbols": [
+        "Li",
+        "Na",
+        "K",
+        "Rb",
+        "Cs",
+        "Fr"
+      ]
+    },
+    {
+      "query": "alkaline earth",
+      "symbols": [
+        "Be",
+        "Mg",
+        "Ca",
+        "Sr",
+        "Ba",
+        "Ra"
+      ]
+    },
+    {
+      "query": "transition",
+      "count": 38,
+      "first": "Sc",
+      "last": "Cn"
+    },
+    {
+      "query": "post-transition",
+      "symbols": [
+        "Al",
+        "Ga",
+        "In",
+        "Sn",
+        "Tl",
+        "Pb",
+        "Bi",
+        "Nh",
+        "Fl",
+        "Mc",
+        "Lv"
+      ]
+    },
+    {
+      "query": "metal",
+      "count": 61,
+      "first": "Li",
+      "last": "Lv"
+    },
+    {
+      "query": "nonmetal",
+      "symbols": [
+        "H",
+        "C",
+        "N",
+        "O",
+        "P",
+        "S",
+        "Se"
+      ]
+    },
+    {
+      "query": "halogen",
+      "symbols": [
+        "F",
+        "Cl",
+        "Br",
+        "I",
+        "At",
+        "Ts"
+      ]
+    },
+    {
+      "query": "metalloid",
+      "symbols": [
+        "B",
+        "Si",
+        "Ge",
+        "As",
+        "Sb",
+        "Te",
+        "Po"
+      ]
+    },
+    {
+      "query": "lanthanide",
+      "symbols": [
+        "La",
+        "Ce",
+        "Pr",
+        "Nd",
+        "Pm",
+        "Sm",
+        "Eu",
+        "Gd",
+        "Tb",
+        "Dy",
+        "Ho",
+        "Er",
+        "Tm",
+        "Yb",
+        "Lu"
+      ]
+    },
+    {
+      "query": "actinide",
+      "symbols": [
+        "Ac",
+        "Th",
+        "Pa",
+        "U",
+        "Np",
+        "Pu",
+        "Am",
+        "Cm",
+        "Bk",
+        "Cf",
+        "Es",
+        "Fm",
+        "Md",
+        "No",
+        "Lr"
+      ]
+    },
+    {
+      "query": "3d6",
+      "symbols": [
+        "Fe"
+      ]
+    },
+    {
+      "query": "iron 26",
+      "symbols": [
+        "Fe"
+      ]
+    },
+    {
+      "query": "zzz",
+      "symbols": []
+    },
+    {
+      "query": "og",
+      "symbols": [
+        "Og",
+        "H",
+        "N"
+      ]
+    },
+    {
+      "query": "118",
+      "symbols": [
+        "Og"
+      ]
+    },
+    {
+      "query": "Xe",
+      "symbols": [
+        "Xe"
+      ]
+    },
+    {
+      "query": "x",
+      "symbols": [
+        "Xe",
+        "O"
+      ]
+    }
+  ],
+  "atomicWeights": {
+    "H": "1.008 g/mol",
+    "C": "12.011 g/mol",
+    "O": "15.999 g/mol",
+    "Na": "22.990 g/mol",
+    "Cl": "35.45 g/mol",
+    "Ca": "40.078 g/mol",
+    "Fe": "55.845 g/mol",
+    "Tc": "[98] g/mol",
+    "Og": "[295] g/mol"
+  },
+  "electronConfigurations": {
+    "1s1": "1s¹",
+    "[Ar] 3d6 4s2": "[Ar] 3d⁶ 4s²",
+    "[Xe] 4f14 5d10 6s2 6p6": "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶",
+    "[Rn] 5f14 6d10 7s2 7p6": "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶"
+  },
+  "oxidationStates": [
+    {
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": "−2, −1"
+    },
+    {
+      "input": [
+        2,
+        3
+      ],
+      "expected": "+2, +3"
+    },
+    {
+      "input": [
+        -3,
+        3,
+        5
+      ],
+      "expected": "−3, +3, +5"
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": "0"
+    },
+    {
+      "input": [],
+      "expected": "—"
+    }
+  ],
+  "electronegativity": {
+    "Fe": "1.83",
+    "H": "2.20",
+    "F": "3.98",
+    "Kr": "3.00",
+    "He": "—"
+  },
+  "states": {
+    "solid": "Solid",
+    "liquid": "Liquid",
+    "gas": "Gas",
+    "unknown": "Unknown"
+  },
+  "ariaLabels": {
+    "Fe": "Iron, Fe, atomic number 26, atomic weight 55.845",
+    "Na": "Sodium, Na, atomic number 11, atomic weight 22.990",
+    "Tc": "Technetium, Tc, atomic number 43, atomic weight [98]"
+  },
+  "categoryLabels": {
+    "noble-gas": "Noble gases",
+    "reactive-nonmetal": "Reactive nonmetals",
+    "unknown": "Unknown"
+  },
+  "grid": {
+    "H": [
+      0,
+      0
+    ],
+    "He": [
+      0,
+      17
+    ],
+    "Fe": [
+      3,
+      7
+    ],
+    "La": [
+      7,
+      2
+    ],
+    "Ce": [
+      7,
+      3
+    ],
+    "Lu": [
+      7,
+      16
+    ],
+    "Ac": [
+      8,
+      2
+    ],
+    "Lr": [
+      8,
+      16
+    ],
+    "Og": [
+      6,
+      17
+    ]
+  },
+  "navigation": [
+    {
+      "from": 1,
+      "key": "ArrowRight",
+      "to": 2
+    },
+    {
+      "from": 1,
+      "key": "ArrowLeft",
+      "to": 1
+    },
+    {
+      "from": 2,
+      "key": "ArrowLeft",
+      "to": 1
+    },
+    {
+      "from": 2,
+      "key": "ArrowDown",
+      "to": 10
+    },
+    {
+      "from": 10,
+      "key": "ArrowUp",
+      "to": 2
+    },
+    {
+      "from": 39,
+      "key": "ArrowDown",
+      "to": 57
+    },
+    {
+      "from": 57,
+      "key": "ArrowDown",
+      "to": 89
+    },
+    {
+      "from": 89,
+      "key": "ArrowDown",
+      "to": 89
+    },
+    {
+      "from": 57,
+      "key": "ArrowUp",
+      "to": 39
+    },
+    {
+      "from": 21,
+      "key": "ArrowUp",
+      "to": 21
+    },
+    {
+      "from": 26,
+      "key": "ArrowDown",
+      "to": 44
+    },
+    {
+      "from": 26,
+      "key": "ArrowUp",
+      "to": 26
+    },
+    {
+      "from": 26,
+      "key": "Home",
+      "to": 19
+    },
+    {
+      "from": 26,
+      "key": "End",
+      "to": 36
+    },
+    {
+      "from": 58,
+      "key": "Home",
+      "to": 57
+    },
+    {
+      "from": 58,
+      "key": "End",
+      "to": 71
+    },
+    {
+      "from": 1,
+      "key": "PageDown",
+      "to": 118
+    },
+    {
+      "from": 118,
+      "key": "PageUp",
+      "to": 1
+    },
+    {
+      "from": 118,
+      "key": "ArrowRight",
+      "to": 118
+    },
+    {
+      "from": 26,
+      "key": "ArrowRight",
+      "matches": [
+        26,
+        27,
+        44
+      ],
+      "to": 27
+    },
+    {
+      "from": 26,
+      "key": "ArrowDown",
+      "matches": [
+        26,
+        27,
+        44
+      ],
+      "to": 44
+    },
+    {
+      "from": 27,
+      "key": "ArrowDown",
+      "matches": [
+        26,
+        27,
+        44
+      ],
+      "to": 27
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+/*
+ * Formularly — scientific calculator keypad styles.
+ *
+ * Consumes the app-shell design tokens (surface, border, text, primary, shadow,
+ * radius and the bundled STIX Two Math font family) so the keypad follows the
+ * light, dark and high-contrast themes without duplicating colour values.
+ * Every interactive element has a visible text label and a visible focus ring.
+ */
+
+.calculator-keypad-mount {
+  display: block;
+  min-width: 0;
+}
+
+.ckp {
+  --ckp-gap: 5px;
+  --ckp-key-radius: 9px;
+  --ckp-key-min-h: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, .06));
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 1.3;
+  container: ckp / inline-size;
+}
+
+/* -------------------------------------------------------------------------
+ * Always-visible mode bar
+ * ------------------------------------------------------------------------- */
+.ckp-modebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: stretch;
+  padding: 3px;
+  background: var(--surface-3);
+  border-radius: 11px;
+  min-width: 0;
+}
+
+.ckp-mode-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: var(--shadow-sm, none);
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: border-color .15s, background .15s, color .15s, box-shadow .15s;
+}
+
+.ckp-mode-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+.ckp-mode-btn:active {
+  transform: translateY(1px);
+}
+
+.ckp-mode-label {
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.ckp-mode-value {
+  color: var(--primary);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ckp-mode-kbd,
+.ckp-tab-kbd,
+.ckp-key-kbd {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  /* Reset the app shell's global <kbd> pill so shortcut badges stay compact. */
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ckp-mode-kbd {
+  color: var(--calc-key-muted, var(--muted));
+  font-size: 8px;
+}
+
+/* -------------------------------------------------------------------------
+ * Section tabs
+ * ------------------------------------------------------------------------- */
+.ckp-tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface-3);
+  border-radius: 11px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  min-width: 0;
+  flex: none;
+}
+
+.ckp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 auto;
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+
+.ckp-tab:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.ckp-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm, none);
+}
+
+.ckp-tab-kbd {
+  color: var(--text-2);
+  font-size: 8px;
+}
+
+/* -------------------------------------------------------------------------
+ * Key panels and groups
+ * ------------------------------------------------------------------------- */
+.ckp-panels {
+  min-width: 0;
+}
+
+.ckp-panel[hidden] {
+  display: none !important;
+}
+
+.ckp-group + .ckp-group {
+  margin-top: 9px;
+}
+
+.ckp-group-title {
+  margin: 2px 2px 4px;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.ckp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ckp-cols, 5), minmax(0, 1fr));
+  gap: var(--ckp-gap);
+  align-items: stretch;
+}
+
+.ckp-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 5px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.ckp-readout strong {
+  color: var(--text);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* -------------------------------------------------------------------------
+ * Keys
+ * ------------------------------------------------------------------------- */
+.ckp-key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: var(--ckp-key-min-h);
+  padding: 4px 3px;
+  border: 1px solid var(--calc-key-border, var(--border-control, var(--border)));
+  border-radius: var(--ckp-key-radius);
+  background: var(--calc-key-bg, var(--surface-2));
+  color: var(--calc-key-fg, var(--text));
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 550;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background .12s, border-color .12s, color .12s, box-shadow .12s, transform .05s;
+}
+
+.ckp-key:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.ckp-key:active {
+  transform: translateY(1px) scale(.985);
+}
+
+.ckp-key-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+
+.ckp-key[data-math="true"] .ckp-key-label {
+  font-family: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+.ckp-key-kbd {
+  color: var(--calc-key-muted, var(--muted));
+  font-size: 7.5px;
+  letter-spacing: -.02em;
+}
+
+.ckp-key[data-tone="operator"] {
+  background: var(--surface-3);
+  font-weight: 650;
+}
+
+.ckp-key[data-tone="operator"][data-math="true"] .ckp-key-label {
+  font-size: 18px;
+}
+
+.ckp-key[data-tone="primary"] {
+  background: var(--calc-accent-bg, var(--primary));
+  border-color: var(--calc-accent-bg, var(--primary));
+  color: var(--calc-accent-fg, var(--surface));
+  font-weight: 700;
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.ckp-key[data-tone="primary"]:hover {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: var(--calc-accent-fg, var(--surface));
+}
+
+.ckp-key[data-tone="primary"] .ckp-key-kbd {
+  color: var(--calc-accent-fg, var(--surface));
+}
+
+.ckp-key[data-tone="danger"] {
+  color: var(--calc-danger-fg, var(--red));
+  font-weight: 700;
+}
+
+.ckp-key[data-tone="danger"]:hover {
+  border-color: var(--calc-danger-fg, var(--red));
+  background: var(--calc-key-bg, var(--surface-2));
+}
+
+.ckp-key[data-tone="memory"] {
+  border-color: color-mix(in srgb, var(--teal) 34%, var(--border));
+  background: color-mix(in srgb, var(--teal) 8%, var(--surface-2));
+}
+
+.ckp-key[data-tone="memory"]:hover {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 14%, var(--surface-2));
+}
+
+.ckp-key[data-tone="mode"][aria-pressed="true"] {
+  background: var(--calc-accent-bg, var(--primary));
+  border-color: var(--calc-accent-bg, var(--primary));
+  color: var(--calc-accent-fg, var(--surface));
+  font-weight: 700;
+}
+
+.ckp-key[data-tone="mode"][aria-pressed="true"]:hover {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+}
+
+.ckp-key[data-tone="mode"][aria-pressed="true"] .ckp-key-kbd {
+  color: var(--calc-accent-fg, var(--surface));
+}
+
+.ckp-key[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .75;
+}
+
+/* -------------------------------------------------------------------------
+ * Focus and accessibility
+ * ------------------------------------------------------------------------- */
+.ckp-key:focus-visible,
+.ckp-mode-btn:focus-visible,
+.ckp-tab:focus-visible {
+  outline: 2px solid var(--focus-color, var(--primary));
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(37, 87, 214, .25));
+  border-radius: var(--ckp-key-radius);
+}
+
+.ckp-key:focus-visible {
+  z-index: 1;
+}
+
+.ckp-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * High-contrast theme
+ * ------------------------------------------------------------------------- */
+html[data-contrast="high"] .ckp {
+  border-width: 2px;
+  box-shadow: none;
+  padding: 12px;
+}
+
+html[data-contrast="high"] .ckp-modebar,
+html[data-contrast="high"] .ckp-tabs {
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+}
+
+html[data-contrast="high"] .ckp-mode-btn,
+html[data-contrast="high"] .ckp-tab,
+html[data-contrast="high"] .ckp-key,
+html[data-contrast="high"] .ckp-readout {
+  border-width: 2px;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+html[data-contrast="high"] .ckp-mode-btn:hover,
+html[data-contrast="high"] .ckp-key:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+html[data-contrast="high"] .ckp-key[data-tone="primary"],
+html[data-contrast="high"] .ckp-key[data-tone="mode"][aria-pressed="true"] {
+  border-color: var(--calc-accent-bg, var(--primary));
+  background: var(--calc-accent-bg, var(--primary));
+  color: var(--calc-accent-fg, var(--surface));
+}
+
+html[data-contrast="high"] .ckp-key[data-tone="memory"] {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+html[data-contrast="high"] .ckp-key:focus-visible,
+html[data-contrast="high"] .ckp-mode-btn:focus-visible,
+html[data-contrast="high"] .ckp-tab:focus-visible {
+  outline: 3px solid var(--focus-color, var(--primary));
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* -------------------------------------------------------------------------
+ * Responsive behaviour
+ * ------------------------------------------------------------------------- */
+@container ckp (max-width: 430px) {
+  .ckp {
+    padding: 8px;
+    gap: 6px;
+  }
+  .ckp-modebar {
+    gap: 4px;
+  }
+  .ckp-mode-btn {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .ckp-mode-kbd {
+    display: none;
+  }
+  .ckp-grid {
+    gap: 4px;
+  }
+  .ckp-key {
+    min-height: 40px;
+    font-size: 12px;
+    padding: 3px 2px;
+  }
+  .ckp-key[data-math="true"] .ckp-key-label {
+    font-size: 15px;
+  }
+  .ckp-key-kbd {
+    font-size: 7px;
+  }
+}
+
+@container ckp (max-width: 320px) {
+  .ckp-key {
+    min-height: 38px;
+    padding: 3px 1px;
+  }
+  .ckp-key[data-math="true"] .ckp-key-label {
+    font-size: 14px;
+  }
+  .ckp-tab-kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .ckp {
+    padding: 8px;
+  }
+  .ckp-grid {
+    gap: 4px;
+  }
+  .ckp-key {
+    min-height: 40px;
+  }
+}
+
+@media (pointer: coarse) {
+  .ckp-key {
+    min-height: 48px;
+  }
+  .ckp-mode-btn,
+  .ckp-tab {
+    min-height: 36px;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Reduced motion
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ckp-key,
+  .ckp-mode-btn,
+  .ckp-tab {
+    transition: none;
+  }
+  .ckp-key:active,
+  .ckp-mode-btn:active {
+    transform: none;
+  }
+}
+
+html[data-motion="reduce"] .ckp-key,
+html[data-motion="reduce"] .ckp-mode-btn,
+html[data-motion="reduce"] .ckp-tab {
+  transition: none;
+}
+
+html[data-motion="reduce"] .ckp-key:active,
+html[data-motion="reduce"] .ckp-mode-btn:active {
+  transform: none;
+}
+
+/* -------------------------------------------------------------------------
+ * Compact variant for hosts that mount the keypad in a narrow side panel
+ * ------------------------------------------------------------------------- */
+.ckp.ckp-compact {
+  padding: 7px;
+  gap: 6px;
+  border-radius: var(--radius, 12px);
+}
+
+.ckp.ckp-compact .ckp-key {
+  min-height: 36px;
+}
+
+.ckp.ckp-compact .ckp-mode-kbd,
+.ckp.ckp-compact .ckp-tab-kbd {
+  display: none;
+}

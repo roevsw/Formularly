@@ -1,0 +1,158 @@
+{
+  "format": "formularly-equation",
+  "version": 1,
+  "id": "eq_01HQZ8XK7M4R",
+  "rev": 1,
+  "kind": "inline",
+  "source": "editor",
+  "created": "2026-03-14T09:26:53Z",
+  "updated": "2026-03-14T09:26:53Z",
+  "ast": {
+    "version": 1,
+    "type": "math",
+    "style": "inline",
+    "children": [
+      {
+        "type": "char",
+        "value": "x",
+        "role": "variable"
+      },
+      {
+        "type": "char",
+        "value": "=",
+        "role": "relation"
+      },
+      {
+        "type": "template",
+        "template": "frac",
+        "props": {},
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "-",
+              "role": "operator"
+            },
+            {
+              "type": "char",
+              "value": "b",
+              "role": "variable"
+            },
+            {
+              "type": "char",
+              "value": "±",
+              "role": "operator"
+            },
+            {
+              "type": "template",
+              "template": "root",
+              "props": {
+                "index": false
+              },
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "b",
+                    "role": "variable"
+                  },
+                  {
+                    "type": "template",
+                    "template": "scripts",
+                    "props": {
+                      "hasSup": true,
+                      "hasSub": false
+                    },
+                    "slots": [
+                      [
+                        {
+                          "type": "char",
+                          "value": "b",
+                          "role": "variable"
+                        }
+                      ],
+                      [],
+                      [
+                        {
+                          "type": "char",
+                          "value": "2",
+                          "role": "number"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "char",
+                    "value": "-",
+                    "role": "operator"
+                  },
+                  {
+                    "type": "char",
+                    "value": "4",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "a",
+                    "role": "variable"
+                  },
+                  {
+                    "type": "char",
+                    "value": "c",
+                    "role": "variable"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+            },
+            {
+              "type": "char",
+              "value": "a",
+              "role": "variable"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+  "render": {
+    "font_size_pt": 12.0,
+    "width_pt": 96.3,
+    "height_pt": 34.6,
+    "depth_pt": 12.0,
+    "width_twips": 1926,
+    "height_twips": 692,
+    "depth_twips": 240,
+    "width_emu": 1223010,
+    "height_emu": 439420,
+    "depth_emu": 152400,
+    "baseline_half_points": -24,
+    "dpi": 600,
+    "pixel_width": 803,
+    "pixel_height": 288,
+    "color": "#000000",
+    "media": {
+      "png": "word/media/eqe_eq_01HQZ8XK7M4R.png",
+      "svg": "word/media/eqe_eq_01HQZ8XK7M4R.svg"
+    }
+  },
+  "metadata": {
+    "title": "Quadratic formula",
+    "alt": "x equals negative b plus or minus the square root of b squared minus 4 a c, over 2 a",
+    "lang": "en",
+    "generator": "Formularly 0.4.0.1"
+  },
+  "hashes": {
+    "ast": "591a014a70ac5b76956ad5069b446902e0f1dde71eba051d61ab8e80411d3370",
+    "semantic": "d88fb5940f3139b6084cd3c9182f96b7ece2c14ebed170eb16f3b7244e4131cc",
+    "format": "5df6c14cb762bae12236c9a356d98a97aa73935dcc7cb2a76040d1f8c4bf23bc",
+    "payload": "550f1b8e28e7a1c1eca39824321971c1332c0ff455da59281084619ddf912b9b"
+  }
+}

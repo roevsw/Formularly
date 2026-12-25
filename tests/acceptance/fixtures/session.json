@@ -1,0 +1,124 @@
+[
+  {
+    "id": "session.assignment-chain",
+    "description": "Assignments feed later statements in the same session.",
+    "op": "session",
+    "input": null,
+    "options": {
+      "statements": [
+        "a=5",
+        "b=a+2",
+        "a*b"
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          "5",
+          "7",
+          "35"
+        ]
+      }
+    }
+  },
+  {
+    "id": "session.function-and-ans",
+    "description": "A user function and Ans are available to later statements.",
+    "op": "session",
+    "input": null,
+    "options": {
+      "statements": [
+        "a=5",
+        "f(x)=x^2+1",
+        "f(a)",
+        "Ans+1"
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          {
+            "exact": "5"
+          },
+          {
+            "regex": "f\\s*\\(\\s*x\\s*\\)\\s*=\\s*x\\^2\\s*\\+\\s*1"
+          },
+          {
+            "exact": "26"
+          },
+          {
+            "exact": "27"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "session.ans-chain",
+    "description": "Ans refers to the previous answer.",
+    "op": "session",
+    "input": null,
+    "options": {
+      "statements": [
+        "2+3",
+        "Ans*2",
+        "Ans+1"
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          "5",
+          "10",
+          "11"
+        ]
+      }
+    }
+  },
+  {
+    "id": "session.reassignment",
+    "description": "A variable can be reassigned from its previous value.",
+    "op": "session",
+    "input": null,
+    "options": {
+      "statements": [
+        "x=2",
+        "x=x+3",
+        "x"
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          "2",
+          "5",
+          "5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "session.two-argument-function",
+    "description": "A two-argument user function is evaluated.",
+    "op": "session",
+    "input": null,
+    "options": {
+      "statements": [
+        "g(x,y)=x*y+1",
+        "g(3,4)"
+      ]
+    },
+    "expect": {
+      "result": {
+        "list": [
+          {
+            "regex": "g\\s*\\(\\s*x\\s*,\\s*y\\s*\\)\\s*=\\s*x\\s*\\*?\\s*y\\s*\\+\\s*1"
+          },
+          {
+            "exact": "13"
+          }
+        ]
+      }
+    }
+  }
+]

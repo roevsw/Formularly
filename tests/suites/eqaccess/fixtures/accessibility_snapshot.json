@@ -1,0 +1,32 @@
+{
+  "alt_text": "x equals minus b plus or minus square root of b squared minus 4 a c over 2 a.",
+  "equation": "quadratic.eqe",
+  "html_equation": "<div role=\"math\" aria-label=\"x equals minus b plus or minus square root of b squared minus 4 a c over 2 a.\" lang=\"en\" class=\"formularly-equation\" data-equation-style=\"display\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\" alttext=\"x equals minus b plus or minus square root of b squared minus 4 a c over 2 a.\"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo form=\"infix\">-</mo><mi>b</mi><mo form=\"infix\">±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo form=\"infix\">-</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding=\"application/x-equation-editor+json\"><![CDATA[{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"role\":\"relation\",\"type\":\"char\",\"value\":\"=\"},{\"props\":{\"variant\":\"bar\"},\"slots\":[[{\"role\":\"operator\",\"type\":\"char\",\"value\":\"-\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"b\"},{\"role\":\"operator\",\"type\":\"char\",\"value\":\"±\"},{\"props\":{\"index\":false},\"slots\":[[{\"props\":{\"hasSup\":true},\"slots\":[[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"b\"}],[],[{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}]],\"template\":\"scripts\",\"type\":\"template\"},{\"role\":\"operator\",\"type\":\"char\",\"value\":\"-\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"4\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"a\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"c\"}]],\"template\":\"root\",\"type\":\"template\"}],[{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"a\"}]],\"template\":\"frac\",\"type\":\"template\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1}]]></annotation></semantics></math></div>",
+  "linear": "x = (-b ± √(b² - 4ac))/(2a)",
+  "mathml_core": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\" alttext=\"x equals minus b plus or minus square root of b squared minus 4 a c over 2 a.\"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo form=\"infix\">-</mo><mi>b</mi><mo form=\"infix\">±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo form=\"infix\">-</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding=\"application/x-equation-editor+json\"><![CDATA[{\"children\":[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"x\"},{\"role\":\"relation\",\"type\":\"char\",\"value\":\"=\"},{\"props\":{\"variant\":\"bar\"},\"slots\":[[{\"role\":\"operator\",\"type\":\"char\",\"value\":\"-\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"b\"},{\"role\":\"operator\",\"type\":\"char\",\"value\":\"±\"},{\"props\":{\"index\":false},\"slots\":[[{\"props\":{\"hasSup\":true},\"slots\":[[{\"role\":\"variable\",\"type\":\"char\",\"value\":\"b\"}],[],[{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"}]],\"template\":\"scripts\",\"type\":\"template\"},{\"role\":\"operator\",\"type\":\"char\",\"value\":\"-\"},{\"role\":\"number\",\"type\":\"char\",\"value\":\"4\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"a\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"c\"}]],\"template\":\"root\",\"type\":\"template\"}],[{\"role\":\"number\",\"type\":\"char\",\"value\":\"2\"},{\"role\":\"variable\",\"type\":\"char\",\"value\":\"a\"}]],\"template\":\"frac\",\"type\":\"template\"}],\"style\":\"display\",\"type\":\"math\",\"version\":1}]]></annotation></semantics></math>",
+  "mathml_core_no_semantics": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo form=\"infix\">-</mo><mi>b</mi><mo form=\"infix\">±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo form=\"infix\">-</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow></math>",
+  "mathml_full_no_semantics": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo form=\"infix\">-</mo><mi>b</mi><mo form=\"infix\">±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo form=\"infix\">-</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow></math>",
+  "ooxml_attrs": {
+    "descr": "x equals minus b plus or minus square root of b squared minus 4 a c over 2 a.",
+    "name": "Formularly Equation 1",
+    "title": "x = (-b ± √(b² - 4ac))/(2a)"
+  },
+  "picture_metadata": {
+    "alt": "x equals minus b plus or minus square root of b squared minus 4 a c over 2 a.",
+    "lang": "en",
+    "title": "x = (-b ± √(b² - 4ac))/(2a)"
+  },
+  "plain_mathml": {
+    "linear": "1/2 + x²",
+    "plain_text": "(1)/(2)+x^2",
+    "spoken": "1 over 2 plus x squared"
+  },
+  "spoken": "x equals minus b plus or minus square root of b squared minus 4 a c over 2 a",
+  "svg_attrs": {
+    "aria-labelledby": "eq-title eq-desc",
+    "focusable": "false",
+    "lang": "en",
+    "role": "img"
+  },
+  "svg_markup": "<title id=\"eq-title\" lang=\"en\">x = (-b ± √(b² - 4ac))/(2a)</title><desc id=\"eq-desc\" lang=\"en\">x equals minus b plus or minus square root of b squared minus 4 a c over 2 a.</desc>"
+}

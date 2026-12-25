@@ -1,0 +1,25 @@
+[package]
+name = "formularly-js"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+formularly-core = { path = "../formularly-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+base64 = "0.22"
+
+# rquickjs-sys 0.9 ships ready-made bindings for x86_64 on Windows, Linux and
+# macOS and for aarch64 on Linux and macOS, so those targets build without
+# libclang. Other targets generate bindings with bindgen and need libclang.
+[target.'cfg(any(all(target_arch = "x86_64", any(target_os = "windows", target_os = "linux", target_os = "macos")), all(target_arch = "aarch64", any(target_os = "linux", target_os = "macos"))))'.dependencies]
+rquickjs = { version = "0.9", features = ["loader"] }
+
+[target.'cfg(not(any(all(target_arch = "x86_64", any(target_os = "windows", target_os = "linux", target_os = "macos")), all(target_arch = "aarch64", any(target_os = "linux", target_os = "macos")))))'.dependencies]
+rquickjs = { version = "0.9", features = ["bindgen", "loader"] }
+
+[dev-dependencies]
+formularly-ole = { path = "../formularly-ole" }
+zip = { version = "2.6", default-features = false, features = ["deflate"] }

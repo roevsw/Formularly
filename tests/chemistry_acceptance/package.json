@@ -1,0 +1,16 @@
+{
+  "name": "chemcheck-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chemistry acceptance and conformance test pack for Formularly",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/js/oracle.test.mjs tests/js/invariants.test.mjs tests/js/parity.test.mjs tests/js/conformance.test.mjs tests/js/harness.test.mjs tests/js/adapters.test.mjs tests/js/runner.test.mjs",
+    "acceptance": "node scripts/run_acceptance.mjs",
+    "acceptance:strict": "node scripts/run_acceptance.mjs --strict",
+    "report": "node scripts/report.mjs --json",
+    "test:py": "python3 -m unittest discover -s tests/py -p \"test_*.py\" -v"
+  }
+}

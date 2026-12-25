@@ -1,0 +1,172 @@
+{
+  "format": "equation-editor",
+  "version": 1,
+  "title": "Water synthesis",
+  "description": "Hydrogen and oxygen form water over ignition",
+  "latex": "\\ce{2H_{2} + O_{2} ->[ignition] 2H_{2}O}",
+  "ast": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+      {
+        "type": "template",
+        "template": "chem-equation",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "H",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "char",
+              "value": "+",
+              "role": "operator"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "O",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "template",
+              "template": "arrow",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "i",
+                    "role": "symbol"
+                  },
+                  {
+                    "type": "char",
+                    "value": "g",
+                    "role": "symbol"
+                  },
+                  {
+                    "type": "char",
+                    "value": "n",
+                    "role": "symbol"
+                  },
+                  {
+                    "type": "char",
+                    "value": "i",
+                    "role": "symbol"
+                  },
+                  {
+                    "type": "char",
+                    "value": "t",
+                    "role": "symbol"
+                  },
+                  {
+                    "type": "char",
+                    "value": "i",
+                    "role": "symbol"
+                  },
+                  {
+                    "type": "char",
+                    "value": "o",
+                    "role": "symbol"
+                  },
+                  {
+                    "type": "char",
+                    "value": "n",
+                    "role": "symbol"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "kind": "rightarrow"
+              }
+            },
+            {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+            },
+            {
+              "type": "template",
+              "template": "scripts",
+              "slots": [
+                [
+                  {
+                    "type": "char",
+                    "value": "H",
+                    "role": "chem"
+                  }
+                ],
+                [
+                  {
+                    "type": "char",
+                    "value": "2",
+                    "role": "number"
+                  }
+                ],
+                []
+              ],
+              "props": {
+                "hasSub": true,
+                "hasSup": false
+              }
+            },
+            {
+              "type": "char",
+              "value": "O",
+              "role": "chem"
+            }
+          ]
+        ],
+        "props": {
+          "source": "2H2 + O2 ->[ignition] 2H2O"
+        }
+      }
+    ]
+  }
+}

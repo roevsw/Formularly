@@ -1,0 +1,1206 @@
+[
+  [
+    "formatNumber",
+    [
+      "0.30000000000000004",
+      5
+    ]
+  ],
+  [
+    "formatNumber",
+    [
+      12345678,
+      4
+    ]
+  ],
+  [
+    "formatNumber",
+    [
+      0.0001234,
+      3
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "H2O"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Ca(OH)2"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Al2(SO4)3"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "CuSO4·5H2O"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "CuSO4.5H2O"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Na+"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Ca2+"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Fe2+"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Fe^3+"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Fe^{2+}"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "SO4^2-"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "SO4^{2-}"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "SO42-"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "NH4+"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "MnO4^-"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "[Fe(CN)6]^3-"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "CH3COO-"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "2H2O"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "NaCl(aq)"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "H₂O"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Xx2"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Ca(OH2"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "H2O"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "NaCl"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "CaCO3"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "CuSO4·5H2O"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "Ca(OH)2"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "Al2(SO4)3"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "H2SO4"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "C6H12O6"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "Fe2(SO4)3"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "NaCl",
+      {
+        "sigFigs": 3
+      }
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "Xx"
+    ]
+  ],
+  [
+    "percentComposition",
+    [
+      "H2O"
+    ]
+  ],
+  [
+    "percentComposition",
+    [
+      "CH4"
+    ]
+  ],
+  [
+    "percentComposition",
+    [
+      "CaCO3"
+    ]
+  ],
+  [
+    "percentComposition",
+    [
+      "CuSO4·5H2O"
+    ]
+  ],
+  [
+    "molesFromMass",
+    [
+      {
+        "massG": 18.015,
+        "formula": "H2O"
+      }
+    ]
+  ],
+  [
+    "molesFromMass",
+    [
+      {
+        "mass": "500 mg",
+        "molarMass": 100
+      }
+    ]
+  ],
+  [
+    "massFromMoles",
+    [
+      {
+        "moles": 0.5,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "molarity",
+    [
+      {
+        "moles": 0.5,
+        "volumeML": 250
+      }
+    ]
+  ],
+  [
+    "molarity",
+    [
+      {
+        "moles": 0.1,
+        "volume": "200 mL"
+      }
+    ]
+  ],
+  [
+    "molarity",
+    [
+      {
+        "moles": 0.1,
+        "volumeL": 0
+      }
+    ]
+  ],
+  [
+    "molesFromMolarity",
+    [
+      {
+        "molarity": "0.500 M",
+        "volumeML": 50
+      }
+    ]
+  ],
+  [
+    "molarityFromMass",
+    [
+      {
+        "massG": 11.688,
+        "formula": "NaCl",
+        "volumeL": 0.5
+      }
+    ]
+  ],
+  [
+    "massOfSolute",
+    [
+      {
+        "molarity": 0.5,
+        "volumeL": 0.5,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "volumeForSolution",
+    [
+      {
+        "massG": 5.844,
+        "formula": "NaCl",
+        "molarity": 0.5
+      }
+    ]
+  ],
+  [
+    "volumeForSolution",
+    [
+      {
+        "moles": 0.01,
+        "concentration": "20 mM",
+        "unit": "L"
+      }
+    ]
+  ],
+  [
+    "molality",
+    [
+      {
+        "moles": 0.5,
+        "solventMassKg": 2.0
+      }
+    ]
+  ],
+  [
+    "molality",
+    [
+      {
+        "moles": 0.2,
+        "solventMass": "500 g"
+      }
+    ]
+  ],
+  [
+    "molesFromMolality",
+    [
+      {
+        "molality": 0.5,
+        "solventMassG": 500
+      }
+    ]
+  ],
+  [
+    "solventMassForMolality",
+    [
+      {
+        "molality": 0.25,
+        "moles": 0.5
+      }
+    ]
+  ],
+  [
+    "massPercent",
+    [
+      {
+        "soluteMassG": 10,
+        "solutionMassG": 100
+      }
+    ]
+  ],
+  [
+    "massPercent",
+    [
+      {
+        "soluteMass": "5 g",
+        "solutionMass": "50 g"
+      }
+    ]
+  ],
+  [
+    "soluteMassFromPercent",
+    [
+      {
+        "massPercent": 25,
+        "solutionMassG": 200
+      }
+    ]
+  ],
+  [
+    "solutionMassFromPercent",
+    [
+      {
+        "percent": "10%",
+        "soluteMassG": 5
+      }
+    ]
+  ],
+  [
+    "volumePercent",
+    [
+      {
+        "soluteVolumeML": 25,
+        "solutionVolumeML": 100
+      }
+    ]
+  ],
+  [
+    "massVolumePercent",
+    [
+      {
+        "soluteMassG": 5,
+        "solutionVolumeML": 100
+      }
+    ]
+  ],
+  [
+    "moleFraction",
+    [
+      {
+        "molesA": 1,
+        "molesB": 9
+      }
+    ]
+  ],
+  [
+    "moleFraction",
+    [
+      {
+        "components": [
+          {
+            "name": "ethanol",
+            "moles": 1.0
+          },
+          {
+            "name": "water",
+            "moles": 9.0
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "ppm",
+    [
+      {
+        "soluteMassG": 0.001,
+        "solutionMassG": 1000
+      }
+    ]
+  ],
+  [
+    "ppb",
+    [
+      {
+        "soluteMassG": 0.001,
+        "solutionMassG": 1000
+      }
+    ]
+  ],
+  [
+    "density",
+    [
+      {
+        "massG": 50,
+        "volumeML": 25
+      }
+    ]
+  ],
+  [
+    "density",
+    [
+      {
+        "mass": "1.5 kg",
+        "volume": "1.0 L"
+      }
+    ]
+  ],
+  [
+    "molarityFromMassPercent",
+    [
+      {
+        "percent": 37,
+        "densityGPerML": 1.19,
+        "formula": "HCl"
+      }
+    ]
+  ],
+  [
+    "molarityFromMassPercent",
+    [
+      {
+        "massPercent": 10,
+        "density": "1.07 g/mL",
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "massPercentFromMolarity",
+    [
+      {
+        "molarity": 1.0,
+        "densityGPerML": 1.04,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "molalityFromMolarity",
+    [
+      {
+        "molarity": 1.0,
+        "densityGPerML": 1.04,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "molarityFromMolality",
+    [
+      {
+        "molality": 1.0188,
+        "densityGPerML": 1.04,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "molalityFromMassPercent",
+    [
+      {
+        "percent": 10,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "massPercentFromMolality",
+    [
+      {
+        "molality": 1.9013,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 2,
+        "from": "M",
+        "to": "mM"
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": "2 M",
+        "to": "µM"
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 2,
+        "from": "M",
+        "to": "g/L",
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 10,
+        "from": "%",
+        "to": "M",
+        "formula": "NaCl",
+        "densityGPerML": 1.07
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 10,
+        "from": "%",
+        "to": "g/L",
+        "densityGPerML": 1.07
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 1,
+        "from": "ppm",
+        "to": "ppb"
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 1,
+        "from": "mol/kg",
+        "to": "%",
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 1,
+        "from": "mol/kg",
+        "to": "g/L",
+        "formula": "NaCl",
+        "densityGPerML": 1.04
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 2,
+        "from": "M",
+        "to": "g/L"
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 1,
+        "from": "furlongs",
+        "to": "M"
+      }
+    ]
+  ],
+  [
+    "dilution",
+    [
+      {
+        "c1": 2.0,
+        "v1": 50,
+        "c2": 0.5
+      }
+    ]
+  ],
+  [
+    "dilution",
+    [
+      {
+        "c1": 2.0,
+        "v1": "50 mL",
+        "c2": "500 mM"
+      }
+    ]
+  ],
+  [
+    "dilution",
+    [
+      {
+        "c1": "12 M",
+        "c2": "0.5 M",
+        "v2": "1 L"
+      }
+    ]
+  ],
+  [
+    "dilution",
+    [
+      {
+        "v1": 10,
+        "c2": 0.1,
+        "v2": 100
+      }
+    ]
+  ],
+  [
+    "dilution",
+    [
+      {
+        "c1": 2,
+        "v1": 50
+      }
+    ]
+  ],
+  [
+    "dilution",
+    [
+      {
+        "c1": 2,
+        "v1": 50,
+        "c2": 0.5,
+        "v2": 200
+      }
+    ]
+  ],
+  [
+    "mixSolutions",
+    [
+      [
+        {
+          "concentration": "2 M",
+          "volume": "100 mL"
+        },
+        {
+          "concentration": "0 M",
+          "volume": "300 mL"
+        }
+      ]
+    ]
+  ],
+  [
+    "mixSolutions",
+    [
+      {
+        "solutions": [
+          {
+            "concentration": 1,
+            "volume": 100
+          },
+          {
+            "concentration": 3,
+            "volume": 100
+          }
+        ],
+        "cUnit": "mM"
+      }
+    ]
+  ],
+  [
+    "mixMassPercent",
+    [
+      {
+        "parts": [
+          {
+            "percent": 10,
+            "massG": 100
+          },
+          {
+            "percent": 30,
+            "mass": "200 g"
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "prepareDilution",
+    [
+      {
+        "stockPercent": 37,
+        "stockDensityGPerML": 1.19,
+        "formula": "HCl",
+        "targetMolarity": 1.0,
+        "targetVolumeML": 500
+      }
+    ]
+  ],
+  [
+    "prepareDilution",
+    [
+      {
+        "stockMolarity": 2.0,
+        "targetMolarity": 0.5,
+        "targetVolumeML": 200
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "2NaOH + H2SO4 -> Na2SO4 + 2H2O",
+        "given": {
+          "species": "H2SO4",
+          "concentration": "0.100 M",
+          "volume": "25.0 mL"
+        },
+        "target": {
+          "species": "NaOH",
+          "concentration": "0.200 M"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "HCl + NaOH -> NaCl + H2O",
+        "given": {
+          "species": "HCl",
+          "molarity": 1.0,
+          "volumeL": 0.1
+        },
+        "target": {
+          "species": "NaOH",
+          "unit": "g"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "HCl + NaOH -> NaCl + H2O",
+        "given": {
+          "species": "HCl",
+          "molarity": 0.1,
+          "volumeML": 20
+        },
+        "target": {
+          "species": "NaOH",
+          "unit": "mmol"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "H2 + O2 -> H2O",
+        "given": {
+          "species": "H2",
+          "moles": 1
+        },
+        "target": {
+          "species": "H2O"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "HCl + NaOH -> NaCl + H2O",
+        "given": {
+          "species": "KCl",
+          "moles": 1
+        },
+        "target": {
+          "species": "NaOH"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "2NaOH + H2SO4 -> Na2SO4 + 2H2O",
+        "given": {
+          "species": "H2SO4",
+          "molarity": 0.1,
+          "volumeML": 25
+        },
+        "target": {
+          "species": "Na2SO4",
+          "unit": "g"
+        }
+      }
+    ]
+  ],
+  [
+    "titration",
+    [
+      {
+        "equation": "2NaOH + H2SO4 -> Na2SO4 + 2H2O",
+        "analyte": {
+          "species": "H2SO4",
+          "concentration": "0.100 M",
+          "volume": "25.0 mL"
+        },
+        "titrant": {
+          "species": "NaOH",
+          "concentration": "0.200 M"
+        }
+      }
+    ]
+  ],
+  [
+    "vanHoffFactor",
+    [
+      "NaCl"
+    ]
+  ],
+  [
+    "vanHoffFactor",
+    [
+      "CaCl2"
+    ]
+  ],
+  [
+    "vanHoffFactor",
+    [
+      "C6H12O6"
+    ]
+  ],
+  [
+    "vanHoffFactor",
+    [
+      "Al2(SO4)3"
+    ]
+  ],
+  [
+    "vanHoffFactor",
+    [
+      {
+        "formula": "Xx",
+        "i": 2
+      }
+    ]
+  ],
+  [
+    "boilingPointElevation",
+    [
+      {
+        "molality": 1.0,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "freezingPointDepression",
+    [
+      {
+        "molality": 1.0,
+        "formula": "NaCl"
+      }
+    ]
+  ],
+  [
+    "freezingPointDepression",
+    [
+      {
+        "molality": 0.5,
+        "i": 1,
+        "kf": 5.12
+      }
+    ]
+  ],
+  [
+    "osmoticPressure",
+    [
+      {
+        "molarity": 0.1,
+        "temperatureK": 298.15,
+        "i": 1
+      }
+    ]
+  ],
+  [
+    "osmoticPressure",
+    [
+      {
+        "concentration": "0.100 M",
+        "formula": "NaCl",
+        "temperatureK": 310
+      }
+    ]
+  ],
+  [
+    "convertVolume",
+    [
+      {
+        "value": "250 mL",
+        "to": "L"
+      }
+    ]
+  ],
+  [
+    "convertVolume",
+    [
+      {
+        "value": 2,
+        "from": "L",
+        "to": "mL"
+      }
+    ]
+  ],
+  [
+    "convertMass",
+    [
+      {
+        "value": 500,
+        "from": "g",
+        "to": "kg"
+      }
+    ]
+  ],
+  [
+    "convertMass",
+    [
+      {
+        "value": "2 mg",
+        "to": "g"
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "Ag+ + Cl- -> AgCl",
+        "given": {
+          "species": "Ag+",
+          "moles": 0.01
+        },
+        "target": {
+          "species": "AgCl",
+          "unit": "g"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "Cu^2+ + 2e- -> Cu",
+        "given": {
+          "species": "Cu^2+",
+          "moles": 0.1
+        },
+        "target": {
+          "species": "Cu",
+          "unit": "g"
+        }
+      }
+    ]
+  ],
+  [
+    "percentComposition",
+    [
+      "NaCl"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "KMnO4"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "NaOH"
+    ]
+  ],
+  [
+    "molarMass",
+    [
+      "Fe2(SO4)3"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "Fe²⁺"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "SO₄²⁻"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "MnO₄⁻"
+    ]
+  ],
+  [
+    "parseFormula",
+    [
+      "CuSO4*5H2O"
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 1,
+        "from": "ppm",
+        "to": "ppq"
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "Ag+(aq) + Cl-(aq) -> AgCl(s)",
+        "given": {
+          "species": "Ag+",
+          "moles": 0.01
+        },
+        "target": {
+          "species": "AgCl",
+          "unit": "g"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "CuSO4·5H2O -> CuSO4 + 5H2O",
+        "given": {
+          "species": "CuSO4·5H2O",
+          "moles": 0.1
+        },
+        "target": {
+          "species": "H2O",
+          "unit": "g"
+        }
+      }
+    ]
+  ],
+  [
+    "solutionStoichiometry",
+    [
+      {
+        "equation": "\\ce{2NaOH + H2SO4 \\rightarrow Na2SO4 + 2H2O}",
+        "given": {
+          "species": "H2SO4",
+          "molarity": 0.1,
+          "volumeML": 25
+        },
+        "target": {
+          "species": "NaOH",
+          "concentration": "0.200 M"
+        }
+      }
+    ]
+  ],
+  [
+    "convertConcentration",
+    [
+      {
+        "value": 0.25,
+        "from": "fraction",
+        "to": "%v/v"
+      }
+    ]
+  ],
+  [
+    "formatNumber",
+    [
+      "abc",
+      3
+    ]
+  ],
+  [
+    "formatNumber",
+    [
+      "2.675",
+      3
+    ]
+  ]
+]

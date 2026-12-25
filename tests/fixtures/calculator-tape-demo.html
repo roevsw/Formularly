@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularly — calculator results &amp; history preview</title>
+  <link rel="stylesheet" href="/app/styles/main.css">
+  <link rel="stylesheet" href="../../app/styles/calculator-tape.css">
+  <style>
+    body { overflow: auto; padding: 18px; }
+    .demo-wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .demo-wrap { grid-template-columns: minmax(0, 1fr); } }
+    .demo-wrap > * { min-width: 0; }
+    .demo-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); }
+    .demo-panel h1 { font-size: 16px; margin: 0 0 4px; }
+    .demo-panel p { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .demo-row button { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; }
+    .demo-row button:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    #calc-entry { width: 100%; font-family: var(--font-mono); font-size: 13px; }
+    .demo-label { display: block; font-size: 11px; font-weight: 650; color: var(--muted); margin-bottom: 4px; }
+    .demo-log { font-family: var(--font-mono); font-size: 11px; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px; max-height: 160px; overflow: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="demo-wrap">
+    <div class="demo-panel">
+      <h1>Calculator results &amp; history</h1>
+      <p>Preview fixture: the component uses the real LaTeX parser and SVG renderer from the application.</p>
+      <label class="demo-label" for="calc-entry">Calculator entry (reuse target)</label>
+      <input id="calc-entry" type="text" spellcheck="false" autocomplete="off" placeholder="Expression appears here when you reuse a history entry">
+      <div class="demo-row" id="sample-buttons">
+        <button type="button" data-sample="fraction">1/3 + 1/6</button>
+        <button type="button" data-sample="decimal">0.1 + 0.2</button>
+        <button type="button" data-sample="third">1/3</button>
+        <button type="button" data-sample="solve">x² − 5x + 6 = 0</button>
+        <button type="button" data-sample="chem">CH4 + O2 →</button>
+        <button type="button" data-sample="matrix">Matrix inverse</button>
+        <button type="button" data-sample="sqrt">√2</button>
+        <button type="button" data-sample="error">Show error</button>
+      </div>
+      <div class="demo-row" id="theme-buttons">
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+        <button type="button" data-contrast-set="high">High contrast</button>
+        <button type="button" data-contrast-set="normal">Normal contrast</button>
+      </div>
+      <label class="demo-label">Event log</label>
+      <div class="demo-log" id="demo-log">Ready.</div>
+    </div>
+
+    <div id="calculator-tape" class="calc-tape-host" aria-label="Calculator results and history"></div>
+  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module">
+    import { setFontMetrics } from '/app/js/core/metrics.js';
+    import { parseLatex } from '/app/js/core/latex.js';
+    import { renderMathSvg } from '/app/js/core/render.js';
+    import { createCalculatorTape } from '../../app/js/ui/calculator-tape.js';
+
+    const metrics = await fetch('/app/data/font-metrics.json').then(r => r.json());
+    setFontMetrics(metrics);
+
+    const insertedNodes = [];
+    const insertedPayloads = [];
+    const reused = [];
+    const copied = [];
+    const notifications = [];
+    const settingsEvents = [];
+    const editor = {
+      insertNodes(nodes) { insertedNodes.push(nodes); },
+      focus() { window.tapeDemo.focused += 1; },
+    };
+
+    const logEl = document.getElementById('demo-log');
+    function log(line) {
+      logEl.textContent = `${line}\n${logEl.textContent}`.split('\n').slice(0, 12).join('\n');
+    }
+
+    const samples = {
+      fraction: {
+        input: '1/3 + 1/6',
+        exact: '1/2',
+        decimal: '0.5',
+        inputLatex: '\\frac{1}{3} + \\frac{1}{6}',
+        exactLatex: '\\frac{1}{2}',
+        kind: 'number',
+      },
+      decimal: {
+        input: '0.1 + 0.2',
+        exact: '3/10',
+        decimal: '0.3',
+        exactLatex: '\\frac{3}{10}',
+        kind: 'number',
+      },
+      third: {
+        input: '1/3',
+        exact: '1/3',
+        exactLatex: '\\frac{1}{3}',
+        kind: 'number',
+      },
+      solve: {
+        input: 'x^2 - 5x + 6 = 0',
+        exact: 'x = 2, x = 3',
+        inputLatex: 'x^2 - 5x + 6 = 0',
+        exactLatex: 'x = 2,\\quad x = 3',
+        kind: 'equation',
+      },
+      chem: {
+        input: '\\ce{CH4 + O2 ->}',
+        exact: '\\ce{CH4 + 2O2 -> CO2 + 2H2O}',
+        inputLatex: '\\ce{CH4 + O2 ->}',
+        exactLatex: '\\ce{CH4 + 2O2 -> CO2 + 2H2O}',
+        kind: 'chemistry',
+      },
+      matrix: {
+        input: 'A^{-1}',
+        exact: '\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}',
+        inputLatex: 'A^{-1}',
+        exactLatex: '\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}',
+        kind: 'matrix',
+      },
+      sqrt: {
+        input: 'sqrt(2)',
+        exact: '√2',
+        decimal: '1.4142135624',
+        inputLatex: '\\sqrt{2}',
+        exactLatex: '\\sqrt{2}',
+        kind: 'number',
+      },
+    };
+
+    function renderLatex(latex, opts = {}) {
+      const doc = parseLatex(latex).doc;
+      return renderMathSvg(doc, {
+        fontSize: opts.fontSize || 30,
+        editing: false,
+        color: opts.color || 'currentColor',
+      }).svg;
+    }
+
+    const tape = createCalculatorTape({
+      mount: document.getElementById('calculator-tape'),
+      input: document.getElementById('calc-entry'),
+      editor,
+      parseLatex,
+      renderLatex,
+      maxHistory: 50,
+      onReuse: (text, info) => {
+        reused.push({ text, source: info.source || null, index: info.index ?? null });
+        log(`reuse: ${text}`);
+      },
+      onInsert: undefined,
+      copyText: async (text, label) => {
+        copied.push({ text, label });
+        try { await navigator.clipboard.writeText(text); } catch { /* clipboard permission may be absent */ }
+        return true;
+      },
+      notify: (message, type) => {
+        notifications.push({ message, type });
+        log(`notify: ${message}`);
+      },
+      onSettingsChange: (settings, changed) => {
+        settingsEvents.push({ settings: { ...settings }, changed: [...changed] });
+        log(`settings: ${JSON.stringify(settings)}`);
+      },
+    });
+
+    // Record the payloads the component emits without replacing its default editor insertion.
+    tape.el.addEventListener('calculator-tape:insert', event => {
+      insertedPayloads.push(event.detail.payload);
+      log(`insert: ${event.detail.payload.mode} -> ${event.detail.payload.latex || event.detail.payload.text}`);
+    });
+
+    window.tapeDemo = {
+      tape,
+      editor,
+      samples,
+      insertedNodes,
+      insertedPayloads,
+      reused,
+      copied,
+      notifications,
+      settingsEvents,
+      focused: 0,
+      renderLatex,
+      parseLatex,
+      showSample(name) {
+        if (name === 'error') return this.showError();
+        const sample = samples[name];
+        if (!sample) return null;
+        return tape.showResult({ ...sample });
+      },
+      showError() {
+        return tape.showError({ input: '2 + ÷ 3', message: 'Unexpected operator "÷" — check the expression.', code: 'parse_error' });
+      },
+      setTheme(theme) {
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      },
+      setContrast(high) {
+        if (high) document.documentElement.dataset.contrast = 'high';
+        else delete document.documentElement.dataset.contrast;
+      },
+    };
+
+    document.querySelectorAll('[data-sample]').forEach(btn => {
+      btn.addEventListener('click', () => window.tapeDemo.showSample(btn.dataset.sample));
+    });
+    document.querySelectorAll('[data-theme-set]').forEach(btn => {
+      btn.addEventListener('click', () => window.tapeDemo.setTheme(btn.dataset.themeSet));
+    });
+    document.querySelectorAll('[data-contrast-set]').forEach(btn => {
+      btn.addEventListener('click', () => window.tapeDemo.setContrast(btn.dataset.contrastSet === 'high'));
+    });
+  </script>
+</body>
+</html>

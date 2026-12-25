@@ -1,0 +1,97 @@
+{
+  "anchors": {
+    "11pt": {
+      "anchor": {
+        "ascent_pt": 19.476380000000002,
+        "baseline_16ths": 104,
+        "baseline_offset_pt": 6.5,
+        "depth_pt": 6.237000000000001,
+        "descent_pt": 6.5,
+        "dxa_orig": 1737,
+        "dya_orig": 520,
+        "exact_baseline": true,
+        "font_size_pt": 11.0,
+        "height_emu": 329900,
+        "height_pt": 19.476380000000002,
+        "pad_bottom_em": 0.02390909090909082,
+        "pad_bottom_pt": 0.262999999999999,
+        "picture_height_pt": 25.976380000000002,
+        "position_halfpoints": -13,
+        "position_pt": -6.5,
+        "quantize": "ceil",
+        "residual_pt": 0.0,
+        "vml_style": "width:86.861pt;height:25.976pt",
+        "width_emu": 1103133,
+        "width_pt": 86.8608888888889
+      }
+    },
+    "12pt": {
+      "anchor": {
+        "ascent_pt": 21.24696,
+        "baseline_16ths": 112,
+        "baseline_offset_pt": 7.0,
+        "depth_pt": 6.804,
+        "descent_pt": 7.0,
+        "dxa_orig": 1895,
+        "dya_orig": 565,
+        "exact_baseline": true,
+        "font_size_pt": 12.0,
+        "height_emu": 358736,
+        "height_pt": 21.24696,
+        "pad_bottom_em": 0.01633333333333331,
+        "pad_bottom_pt": 0.19599999999999973,
+        "picture_height_pt": 28.24696,
+        "position_halfpoints": -14,
+        "position_pt": -7.0,
+        "quantize": "ceil",
+        "residual_pt": 0.0,
+        "vml_style": "width:94.757pt;height:28.247pt",
+        "width_emu": 1203418,
+        "width_pt": 94.75733333333334
+      }
+    }
+  },
+  "display": true,
+  "layout_em": {
+    "d": 0.5670000000000001,
+    "h": 1.7705800000000003,
+    "w": 7.896444444444445
+  },
+  "padded_0_2em_12pt": {
+    "anchor": {
+      "ascent_pt": 23.64696,
+      "baseline_16ths": 152,
+      "baseline_offset_pt": 9.5,
+      "depth_pt": 9.204,
+      "descent_pt": 9.5,
+      "dxa_orig": 1991,
+      "dya_orig": 663,
+      "exact_baseline": true,
+      "font_size_pt": 12.0,
+      "height_emu": 420966,
+      "height_pt": 23.646960000000004,
+      "pad_bottom_em": 0.024666666666666615,
+      "pad_bottom_pt": 0.2959999999999994,
+      "picture_height_pt": 33.14696,
+      "position_halfpoints": -19,
+      "position_pt": -9.5,
+      "quantize": "ceil",
+      "residual_pt": 0.0,
+      "vml_style": "width:99.557pt;height:33.147pt",
+      "width_emu": 1264378,
+      "width_pt": 99.55733333333333
+    },
+    "metrics": {
+      "depth_em": 0.7670000000000001,
+      "depth_pt": 9.204,
+      "font_size_pt": 12.0,
+      "height_em": 1.9705800000000002,
+      "height_pt": 23.646960000000004,
+      "ink_baseline_16ths": 147,
+      "ink_height_pt": 32.85096,
+      "width_em": 8.296444444444445,
+      "width_pt": 99.55733333333333
+    }
+  },
+  "source": "examples/quadratic-formula.eqe"
+}

@@ -1,0 +1,934 @@
+[
+  {
+    "id": "distributions.normal.pdf-zero",
+    "description": "Standard normal density at zero.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "pdf",
+      "parameters": {
+        "mean": 0,
+        "sd": 1
+      },
+      "x": 0
+    },
+    "expect": {
+      "result": {
+        "approx": 0.3989422804014327,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.normal.cdf-zero",
+    "description": "Standard normal CDF at zero is 0.5.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "cdf",
+      "parameters": {
+        "mean": 0,
+        "sd": 1
+      },
+      "x": 0
+    },
+    "expect": {
+      "result": {
+        "approx": 0.5,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.normal.cdf-1.96",
+    "description": "Standard normal CDF at 1.96 is 0.9750021049.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "cdf",
+      "parameters": {
+        "mean": 0,
+        "sd": 1
+      },
+      "x": 1.96
+    },
+    "expect": {
+      "result": {
+        "approx": 0.9750021048517795,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.normal.cdf-minus-1.96",
+    "description": "Standard normal CDF at -1.96 is 0.0249978951.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "cdf",
+      "parameters": {
+        "mean": 0,
+        "sd": 1
+      },
+      "x": -1.96
+    },
+    "expect": {
+      "result": {
+        "approx": 0.024997895148220435,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.normal.inverse-0.975",
+    "description": "The 97.5th percentile of the standard normal is 1.9599639845.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "inverseCdf",
+      "parameters": {
+        "mean": 0,
+        "sd": 1
+      },
+      "p": 0.975
+    },
+    "expect": {
+      "result": {
+        "approx": 1.959963984540054,
+        "tolerance": 1e-08
+      }
+    }
+  },
+  {
+    "id": "distributions.normal.cdf-mean10-sd2",
+    "description": "Normal(10, 2) CDF at 12.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "cdf",
+      "parameters": {
+        "mean": 10,
+        "sd": 2
+      },
+      "x": 12
+    },
+    "expect": {
+      "result": {
+        "approx": 0.8413447460685429,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.normal.inverse-median",
+    "description": "The median of Normal(10, 2) is 10.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "normal",
+      "operation": "inverseCdf",
+      "parameters": {
+        "mean": 10,
+        "sd": 2
+      },
+      "p": 0.5
+    },
+    "expect": {
+      "result": {
+        "approx": 10.0,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "distributions.binomial.pmf-5",
+    "description": "Binomial(10, 0.5) probability of five successes is 0.24609375.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "binomial",
+      "operation": "pmf",
+      "parameters": {
+        "n": 10,
+        "p": 0.5
+      },
+      "x": 5
+    },
+    "expect": {
+      "result": {
+        "approx": 0.24609375,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.binomial.cdf-5",
+    "description": "Binomial(10, 0.5) CDF at five is 0.623046875.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "binomial",
+      "operation": "cdf",
+      "parameters": {
+        "n": 10,
+        "p": 0.5
+      },
+      "x": 5
+    },
+    "expect": {
+      "result": {
+        "approx": 0.623046875,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.binomial.mean",
+    "description": "Binomial(10, 0.5) mean is 5.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "binomial",
+      "operation": "mean",
+      "parameters": {
+        "n": 10,
+        "p": 0.5
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 5.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.binomial.variance",
+    "description": "Binomial(10, 0.5) variance is 2.5.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "binomial",
+      "operation": "variance",
+      "parameters": {
+        "n": 10,
+        "p": 0.5
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 2.5,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.binomial.n20-p03-pmf-5",
+    "description": "Binomial(20, 0.3) probability of five successes.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "binomial",
+      "operation": "pmf",
+      "parameters": {
+        "n": 20,
+        "p": 0.3
+      },
+      "x": 5
+    },
+    "expect": {
+      "result": {
+        "approx": 0.17886305056987975,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.binomial.n20-p03-cdf-5",
+    "description": "Binomial(20, 0.3) CDF at five.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "binomial",
+      "operation": "cdf",
+      "parameters": {
+        "n": 20,
+        "p": 0.3
+      },
+      "x": 5
+    },
+    "expect": {
+      "result": {
+        "approx": 0.4163708294474814,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.binomial.inverse-median",
+    "description": "Binomial(10, 0.5) lower median is 5.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "binomial",
+      "operation": "inverseCdf",
+      "parameters": {
+        "n": 10,
+        "p": 0.5
+      },
+      "p": 0.5
+    },
+    "expect": {
+      "result": {
+        "approx": 5.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.poisson.pmf-0",
+    "description": "Poisson(3) probability of zero events is e^-3.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "poisson",
+      "operation": "pmf",
+      "parameters": {
+        "lambda": 3
+      },
+      "x": 0
+    },
+    "expect": {
+      "result": {
+        "approx": 0.049787068367863944,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.poisson.pmf-2",
+    "description": "Poisson(3) probability of two events is 9e^-3/2.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "poisson",
+      "operation": "pmf",
+      "parameters": {
+        "lambda": 3
+      },
+      "x": 2
+    },
+    "expect": {
+      "result": {
+        "approx": 0.22404180765538775,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.poisson.cdf-2",
+    "description": "Poisson(3) CDF at two.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "poisson",
+      "operation": "cdf",
+      "parameters": {
+        "lambda": 3
+      },
+      "x": 2
+    },
+    "expect": {
+      "result": {
+        "approx": 0.4231900811268435,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.poisson.cdf-5",
+    "description": "Poisson(3) CDF at five.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "poisson",
+      "operation": "cdf",
+      "parameters": {
+        "lambda": 3
+      },
+      "x": 5
+    },
+    "expect": {
+      "result": {
+        "approx": 0.9160820579686966,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.poisson.mean",
+    "description": "Poisson(3) mean is 3.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "poisson",
+      "operation": "mean",
+      "parameters": {
+        "lambda": 3
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 3.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.poisson.variance",
+    "description": "Poisson(3) variance is 3.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "poisson",
+      "operation": "variance",
+      "parameters": {
+        "lambda": 3
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 3.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.poisson.inverse-median",
+    "description": "Poisson(3) lower median is 3.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "poisson",
+      "operation": "inverseCdf",
+      "parameters": {
+        "lambda": 3
+      },
+      "p": 0.5
+    },
+    "expect": {
+      "result": {
+        "approx": 3.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.geometric.pmf-1",
+    "description": "Geometric(0.25) first-trial probability is 0.25.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "geometric",
+      "operation": "pmf",
+      "parameters": {
+        "p": 0.25
+      },
+      "x": 1
+    },
+    "expect": {
+      "result": {
+        "approx": 0.25,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.geometric.pmf-4",
+    "description": "Geometric(0.25) probability of success on trial four.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "geometric",
+      "operation": "pmf",
+      "parameters": {
+        "p": 0.25
+      },
+      "x": 4
+    },
+    "expect": {
+      "result": {
+        "approx": 0.10546875,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.geometric.cdf-3",
+    "description": "Geometric(0.25) CDF at three is 0.578125.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "geometric",
+      "operation": "cdf",
+      "parameters": {
+        "p": 0.25
+      },
+      "x": 3
+    },
+    "expect": {
+      "result": {
+        "approx": 0.578125,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.geometric.mean",
+    "description": "Geometric(0.25) mean is 4.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "geometric",
+      "operation": "mean",
+      "parameters": {
+        "p": 0.25
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 4.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.geometric.variance",
+    "description": "Geometric(0.25) variance is 12.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "geometric",
+      "operation": "variance",
+      "parameters": {
+        "p": 0.25
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 12.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.geometric.inverse-median",
+    "description": "Geometric(0.25) lower median is 3.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "geometric",
+      "operation": "inverseCdf",
+      "parameters": {
+        "p": 0.25
+      },
+      "p": 0.5
+    },
+    "expect": {
+      "result": {
+        "approx": 3.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.hypergeometric.pmf-0",
+    "description": "Hypergeometric(N=50, K=5, n=10) probability of no successes.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "hypergeometric",
+      "operation": "pmf",
+      "parameters": {
+        "N": 50,
+        "K": 5,
+        "n": 10
+      },
+      "x": 0
+    },
+    "expect": {
+      "result": {
+        "approx": 0.3105627820045687,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.hypergeometric.pmf-2",
+    "description": "Hypergeometric(N=50, K=5, n=10) probability of two successes.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "hypergeometric",
+      "operation": "pmf",
+      "parameters": {
+        "N": 50,
+        "K": 5,
+        "n": 10
+      },
+      "x": 2
+    },
+    "expect": {
+      "result": {
+        "approx": 0.20983971757065453,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.hypergeometric.cdf-2",
+    "description": "Hypergeometric(N=50, K=5, n=10) CDF at two.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "hypergeometric",
+      "operation": "cdf",
+      "parameters": {
+        "N": 50,
+        "K": 5,
+        "n": 10
+      },
+      "x": 2
+    },
+    "expect": {
+      "result": {
+        "approx": 0.9517396968037909,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.hypergeometric.mean",
+    "description": "Hypergeometric mean is n*K/N=1.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "hypergeometric",
+      "operation": "mean",
+      "parameters": {
+        "N": 50,
+        "K": 5,
+        "n": 10
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 1.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.hypergeometric.variance",
+    "description": "Hypergeometric variance is 0.7346938776.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "hypergeometric",
+      "operation": "variance",
+      "parameters": {
+        "N": 50,
+        "K": 5,
+        "n": 10
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 0.7346938775510204,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.chisquare.cdf-95-df1",
+    "description": "Chi-square with one degree of freedom at 3.8414588207 has CDF 0.95.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "chiSquare",
+      "operation": "cdf",
+      "parameters": {
+        "df": 1
+      },
+      "x": 3.841458820694124
+    },
+    "expect": {
+      "result": {
+        "approx": 0.95,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "distributions.chisquare.cdf-95-df5",
+    "description": "Chi-square with five degrees of freedom at 11.0704976935 has CDF 0.95.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "chiSquare",
+      "operation": "cdf",
+      "parameters": {
+        "df": 5
+      },
+      "x": 11.070497693516351
+    },
+    "expect": {
+      "result": {
+        "approx": 0.95,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "distributions.chisquare.pdf-df1",
+    "description": "Chi-square density with one degree of freedom at 1.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "chiSquare",
+      "operation": "pdf",
+      "parameters": {
+        "df": 1
+      },
+      "x": 1
+    },
+    "expect": {
+      "result": {
+        "approx": 0.24197072451914334,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.chisquare.pdf-df3",
+    "description": "Chi-square density with three degrees of freedom at 2.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "chiSquare",
+      "operation": "pdf",
+      "parameters": {
+        "df": 3
+      },
+      "x": 2
+    },
+    "expect": {
+      "result": {
+        "approx": 0.20755374871029736,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.chisquare.mean-df5",
+    "description": "Chi-square mean equals its degrees of freedom.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "chiSquare",
+      "operation": "mean",
+      "parameters": {
+        "df": 5
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 5.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.chisquare.variance-df5",
+    "description": "Chi-square variance is twice its degrees of freedom.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "chiSquare",
+      "operation": "variance",
+      "parameters": {
+        "df": 5
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 10.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.chisquare.inverse-95-df5",
+    "description": "The 95th percentile of chi-square with five degrees of freedom.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "chiSquare",
+      "operation": "inverseCdf",
+      "parameters": {
+        "df": 5
+      },
+      "p": 0.95
+    },
+    "expect": {
+      "result": {
+        "approx": 11.070497693516353,
+        "tolerance": 1e-08
+      }
+    }
+  },
+  {
+    "id": "distributions.studentt.cdf-df10-1.8125",
+    "description": "Student t with ten degrees of freedom at 1.8124611228 has CDF 0.95.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "studentT",
+      "operation": "cdf",
+      "parameters": {
+        "df": 10
+      },
+      "x": 1.8124611228107335
+    },
+    "expect": {
+      "result": {
+        "approx": 0.95,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "distributions.studentt.cdf-df10-2.2281",
+    "description": "Student t with ten degrees of freedom at 2.2281388520 has CDF 0.975.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "studentT",
+      "operation": "cdf",
+      "parameters": {
+        "df": 10
+      },
+      "x": 2.2281388519649385
+    },
+    "expect": {
+      "result": {
+        "approx": 0.975,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "distributions.studentt.pdf-df10-zero",
+    "description": "Student t density with ten degrees of freedom at zero.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "studentT",
+      "operation": "pdf",
+      "parameters": {
+        "df": 10
+      },
+      "x": 0
+    },
+    "expect": {
+      "result": {
+        "approx": 0.38910838396603104,
+        "tolerance": 1e-10
+      }
+    }
+  },
+  {
+    "id": "distributions.studentt.mean-df10",
+    "description": "Student t mean is zero for df>1.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "studentT",
+      "operation": "mean",
+      "parameters": {
+        "df": 10
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 0.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.studentt.variance-df10",
+    "description": "Student t variance is df/(df-2)=1.25 for df=10.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "studentT",
+      "operation": "variance",
+      "parameters": {
+        "df": 10
+      }
+    },
+    "expect": {
+      "result": {
+        "approx": 1.25,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "distributions.studentt.inverse-975-df10",
+    "description": "The 97.5th percentile of t with ten degrees of freedom.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "studentT",
+      "operation": "inverseCdf",
+      "parameters": {
+        "df": 10
+      },
+      "p": 0.975
+    },
+    "expect": {
+      "result": {
+        "approx": 2.228138851986275,
+        "tolerance": 1e-07
+      }
+    }
+  },
+  {
+    "id": "distributions.studentt.inverse-975-df5",
+    "description": "The 97.5th percentile of t with five degrees of freedom.",
+    "op": "distribution",
+    "input": null,
+    "options": {
+      "distribution": "studentT",
+      "operation": "inverseCdf",
+      "parameters": {
+        "df": 5
+      },
+      "p": 0.975
+    },
+    "expect": {
+      "result": {
+        "approx": 2.5705818356363155,
+        "tolerance": 1e-07
+      }
+    }
+  }
+]

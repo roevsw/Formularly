@@ -1,0 +1,10 @@
+[package]
+name = "formularly-uninstall-ca"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Removes Formularly's local data folders during a Windows Installer uninstall."
+
+[lib]
+name = "formularly_uninstall_ca"
+crate-type = ["cdylib", "rlib"]

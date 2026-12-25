@@ -1,0 +1,580 @@
+{
+  "assign": [
+    "KMnO4",
+    "H2SO4",
+    "H2O2",
+    "Na2O2",
+    "KO2",
+    "KO3",
+    "OF2",
+    "O2F2",
+    "Fe2(SO4)3",
+    "NH4NO3",
+    "(NH4)2Cr2O7",
+    "Na2S2O3",
+    "Fe3O4",
+    "Pb3O4",
+    "Mn3O4",
+    "Co3O4",
+    "U3O8",
+    "Pr6O11",
+    "Tb4O7",
+    "FeS2",
+    "CuSO4·5H2O",
+    "CH3CH2OH",
+    "CH3COOH",
+    "CH3CHO",
+    "CH3COCH3",
+    "CH3OCH3",
+    "HCOOH",
+    "HCOOCH3",
+    "CH3COOCH3",
+    "C2H5OH",
+    "C6H6",
+    "C6H5OH",
+    "C6H5CH3",
+    "CH3NO2",
+    "CH3CN",
+    "CH3NH2",
+    "HCN",
+    "NaBH4",
+    "LiAlH4",
+    "SiH4",
+    "PH3",
+    "NH3",
+    "ClO4^-",
+    "ClO3^-",
+    "ClO2^-",
+    "ClO^-",
+    "ClO2",
+    "BrO3^-",
+    "IO4^-",
+    "Cr2O7^2-",
+    "CrO4^2-",
+    "MnO4^2-",
+    "S2O8^2-",
+    "H2SO5",
+    "K3[Fe(CN)6]",
+    "K4[Fe(CN)6]",
+    "[Cu(NH3)4]^2+",
+    "Hg2^2+",
+    "N3^-",
+    "O2",
+    "O2^-",
+    "O2^2-",
+    "Fe2+",
+    "Fe^2+",
+    "Fe^{2+}",
+    "MnO4^-",
+    "SO4^2-",
+    "[Fe(CN)6]^3-",
+    "NH4+",
+    "H3O+",
+    "Na2CO3·10H2O",
+    "CaC2",
+    "ZnO2",
+    "LiCoO2",
+    "UO2^2+",
+    "UO2",
+    "Na2CO3",
+    "KClO3",
+    "NaNO2",
+    "KNO3",
+    "K2MnO4",
+    "K2CrO4",
+    "NH4NO2",
+    "NaH",
+    "KH",
+    "Na3N",
+    "Mg3N2",
+    "AlN",
+    "Fe4N",
+    "Fe3C",
+    "Al4C3",
+    "MoS2",
+    "WS2",
+    "TiS2",
+    "Na2S2",
+    "CaO2",
+    "BaO2",
+    "MgO2",
+    "CdO2",
+    "NaOH",
+    "Ca(OH)2",
+    "Al(OH)3",
+    "Fe(OH)3",
+    "Zn(OH)2",
+    "NaHCO3",
+    "NaHSO4",
+    "Ca3(PO4)2",
+    "Na2HPO4",
+    "KAl(SO4)2·12H2O",
+    "BaTiO3",
+    "LaAlO3",
+    "LiFePO4",
+    "FeCr2O4",
+    "NiFe2O4",
+    "YBa2Cu3O7",
+    "LiMn2O4",
+    "Na2FeO4",
+    "K2FeO4",
+    "NaO2",
+    "RbO2",
+    "CsO2",
+    "RbO3",
+    "HO2",
+    "NaHO2",
+    "H2O",
+    "NaCl",
+    "FeCl3",
+    "FeCl2",
+    "CuCl",
+    "CuCl2",
+    "Ag2O",
+    "ZnCl2",
+    "Al2O3",
+    "Al2S3",
+    "SiO2",
+    "B2O3",
+    "H3BO3",
+    "P4O10",
+    "PCl3",
+    "PCl5",
+    "NCl3",
+    "SF6",
+    "SCl2",
+    "S2Cl2",
+    "BrCl",
+    "ICl",
+    "ICl3",
+    "ClF",
+    "XeF2",
+    "XeF4",
+    "XeF6",
+    "XeO3",
+    "XeO4",
+    "KrF2",
+    "OsO4",
+    "RuO4",
+    "Mn2O7",
+    "CrO3",
+    "V2O5",
+    "TiO2",
+    "ZrO2",
+    "UO3",
+    "FeO",
+    "Fe2O3",
+    "Cu2O",
+    "CuO",
+    "MnO",
+    "Mn2O3",
+    "MnO2",
+    "VO2",
+    "V2O3",
+    "Cr2O3",
+    "CoO",
+    "Co2O3",
+    "NiO",
+    "Ni2O3",
+    "SnO2",
+    "PbO2",
+    "PbO",
+    "P2S5",
+    "CS2",
+    "COS",
+    "CSe2",
+    "H2S",
+    "H2Se",
+    "H2Te",
+    "FeS",
+    "Cu2S",
+    "NiS",
+    "ZnS",
+    "HgS",
+    "PbS",
+    "SnS2",
+    "BN",
+    "SiC",
+    "C3N4",
+    "S4N4",
+    "P3N5",
+    "HNO3",
+    "HNO2",
+    "H2SO3",
+    "H2SO4",
+    "HClO",
+    "HClO2",
+    "HClO3",
+    "HClO4",
+    "H3PO4",
+    "H3PO3",
+    "H3PO2",
+    "H4P2O7",
+    "K2S2O8",
+    "Na2S2O8",
+    "K2Cr2O7",
+    "FeSO4",
+    "Cu(NO3)2",
+    "Al(NO3)3",
+    "AgNO3",
+    "Pb(NO3)2",
+    "CaSO4",
+    "BaSO4",
+    "MgSO4",
+    "Na2SO4",
+    "K2SO4",
+    "NH4Cl",
+    "(NH4)2SO4",
+    "Na3PO4",
+    "NaH2PO4",
+    "KHCO3",
+    "Ca(HCO3)2",
+    "NaHSO3",
+    "KNO2",
+    "NaNO3",
+    "KClO4",
+    "KBrO3",
+    "KIO3",
+    "KIO4",
+    "NaIO4",
+    "Na2SiO3",
+    "NaBO2",
+    "Na2B4O7",
+    "NaAlO2",
+    "Na2MoO4",
+    "Na2WO4",
+    "Fe4[Fe(CN)6]3",
+    "K3[Co(CN)6]",
+    "K3[Cr(CN)6]"
+  ],
+  "analyze": [
+    "Zn + CuSO4 -> ZnSO4 + Cu",
+    "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O",
+    "Cr2O7^2- + 6Fe^2+ + 14H^+ -> 2Cr^3+ + 6Fe^3+ + 7H2O",
+    "Fe2O3 + 3CO -> 2Fe + 3CO2",
+    "Cl2 + 2NaOH -> NaCl + NaClO + H2O",
+    "2H2O2 -> 2H2O + O2",
+    "2KClO3 -> 2KCl + 3O2",
+    "2Na + 2H2O -> 2NaOH + H2",
+    "Zn + 2HCl -> ZnCl2 + H2",
+    "HCl + NaOH -> NaCl + H2O",
+    "AgNO3 + NaCl -> AgCl + NaNO3",
+    "CaCO3 -> CaO + CO2",
+    "2FeCl3 + 2KI -> 2FeCl2 + 2KCl + I2",
+    "SO2 + 2H2S -> 3S + 2H2O",
+    "3Cu + 8HNO3 -> 3Cu(NO3)2 + 2NO + 4H2O",
+    "2MnO4^- + 5H2O2 + 6H^+ -> 2Mn^2+ + 5O2 + 8H2O",
+    "2Al + 2NaOH + 6H2O -> 2Na[Al(OH)4] + 3H2",
+    "Cu + 4HNO3 -> Cu(NO3)2 + 2NO2 + 2H2O",
+    "Fe + S -> FeS",
+    "2Na2O2 + 2H2O -> 4NaOH + O2",
+    "CH4 + 2O2 -> CO2 + 2H2O",
+    "C2H5OH + 3O2 -> 2CO2 + 3H2O",
+    "4FeS2 + 11O2 -> 2Fe2O3 + 8SO2",
+    "4NH3 + 5O2 -> 4NO + 6H2O",
+    "2KMnO4 + 16HCl -> 2KCl + 2MnCl2 + 5Cl2 + 8H2O"
+  ],
+  "balance": [
+    "CH4 + O2 -> CO2 + H2O",
+    "C3H8 + O2 -> CO2 + H2O",
+    "Fe2O3 + CO -> Fe + CO2",
+    "Cu + HNO3 -> Cu(NO3)2 + NO + H2O",
+    "KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O",
+    "K2Cr2O7 + HCl -> KCl + CrCl3 + Cl2 + H2O",
+    "Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O",
+    "NH4NO3 -> N2O + H2O",
+    "MnO4^- + Fe2+ + H+ -> Mn^2+ + Fe^3+ + H2O",
+    "C2O4^2- + MnO4^- + H+ -> CO2 + Mn^2+ + H2O",
+    "S2O3^2- + I2 -> S4O6^2- + I^-",
+    "Na + H2O -> NaOH + H2",
+    "CaCO3 -> CaO + CO2",
+    "HCl + NaOH -> NaCl + H2O",
+    "Zn + CuSO4 -> ZnSO4 + Cu",
+    "AgNO3 + NaCl -> AgCl(s) + NaNO3",
+    "Al2(SO4)3 + Ca(OH)2 -> Al(OH)3 + CaSO4",
+    "Fe3O4 + CO -> Fe + CO2",
+    "KClO3 -> KCl + O2",
+    "H2O2 -> H2O + O2",
+    "P4O10 + H2O -> H3PO4",
+    "C2H5OH + O2 -> CO2 + H2O",
+    "C6H12O6 + O2 -> CO2 + H2O",
+    "Cu(NO3)2 -> CuO + NO2 + O2",
+    "FeS2 + O2 -> Fe2O3 + SO2",
+    "NH3 + O2 -> NO + H2O",
+    "NH3 + O2 -> N2 + H2O",
+    "Cr2O7^2- + C2H5OH + H+ -> Cr^3+ + CH3COOH + H2O",
+    "Cu + HNO3 -> Cu(NO3)2 + NO + NO2 + H2O",
+    "Fe + O2 -> FeO + Fe2O3 + Fe3O4",
+    "P + O2 -> P2O3 + P2O5 + P4O10"
+  ],
+  "half": [
+    [
+      "MnO4^- -> Mn^2+",
+      "acidic"
+    ],
+    [
+      "MnO4^- -> Mn^2+",
+      "basic"
+    ],
+    [
+      "Cr2O7^2- -> Cr^3+",
+      "acidic"
+    ],
+    [
+      "Cr2O7^2- -> Cr^3+",
+      "basic"
+    ],
+    [
+      "Fe^2+ -> Fe^3+",
+      "acidic"
+    ],
+    [
+      "Zn -> Zn^2+",
+      "acidic"
+    ],
+    [
+      "Cu^2+ -> Cu",
+      "acidic"
+    ],
+    [
+      "O2 -> H2O",
+      "acidic"
+    ],
+    [
+      "MnO4^- -> MnO2",
+      "basic"
+    ],
+    [
+      "SO3^2- -> SO4^2-",
+      "basic"
+    ],
+    [
+      "H2O2 -> H2O",
+      "acidic"
+    ],
+    [
+      "Cl2 -> Cl^-",
+      "acidic"
+    ],
+    [
+      "NO3^- -> NO",
+      "acidic"
+    ],
+    [
+      "Cl2 -> ClO^-",
+      "basic"
+    ],
+    [
+      "FeS2 -> Fe^3+ + SO4^2-",
+      "acidic"
+    ],
+    [
+      "H2O2 -> O2",
+      "acidic"
+    ],
+    [
+      "NO2^- -> NO3^-",
+      "acidic"
+    ],
+    [
+      "NO2^- -> NO3^-",
+      "basic"
+    ],
+    [
+      "NH4^+ -> NO3^-",
+      "acidic"
+    ],
+    [
+      "MnO4^- -> MnO4^2-",
+      "basic"
+    ],
+    [
+      "S2O8^2- -> SO4^2-",
+      "acidic"
+    ],
+    [
+      "IO3^- -> I2",
+      "acidic"
+    ],
+    [
+      "H2 -> H^+",
+      "acidic"
+    ]
+  ],
+  "combine": [
+    [
+      "Fe^2+ -> Fe^3+",
+      "MnO4^- -> Mn^2+",
+      "acidic"
+    ],
+    [
+      "Zn -> Zn^2+",
+      "Cu^2+ -> Cu",
+      "acidic"
+    ],
+    [
+      "Cr2O7^2- -> Cr^3+",
+      "Fe^2+ -> Fe^3+",
+      "acidic"
+    ],
+    [
+      "SO3^2- -> SO4^2-",
+      "MnO4^- -> MnO2",
+      "basic"
+    ],
+    [
+      "Cl2 -> ClO^-",
+      "Cl2 -> Cl^-",
+      "basic"
+    ],
+    [
+      "MnO4^- -> Mn^2+",
+      "Fe^2+ -> Fe^3+",
+      "acidic"
+    ]
+  ],
+  "redox": [
+    [
+      "H2O2 + MnO4^- + H+ -> Mn^2+ + O2 + H2O",
+      "acidic"
+    ],
+    [
+      "MnO4^- + Fe2+ + H+ -> Mn^2+ + Fe3+ + H2O",
+      "acidic"
+    ],
+    [
+      "Cr2O7^2- + Fe2+ + H^+ -> Cr^3+ + Fe^3+ + H2O",
+      "acidic"
+    ],
+    [
+      "CH4 + O2 -> CO2 + H2O",
+      "acidic"
+    ],
+    [
+      "C2H4 + O2 -> CO2 + H2O",
+      "acidic"
+    ],
+    [
+      "Fe2O3 + CO -> Fe + CO2",
+      "acidic"
+    ],
+    [
+      "Zn + Cu^2+ -> Zn^2+ + Cu",
+      "acidic"
+    ],
+    [
+      "MnO4^- + SO3^2- + H2O -> MnO2 + SO4^2- + OH^-",
+      "basic"
+    ],
+    [
+      "Cu + HNO3 -> Cu(NO3)2 + NO + H2O",
+      "acidic"
+    ],
+    [
+      "KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O",
+      "acidic"
+    ],
+    [
+      "Cl2 + NaOH -> NaCl + NaClO + H2O",
+      "basic"
+    ],
+    [
+      "H2O2 -> H2O + O2",
+      "acidic"
+    ],
+    [
+      "C2O4^2- + MnO4^- + H^+ -> CO2 + Mn^2+ + H2O",
+      "acidic"
+    ],
+    [
+      "C3H8 + O2 -> CO2 + H2O",
+      "acidic"
+    ],
+    [
+      "C2H5OH + O2 -> CO2 + H2O",
+      "acidic"
+    ],
+    [
+      "MnO4^-(aq) + Fe2+(aq) + H+(aq) -> Mn2+(aq) + Fe3+(aq) + H2O(l)",
+      "acidic"
+    ],
+    [
+      "Cu + HNO3 -> Cu(NO3)2 + NO + NO2 + H2O",
+      "acidic"
+    ],
+    [
+      "Fe + O2 -> FeO + Fe2O3 + Fe3O4",
+      "acidic"
+    ]
+  ],
+  "derive": [
+    [
+      "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O",
+      "acidic"
+    ],
+    [
+      "CH4 + 2O2 -> CO2 + 2H2O",
+      "acidic"
+    ],
+    [
+      "Fe2O3 + 3CO -> 2Fe + 3CO2",
+      "acidic"
+    ],
+    [
+      "Zn + Cu^2+ -> Zn^2+ + Cu",
+      "acidic"
+    ],
+    [
+      "Cl2 + 2NaOH -> NaCl + NaClO + H2O",
+      "basic"
+    ]
+  ],
+  "parse": [
+    "Fe2+",
+    "Fe^2+",
+    "Fe^{2+}",
+    "MnO4^-",
+    "MnO4-",
+    "Cr2O7^2-",
+    "[Fe(CN)6]^3-",
+    "[Fe(CN)6]3-",
+    "NH4+",
+    "H3O+",
+    "SO4^2-",
+    "SO4 2-",
+    "CuSO4·5H2O",
+    "CuSO4.5H2O",
+    "\\ce{MnO4^-}",
+    "MnO₄⁻",
+    "Fe²⁺",
+    "SO₄²⁻",
+    "Fe2+(aq)",
+    "2H2O",
+    "5Fe2+",
+    "e-",
+    "e^-",
+    "2e-",
+    "I3-",
+    "Br3-",
+    "S2O3^2-"
+  ],
+  "format": [
+    "KMnO4",
+    "Fe3O4",
+    "NH4NO3",
+    "Na2S2O3",
+    "CH3COOH",
+    "KO2",
+    "O2^-"
+  ],
+  "formatRedox": [
+    "Zn + CuSO4 -> ZnSO4 + Cu",
+    "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O",
+    "Cr2O7^2- + 6Fe^2+ + 14H^+ -> 2Cr^3+ + 6Fe^3+ + 7H2O",
+    "Fe2O3 + 3CO -> 2Fe + 3CO2",
+    "Cl2 + 2NaOH -> NaCl + NaClO + H2O",
+    "2H2O2 -> 2H2O + O2",
+    "2KClO3 -> 2KCl + 3O2",
+    "2Na + 2H2O -> 2NaOH + H2"
+  ]
+}

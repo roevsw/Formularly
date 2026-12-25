@@ -1,0 +1,9992 @@
+{
+ "version": 1,
+ "inputCases": [
+  {
+   "name": "big four arithmetic",
+   "input": "2+3×4",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "3"
+       },
+       {
+        "type": "num",
+        "value": "4"
+       }
+      ],
+      "op": "*",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "2 + 3 * 4"
+  },
+  {
+   "name": "decimal addition stays exact",
+   "input": "0.1+0.2",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "0.1"
+     },
+     {
+      "type": "num",
+      "value": "0.2"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "0.1 + 0.2"
+  },
+  {
+   "name": "fraction addition",
+   "input": "1/3 + 1/6",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "3"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "6"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "1 / 3 + 1 / 6"
+  },
+  {
+   "name": "sine call",
+   "input": "sin(30)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "30"
+     }
+    ],
+    "name": "sin",
+    "type": "call"
+   },
+   "text": "sin(30)"
+  },
+  {
+   "name": "natural log of e squared",
+   "input": "ln(e^2)",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "e",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "2"
+       }
+      ],
+      "op": "^",
+      "type": "op"
+     }
+    ],
+    "name": "ln",
+    "type": "call"
+   },
+   "text": "ln(e^2)"
+  },
+  {
+   "name": "factorial",
+   "input": "10!",
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "10"
+    },
+    "type": "factorial"
+   },
+   "text": "10!"
+  },
+  {
+   "name": "combinations",
+   "input": "nCr(10,3)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "10"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "name": "nCr",
+    "type": "call"
+   },
+   "text": "nCr(10, 3)"
+  },
+  {
+   "name": "complex product",
+   "input": "(1+2i)(3−i)",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "args": [
+         {
+          "type": "num",
+          "value": "2"
+         },
+         {
+          "name": "i",
+          "type": "sym"
+         }
+        ],
+        "op": "*",
+        "type": "op"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "3"
+       },
+       {
+        "name": "i",
+        "type": "sym"
+       }
+      ],
+      "op": "-",
+      "type": "op"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "(1 + 2 * i) * (3 - i)"
+  },
+  {
+   "name": "square root of negative",
+   "input": "√(−4)",
+   "ir": {
+    "index": null,
+    "radicand": {
+     "type": "num",
+     "value": "-4"
+    },
+    "type": "root"
+   },
+   "text": "sqrt(-4)"
+  },
+  {
+   "name": "sqrt call",
+   "input": "sqrt(-4)",
+   "ir": {
+    "index": null,
+    "radicand": {
+     "type": "num",
+     "value": "-4"
+    },
+    "type": "root"
+   },
+   "text": "sqrt(-4)"
+  },
+  {
+   "name": "hex literal",
+   "input": "0xFF",
+   "ir": {
+    "type": "num",
+    "value": "255"
+   },
+   "text": "255"
+  },
+  {
+   "name": "binary literal",
+   "input": "0b1010",
+   "ir": {
+    "type": "num",
+    "value": "10"
+   },
+   "text": "10"
+  },
+  {
+   "name": "octal literal",
+   "input": "0o17",
+   "ir": {
+    "type": "num",
+    "value": "15"
+   },
+   "text": "15"
+  },
+  {
+   "name": "scientific notation",
+   "input": "3e8",
+   "ir": {
+    "type": "num",
+    "value": "300000000"
+   },
+   "text": "300000000"
+  },
+  {
+   "name": "small scientific notation",
+   "input": "1.2e-3",
+   "ir": {
+    "type": "num",
+    "value": "0.0012"
+   },
+   "text": "0.0012"
+  },
+  {
+   "name": "leading dot",
+   "input": ".5",
+   "ir": {
+    "type": "num",
+    "value": "0.5"
+   },
+   "text": "0.5"
+  },
+  {
+   "name": "trailing dot",
+   "input": "5.",
+   "ir": {
+    "type": "num",
+    "value": "5"
+   },
+   "text": "5"
+  },
+  {
+   "name": "quadratic equation",
+   "input": "x²−5x+6=0",
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "x",
+           "type": "sym"
+          },
+          {
+           "type": "num",
+           "value": "2"
+          }
+         ],
+         "op": "^",
+         "type": "op"
+        },
+        {
+         "args": [
+          {
+           "type": "num",
+           "value": "5"
+          },
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "op": "*",
+         "type": "op"
+        }
+       ],
+       "op": "-",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "6"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "relation"
+   },
+   "text": "x^2 - 5 * x + 6 = 0"
+  },
+  {
+   "name": "quadratic ascii",
+   "input": "x^2-5x+6=0",
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "x",
+           "type": "sym"
+          },
+          {
+           "type": "num",
+           "value": "2"
+          }
+         ],
+         "op": "^",
+         "type": "op"
+        },
+        {
+         "args": [
+          {
+           "type": "num",
+           "value": "5"
+          },
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "op": "*",
+         "type": "op"
+        }
+       ],
+       "op": "-",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "6"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "relation"
+   },
+   "text": "x^2 - 5 * x + 6 = 0"
+  },
+  {
+   "name": "solution list",
+   "input": "x = 2, 3",
+   "ir": {
+    "type": "solution",
+    "values": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "variable": "x"
+   },
+   "text": "x = 2, 3"
+  },
+  {
+   "name": "repeated solution list",
+   "input": "x = 2, x = 3",
+   "ir": {
+    "type": "solution",
+    "values": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "variable": "x"
+   },
+   "text": "x = 2, 3"
+  },
+  {
+   "name": "system different variables",
+   "input": "x=2, y=3",
+   "ir": {
+    "items": [
+     {
+      "left": {
+       "name": "x",
+       "type": "sym"
+      },
+      "op": "=",
+      "right": {
+       "type": "num",
+       "value": "2"
+      },
+      "type": "relation"
+     },
+     {
+      "left": {
+       "name": "y",
+       "type": "sym"
+      },
+      "op": "=",
+      "right": {
+       "type": "num",
+       "value": "3"
+      },
+      "type": "relation"
+     }
+    ],
+    "type": "list"
+   },
+   "text": "x = 2, y = 3"
+  },
+  {
+   "name": "linear system",
+   "input": "2x+y=5, x−y=1",
+   "ir": {
+    "items": [
+     {
+      "left": {
+       "args": [
+        {
+         "args": [
+          {
+           "type": "num",
+           "value": "2"
+          },
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "op": "*",
+         "type": "op"
+        },
+        {
+         "name": "y",
+         "type": "sym"
+        }
+       ],
+       "op": "+",
+       "type": "op"
+      },
+      "op": "=",
+      "right": {
+       "type": "num",
+       "value": "5"
+      },
+      "type": "relation"
+     },
+     {
+      "left": {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        },
+        {
+         "name": "y",
+         "type": "sym"
+        }
+       ],
+       "op": "-",
+       "type": "op"
+      },
+      "op": "=",
+      "right": {
+       "type": "num",
+       "value": "1"
+      },
+      "type": "relation"
+     }
+    ],
+    "type": "list"
+   },
+   "text": "2 * x + y = 5, x - y = 1"
+  },
+  {
+   "name": "unicode integral",
+   "input": "∫₀¹ x² dx",
+   "ir": {
+    "integrand": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "integral",
+    "upper": {
+     "type": "num",
+     "value": "1"
+    },
+    "variable": "x"
+   },
+   "text": "\\int_{0}^{1} {x^2} \\, dx"
+  },
+  {
+   "name": "derivative plain",
+   "input": "d/dx (x·sin x)",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "name": "sin",
+       "type": "call"
+      }
+     ],
+     "op": "*",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {x * sin(x)}"
+  },
+  {
+   "name": "derivative without parens",
+   "input": "d/dx x sin x",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "name": "sin",
+       "type": "call"
+      }
+     ],
+     "op": "*",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {x * sin(x)}"
+  },
+  {
+   "name": "second derivative plain",
+   "input": "d^2/dx^2 x^3",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "3"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d^{2}}{dx^{2}} {x^3}"
+  },
+  {
+   "name": "implicit pi product",
+   "input": "2πr",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "args": [
+       {
+        "name": "pi",
+        "type": "sym"
+       },
+       {
+        "name": "r",
+        "type": "sym"
+       }
+      ],
+      "op": "*",
+      "type": "op"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "2 * (pi * r)"
+  },
+  {
+   "name": "letter product split",
+   "input": "xy",
+   "ir": {
+    "args": [
+     {
+      "name": "x",
+      "type": "sym"
+     },
+     {
+      "name": "y",
+      "type": "sym"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "x * y"
+  },
+  {
+   "name": "implicit parens",
+   "input": "2(x+1)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "1"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "2 * (x + 1)"
+  },
+  {
+   "name": "difference of squares",
+   "input": "(x+1)(x−1)",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "1"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "1"
+       }
+      ],
+      "op": "-",
+      "type": "op"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "(x + 1) * (x - 1)"
+  },
+  {
+   "name": "implicit function product",
+   "input": "2 sin x",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "sin",
+      "type": "call"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "2 * sin(x)"
+  },
+  {
+   "name": "function definition",
+   "input": "f(x)=x^2+1",
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "name": "f",
+     "type": "call"
+    },
+    "op": "=",
+    "right": {
+     "args": [
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        },
+        {
+         "type": "num",
+         "value": "2"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "type": "relation"
+   },
+   "text": "f(x) = x^2 + 1"
+  },
+  {
+   "name": "function call",
+   "input": "f(3)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "name": "f",
+    "type": "call"
+   },
+   "text": "f(3)"
+  },
+  {
+   "name": "absolute value",
+   "input": "|x|+1",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "abs",
+      "type": "call"
+     },
+     {
+      "type": "num",
+      "value": "1"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "abs(x) + 1"
+  },
+  {
+   "name": "implicit absolute product",
+   "input": "2|x|",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "abs",
+      "type": "call"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "2 * abs(x)"
+  },
+  {
+   "name": "mod keyword",
+   "input": "17 mod 5",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "17"
+     },
+     {
+      "type": "num",
+      "value": "5"
+     }
+    ],
+    "op": "mod",
+    "type": "op"
+   },
+   "text": "17 mod 5"
+  },
+  {
+   "name": "mod function",
+   "input": "mod(17,5)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "17"
+     },
+     {
+      "type": "num",
+      "value": "5"
+     }
+    ],
+    "op": "mod",
+    "type": "op"
+   },
+   "text": "17 mod 5"
+  },
+  {
+   "name": "bracket matrix nested",
+   "input": "[[1,2],[3,4]]",
+   "ir": {
+    "fence": "bracket",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "[[1, 2], [3, 4]]"
+  },
+  {
+   "name": "bracket matrix semicolons",
+   "input": "[1,2;3,4]",
+   "ir": {
+    "fence": "bracket",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "[[1, 2], [3, 4]]"
+  },
+  {
+   "name": "vector brackets",
+   "input": "[1,2,3]",
+   "ir": {
+    "items": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "type": "vector"
+   },
+   "text": "[1, 2, 3]"
+  },
+  {
+   "name": "vector angle brackets",
+   "input": "⟨1,2,3⟩",
+   "ir": {
+    "items": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "type": "vector"
+   },
+   "text": "[1, 2, 3]"
+  },
+  {
+   "name": "degree postfix",
+   "input": "30°",
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "30"
+    },
+    "type": "degree"
+   },
+   "text": "30°"
+  },
+  {
+   "name": "percent postfix",
+   "input": "50%",
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "50"
+    },
+    "type": "percent"
+   },
+   "text": "50%"
+  },
+  {
+   "name": "percent addition",
+   "input": "200+10%",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "200"
+     },
+     {
+      "arg": {
+       "type": "num",
+       "value": "10"
+      },
+      "type": "percent"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "200 + 10%"
+  },
+  {
+   "name": "power right associative",
+   "input": "2^3^2",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "3"
+       },
+       {
+        "type": "num",
+        "value": "2"
+       }
+      ],
+      "op": "^",
+      "type": "op"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "text": "2^3^2"
+  },
+  {
+   "name": "unary minus and power",
+   "input": "-2^2",
+   "ir": {
+    "arg": {
+     "args": [
+      {
+       "type": "num",
+       "value": "2"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "type": "neg"
+   },
+   "text": "-2^2"
+  },
+  {
+   "name": "parenthesised negative base",
+   "input": "(-2)^2",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "-2"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "text": "(-2)^2"
+  },
+  {
+   "name": "negative exponent",
+   "input": "2^-3",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "-3"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "text": "2^(-3)"
+  },
+  {
+   "name": "division before implicit multiply",
+   "input": "1/2x",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "2"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     },
+     {
+      "name": "x",
+      "type": "sym"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "1 / 2 * x"
+  },
+  {
+   "name": "sine degree implicit",
+   "input": "sin 30°",
+   "ir": {
+    "args": [
+     {
+      "arg": {
+       "type": "num",
+       "value": "30"
+      },
+      "type": "degree"
+     }
+    ],
+    "name": "sin",
+    "type": "call"
+   },
+   "text": "sin(30°)"
+  },
+  {
+   "name": "pythagorean identity",
+   "input": "sin^2(x)+cos^2(x)=1",
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "name": "sin",
+         "type": "call"
+        },
+        {
+         "type": "num",
+         "value": "2"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      },
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "name": "cos",
+         "type": "call"
+        },
+        {
+         "type": "num",
+         "value": "2"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "relation"
+   },
+   "text": "sin(x)^2 + cos(x)^2 = 1"
+  },
+  {
+   "name": "inverse sine",
+   "input": "sin^{-1}(0.5)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "0.5"
+     }
+    ],
+    "name": "asin",
+    "type": "call"
+   },
+   "text": "asin(0.5)"
+  },
+  {
+   "name": "subscripts",
+   "input": "x_1 + x_2",
+   "ir": {
+    "args": [
+     {
+      "base": {
+       "name": "x",
+       "type": "sym"
+      },
+      "sub": {
+       "type": "num",
+       "value": "1"
+      },
+      "type": "sub"
+     },
+     {
+      "base": {
+       "name": "x",
+       "type": "sym"
+      },
+      "sub": {
+       "type": "num",
+       "value": "2"
+      },
+      "type": "sub"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "sub(x, 1) + sub(x, 2)"
+  },
+  {
+   "name": "braced subscript",
+   "input": "a_{n+1}",
+   "ir": {
+    "base": {
+     "name": "a",
+     "type": "sym"
+    },
+    "sub": {
+     "args": [
+      {
+       "name": "n",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "type": "sub"
+   },
+   "text": "sub(a, n + 1)"
+  },
+  {
+   "name": "pair subscript",
+   "input": "a_{i,j}",
+   "ir": {
+    "base": {
+     "name": "a",
+     "type": "sym"
+    },
+    "sub": {
+     "items": [
+      {
+       "name": "i",
+       "type": "sym"
+      },
+      {
+       "name": "j",
+       "type": "sym"
+      }
+     ],
+     "type": "vector"
+    },
+    "type": "sub"
+   },
+   "text": "sub(a, [i, j])"
+  },
+  {
+   "name": "gcd call",
+   "input": "gcd(12,18)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "12"
+     },
+     {
+      "type": "num",
+      "value": "18"
+     }
+    ],
+    "name": "gcd",
+    "type": "call"
+   },
+   "text": "gcd(12, 18)"
+  },
+  {
+   "name": "lcm call",
+   "input": "lcm(4,6)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "4"
+     },
+     {
+      "type": "num",
+      "value": "6"
+     }
+    ],
+    "name": "lcm",
+    "type": "call"
+   },
+   "text": "lcm(4, 6)"
+  },
+  {
+   "name": "log base two args",
+   "input": "log(8, 2)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "8"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "name": "log",
+    "type": "call"
+   },
+   "text": "log(8, 2)"
+  },
+  {
+   "name": "log base subscript",
+   "input": "log_2(8)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "8"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "name": "log",
+    "type": "call"
+   },
+   "text": "log(8, 2)"
+  },
+  {
+   "name": "log ten",
+   "input": "log10(100)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "100"
+     }
+    ],
+    "name": "log10",
+    "type": "call"
+   },
+   "text": "log10(100)"
+  },
+  {
+   "name": "floor and ceil",
+   "input": "⌊x⌋+⌈y⌉",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "floor",
+      "type": "call"
+     },
+     {
+      "args": [
+       {
+        "name": "y",
+        "type": "sym"
+       }
+      ],
+      "name": "ceil",
+      "type": "call"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "floor(x) + ceil(y)"
+  },
+  {
+   "name": "vulgar fractions",
+   "input": "½ + ¼",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "2"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "4"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "1 / 2 + 1 / 4"
+  },
+  {
+   "name": "greek symbols",
+   "input": "θ+α",
+   "ir": {
+    "args": [
+     {
+      "name": "theta",
+      "type": "sym"
+     },
+     {
+      "name": "alpha",
+      "type": "sym"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "theta + alpha"
+  },
+  {
+   "name": "infinity symbol",
+   "input": "∞",
+   "ir": {
+    "name": "inf",
+    "type": "sym"
+   },
+   "text": "inf"
+  },
+  {
+   "name": "relation le",
+   "input": "x ≤ 2",
+   "ir": {
+    "left": {
+     "name": "x",
+     "type": "sym"
+    },
+    "op": "<=",
+    "right": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "relation"
+   },
+   "text": "x <= 2"
+  },
+  {
+   "name": "relation ne",
+   "input": "a ≠ b",
+   "ir": {
+    "left": {
+     "name": "a",
+     "type": "sym"
+    },
+    "op": "!=",
+    "right": {
+     "name": "b",
+     "type": "sym"
+    },
+    "type": "relation"
+   },
+   "text": "a != b"
+  },
+  {
+   "name": "relation approx",
+   "input": "x ≈ 3.14",
+   "ir": {
+    "left": {
+     "name": "x",
+     "type": "sym"
+    },
+    "op": "≈",
+    "right": {
+     "type": "num",
+     "value": "3.14"
+    },
+    "type": "relation"
+   },
+   "text": "x ≈ 3.14"
+  },
+  {
+   "name": "ans symbol",
+   "input": "Ans+1",
+   "ir": {
+    "args": [
+     {
+      "name": "ans",
+      "type": "sym"
+     },
+     {
+      "type": "num",
+      "value": "1"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "ans + 1"
+  },
+  {
+   "name": "latex fraction sum",
+   "input": "\\frac{1}{3}+\\frac{1}{6}",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "3"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "6"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "1 / 3 + 1 / 6"
+  },
+  {
+   "name": "latex sine degree",
+   "input": "\\sin(30^\\circ)",
+   "ir": {
+    "args": [
+     {
+      "arg": {
+       "type": "num",
+       "value": "30"
+      },
+      "type": "degree"
+     }
+    ],
+    "name": "sin",
+    "type": "call"
+   },
+   "text": "sin(30°)"
+  },
+  {
+   "name": "latex cube root",
+   "input": "\\sqrt[3]{x}",
+   "ir": {
+    "index": {
+     "type": "num",
+     "value": "3"
+    },
+    "radicand": {
+     "name": "x",
+     "type": "sym"
+    },
+    "type": "root"
+   },
+   "text": "root(x, 3)"
+  },
+  {
+   "name": "latex square root",
+   "input": "\\sqrt{2}",
+   "ir": {
+    "index": null,
+    "radicand": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "root"
+   },
+   "text": "sqrt(2)"
+  },
+  {
+   "name": "latex pmatrix",
+   "input": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+   "ir": {
+    "fence": "paren",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix}"
+  },
+  {
+   "name": "latex bmatrix",
+   "input": "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}",
+   "ir": {
+    "fence": "bracket",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "[[1, 2], [3, 4]]"
+  },
+  {
+   "name": "latex vmatrix",
+   "input": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}",
+   "ir": {
+    "fence": "bar",
+    "rows": [
+     [
+      {
+       "name": "a",
+       "type": "sym"
+      },
+      {
+       "name": "b",
+       "type": "sym"
+      }
+     ],
+     [
+      {
+       "name": "c",
+       "type": "sym"
+      },
+      {
+       "name": "d",
+       "type": "sym"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}"
+  },
+  {
+   "name": "latex Vmatrix",
+   "input": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}",
+   "ir": {
+    "fence": "norm",
+    "rows": [
+     [
+      {
+       "name": "a",
+       "type": "sym"
+      },
+      {
+       "name": "b",
+       "type": "sym"
+      }
+     ],
+     [
+      {
+       "name": "c",
+       "type": "sym"
+      },
+      {
+       "name": "d",
+       "type": "sym"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{Vmatrix}a & b \\\\ c & d\\end{Vmatrix}"
+  },
+  {
+   "name": "latex Bmatrix",
+   "input": "\\begin{Bmatrix}1&0\\\\0&1\\end{Bmatrix}",
+   "ir": {
+    "fence": "brace",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "0"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "0"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{Bmatrix}1 & 0 \\\\ 0 & 1\\end{Bmatrix}"
+  },
+  {
+   "name": "latex cases",
+   "input": "\\begin{cases} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases}",
+   "ir": {
+    "fence": "braceLeft",
+    "rows": [
+     [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": ">=",
+       "right": {
+        "type": "num",
+        "value": "0"
+       },
+       "type": "relation"
+      }
+     ],
+     [
+      {
+       "arg": {
+        "name": "x",
+        "type": "sym"
+       },
+       "type": "neg"
+      },
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": "<",
+       "right": {
+        "type": "num",
+        "value": "0"
+       },
+       "type": "relation"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{cases}x & x >= 0 \\\\ -x & x < 0\\end{cases}"
+  },
+  {
+   "name": "latex aligned",
+   "input": "\\begin{aligned} x &= 1 \\\\ y &= 2 \\end{aligned}",
+   "ir": {
+    "fence": "paren",
+    "rows": [
+     [
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": "=",
+       "right": {
+        "type": "num",
+        "value": "1"
+       },
+       "type": "relation"
+      }
+     ],
+     [
+      {
+       "left": {
+        "name": "y",
+        "type": "sym"
+       },
+       "op": "=",
+       "right": {
+        "type": "num",
+        "value": "2"
+       },
+       "type": "relation"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{pmatrix}x = 1 \\\\ y = 2\\end{pmatrix}"
+  },
+  {
+   "name": "latex definite integral",
+   "input": "\\int_0^1 x^2 \\, dx",
+   "ir": {
+    "integrand": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "integral",
+    "upper": {
+     "type": "num",
+     "value": "1"
+    },
+    "variable": "x"
+   },
+   "text": "\\int_{0}^{1} {x^2} \\, dx"
+  },
+  {
+   "name": "latex indefinite integral",
+   "input": "\\int x^2 dx",
+   "ir": {
+    "integrand": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": null,
+    "type": "integral",
+    "upper": null,
+    "variable": "x"
+   },
+   "text": "\\int {x^2} \\, dx"
+  },
+  {
+   "name": "latex summation",
+   "input": "\\sum_{k=1}^{n} k^2",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "k",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "sum",
+    "upper": {
+     "name": "n",
+     "type": "sym"
+    },
+    "variable": "k"
+   },
+   "text": "\\sum_{k=1}^{n} {k^2}"
+  },
+  {
+   "name": "latex product",
+   "input": "\\prod_{k=1}^{n} k",
+   "ir": {
+    "body": {
+     "name": "k",
+     "type": "sym"
+    },
+    "lower": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "product",
+    "upper": {
+     "name": "n",
+     "type": "sym"
+    },
+    "variable": "k"
+   },
+   "text": "\\prod_{k=1}^{n} {k}"
+  },
+  {
+   "name": "latex limit",
+   "input": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "name": "sin",
+       "type": "call"
+      },
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "op": "/",
+     "type": "op"
+    },
+    "direction": "both",
+    "target": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "limit",
+    "variable": "x"
+   },
+   "text": "\\lim_{x \\to 0} {sin(x) / x}"
+  },
+  {
+   "name": "latex right limit",
+   "input": "\\lim_{x \\to 0^+} \\frac{1}{x}",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "op": "/",
+     "type": "op"
+    },
+    "direction": "right",
+    "target": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "limit",
+    "variable": "x"
+   },
+   "text": "\\lim_{x \\to 0^{+}} {1 / x}"
+  },
+  {
+   "name": "latex left limit",
+   "input": "\\lim_{x \\to 0^-} \\frac{1}{x}",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "op": "/",
+     "type": "op"
+    },
+    "direction": "left",
+    "target": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "limit",
+    "variable": "x"
+   },
+   "text": "\\lim_{x \\to 0^{-}} {1 / x}"
+  },
+  {
+   "name": "latex derivative",
+   "input": "\\frac{d}{dx} x^2",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {x^2}"
+  },
+  {
+   "name": "latex second derivative",
+   "input": "\\frac{d^2}{dx^2}\\left(x^3\\right)",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "3"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d^{2}}{dx^{2}} {x^3}"
+  },
+  {
+   "name": "latex partial derivative",
+   "input": "\\frac{\\partial f}{\\partial x}",
+   "ir": {
+    "body": {
+     "name": "f",
+     "type": "sym"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {f}"
+  },
+  {
+   "name": "latex partial operator",
+   "input": "\\frac{\\partial}{\\partial x} x^2",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {x^2}"
+  },
+  {
+   "name": "latex absolute value",
+   "input": "\\left|x-1\\right|",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "1"
+       }
+      ],
+      "op": "-",
+      "type": "op"
+     }
+    ],
+    "name": "abs",
+    "type": "call"
+   },
+   "text": "abs(x - 1)"
+  },
+  {
+   "name": "latex angle vector",
+   "input": "\\left\\langle 1, 2, 3 \\right\\rangle",
+   "ir": {
+    "items": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "type": "vector"
+   },
+   "text": "[1, 2, 3]"
+  },
+  {
+   "name": "latex brace set",
+   "input": "\\left\\{ 1, 2, 3 \\right\\}",
+   "ir": {
+    "items": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "type": "list"
+   },
+   "text": "1, 2, 3"
+  },
+  {
+   "name": "latex chemistry equation",
+   "input": "\\ce{2H2 + O2 -> 2H2O}",
+   "ir": {
+    "kind": "equation",
+    "raw": "2H2 + O2 -> 2H2O",
+    "type": "chem"
+   },
+   "text": "\\ce{2H2 + O2 -> 2H2O}"
+  },
+  {
+   "name": "latex chemistry formula",
+   "input": "\\ce{H2O}",
+   "ir": {
+    "kind": "formula",
+    "raw": "H2O",
+    "type": "chem"
+   },
+   "text": "\\ce{H2O}"
+  },
+  {
+   "name": "latex text ans",
+   "input": "\\text{Ans} \\times 2",
+   "ir": {
+    "args": [
+     {
+      "name": "ans",
+      "type": "sym"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "ans * 2"
+  },
+  {
+   "name": "latex operatorname",
+   "input": "\\operatorname{mean}(1,2,3)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "name": "mean",
+    "type": "call"
+   },
+   "text": "mean(1, 2, 3)"
+  },
+  {
+   "name": "latex degree superscript",
+   "input": "30^{\\circ}",
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "30"
+    },
+    "type": "degree"
+   },
+   "text": "30°"
+  },
+  {
+   "name": "latex vector accent",
+   "input": "\\vec{v}",
+   "ir": {
+    "arg": {
+     "name": "v",
+     "type": "sym"
+    },
+    "kind": "vec",
+    "type": "accent"
+   },
+   "text": "\\vec{v}"
+  },
+  {
+   "name": "latex overline",
+   "input": "\\overline{0.3}",
+   "ir": {
+    "annotation": null,
+    "body": {
+     "type": "num",
+     "value": "0.3"
+    },
+    "kind": "overline",
+    "type": "overunder"
+   },
+   "text": "\\overline{0.3}"
+  },
+  {
+   "name": "latex dollar delimiters",
+   "input": "$\\frac{1}{2}$",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "/",
+    "type": "op"
+   },
+   "text": "1 / 2"
+  },
+  {
+   "name": "latex compound power",
+   "input": "\\left(1+\\frac{1}{n}\\right)^n",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "args": [
+         {
+          "type": "num",
+          "value": "1"
+         },
+         {
+          "name": "n",
+          "type": "sym"
+         }
+        ],
+        "op": "/",
+        "type": "op"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     },
+     {
+      "name": "n",
+      "type": "sym"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "text": "(1 + 1 / n)^n"
+  },
+  {
+   "name": "latex log base",
+   "input": "\\log_{10}(100)",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "100"
+     },
+     {
+      "type": "num",
+      "value": "10"
+     }
+    ],
+    "name": "log",
+    "type": "call"
+   },
+   "text": "log(100, 10)"
+  },
+  {
+   "name": "latex binomial",
+   "input": "\\binom{5}{2}",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "5"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "name": "nCr",
+    "type": "call"
+   },
+   "text": "nCr(5, 2)"
+  },
+  {
+   "name": "latex sine squared",
+   "input": "\\sin^2(x)",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "sin",
+      "type": "call"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "text": "sin(x)^2"
+  },
+  {
+   "name": "latex inverse sine",
+   "input": "\\sin^{-1}(x)",
+   "ir": {
+    "args": [
+     {
+      "name": "x",
+      "type": "sym"
+     }
+    ],
+    "name": "asin",
+    "type": "call"
+   },
+   "text": "asin(x)"
+  },
+  {
+   "name": "latex trig identity",
+   "input": "\\tan^2\\theta + 1 = \\sec^2\\theta",
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "theta",
+           "type": "sym"
+          }
+         ],
+         "name": "tan",
+         "type": "call"
+        },
+        {
+         "type": "num",
+         "value": "2"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "args": [
+      {
+       "args": [
+        {
+         "name": "theta",
+         "type": "sym"
+        }
+       ],
+       "name": "sec",
+       "type": "call"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "type": "relation"
+   },
+   "text": "tan(theta)^2 + 1 = sec(theta)^2"
+  },
+  {
+   "name": "latex euler identity",
+   "input": "e^{i\\pi}+1=0",
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "name": "e",
+         "type": "sym"
+        },
+        {
+         "args": [
+          {
+           "name": "i",
+           "type": "sym"
+          },
+          {
+           "name": "pi",
+           "type": "sym"
+          }
+         ],
+         "op": "*",
+         "type": "op"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "relation"
+   },
+   "text": "e^(i * pi) + 1 = 0"
+  },
+  {
+   "name": "latex quadratic formula numerator",
+   "input": "\\frac{1}{1+\\frac{1}{x}}",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "args": [
+         {
+          "type": "num",
+          "value": "1"
+         },
+         {
+          "name": "x",
+          "type": "sym"
+         }
+        ],
+        "op": "/",
+        "type": "op"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     }
+    ],
+    "op": "/",
+    "type": "op"
+   },
+   "text": "1 / (1 + 1 / x)"
+  },
+  {
+   "name": "variable declaration",
+   "input": "total+1",
+   "ir": {
+    "args": [
+     {
+      "name": "total",
+      "type": "sym"
+     },
+     {
+      "type": "num",
+      "value": "1"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "total + 1",
+   "options": {
+    "variables": [
+     "total"
+    ]
+   }
+  },
+  {
+   "name": "function declaration",
+   "input": "g(x)+2",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "g",
+      "type": "call"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "g(x) + 2",
+   "options": {
+    "functions": [
+     "g"
+    ]
+   }
+  }
+ ],
+ "errorCases": [
+  {
+   "name": "empty input",
+   "input": "",
+   "code": "empty_input",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "The expression is empty at line 1, column 1"
+  },
+  {
+   "name": "trailing operator",
+   "input": "2+",
+   "code": "unexpected_end",
+   "position": 2,
+   "line": 1,
+   "column": 3,
+   "message": "Unexpected end of expression; an operand is missing at line 1, column 3"
+  },
+  {
+   "name": "unclosed paren",
+   "input": "(1+2",
+   "code": "unclosed_bracket",
+   "position": 4,
+   "line": 1,
+   "column": 5,
+   "message": "Unclosed \"(\" at line 1, column 5"
+  },
+  {
+   "name": "stray close paren",
+   "input": "1+)",
+   "code": "unexpected_token",
+   "position": 2,
+   "line": 1,
+   "column": 3,
+   "message": "Unexpected \")\" at line 1, column 3"
+  },
+  {
+   "name": "empty parens",
+   "input": "()",
+   "code": "empty_parentheses",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Empty parentheses are not an expression at line 1, column 1"
+  },
+  {
+   "name": "double operator",
+   "input": "2**3",
+   "code": "unexpected_token",
+   "position": 2,
+   "line": 1,
+   "column": 3,
+   "message": "Unexpected \"*\" at line 1, column 3"
+  },
+  {
+   "name": "sine without args",
+   "input": "sin()",
+   "code": "wrong_arity",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Function sin expects 1 argument, got 0 at line 1, column 1"
+  },
+  {
+   "name": "sine too many args",
+   "input": "sin(1,2)",
+   "code": "wrong_arity",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Function sin expects 1 argument, got 2 at line 1, column 1"
+  },
+  {
+   "name": "unknown latex command",
+   "input": "\\foo{x}",
+   "code": "unknown_command",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Unknown LaTeX command \"\\foo\" at line 1, column 1"
+  },
+  {
+   "name": "bad hex literal",
+   "input": "0xZZ",
+   "code": "invalid_number",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Invalid base literal \"0xZZ\" at line 1, column 1"
+  },
+  {
+   "name": "two decimal points",
+   "input": "1..2",
+   "code": "unexpected_token",
+   "position": 2,
+   "line": 1,
+   "column": 3,
+   "message": "Missing operator between numbers at line 1, column 3"
+  },
+  {
+   "name": "plus minus unsupported",
+   "input": "2±3",
+   "code": "unsupported_character",
+   "position": 1,
+   "line": 1,
+   "column": 2,
+   "message": "The \"±\" operator is not supported at line 1, column 2"
+  },
+  {
+   "name": "prime notation",
+   "input": "f'(x)",
+   "code": "unsupported_token",
+   "position": 1,
+   "line": 1,
+   "column": 2,
+   "message": "Prime notation is not supported; use diff(f, x) instead at line 1, column 2"
+  },
+  {
+   "name": "chained relation",
+   "input": "1 = 2 = 3",
+   "code": "unexpected_relation",
+   "position": 6,
+   "line": 1,
+   "column": 7,
+   "message": "Unexpected relation \"=\" (use parentheses for chained relations) at line 1, column 7"
+  },
+  {
+   "name": "missing frac argument",
+   "input": "\\frac{1}",
+   "code": "missing_argument",
+   "position": 8,
+   "line": 1,
+   "column": 9,
+   "message": "Missing argument at line 1, column 9"
+  },
+  {
+   "name": "multiline error position",
+   "input": "2+\n)",
+   "code": "unexpected_token",
+   "position": 3,
+   "line": 2,
+   "column": 1,
+   "message": "Unexpected \")\" at line 2, column 1"
+  },
+  {
+   "name": "nested absolute bars",
+   "input": "||x||",
+   "code": "empty_absolute",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Empty absolute-value bars at line 1, column 1"
+  },
+  {
+   "name": "lone radical",
+   "input": "√",
+   "code": "unexpected_end",
+   "position": 1,
+   "line": 1,
+   "column": 2,
+   "message": "Unexpected end of expression; an operand is missing at line 1, column 2"
+  },
+  {
+   "name": "ragged matrix",
+   "input": "\\begin{pmatrix}1&2\\\\3\\end{pmatrix}",
+   "code": "ragged_matrix",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Matrix rows must all have the same length at line 1, column 1"
+  },
+  {
+   "name": "missing function argument",
+   "input": "sin",
+   "code": "missing_argument",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Function sin is missing its argument at line 1, column 1"
+  },
+  {
+   "name": "plain format rejects latex",
+   "input": "\\frac{1}{2}",
+   "code": "unexpected_command",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "LaTeX commands are not allowed when the input format is \"plain\" at line 1, column 1",
+   "options": {
+    "format": "plain"
+   }
+  },
+  {
+   "name": "input too long",
+   "input": "1+1+1+1",
+   "code": "input_too_long",
+   "position": 4,
+   "line": 1,
+   "column": 5,
+   "message": "Input exceeds 4 characters at line 1, column 5",
+   "options": {
+    "maxLength": 4
+   }
+  },
+  {
+   "name": "ellipsis",
+   "input": "1 + \\cdots + n",
+   "code": "unsupported_token",
+   "position": 4,
+   "line": 1,
+   "column": 5,
+   "message": "Ellipsis (\\cdots) is not supported in calculator expressions at line 1, column 5"
+  },
+  {
+   "name": "multi integral unsupported",
+   "input": "\\iint x dx",
+   "code": "unsupported_command",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Multiple integrals (\\iint) are not supported at line 1, column 1"
+  },
+  {
+   "name": "missing integral integrand",
+   "input": "\\int_0^1",
+   "code": "missing_integrand",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "The integral has no integrand at line 1, column 1"
+  },
+  {
+   "name": "limit without subscript",
+   "input": "\\lim x",
+   "code": "missing_limit",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "A limit needs a subscript such as x -> 0 at line 1, column 1"
+  },
+  {
+   "name": "bad limit subscript",
+   "input": "\\lim_{x} x",
+   "code": "invalid_limit",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Limit subscript must have the form x -> a at line 1, column 1"
+  },
+  {
+   "name": "unclosed environment",
+   "input": "\\begin{pmatrix}1&2",
+   "code": "unclosed_environment",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Unclosed environment \"pmatrix\" at line 1, column 1"
+  },
+  {
+   "name": "unknown environment",
+   "input": "\\begin{foo}1\\end{foo}",
+   "code": "unknown_environment",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Unsupported environment \"foo\" at line 1, column 1"
+  },
+  {
+   "name": "empty matrix cell",
+   "input": "\\begin{pmatrix}1&\\\\2&3\\end{pmatrix}",
+   "code": "empty_cell",
+   "position": 17,
+   "line": 1,
+   "column": 18,
+   "message": "Empty matrix cell at line 1, column 18"
+  },
+  {
+   "name": "empty braces",
+   "input": "{}",
+   "code": "empty_group",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Empty braces are not an expression at line 1, column 1"
+  },
+  {
+   "name": "empty brackets",
+   "input": "[]",
+   "code": "empty_brackets",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Empty brackets are not an expression at line 1, column 1"
+  },
+  {
+   "name": "empty angle vector",
+   "input": "⟨⟩",
+   "code": "empty_vector",
+   "position": 0,
+   "line": 1,
+   "column": 1,
+   "message": "Empty vector at line 1, column 1"
+  },
+  {
+   "name": "unclosed absolute",
+   "input": "|x",
+   "code": "unexpected_end",
+   "position": 2,
+   "line": 1,
+   "column": 3,
+   "message": "Unclosed \"|\" at line 1, column 3"
+  },
+  {
+   "name": "missing root radicand",
+   "input": "\\sqrt",
+   "code": "missing_argument",
+   "position": 5,
+   "line": 1,
+   "column": 6,
+   "message": "Missing argument at line 1, column 6"
+  },
+  {
+   "name": "missing operator between numbers",
+   "input": "2 3",
+   "code": "unexpected_token",
+   "position": 2,
+   "line": 1,
+   "column": 3,
+   "message": "Missing operator between numbers at line 1, column 3"
+  }
+ ],
+ "editorCases": [
+  {
+   "name": "fraction sum",
+   "latex": "\\frac{1}{3}+\\frac{1}{6}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "6",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "3"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "6"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "1 / 3 + 1 / 6"
+  },
+  {
+   "name": "quadratic",
+   "latex": "x^2-5x+6=0",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     },
+     {
+      "type": "char",
+      "value": "-",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "5",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "6",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     }
+    ]
+   },
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "x",
+           "type": "sym"
+          },
+          {
+           "type": "num",
+           "value": "2"
+          }
+         ],
+         "op": "^",
+         "type": "op"
+        },
+        {
+         "args": [
+          {
+           "type": "num",
+           "value": "5"
+          },
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "op": "*",
+         "type": "op"
+        }
+       ],
+       "op": "-",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "6"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "relation"
+   },
+   "text": "x^2 - 5 * x + 6 = 0"
+  },
+  {
+   "name": "sine degree",
+   "latex": "\\sin(30^\\circ)",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "text",
+      "text": "sin",
+      "role": "function"
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "∘",
+         "role": "operator"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "arg": {
+       "type": "num",
+       "value": "30"
+      },
+      "type": "degree"
+     }
+    ],
+    "name": "sin",
+    "type": "call"
+   },
+   "text": "sin(30°)"
+  },
+  {
+   "name": "cube root",
+   "latex": "\\sqrt[3]{x}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "root",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "index": true
+      }
+     }
+    ]
+   },
+   "ir": {
+    "index": {
+     "type": "num",
+     "value": "3"
+    },
+    "radicand": {
+     "name": "x",
+     "type": "sym"
+    },
+    "type": "root"
+   },
+   "text": "root(x, 3)"
+  },
+  {
+   "name": "matrix paren",
+   "latex": "\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "2",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "3",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "4",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "paren"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "fence": "paren",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix}"
+  },
+  {
+   "name": "matrix bracket",
+   "latex": "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "2",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "3",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "4",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "bracket"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "fence": "bracket",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "[[1, 2], [3, 4]]"
+  },
+  {
+   "name": "matrix bar",
+   "latex": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "a",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "b",
+           "role": "variable"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "c",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "d",
+           "role": "variable"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "bar"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "fence": "bar",
+    "rows": [
+     [
+      {
+       "name": "a",
+       "type": "sym"
+      },
+      {
+       "name": "b",
+       "type": "sym"
+      }
+     ],
+     [
+      {
+       "name": "c",
+       "type": "sym"
+      },
+      {
+       "name": "d",
+       "type": "sym"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}"
+  },
+  {
+   "name": "matrix norm",
+   "latex": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "a",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "b",
+           "role": "variable"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "c",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "d",
+           "role": "variable"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "norm"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "fence": "norm",
+    "rows": [
+     [
+      {
+       "name": "a",
+       "type": "sym"
+      },
+      {
+       "name": "b",
+       "type": "sym"
+      }
+     ],
+     [
+      {
+       "name": "c",
+       "type": "sym"
+      },
+      {
+       "name": "d",
+       "type": "sym"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{Vmatrix}a & b \\\\ c & d\\end{Vmatrix}"
+  },
+  {
+   "name": "matrix brace",
+   "latex": "\\begin{Bmatrix}1&0\\\\0&1\\end{Bmatrix}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "brace"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "fence": "brace",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "0"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "0"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{Bmatrix}1 & 0 \\\\ 0 & 1\\end{Bmatrix}"
+  },
+  {
+   "name": "cases",
+   "latex": "\\begin{cases} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          },
+          {
+           "type": "char",
+           "value": "≥",
+           "role": "relation"
+          },
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "-",
+           "role": "operator"
+          },
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          },
+          {
+           "type": "char",
+           "value": "<",
+           "role": "relation"
+          },
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "l",
+       "fence": "braceLeft",
+       "colAligns": [
+        "l",
+        "l"
+       ],
+       "env": "cases",
+       "colGap": 0.85
+      }
+     }
+    ]
+   },
+   "ir": {
+    "fence": "braceLeft",
+    "rows": [
+     [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": ">=",
+       "right": {
+        "type": "num",
+        "value": "0"
+       },
+       "type": "relation"
+      }
+     ],
+     [
+      {
+       "arg": {
+        "name": "x",
+        "type": "sym"
+       },
+       "type": "neg"
+      },
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": "<",
+       "right": {
+        "type": "num",
+        "value": "0"
+       },
+       "type": "relation"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{cases}x & x >= 0 \\\\ -x & x < 0\\end{cases}"
+  },
+  {
+   "name": "aligned",
+   "latex": "\\begin{aligned} x &= 1 \\\\ y &= 2 \\end{aligned}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "=",
+           "role": "relation"
+          },
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "y",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "=",
+           "role": "relation"
+          },
+          {
+           "type": "char",
+           "value": "2",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "al",
+       "fence": null,
+       "colAligns": [
+        "r",
+        "l"
+       ],
+       "env": "aligned",
+       "rowGap": 0.28
+      }
+     }
+    ]
+   },
+   "ir": {
+    "fence": "paren",
+    "rows": [
+     [
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": "=",
+       "right": {
+        "type": "num",
+        "value": "1"
+       },
+       "type": "relation"
+      }
+     ],
+     [
+      {
+       "left": {
+        "name": "y",
+        "type": "sym"
+       },
+       "op": "=",
+       "right": {
+        "type": "num",
+        "value": "2"
+       },
+       "type": "relation"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "text": "\\begin{pmatrix}x = 1 \\\\ y = 2\\end{pmatrix}"
+  },
+  {
+   "name": "definite integral",
+   "latex": "\\int_0^1 x^2 \\, dx",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        },
+        {
+         "type": "space",
+         "width": "thin"
+        },
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∫",
+       "limits": "scripts",
+       "integral": true
+      }
+     }
+    ]
+   },
+   "ir": {
+    "integrand": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "integral",
+    "upper": {
+     "type": "num",
+     "value": "1"
+    },
+    "variable": "x"
+   },
+   "text": "\\int_{0}^{1} {x^2} \\, dx"
+  },
+  {
+   "name": "summation",
+   "latex": "\\sum_{k=1}^{n} k^2",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "k",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "k",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "=",
+         "role": "relation"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "n",
+         "role": "variable"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∑",
+       "limits": "auto",
+       "integral": false
+      }
+     }
+    ]
+   },
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "k",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "sum",
+    "upper": {
+     "name": "n",
+     "type": "sym"
+    },
+    "variable": "k"
+   },
+   "text": "\\sum_{k=1}^{n} {k^2}"
+  },
+  {
+   "name": "product",
+   "latex": "\\prod_{k=1}^{n} k",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "k",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "k",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "=",
+         "role": "relation"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "n",
+         "role": "variable"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∏",
+       "limits": "auto",
+       "integral": false
+      }
+     }
+    ]
+   },
+   "ir": {
+    "body": {
+     "name": "k",
+     "type": "sym"
+    },
+    "lower": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "product",
+    "upper": {
+     "name": "n",
+     "type": "sym"
+    },
+    "variable": "k"
+   },
+   "text": "\\prod_{k=1}^{n} {k}"
+  },
+  {
+   "name": "limit",
+   "latex": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "text",
+            "text": "sin",
+            "role": "function"
+           },
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "→",
+         "role": "relation"
+        },
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [],
+       [],
+       []
+      ],
+      "props": {
+       "op": "lim",
+       "limits": "abovebelow",
+       "operatorText": true
+      }
+     }
+    ]
+   },
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "name": "sin",
+       "type": "call"
+      },
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "op": "/",
+     "type": "op"
+    },
+    "direction": "both",
+    "target": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "limit",
+    "variable": "x"
+   },
+   "text": "\\lim_{x \\to 0} {sin(x) / x}"
+  },
+  {
+   "name": "derivative",
+   "latex": "\\frac{d}{dx}\\left(x\\sin x\\right)",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "text",
+         "text": "sin",
+         "role": "function"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "name": "sin",
+       "type": "call"
+      }
+     ],
+     "op": "*",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {x * sin(x)}"
+  },
+  {
+   "name": "second derivative",
+   "latex": "\\frac{d^2}{dx^2}\\left(x^3\\right)",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "d",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "3"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d^{2}}{dx^{2}} {x^3}"
+  },
+  {
+   "name": "partial derivative",
+   "latex": "\\frac{\\partial f}{\\partial x}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "∂",
+         "role": "symbol"
+        },
+        {
+         "type": "char",
+         "value": "f",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "∂",
+         "role": "symbol"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "body": {
+     "name": "f",
+     "type": "sym"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {f}"
+  },
+  {
+   "name": "chemistry",
+   "latex": "\\ce{2H2 + O2 -> 2H2O}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "chem-equation",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "H",
+            "role": "chem"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ],
+          []
+         ],
+         "props": {
+          "hasSub": true,
+          "hasSup": false
+         }
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "O",
+            "role": "chem"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ],
+          []
+         ],
+         "props": {
+          "hasSub": true,
+          "hasSup": false
+         }
+        },
+        {
+         "type": "template",
+         "template": "arrow",
+         "slots": [
+          [],
+          []
+         ],
+         "props": {
+          "kind": "rightarrow"
+         }
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "H",
+            "role": "chem"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ],
+          []
+         ],
+         "props": {
+          "hasSub": true,
+          "hasSup": false
+         }
+        },
+        {
+         "type": "char",
+         "value": "O",
+         "role": "chem"
+        }
+       ]
+      ],
+      "props": {
+       "source": "2H2 + O2 -> 2H2O"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "kind": "equation",
+    "raw": "2H2 + O2 -> 2H2O",
+    "type": "chem"
+   },
+   "text": "\\ce{2H2 + O2 -> 2H2O}"
+  },
+  {
+   "name": "solution list",
+   "latex": "x = 2, 3",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ",",
+      "role": "punctuation"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     }
+    ]
+   },
+   "ir": {
+    "type": "solution",
+    "values": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "variable": "x"
+   },
+   "text": "x = 2, 3"
+  },
+  {
+   "name": "absolute value",
+   "latex": "\\left|x\\right|+1",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "left": "|",
+       "right": "|"
+      }
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "abs",
+      "type": "call"
+     },
+     {
+      "type": "num",
+      "value": "1"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "text": "abs(x) + 1"
+  },
+  {
+   "name": "combinations",
+   "latex": "nCr(10,3)",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "n",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "C",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "r",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ",",
+      "role": "punctuation"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "10"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "name": "nCr",
+    "type": "call"
+   },
+   "text": "nCr(10, 3)"
+  },
+  {
+   "name": "complex product",
+   "latex": "(1+2i)(3-i)",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "i",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "-",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "i",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "args": [
+         {
+          "type": "num",
+          "value": "2"
+         },
+         {
+          "name": "i",
+          "type": "sym"
+         }
+        ],
+        "op": "*",
+        "type": "op"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "3"
+       },
+       {
+        "name": "i",
+        "type": "sym"
+       }
+      ],
+      "op": "-",
+      "type": "op"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "(1 + 2 * i) * (3 - i)"
+  },
+  {
+   "name": "nested scripts",
+   "latex": "x_i^2",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "i",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": true,
+       "hasSup": true
+      }
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "base": {
+       "name": "x",
+       "type": "sym"
+      },
+      "sub": {
+       "name": "i",
+       "type": "sym"
+      },
+      "type": "sub"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "text": "sub(x, i)^2"
+  },
+  {
+   "name": "inverse sine",
+   "latex": "\\sin^{-1}(x)",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "sin",
+         "role": "function"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "-",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "name": "x",
+      "type": "sym"
+     }
+    ],
+    "name": "asin",
+    "type": "call"
+   },
+   "text": "asin(x)"
+  },
+  {
+   "name": "sine squared",
+   "latex": "\\sin^2(x)+\\cos^2(x)=1",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "sin",
+         "role": "function"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "cos",
+         "role": "function"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     }
+    ]
+   },
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "name": "sin",
+         "type": "call"
+        },
+        {
+         "type": "num",
+         "value": "2"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      },
+      {
+       "args": [
+        {
+         "args": [
+          {
+           "name": "x",
+           "type": "sym"
+          }
+         ],
+         "name": "cos",
+         "type": "call"
+        },
+        {
+         "type": "num",
+         "value": "2"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "relation"
+   },
+   "text": "sin(x)^2 + cos(x)^2 = 1"
+  },
+  {
+   "name": "angle vector",
+   "latex": "\\left\\langle 1, 2, 3 \\right\\rangle",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ",",
+         "role": "punctuation"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ",",
+         "role": "punctuation"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "⟨",
+       "right": "⟩"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "items": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "type": "vector"
+   },
+   "text": "[1, 2, 3]"
+  },
+  {
+   "name": "degree superscript",
+   "latex": "30^{\\circ}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "∘",
+         "role": "operator"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     }
+    ]
+   },
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "30"
+    },
+    "type": "degree"
+   },
+   "text": "30°"
+  },
+  {
+   "name": "factorial",
+   "latex": "10!",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "!",
+      "role": "symbol"
+     }
+    ]
+   },
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "10"
+    },
+    "type": "factorial"
+   },
+   "text": "10!"
+  },
+  {
+   "name": "log base",
+   "latex": "\\log_{10}(100)",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "log",
+         "role": "function"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       []
+      ],
+      "props": {
+       "hasSub": true,
+       "hasSup": false
+      }
+     },
+     {
+      "type": "char",
+      "value": "(",
+      "role": "open"
+     },
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ")",
+      "role": "close"
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "100"
+     },
+     {
+      "type": "num",
+      "value": "10"
+     }
+    ],
+    "name": "log",
+    "type": "call"
+   },
+   "text": "log(100, 10)"
+  },
+  {
+   "name": "binomial",
+   "latex": "\\binom{5}{2}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "binom",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "5",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {}
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "5"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "name": "nCr",
+    "type": "call"
+   },
+   "text": "nCr(5, 2)"
+  },
+  {
+   "name": "accent",
+   "latex": "\\vec{v}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "accent",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "v",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "kind": "vec"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "arg": {
+     "name": "v",
+     "type": "sym"
+    },
+    "kind": "vec",
+    "type": "accent"
+   },
+   "text": "\\vec{v}"
+  },
+  {
+   "name": "overline",
+   "latex": "\\overline{0.3}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "overunder",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ".",
+         "role": "symbol"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "kind": "overline"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "annotation": null,
+    "body": {
+     "type": "num",
+     "value": "0.3"
+    },
+    "kind": "overline",
+    "type": "overunder"
+   },
+   "text": "\\overline{0.3}"
+  },
+  {
+   "name": "compound power",
+   "latex": "\\left(1+\\frac{1}{n}\\right)^n",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "fence",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "1",
+            "role": "number"
+           },
+           {
+            "type": "char",
+            "value": "+",
+            "role": "operator"
+           },
+           {
+            "type": "template",
+            "template": "frac",
+            "slots": [
+             [
+              {
+               "type": "char",
+               "value": "1",
+               "role": "number"
+              }
+             ],
+             [
+              {
+               "type": "char",
+               "value": "n",
+               "role": "variable"
+              }
+             ]
+            ],
+            "props": {
+             "variant": "bar"
+            }
+           }
+          ]
+         ],
+         "props": {
+          "left": "(",
+          "right": ")"
+         }
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "n",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "args": [
+         {
+          "type": "num",
+          "value": "1"
+         },
+         {
+          "name": "n",
+          "type": "sym"
+         }
+        ],
+        "op": "/",
+        "type": "op"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     },
+     {
+      "name": "n",
+      "type": "sym"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "text": "(1 + 1 / n)^n"
+  },
+  {
+   "name": "linear equation",
+   "latex": "2x + 3 = 7",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "7",
+      "role": "number"
+     }
+    ]
+   },
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "args": [
+        {
+         "type": "num",
+         "value": "2"
+        },
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "op": "*",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "3"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "op": "=",
+    "right": {
+     "type": "num",
+     "value": "7"
+    },
+    "type": "relation"
+   },
+   "text": "2 * x + 3 = 7"
+  },
+  {
+   "name": "fraction quotient",
+   "latex": "\\frac{1}{1+\\frac{1}{x}}",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "1",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "args": [
+         {
+          "type": "num",
+          "value": "1"
+         },
+         {
+          "name": "x",
+          "type": "sym"
+         }
+        ],
+        "op": "/",
+        "type": "op"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     }
+    ],
+    "op": "/",
+    "type": "op"
+   },
+   "text": "1 / (1 + 1 / x)"
+  },
+  {
+   "name": "typed hex literal",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "0"
+     },
+     {
+      "type": "char",
+      "value": "x"
+     },
+     {
+      "type": "char",
+      "value": "F"
+     },
+     {
+      "type": "char",
+      "value": "F"
+     }
+    ]
+   },
+   "ir": {
+    "type": "num",
+    "value": "255"
+   },
+   "text": "255"
+  },
+  {
+   "name": "typed derivative",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "d"
+     },
+     {
+      "type": "char",
+      "value": "/"
+     },
+     {
+      "type": "char",
+      "value": "d"
+     },
+     {
+      "type": "char",
+      "value": "x"
+     },
+     {
+      "type": "space",
+      "width": "thin"
+     },
+     {
+      "type": "char",
+      "value": "x"
+     },
+     {
+      "type": "char",
+      "value": "^"
+     },
+     {
+      "type": "char",
+      "value": "2"
+     }
+    ]
+   },
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "text": "\\frac{d}{dx} {x^2}"
+  },
+  {
+   "name": "typed implicit product",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "2"
+     },
+     {
+      "type": "char",
+      "value": "π"
+     },
+     {
+      "type": "char",
+      "value": "r"
+     }
+    ]
+   },
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "args": [
+       {
+        "name": "pi",
+        "type": "sym"
+       },
+       {
+        "name": "r",
+        "type": "sym"
+       }
+      ],
+      "op": "*",
+      "type": "op"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "text": "2 * (pi * r)"
+  },
+  {
+   "name": "typed function definition",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "f"
+     },
+     {
+      "type": "char",
+      "value": "("
+     },
+     {
+      "type": "char",
+      "value": "x"
+     },
+     {
+      "type": "char",
+      "value": ")"
+     },
+     {
+      "type": "char",
+      "value": "="
+     },
+     {
+      "type": "char",
+      "value": "x"
+     },
+     {
+      "type": "char",
+      "value": "^"
+     },
+     {
+      "type": "char",
+      "value": "2"
+     },
+     {
+      "type": "char",
+      "value": "+"
+     },
+     {
+      "type": "char",
+      "value": "1"
+     }
+    ]
+   },
+   "ir": {
+    "left": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "name": "f",
+     "type": "call"
+    },
+    "op": "=",
+    "right": {
+     "args": [
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        },
+        {
+         "type": "num",
+         "value": "2"
+        }
+       ],
+       "op": "^",
+       "type": "op"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "type": "relation"
+   },
+   "text": "f(x) = x^2 + 1"
+  },
+  {
+   "name": "typed percent",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "5"
+     },
+     {
+      "type": "char",
+      "value": "0"
+     },
+     {
+      "type": "char",
+      "value": "%"
+     }
+    ]
+   },
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "50"
+    },
+    "type": "percent"
+   },
+   "text": "50%"
+  },
+  {
+   "name": "typed solution list",
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "x"
+     },
+     {
+      "type": "char",
+      "value": "="
+     },
+     {
+      "type": "char",
+      "value": "2"
+     },
+     {
+      "type": "char",
+      "value": ","
+     },
+     {
+      "type": "char",
+      "value": "3"
+     }
+    ]
+   },
+   "ir": {
+    "type": "solution",
+    "values": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "variable": "x"
+   },
+   "text": "x = 2, 3"
+  }
+ ],
+ "renderCases": [
+  {
+   "name": "integer",
+   "ir": {
+    "type": "num",
+    "value": "42"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "4",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative decimal",
+   "ir": {
+    "type": "num",
+    "value": "-0.125"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "−",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ".",
+      "role": "symbol"
+     },
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "5",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "symbol pi",
+   "ir": {
+    "name": "pi",
+    "type": "sym"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "π",
+      "role": "variable"
+     }
+    ]
+   }
+  },
+  {
+   "name": "symbol theta",
+   "ir": {
+    "name": "theta",
+    "type": "sym"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "θ",
+      "role": "variable"
+     }
+    ]
+   }
+  },
+  {
+   "name": "symbol ans",
+   "ir": {
+    "name": "ans",
+    "type": "sym"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "a",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "n",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "s",
+      "role": "variable"
+     }
+    ]
+   }
+  },
+  {
+   "name": "sum",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "2"
+       },
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "op": "*",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     }
+    ]
+   }
+  },
+  {
+   "name": "difference of squares",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "1"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "1"
+       }
+      ],
+      "op": "-",
+      "type": "op"
+     }
+    ],
+    "op": "*",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "−",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "nested sum right",
+   "ir": {
+    "args": [
+     {
+      "name": "a",
+      "type": "sym"
+     },
+     {
+      "args": [
+       {
+        "name": "b",
+        "type": "sym"
+       },
+       {
+        "name": "c",
+        "type": "sym"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "a",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "b",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "c",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "power of power",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "2"
+       },
+       {
+        "type": "num",
+        "value": "3"
+       }
+      ],
+      "op": "^",
+      "type": "op"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "fence",
+         "slots": [
+          [
+           {
+            "type": "template",
+            "template": "scripts",
+            "slots": [
+             [
+              {
+               "type": "char",
+               "value": "2",
+               "role": "number"
+              }
+             ],
+             [],
+             [
+              {
+               "type": "char",
+               "value": "3",
+               "role": "number"
+              }
+             ]
+            ],
+            "props": {
+             "hasSub": false,
+             "hasSup": true
+            }
+           }
+          ]
+         ],
+         "props": {
+          "left": "(",
+          "right": ")"
+         }
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative base power",
+   "ir": {
+    "args": [
+     {
+      "arg": {
+       "name": "x",
+       "type": "sym"
+      },
+      "type": "neg"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "fence",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "−",
+            "role": "operator"
+           },
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ]
+         ],
+         "props": {
+          "left": "(",
+          "right": ")"
+         }
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative exponent",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "-3"
+     }
+    ],
+    "op": "^",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "template",
+         "template": "fence",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "−",
+            "role": "operator"
+           },
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "left": "(",
+          "right": ")"
+         }
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "unary minus power",
+   "ir": {
+    "arg": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "type": "neg"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "−",
+      "role": "operator"
+     },
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "fraction",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "op": "/",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "fraction sum",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "3"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "6"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "6",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "fraction of sums",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "a",
+        "type": "sym"
+       },
+       {
+        "name": "b",
+        "type": "sym"
+       }
+      ],
+      "op": "+",
+      "type": "op"
+     },
+     {
+      "args": [
+       {
+        "name": "a",
+        "type": "sym"
+       },
+       {
+        "name": "b",
+        "type": "sym"
+       }
+      ],
+      "op": "-",
+      "type": "op"
+     }
+    ],
+    "op": "/",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "a",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "b",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "a",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "−",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "b",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "factorial of sum",
+   "ir": {
+    "arg": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ],
+     "op": "+",
+     "type": "op"
+    },
+    "type": "factorial"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     },
+     {
+      "type": "char",
+      "value": "!",
+      "role": "symbol"
+     }
+    ]
+   }
+  },
+  {
+   "name": "percent",
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "50"
+    },
+    "type": "percent"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "5",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "%",
+      "role": "symbol"
+     }
+    ]
+   }
+  },
+  {
+   "name": "degree",
+   "ir": {
+    "arg": {
+     "type": "num",
+     "value": "30"
+    },
+    "type": "degree"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": "°",
+      "role": "symbol"
+     }
+    ]
+   }
+  },
+  {
+   "name": "sine",
+   "ir": {
+    "args": [
+     {
+      "name": "x",
+      "type": "sym"
+     }
+    ],
+    "name": "sin",
+    "type": "call"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "text",
+      "text": "sin",
+      "role": "function"
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "absolute value",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       },
+       {
+        "type": "num",
+        "value": "1"
+       }
+      ],
+      "op": "-",
+      "type": "op"
+     }
+    ],
+    "name": "abs",
+    "type": "call"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "−",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "|",
+       "right": "|"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "nested absolute",
+   "ir": {
+    "args": [
+     {
+      "args": [
+       {
+        "name": "x",
+        "type": "sym"
+       }
+      ],
+      "name": "abs",
+      "type": "call"
+     }
+    ],
+    "name": "abs",
+    "type": "call"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "text",
+      "text": "abs",
+      "role": "function"
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "fence",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ]
+         ],
+         "props": {
+          "left": "|",
+          "right": "|"
+         }
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "inverse sine",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "0.5"
+     }
+    ],
+    "name": "asin",
+    "type": "call"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "sin",
+         "role": "function"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "−",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ".",
+         "role": "symbol"
+        },
+        {
+         "type": "char",
+         "value": "5",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "combinations",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "10"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "name": "nCr",
+    "type": "call"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "text",
+      "text": "nCr",
+      "role": "function"
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ",",
+         "role": "punctuation"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "log base two args",
+   "ir": {
+    "args": [
+     {
+      "type": "num",
+      "value": "8"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     }
+    ],
+    "name": "log",
+    "type": "call"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "text",
+      "text": "log",
+      "role": "function"
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "8",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ",",
+         "role": "punctuation"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "square root",
+   "ir": {
+    "index": null,
+    "radicand": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "root"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "root",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "index": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "cube root",
+   "ir": {
+    "index": {
+     "type": "num",
+     "value": "3"
+    },
+    "radicand": {
+     "name": "x",
+     "type": "sym"
+    },
+    "type": "root"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "root",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "index": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "subscript",
+   "ir": {
+    "base": {
+     "name": "x",
+     "type": "sym"
+    },
+    "sub": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "sub"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       []
+      ],
+      "props": {
+       "hasSub": true,
+       "hasSup": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "subscript product",
+   "ir": {
+    "args": [
+     {
+      "base": {
+       "name": "x",
+       "type": "sym"
+      },
+      "sub": {
+       "type": "num",
+       "value": "1"
+      },
+      "type": "sub"
+     },
+     {
+      "base": {
+       "name": "x",
+       "type": "sym"
+      },
+      "sub": {
+       "type": "num",
+       "value": "2"
+      },
+      "type": "sub"
+     }
+    ],
+    "op": "+",
+    "type": "op"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       []
+      ],
+      "props": {
+       "hasSub": true,
+       "hasSup": false
+      }
+     },
+     {
+      "type": "char",
+      "value": "+",
+      "role": "operator"
+     },
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ],
+       []
+      ],
+      "props": {
+       "hasSub": true,
+       "hasSup": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "matrix paren",
+   "ir": {
+    "fence": "paren",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "2",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "3",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "4",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "paren"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "matrix bracket",
+   "ir": {
+    "fence": "bracket",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "3"
+      },
+      {
+       "type": "num",
+       "value": "4"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "2",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "3",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "4",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "bracket"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "matrix bar",
+   "ir": {
+    "fence": "bar",
+    "rows": [
+     [
+      {
+       "name": "a",
+       "type": "sym"
+      },
+      {
+       "name": "b",
+       "type": "sym"
+      }
+     ],
+     [
+      {
+       "name": "c",
+       "type": "sym"
+      },
+      {
+       "name": "d",
+       "type": "sym"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "a",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "b",
+           "role": "variable"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "c",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "d",
+           "role": "variable"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "bar"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "matrix norm",
+   "ir": {
+    "fence": "norm",
+    "rows": [
+     [
+      {
+       "name": "a",
+       "type": "sym"
+      },
+      {
+       "name": "b",
+       "type": "sym"
+      }
+     ],
+     [
+      {
+       "name": "c",
+       "type": "sym"
+      },
+      {
+       "name": "d",
+       "type": "sym"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "a",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "b",
+           "role": "variable"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "c",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "d",
+           "role": "variable"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "norm"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "matrix brace",
+   "ir": {
+    "fence": "brace",
+    "rows": [
+     [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "type": "num",
+       "value": "0"
+      }
+     ],
+     [
+      {
+       "type": "num",
+       "value": "0"
+      },
+      {
+       "type": "num",
+       "value": "1"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "1",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "brace"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "cases matrix",
+   "ir": {
+    "fence": "braceLeft",
+    "rows": [
+     [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": ">=",
+       "right": {
+        "type": "num",
+        "value": "0"
+       },
+       "type": "relation"
+      }
+     ],
+     [
+      {
+       "arg": {
+        "name": "x",
+        "type": "sym"
+       },
+       "type": "neg"
+      },
+      {
+       "left": {
+        "name": "x",
+        "type": "sym"
+       },
+       "op": "<",
+       "right": {
+        "type": "num",
+        "value": "0"
+       },
+       "type": "relation"
+      }
+     ]
+    ],
+    "type": "matrix"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          },
+          {
+           "type": "char",
+           "value": "≥",
+           "role": "relation"
+          },
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "char",
+           "value": "−",
+           "role": "operator"
+          },
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "x",
+           "role": "variable"
+          },
+          {
+           "type": "char",
+           "value": "<",
+           "role": "relation"
+          },
+          {
+           "type": "char",
+           "value": "0",
+           "role": "number"
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "l",
+       "fence": "braceLeft",
+       "env": "cases"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "vector",
+   "ir": {
+    "items": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "type": "vector"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ",",
+         "role": "punctuation"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ",",
+         "role": "punctuation"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "left": "⟨",
+       "right": "⟩"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "list",
+   "ir": {
+    "items": [
+     {
+      "type": "num",
+      "value": "1"
+     },
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "type": "list"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ",",
+      "role": "punctuation"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ",",
+      "role": "punctuation"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "equation with list",
+   "ir": {
+    "items": [
+     {
+      "left": {
+       "name": "x",
+       "type": "sym"
+      },
+      "op": "=",
+      "right": {
+       "type": "num",
+       "value": "2"
+      },
+      "type": "relation"
+     },
+     {
+      "left": {
+       "name": "y",
+       "type": "sym"
+      },
+      "op": "=",
+      "right": {
+       "type": "num",
+       "value": "1"
+      },
+      "type": "relation"
+     }
+    ],
+    "type": "list"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ",",
+      "role": "punctuation"
+     },
+     {
+      "type": "char",
+      "value": "y",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "1",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "relation le",
+   "ir": {
+    "left": {
+     "name": "x",
+     "type": "sym"
+    },
+    "op": "<=",
+    "right": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "relation"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "≤",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "relation ne",
+   "ir": {
+    "left": {
+     "name": "a",
+     "type": "sym"
+    },
+    "op": "!=",
+    "right": {
+     "name": "b",
+     "type": "sym"
+    },
+    "type": "relation"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "a",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "≠",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "b",
+      "role": "variable"
+     }
+    ]
+   }
+  },
+  {
+   "name": "relation arrow",
+   "ir": {
+    "left": {
+     "name": "x",
+     "type": "sym"
+    },
+    "op": "->",
+    "right": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "relation"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "→",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "0",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solution",
+   "ir": {
+    "type": "solution",
+    "values": [
+     {
+      "type": "num",
+      "value": "2"
+     },
+     {
+      "type": "num",
+      "value": "3"
+     }
+    ],
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "char",
+      "value": "2",
+      "role": "number"
+     },
+     {
+      "type": "char",
+      "value": ",",
+      "role": "punctuation"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solution fractions",
+   "ir": {
+    "type": "solution",
+    "values": [
+     {
+      "args": [
+       {
+        "type": "num",
+        "value": "1"
+       },
+       {
+        "type": "num",
+        "value": "2"
+       }
+      ],
+      "op": "/",
+      "type": "op"
+     },
+     {
+      "type": "num",
+      "value": "-3"
+     }
+    ],
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "=",
+      "role": "relation"
+     },
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "char",
+      "value": ",",
+      "role": "punctuation"
+     },
+     {
+      "type": "char",
+      "value": "−",
+      "role": "operator"
+     },
+     {
+      "type": "char",
+      "value": "3",
+      "role": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "integral definite",
+   "ir": {
+    "integrand": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "integral",
+    "upper": {
+     "type": "num",
+     "value": "1"
+    },
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        },
+        {
+         "type": "space",
+         "width": "thin"
+        },
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∫",
+       "limits": "scripts",
+       "integral": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "integral indefinite",
+   "ir": {
+    "integrand": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "name": "sin",
+     "type": "call"
+    },
+    "lower": null,
+    "type": "integral",
+    "upper": null,
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "sin",
+         "role": "function"
+        },
+        {
+         "type": "template",
+         "template": "fence",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ]
+         ],
+         "props": {
+          "left": "(",
+          "right": ")"
+         }
+        },
+        {
+         "type": "space",
+         "width": "thin"
+        },
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [],
+       [],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∫",
+       "limits": "scripts",
+       "integral": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "integral no variable",
+   "ir": {
+    "integrand": {
+     "name": "t",
+     "type": "sym"
+    },
+    "lower": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "integral",
+    "upper": {
+     "type": "num",
+     "value": "1"
+    },
+    "variable": null
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "t",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∫",
+       "limits": "scripts",
+       "integral": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "summation",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "k",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "2"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "lower": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "sum",
+    "upper": {
+     "name": "n",
+     "type": "sym"
+    },
+    "variable": "k"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "k",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "k",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "=",
+         "role": "relation"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "n",
+         "role": "variable"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∑",
+       "limits": "auto",
+       "integral": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "product",
+   "ir": {
+    "body": {
+     "name": "k",
+     "type": "sym"
+    },
+    "lower": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "product",
+    "upper": {
+     "name": "n",
+     "type": "sym"
+    },
+    "variable": "k"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "k",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "k",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "=",
+         "role": "relation"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "n",
+         "role": "variable"
+        }
+       ],
+       [],
+       []
+      ],
+      "props": {
+       "op": "∏",
+       "limits": "auto",
+       "integral": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "limit",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "name": "sin",
+       "type": "call"
+      },
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "op": "/",
+     "type": "op"
+    },
+    "direction": "both",
+    "target": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "limit",
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "text",
+            "text": "sin",
+            "role": "function"
+           },
+           {
+            "type": "template",
+            "template": "fence",
+            "slots": [
+             [
+              {
+               "type": "char",
+               "value": "x",
+               "role": "variable"
+              }
+             ]
+            ],
+            "props": {
+             "left": "(",
+             "right": ")"
+            }
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "→",
+         "role": "relation"
+        },
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        }
+       ],
+       [],
+       [],
+       []
+      ],
+      "props": {
+       "op": "lim",
+       "limits": "abovebelow",
+       "integral": false,
+       "operatorText": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "limit right",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "type": "num",
+       "value": "1"
+      },
+      {
+       "name": "x",
+       "type": "sym"
+      }
+     ],
+     "op": "/",
+     "type": "op"
+    },
+    "direction": "right",
+    "target": {
+     "type": "num",
+     "value": "0"
+    },
+    "type": "limit",
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "nary",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "1",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "→",
+         "role": "relation"
+        },
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "0",
+            "role": "number"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "+",
+            "role": "operator"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ],
+       [],
+       [],
+       []
+      ],
+      "props": {
+       "op": "lim",
+       "limits": "abovebelow",
+       "integral": false,
+       "operatorText": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "derivative",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "args": [
+        {
+         "name": "x",
+         "type": "sym"
+        }
+       ],
+       "name": "sin",
+       "type": "call"
+      }
+     ],
+     "op": "*",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "1"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "char",
+      "value": "x",
+      "role": "variable"
+     },
+     {
+      "type": "char",
+      "value": "×",
+      "role": "operator"
+     },
+     {
+      "type": "text",
+      "text": "sin",
+      "role": "function"
+     },
+     {
+      "type": "template",
+      "template": "fence",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "left": "(",
+       "right": ")"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "derivative second",
+   "ir": {
+    "body": {
+     "args": [
+      {
+       "name": "x",
+       "type": "sym"
+      },
+      {
+       "type": "num",
+       "value": "3"
+      }
+     ],
+     "op": "^",
+     "type": "op"
+    },
+    "order": {
+     "type": "num",
+     "value": "2"
+    },
+    "type": "derivative",
+    "variable": "x"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "frac",
+      "slots": [
+       [
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "d",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "d",
+         "role": "variable"
+        },
+        {
+         "type": "template",
+         "template": "scripts",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "x",
+            "role": "variable"
+           }
+          ],
+          [],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "hasSub": false,
+          "hasSup": true
+         }
+        }
+       ]
+      ],
+      "props": {
+       "variant": "bar"
+      }
+     },
+     {
+      "type": "template",
+      "template": "scripts",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "x",
+         "role": "variable"
+        }
+       ],
+       [],
+       [
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "hasSub": false,
+       "hasSup": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "accent",
+   "ir": {
+    "arg": {
+     "name": "v",
+     "type": "sym"
+    },
+    "kind": "vec",
+    "type": "accent"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "accent",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "v",
+         "role": "variable"
+        }
+       ]
+      ],
+      "props": {
+       "kind": "vec"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "overline",
+   "ir": {
+    "annotation": null,
+    "body": {
+     "type": "num",
+     "value": "0.3"
+    },
+    "kind": "overline",
+    "type": "overunder"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "overunder",
+      "slots": [
+       [
+        {
+         "type": "char",
+         "value": "0",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ".",
+         "role": "symbol"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        }
+       ]
+      ],
+      "props": {
+       "kind": "overline"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "chem equation",
+   "ir": {
+    "kind": "equation",
+    "raw": "2H2 + O2 -> 2H2O",
+    "type": "chem"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "chem-equation",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "2H2 + O2 -> 2H2O",
+         "role": "chem"
+        }
+       ]
+      ],
+      "props": {
+       "source": "2H2 + O2 -> 2H2O"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "chem formula",
+   "ir": {
+    "kind": "formula",
+    "raw": "H2O",
+    "type": "chem"
+   },
+   "editor": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "template",
+      "template": "chem-formula",
+      "slots": [
+       [
+        {
+         "type": "text",
+         "text": "H2O",
+         "role": "chem"
+        }
+       ]
+      ],
+      "props": {
+       "source": "H2O"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

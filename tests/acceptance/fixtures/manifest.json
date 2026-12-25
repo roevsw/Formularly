@@ -1,0 +1,128 @@
+{
+  "name": "formularly-calculator-acceptance",
+  "version": "1.0.0",
+  "description": "Conformance fixtures for Formularly's scientific calculator engines.",
+  "requireAcceptanceChecks": true,
+  "defaults": {
+    "options": {}
+  },
+  "files": [
+    "arithmetic.json",
+    "functions.json",
+    "complex.json",
+    "bases.json",
+    "statistics.json",
+    "distributions.json",
+    "matrices.json",
+    "calculus.json",
+    "solving.json",
+    "cas.json",
+    "session.json",
+    "input-formats.json",
+    "roundtrip.json",
+    "errors.json"
+  ],
+  "properties": "properties.json",
+  "benchmarks": "benchmarks.json",
+  "parity": "parity.json",
+  "acceptanceChecks": [
+    {
+      "id": "math-01",
+      "title": "2+3×4",
+      "input": "2+3×4",
+      "expected": "14",
+      "fixture": "arith.acceptance.precedence"
+    },
+    {
+      "id": "math-02",
+      "title": "0.1+0.2",
+      "input": "0.1+0.2",
+      "expected": "0.3",
+      "fixture": "arith.acceptance.decimal-sum"
+    },
+    {
+      "id": "math-03",
+      "title": "1/3 + 1/6",
+      "input": "1/3 + 1/6",
+      "expected": "1/2 exact, 0.5 decimal",
+      "fixture": "arith.acceptance.exact-fraction"
+    },
+    {
+      "id": "math-04",
+      "title": "sin(30) in degrees",
+      "input": "sin(30) in degrees",
+      "expected": "1/2",
+      "fixture": "functions.acceptance.sin-30-deg"
+    },
+    {
+      "id": "math-05",
+      "title": "ln(e^2)",
+      "input": "ln(e^2)",
+      "expected": "2",
+      "fixture": "functions.acceptance.ln-e-squared"
+    },
+    {
+      "id": "math-06",
+      "title": "10!",
+      "input": "10!",
+      "expected": "3628800",
+      "fixture": "arith.acceptance.factorial-10"
+    },
+    {
+      "id": "math-07",
+      "title": "nCr(10,3)",
+      "input": "nCr(10,3)",
+      "expected": "120",
+      "fixture": "functions.acceptance.ncr-10-3"
+    },
+    {
+      "id": "math-08",
+      "title": "(1+2i)(3−i)",
+      "input": "(1+2i)(3−i)",
+      "expected": "5+5i",
+      "fixture": "complex.acceptance.product"
+    },
+    {
+      "id": "math-09",
+      "title": "√(−4) in complex mode",
+      "input": "√(−4) in complex mode",
+      "expected": "2i",
+      "fixture": "complex.acceptance.sqrt-negative-four"
+    },
+    {
+      "id": "math-10",
+      "title": "0xFF to decimal",
+      "input": "0xFF to decimal",
+      "expected": "255",
+      "fixture": "bases.acceptance.hex-ff"
+    },
+    {
+      "id": "math-11",
+      "title": "solve x²−5x+6=0",
+      "input": "solve x²−5x+6=0",
+      "expected": "x = 2, 3 with steps",
+      "fixture": "solving.acceptance.quadratic"
+    },
+    {
+      "id": "math-12",
+      "title": "solve 2x+y=5, x−y=1",
+      "input": "solve 2x+y=5, x−y=1",
+      "expected": "x = 2, y = 1",
+      "fixture": "solving.acceptance.linear-system"
+    },
+    {
+      "id": "math-13",
+      "title": "∫₀¹ x² dx",
+      "input": "∫₀¹ x² dx",
+      "expected": "1/3",
+      "fixture": "calculus.acceptance.integral-x2"
+    },
+    {
+      "id": "math-14",
+      "title": "d/dx (x·sin x)",
+      "input": "d/dx (x·sin x)",
+      "expected": "sin x + x cos x",
+      "fixture": "calculus.acceptance.derivative-product"
+    }
+  ]
+}

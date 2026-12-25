@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabFormularly" label="Formularly">
+        <group id="grpFormularlyInsert" label="Equations">
+          <button id="btnInsertInline" label="Insert Inline" size="large" imageMso="EquationInsert" onAction="FormularlyInsertInline" screentip="Insert the staged Formularly equation inline at the cursor" />
+          <button id="btnInsertDisplay" label="Insert Display" size="large" imageMso="EquationInsert" onAction="FormularlyInsertDisplay" screentip="Insert the staged equation centred on its own line" />
+          <button id="btnInsertNumbered" label="Insert Numbered" size="large" imageMso="Numbering" onAction="FormularlyInsertNumbered" screentip="Insert the staged equation centred with a right-aligned equation number" />
+          <button id="btnEditSelected" label="Edit Selected" size="large" imageMso="EditDocument" onAction="FormularlyEditSelected" screentip="Open the selected Formularly equation in Formularly" />
+          <button id="btnReplaceSelected" label="Replace Selected" size="large" imageMso="Refresh" onAction="FormularlyReplaceSelected" screentip="Replace the selected equation with the staged equation" />
+          <button id="btnPasteEquation" label="Paste Equation" size="large" imageMso="Paste" onAction="FormularlyPasteEquation" screentip="Paste a Formularly equation copied from the Formularly editor" />
+        </group>
+        <group id="grpFormularlyDocument" label="Document">
+          <button id="btnConvertToWord" label="Convert to Word Equation" onAction="FormularlyConvertToWordEquation" imageMso="EquationInsert" screentip="Replace the selected Formularly equation with a plain Word equation" />
+          <button id="btnFormatAll" label="Format All Equations" onAction="FormularlyFormatAll" imageMso="FontDialog" />
+          <button id="btnRenumber" label="Renumber Equations" onAction="FormularlyRenumber" imageMso="Numbering" />
+          <button id="btnOpenEditor" label="Open Formularly" onAction="FormularlyOpenEditor" imageMso="TaskPane" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

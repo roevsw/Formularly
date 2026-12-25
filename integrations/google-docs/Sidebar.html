@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <title>Formularly for Google Docs</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; font: 13px/1.45 'Segoe UI', system-ui, sans-serif; color: #0f172a; background: #f4f6fa; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .brand { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(140deg,#2f63e8,#1741a8); color: #fff; display: flex; align-items: center; justify-content: center; font: italic 20px Georgia, serif; }
+    h1 { font-size: 14px; margin: 0; }
+    .card { background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    label { font-size: 11px; font-weight: 650; color: #556478; }
+    input[type=text], textarea { width: 100%; border: 1px solid #dbe3ee; border-radius: 8px; padding: 7px 8px; font: 12px/1.5 Consolas, monospace; background: #f8fafc; }
+    textarea { min-height: 86px; resize: vertical; }
+    .preview { min-height: 84px; display: flex; align-items: center; justify-content: center; border: 1px solid #dbe3ee; border-radius: 9px; background: #f8fafc; padding: 8px; overflow: auto; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    button { border: 1px solid #dbe3ee; border-radius: 8px; background: #fff; padding: 7px 10px; font: 600 12px 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
+    button.primary { background: #2557d6; border-color: #2557d6; color: #fff; }
+    button:disabled { opacity: .5; }
+    .status { font-size: 11px; color: #556478; min-height: 16px; }
+    .status.error { color: #b42318; }
+    .status.ok { color: #047857; }
+    .list { display: flex; flex-direction: column; gap: 5px; max-height: 170px; overflow: auto; }
+    .item { display: flex; align-items: center; gap: 6px; border: 1px solid #dbe3ee; border-radius: 8px; padding: 5px 7px; background: #fff; }
+    .item .item-main { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; background: none; padding: 0; font: inherit; font-size: 11px; color: inherit; text-align: left; cursor: pointer; }
+    .item button { padding: 3px 6px; font-size: 10px; }
+    details { font-size: 11px; color: #556478; }
+    code { font-family: Consolas, monospace; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+  <header>
+    <div class="brand">e</div>
+    <div><h1>Formularly for Google Docs</h1><div style="font-size:10.5px;color:#556478" id="service-badge">checking service…</div></div>
+  </header>
+  <div class="card">
+    <label for="title">Title</label>
+    <input id="title" type="text" value="Equation">
+    <label for="latex">LaTeX equation</label>
+    <textarea id="latex" spellcheck="false">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</textarea>
+    <div class="preview" id="preview"></div>
+    <div class="row">
+      <button class="primary" id="insert">Insert at cursor</button>
+      <button id="update" disabled>Update selected</button>
+      <button id="new">New</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+  <div class="card">
+    <label>Equations in this document</label>
+    <div class="list" id="list"></div>
+  </div>
+  <details>
+    <summary>Setup</summary>
+    <p>Set the Apps Script property <code>EQUATION_SERVICE_URL</code> to your public HTTPS Formularly server. Images are rendered by <code>/api/export/png</code>; the LaTeX and metadata are stored in document properties for lossless re-editing.</p>
+  </details>
+  <script>
+    let current = null;
+    const $ = id => document.getElementById(id);
+    const hostRun = () => (typeof google !== 'undefined' && google.script && google.script.run) ? google.script.run : null;
+    function setStatus(t, cls) { const el = $('status'); el.textContent = t || ''; el.className = 'status ' + (cls || ''); }
+    function renderPreview() {
+      const tex = $('latex').value;
+      try {
+        katex.render(tex, $('preview'), { displayMode: true, throwOnError: false, strict: 'ignore' });
+      } catch (e) { $('preview').textContent = e.message; }
+    }
+    function loadIntoEditor(entry) {
+      current = entry;
+      $('title').value = entry.title || 'Equation';
+      $('latex').value = entry.latex || '';
+      $('update').disabled = !entry.id;
+      renderPreview();
+    }
+    function refreshList() {
+      const run = hostRun();
+      if (!run) { $('list').innerHTML = '<div style="font-size:11px;color:#556478">Open this sidebar from Google Docs to list equations.</div>'; return; }
+      run.withSuccessHandler(function (items) {
+        const wrap = $('list');
+        if (!items || !items.length) { wrap.innerHTML = '<div style="font-size:11px;color:#556478">No equations inserted yet.</div>'; return; }
+        wrap.innerHTML = '';
+        items.forEach(function (it) {
+          const row = document.createElement('div'); row.className = 'item';
+          const label = document.createElement('button'); label.type = 'button'; label.className = 'item-main'; label.textContent = (it.title || 'Equation') + ' · ' + it.latex; label.title = it.latex;
+          label.onclick = function () { loadIntoEditor(it); };
+          const del = document.createElement('button'); del.textContent = 'Delete';
+          del.onclick = function () { const delRun = hostRun(); if (delRun) delRun.withSuccessHandler(function () { refreshList(); }).deleteEquation(it.id); };
+          row.appendChild(label); row.appendChild(del); wrap.appendChild(row);
+        });
+      }).listEquations();
+    }
+    $('latex').addEventListener('input', renderPreview);
+    $('new').onclick = function () { loadIntoEditor({ title: 'Equation', latex: '', id: null }); };
+    $('insert').onclick = function () {
+      const payload = { title: $('title').value, latex: $('latex').value };
+      setStatus('Rendering and inserting…');
+      $('insert').disabled = true;
+      const insertRun = hostRun();
+      if (!insertRun) { $('insert').disabled = false; setStatus('Open this sidebar from Google Docs to insert equations.', 'error'); return; }
+      insertRun.withSuccessHandler(function (res) {
+        $('insert').disabled = false;
+        current = res.entry; $('update').disabled = false;
+        setStatus('Inserted ' + res.id, 'ok'); refreshList();
+      }).withFailureHandler(function (err) {
+        $('insert').disabled = false; setStatus(err.message || String(err), 'error');
+      }).insertEquation(payload);
+    };
+    $('update').onclick = function () {
+      if (!current || !current.id) { setStatus('No equation selected to update.', 'error'); return; }
+      setStatus('Updating equation…');
+      const updateRun = hostRun();
+      if (!updateRun) { setStatus('Open this sidebar from Google Docs to update equations.', 'error'); return; }
+      updateRun.withSuccessHandler(function (res) {
+        current = res.entry; setStatus('Updated to rev ' + res.entry.rev, 'ok'); refreshList();
+      }).withFailureHandler(function (err) { setStatus(err.message || String(err), 'error'); }).updateEquation({ id: current.id, title: $('title').value, latex: $('latex').value });
+    };
+    const bootRun = hostRun();
+    if (bootRun) {
+      bootRun.withSuccessHandler(function () {
+        const ready = arguments[0];
+        $('service-badge').textContent = ready ? 'render service connected' : 'set EQUATION_SERVICE_URL';
+        bootRun.withSuccessHandler(function (entry) { if (entry) loadIntoEditor(entry); }).equationAtCursor();
+      }).serviceOnline();
+    } else {
+      $('service-badge').textContent = 'preview mode · open from Google Docs';
+    }
+    renderPreview(); refreshList();
+  </script>
+  </main>
+</body>
+</html>

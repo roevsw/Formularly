@@ -1,0 +1,29 @@
+#!/bin/bash
+# Application bundle entry point. Starts the bundled native Formularly
+# executable with the bundle's web resources.
+set -euo pipefail
+
+MACOS_DIR="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+RESOURCES_DIR="$(CDPATH='' cd -- "$MACOS_DIR/../Resources" && pwd)"
+BINARY="${FORMULARLY_BINARY:-$MACOS_DIR/formularly-bin}"
+
+if [ ! -x "$BINARY" ]; then
+    printf 'Formularly: executable not found at %s\n' "$BINARY" >&2
+    exit 1
+fi
+
+if [ -d "$RESOURCES_DIR/app" ]; then
+    : "${FORMULARLY_ROOT:=$RESOURCES_DIR}"
+    export FORMULARLY_ROOT
+fi
+
+# LaunchServices passes a -psn_ process serial number to bundled executables.
+args=()
+for arg in "$@"; do
+    case "$arg" in
+        -psn_*) ;;
+        *) args+=("$arg") ;;
+    esac
+done
+
+exec "$BINARY" ${args[@]+"${args[@]}"}

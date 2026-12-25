@@ -1,0 +1,1136 @@
+{
+  "description": "Chemistry notation cases shared by the browser and Python test suites. latex is the canonical mhchem body for the formula (without the \\ce wrapper); reactions carry the canonical displayed form and the exact balanced result.",
+  "formulas": [
+    {
+      "input": "H2O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "latex": "H_{2}O"
+    },
+    {
+      "input": "C6H12O6",
+      "elements": {
+        "C": 6,
+        "H": 12,
+        "O": 6
+      },
+      "charge": 0,
+      "latex": "C_{6}H_{12}O_{6}"
+    },
+    {
+      "input": "NaCl",
+      "elements": {
+        "Na": 1,
+        "Cl": 1
+      },
+      "charge": 0,
+      "latex": "NaCl"
+    },
+    {
+      "input": "CaCO3",
+      "elements": {
+        "Ca": 1,
+        "C": 1,
+        "O": 3
+      },
+      "charge": 0,
+      "latex": "CaCO_{3}"
+    },
+    {
+      "input": "Ca(OH)2",
+      "elements": {
+        "Ca": 1,
+        "O": 2,
+        "H": 2
+      },
+      "charge": 0,
+      "latex": "Ca(OH)_{2}"
+    },
+    {
+      "input": "Al2(SO4)3",
+      "elements": {
+        "Al": 2,
+        "S": 3,
+        "O": 12
+      },
+      "charge": 0,
+      "latex": "Al_{2}(SO_{4})_{3}"
+    },
+    {
+      "input": "(NH4)2SO4",
+      "elements": {
+        "N": 2,
+        "H": 8,
+        "S": 1,
+        "O": 4
+      },
+      "charge": 0,
+      "latex": "(NH_{4})_{2}SO_{4}"
+    },
+    {
+      "input": "K4[Fe(CN)6]",
+      "elements": {
+        "K": 4,
+        "Fe": 1,
+        "C": 6,
+        "N": 6
+      },
+      "charge": 0,
+      "latex": "K_{4}[Fe(CN)_{6}]"
+    },
+    {
+      "input": "Fe(OH)3",
+      "elements": {
+        "Fe": 1,
+        "O": 3,
+        "H": 3
+      },
+      "charge": 0,
+      "latex": "Fe(OH)_{3}"
+    },
+    {
+      "input": "CuSO4·5H2O",
+      "elements": {
+        "Cu": 1,
+        "S": 1,
+        "O": 9,
+        "H": 10
+      },
+      "charge": 0,
+      "latex": "CuSO_{4}·5H_{2}O"
+    },
+    {
+      "input": "CuSO4.5H2O",
+      "elements": {
+        "Cu": 1,
+        "S": 1,
+        "O": 9,
+        "H": 10
+      },
+      "charge": 0,
+      "latex": "CuSO_{4}·5H_{2}O"
+    },
+    {
+      "input": "Na2CO3·10H2O",
+      "elements": {
+        "Na": 2,
+        "C": 1,
+        "O": 13,
+        "H": 20
+      },
+      "charge": 0,
+      "latex": "Na_{2}CO_{3}·10H_{2}O"
+    },
+    {
+      "input": "Fe2+",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "Fe^{2+}"
+    },
+    {
+      "input": "Fe3+",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 3,
+      "latex": "Fe^{3+}"
+    },
+    {
+      "input": "Fe^2+",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "Fe^{2+}"
+    },
+    {
+      "input": "Fe^{2+}",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "Fe^{2+}"
+    },
+    {
+      "input": "Fe++",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "Fe^{2+}"
+    },
+    {
+      "input": "Ca2+",
+      "elements": {
+        "Ca": 1
+      },
+      "charge": 2,
+      "latex": "Ca^{2+}"
+    },
+    {
+      "input": "O2-",
+      "elements": {
+        "O": 1
+      },
+      "charge": -2,
+      "latex": "O^{2-}"
+    },
+    {
+      "input": "O2^-",
+      "elements": {
+        "O": 2
+      },
+      "charge": -1,
+      "latex": "O_{2}^{-}"
+    },
+    {
+      "input": "Na+",
+      "elements": {
+        "Na": 1
+      },
+      "charge": 1,
+      "latex": "Na^{+}"
+    },
+    {
+      "input": "Mg2+",
+      "elements": {
+        "Mg": 1
+      },
+      "charge": 2,
+      "latex": "Mg^{2+}"
+    },
+    {
+      "input": "Al3+",
+      "elements": {
+        "Al": 1
+      },
+      "charge": 3,
+      "latex": "Al^{3+}"
+    },
+    {
+      "input": "Cl-",
+      "elements": {
+        "Cl": 1
+      },
+      "charge": -1,
+      "latex": "Cl^{-}"
+    },
+    {
+      "input": "S2-",
+      "elements": {
+        "S": 1
+      },
+      "charge": -2,
+      "latex": "S^{2-}"
+    },
+    {
+      "input": "N3-",
+      "elements": {
+        "N": 1
+      },
+      "charge": -3,
+      "latex": "N^{3-}"
+    },
+    {
+      "input": "NH4+",
+      "elements": {
+        "N": 1,
+        "H": 4
+      },
+      "charge": 1,
+      "latex": "NH_{4}^{+}"
+    },
+    {
+      "input": "NH4^+",
+      "elements": {
+        "N": 1,
+        "H": 4
+      },
+      "charge": 1,
+      "latex": "NH_{4}^{+}"
+    },
+    {
+      "input": "NH4^{ + }",
+      "elements": {
+        "N": 1,
+        "H": 4
+      },
+      "charge": 1,
+      "latex": "NH_{4}^{+}"
+    },
+    {
+      "input": "OH-",
+      "elements": {
+        "O": 1,
+        "H": 1
+      },
+      "charge": -1,
+      "latex": "OH^{-}"
+    },
+    {
+      "input": "NO3-",
+      "elements": {
+        "N": 1,
+        "O": 3
+      },
+      "charge": -1,
+      "latex": "NO_{3}^{-}"
+    },
+    {
+      "input": "NO3^-",
+      "elements": {
+        "N": 1,
+        "O": 3
+      },
+      "charge": -1,
+      "latex": "NO_{3}^{-}"
+    },
+    {
+      "input": "SO4^2-",
+      "elements": {
+        "S": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "latex": "SO_{4}^{2-}"
+    },
+    {
+      "input": "SO4^{2-}",
+      "elements": {
+        "S": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "latex": "SO_{4}^{2-}"
+    },
+    {
+      "input": "CO3^2-",
+      "elements": {
+        "C": 1,
+        "O": 3
+      },
+      "charge": -2,
+      "latex": "CO_{3}^{2-}"
+    },
+    {
+      "input": "PO4^3-",
+      "elements": {
+        "P": 1,
+        "O": 4
+      },
+      "charge": -3,
+      "latex": "PO_{4}^{3-}"
+    },
+    {
+      "input": "HCO3-",
+      "elements": {
+        "H": 1,
+        "C": 1,
+        "O": 3
+      },
+      "charge": -1,
+      "latex": "HCO_{3}^{-}"
+    },
+    {
+      "input": "CH3COO-",
+      "elements": {
+        "C": 2,
+        "H": 3,
+        "O": 2
+      },
+      "charge": -1,
+      "latex": "CH_{3}COO^{-}"
+    },
+    {
+      "input": "CH3COO^-",
+      "elements": {
+        "C": 2,
+        "H": 3,
+        "O": 2
+      },
+      "charge": -1,
+      "latex": "CH_{3}COO^{-}"
+    },
+    {
+      "input": "Cr2O7^2-",
+      "elements": {
+        "Cr": 2,
+        "O": 7
+      },
+      "charge": -2,
+      "latex": "Cr_{2}O_{7}^{2-}"
+    },
+    {
+      "input": "Cr2O7^{2-}",
+      "elements": {
+        "Cr": 2,
+        "O": 7
+      },
+      "charge": -2,
+      "latex": "Cr_{2}O_{7}^{2-}"
+    },
+    {
+      "input": "CrO4^2-",
+      "elements": {
+        "Cr": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "latex": "CrO_{4}^{2-}"
+    },
+    {
+      "input": "MnO4-",
+      "elements": {
+        "Mn": 1,
+        "O": 4
+      },
+      "charge": -1,
+      "latex": "MnO_{4}^{-}"
+    },
+    {
+      "input": "MnO4^-",
+      "elements": {
+        "Mn": 1,
+        "O": 4
+      },
+      "charge": -1,
+      "latex": "MnO_{4}^{-}"
+    },
+    {
+      "input": "MnO4^{2-}",
+      "elements": {
+        "Mn": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "latex": "MnO_{4}^{2-}"
+    },
+    {
+      "input": "[Fe(CN)6]3-",
+      "elements": {
+        "Fe": 1,
+        "C": 6,
+        "N": 6
+      },
+      "charge": -3,
+      "latex": "[Fe(CN)_{6}]^{3-}"
+    },
+    {
+      "input": "[Fe(CN)6]^{3-}",
+      "elements": {
+        "Fe": 1,
+        "C": 6,
+        "N": 6
+      },
+      "charge": -3,
+      "latex": "[Fe(CN)_{6}]^{3-}"
+    },
+    {
+      "input": "[Cu(NH3)4]^2+",
+      "elements": {
+        "Cu": 1,
+        "N": 4,
+        "H": 12
+      },
+      "charge": 2,
+      "latex": "[Cu(NH_{3})_{4}]^{2+}"
+    },
+    {
+      "input": "[Cu(NH3)4]2+",
+      "elements": {
+        "Cu": 1,
+        "N": 4,
+        "H": 12
+      },
+      "charge": 2,
+      "latex": "[Cu(NH_{3})_{4}]^{2+}"
+    },
+    {
+      "input": "[Ag(NH3)2]+",
+      "elements": {
+        "Ag": 1,
+        "N": 2,
+        "H": 6
+      },
+      "charge": 1,
+      "latex": "[Ag(NH_{3})_{2}]^{+}"
+    },
+    {
+      "input": "[PtCl4]2-",
+      "elements": {
+        "Pt": 1,
+        "Cl": 4
+      },
+      "charge": -2,
+      "latex": "[PtCl_{4}]^{2-}"
+    },
+    {
+      "input": "^{238}_{92}U",
+      "elements": {
+        "U": 1
+      },
+      "charge": 0,
+      "latex": "^{238}_{92}U"
+    },
+    {
+      "input": "^{14}C",
+      "elements": {
+        "C": 1
+      },
+      "charge": 0,
+      "latex": "^{14}C"
+    },
+    {
+      "input": "^{14}C2H5",
+      "elements": {
+        "C": 2,
+        "H": 5
+      },
+      "charge": 0,
+      "latex": "^{14}C_{2}H_{5}"
+    },
+    {
+      "input": "^227_90Th+",
+      "elements": {
+        "Th": 1
+      },
+      "charge": 1,
+      "latex": "^{227}_{90}Th^{+}"
+    },
+    {
+      "input": "^{60}_{27}Co",
+      "elements": {
+        "Co": 1
+      },
+      "charge": 0,
+      "latex": "^{60}_{27}Co"
+    },
+    {
+      "input": "^{4}_{2}He",
+      "elements": {
+        "He": 1
+      },
+      "charge": 0,
+      "latex": "^{4}_{2}He"
+    },
+    {
+      "input": "2H2O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "latex": "2H_{2}O"
+    },
+    {
+      "input": "5Fe2+",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "5Fe^{2+}"
+    },
+    {
+      "input": "5Fe^{2+}",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "5Fe^{2+}"
+    },
+    {
+      "input": "5NH4+",
+      "elements": {
+        "N": 1,
+        "H": 4
+      },
+      "charge": 1,
+      "latex": "5NH_{4}^{+}"
+    },
+    {
+      "input": "2Na+",
+      "elements": {
+        "Na": 1
+      },
+      "charge": 1,
+      "latex": "2Na^{+}"
+    },
+    {
+      "input": "3SO4^2-",
+      "elements": {
+        "S": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "latex": "3SO_{4}^{2-}"
+    },
+    {
+      "input": "e-",
+      "elements": {},
+      "charge": -1,
+      "latex": "e^{-}"
+    },
+    {
+      "input": "e^-",
+      "elements": {},
+      "charge": -1,
+      "latex": "e^{-}"
+    },
+    {
+      "input": "hν",
+      "elements": {},
+      "charge": 0,
+      "latex": "hν"
+    },
+    {
+      "input": "BaSO4(s)",
+      "elements": {
+        "Ba": 1,
+        "S": 1,
+        "O": 4
+      },
+      "charge": 0,
+      "latex": "BaSO_{4}(s)"
+    },
+    {
+      "input": "AgCl(s)",
+      "elements": {
+        "Ag": 1,
+        "Cl": 1
+      },
+      "charge": 0,
+      "latex": "AgCl(s)"
+    },
+    {
+      "input": "CO2(g)",
+      "elements": {
+        "C": 1,
+        "O": 2
+      },
+      "charge": 0,
+      "latex": "CO_{2}(g)"
+    },
+    {
+      "input": "H2O(l)",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "latex": "H_{2}O(l)"
+    },
+    {
+      "input": "NaCl(aq)",
+      "elements": {
+        "Na": 1,
+        "Cl": 1
+      },
+      "charge": 0,
+      "latex": "NaCl(aq)"
+    },
+    {
+      "input": "Fe2+(aq)",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "Fe^{2+}(aq)"
+    },
+    {
+      "input": "CaCO3(s)",
+      "elements": {
+        "Ca": 1,
+        "C": 1,
+        "O": 3
+      },
+      "charge": 0,
+      "latex": "CaCO_{3}(s)"
+    },
+    {
+      "input": "H2 ^",
+      "elements": {
+        "H": 2
+      },
+      "charge": 0,
+      "latex": "H_{2}↑"
+    },
+    {
+      "input": "Fe(OH)3 v",
+      "elements": {
+        "Fe": 1,
+        "O": 3,
+        "H": 3
+      },
+      "charge": 0,
+      "latex": "Fe(OH)_{3}↓"
+    },
+    {
+      "input": "AgCl↓",
+      "elements": {
+        "Ag": 1,
+        "Cl": 1
+      },
+      "charge": 0,
+      "latex": "AgCl↓"
+    },
+    {
+      "input": "CO2↑",
+      "elements": {
+        "C": 1,
+        "O": 2
+      },
+      "charge": 0,
+      "latex": "CO_{2}↑"
+    },
+    {
+      "input": "H_{2}O",
+      "elements": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0,
+      "latex": "H_{2}O"
+    },
+    {
+      "input": "MnO_{4}^{-}",
+      "elements": {
+        "Mn": 1,
+        "O": 4
+      },
+      "charge": -1,
+      "latex": "MnO_{4}^{-}"
+    },
+    {
+      "input": "Fe^{2+}",
+      "elements": {
+        "Fe": 1
+      },
+      "charge": 2,
+      "latex": "Fe^{2+}"
+    },
+    {
+      "input": "NH_{4}^{+}",
+      "elements": {
+        "N": 1,
+        "H": 4
+      },
+      "charge": 1,
+      "latex": "NH_{4}^{+}"
+    },
+    {
+      "input": "CuSO_{4}·5H_{2}O",
+      "elements": {
+        "Cu": 1,
+        "S": 1,
+        "O": 9,
+        "H": 10
+      },
+      "charge": 0,
+      "latex": "CuSO_{4}·5H_{2}O"
+    },
+    {
+      "input": "SO_{4}^{2-}",
+      "elements": {
+        "S": 1,
+        "O": 4
+      },
+      "charge": -2,
+      "latex": "SO_{4}^{2-}"
+    },
+    {
+      "input": "Fe_{2}O_{3}",
+      "elements": {
+        "Fe": 2,
+        "O": 3
+      },
+      "charge": 0,
+      "latex": "Fe_{2}O_{3}"
+    },
+    {
+      "input": "Ca_{3}(PO_{4})_{2}",
+      "elements": {
+        "Ca": 3,
+        "P": 2,
+        "O": 8
+      },
+      "charge": 0,
+      "latex": "Ca_{3}(PO_{4})_{2}"
+    },
+    {
+      "input": "[Fe(CN)_{6}]^{4-}",
+      "elements": {
+        "Fe": 1,
+        "C": 6,
+        "N": 6
+      },
+      "charge": -4,
+      "latex": "[Fe(CN)_{6}]^{4-}"
+    },
+    {
+      "input": "O_{2}^{2-}",
+      "elements": {
+        "O": 2
+      },
+      "charge": -2,
+      "latex": "O_{2}^{2-}"
+    },
+    {
+      "input": "Hg_{2}^{2+}",
+      "elements": {
+        "Hg": 2
+      },
+      "charge": 2,
+      "latex": "Hg_{2}^{2+}"
+    },
+    {
+      "input": "Fe(CN)6^{3-}",
+      "elements": {
+        "Fe": 1,
+        "C": 6,
+        "N": 6
+      },
+      "charge": -3,
+      "latex": "Fe(CN)_{6}^{3-}"
+    },
+    {
+      "input": "^{4}_{2}He^{2+}",
+      "elements": {
+        "He": 1
+      },
+      "charge": 2,
+      "latex": "^{4}_{2}He^{2+}"
+    },
+    {
+      "input": "CH_{3}CH_{2}OH",
+      "elements": {
+        "C": 2,
+        "H": 6,
+        "O": 1
+      },
+      "charge": 0,
+      "latex": "CH_{3}CH_{2}OH"
+    }
+  ],
+  "reactions": [
+    {
+      "input": "2H2 + O2 ->[ignition] 2H2O",
+      "display": "2H_{2} + O_{2} ->[ignition] 2H_{2}O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 ->[ignition] 2H2O",
+      "latex": "\\ce{2H2 + O2 ->[ignition] 2H2O}",
+      "canonical_latex": "\\ce{2H_{2} + O_{2} ->[ignition] 2H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "H2 + O2 -> H2O",
+      "display": "H_{2} + O_{2} -> H_{2}O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 + O2 -> 2H2O",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "canonical_latex": "\\ce{2H_{2} + O_{2} -> 2H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "C3H8 + O2 -> CO2 + H2O",
+      "display": "C_{3}H_{8} + O_{2} -> CO_{2} + H_{2}O",
+      "coefficients": [
+        1,
+        5,
+        3,
+        4
+      ],
+      "equation": "C3H8 + 5O2 -> 3CO2 + 4H2O",
+      "latex": "\\ce{C3H8 + 5O2 -> 3CO2 + 4H2O}",
+      "canonical_latex": "\\ce{C_{3}H_{8} + 5O_{2} -> 3CO_{2} + 4H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "MnO4- + Fe2+ + H+ -> Mn2+ + Fe3+ + H2O",
+      "display": "MnO_{4}^{-} + Fe^{2+} + H^{+} -> Mn^{2+} + Fe^{3+} + H_{2}O",
+      "coefficients": [
+        1,
+        5,
+        8,
+        1,
+        5,
+        4
+      ],
+      "equation": "MnO4- + 5Fe2+ + 8H+ -> Mn2+ + 5Fe3+ + 4H2O",
+      "latex": "\\ce{MnO4- + 5Fe2+ + 8H+ -> Mn2+ + 5Fe3+ + 4H2O}",
+      "canonical_latex": "\\ce{MnO_{4}^{-} + 5Fe^{2+} + 8H^{+} -> Mn^{2+} + 5Fe^{3+} + 4H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "MnO4^- + 5Fe^{2+} + 8H^+ -> Mn^{2+} + 5Fe^{3+} + 4H2O",
+      "display": "MnO_{4}^{-} + 5Fe^{2+} + 8H^{+} -> Mn^{2+} + 5Fe^{3+} + 4H_{2}O",
+      "coefficients": [
+        1,
+        5,
+        8,
+        1,
+        5,
+        4
+      ],
+      "equation": "MnO4^- + 5Fe^{2+} + 8H^+ -> Mn^{2+} + 5Fe^{3+} + 4H2O",
+      "latex": "\\ce{MnO4^- + 5Fe^{2+} + 8H^+ -> Mn^{2+} + 5Fe^{3+} + 4H2O}",
+      "canonical_latex": "\\ce{MnO_{4}^{-} + 5Fe^{2+} + 8H^{+} -> Mn^{2+} + 5Fe^{3+} + 4H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "CuSO4·5H2O -> CuSO4 + H2O",
+      "display": "CuSO_{4}·5H_{2}O -> CuSO_{4} + H_{2}O",
+      "coefficients": [
+        1,
+        1,
+        5
+      ],
+      "equation": "CuSO4·5H2O -> CuSO4 + 5H2O",
+      "latex": "\\ce{CuSO4·5H2O -> CuSO4 + 5H2O}",
+      "canonical_latex": "\\ce{CuSO_{4}·5H_{2}O -> CuSO_{4} + 5H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "NH4+ + OH- -> NH3 + H2O",
+      "display": "NH_{4}^{+} + OH^{-} -> NH_{3} + H_{2}O",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "equation": "NH4+ + OH- -> NH3 + H2O",
+      "latex": "\\ce{NH4+ + OH- -> NH3 + H2O}",
+      "canonical_latex": "\\ce{NH_{4}^{+} + OH^{-} -> NH_{3} + H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "N2 + H2 <=>[catalyst][heat] NH3",
+      "display": "N_{2} + H_{2} <=>[catalyst][heat] NH_{3}",
+      "coefficients": [
+        1,
+        3,
+        2
+      ],
+      "equation": "N2 + 3H2 <=>[catalyst][heat] 2NH3",
+      "latex": "\\ce{N2 + 3H2 <=>[catalyst][heat] 2NH3}",
+      "canonical_latex": "\\ce{N_{2} + 3H_{2} <=>[catalyst][heat] 2NH_{3}}",
+      "verified": true
+    },
+    {
+      "input": "N2 + 3H2 <=>[Fe][400 K] 2NH3",
+      "display": "N_{2} + 3H_{2} <=>[Fe][400 K] 2NH_{3}",
+      "coefficients": [
+        1,
+        3,
+        2
+      ],
+      "equation": "N2 + 3H2 <=>[Fe][400 K] 2NH3",
+      "latex": "\\ce{N2 + 3H2 <=>[Fe][400 K] 2NH3}",
+      "canonical_latex": "\\ce{N_{2} + 3H_{2} <=>[Fe][400 K] 2NH_{3}}",
+      "verified": true
+    },
+    {
+      "input": "Fe2+(aq) + Cl-(aq) -> FeCl2(s)",
+      "display": "Fe^{2+}(aq) + Cl^{-}(aq) -> FeCl_{2}(s)",
+      "coefficients": [
+        1,
+        2,
+        1
+      ],
+      "equation": "Fe2+(aq) + 2Cl-(aq) -> FeCl2(s)",
+      "latex": "\\ce{Fe2+(aq) + 2Cl-(aq) -> FeCl2(s)}",
+      "canonical_latex": "\\ce{Fe^{2+}(aq) + 2Cl^{-}(aq) -> FeCl_{2}(s)}",
+      "verified": true
+    },
+    {
+      "input": "Ag+ + Cl- -> AgCl(s)",
+      "display": "Ag^{+} + Cl^{-} -> AgCl(s)",
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "equation": "Ag+ + Cl- -> AgCl(s)",
+      "latex": "\\ce{Ag+ + Cl- -> AgCl(s)}",
+      "canonical_latex": "\\ce{Ag^{+} + Cl^{-} -> AgCl(s)}",
+      "verified": true
+    },
+    {
+      "input": "Zn + CuSO4 -> ZnSO4 + Cu",
+      "display": "Zn + CuSO_{4} -> ZnSO_{4} + Cu",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "equation": "Zn + CuSO4 -> ZnSO4 + Cu",
+      "latex": "\\ce{Zn + CuSO4 -> ZnSO4 + Cu}",
+      "canonical_latex": "\\ce{Zn + CuSO_{4} -> ZnSO_{4} + Cu}",
+      "verified": true
+    },
+    {
+      "input": "HCl + NaOH -> NaCl + H2O",
+      "display": "HCl + NaOH -> NaCl + H_{2}O",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "equation": "HCl + NaOH -> NaCl + H2O",
+      "latex": "\\ce{HCl + NaOH -> NaCl + H2O}",
+      "canonical_latex": "\\ce{HCl + NaOH -> NaCl + H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "Cr2O7^2- + Fe2+ + H+ -> Cr3+ + Fe3+ + H2O",
+      "display": "Cr_{2}O_{7}^{2-} + Fe^{2+} + H^{+} -> Cr^{3+} + Fe^{3+} + H_{2}O",
+      "coefficients": [
+        1,
+        6,
+        14,
+        2,
+        6,
+        7
+      ],
+      "equation": "Cr2O7^2- + 6Fe2+ + 14H+ -> 2Cr3+ + 6Fe3+ + 7H2O",
+      "latex": "\\ce{Cr2O7^2- + 6Fe2+ + 14H+ -> 2Cr3+ + 6Fe3+ + 7H2O}",
+      "canonical_latex": "\\ce{Cr_{2}O_{7}^{2-} + 6Fe^{2+} + 14H^{+} -> 2Cr^{3+} + 6Fe^{3+} + 7H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "C6H12O6 + O2 -> CO2 + H2O",
+      "display": "C_{6}H_{12}O_{6} + O_{2} -> CO_{2} + H_{2}O",
+      "coefficients": [
+        1,
+        6,
+        6,
+        6
+      ],
+      "equation": "C6H12O6 + 6O2 -> 6CO2 + 6H2O",
+      "latex": "\\ce{C6H12O6 + 6O2 -> 6CO2 + 6H2O}",
+      "canonical_latex": "\\ce{C_{6}H_{12}O_{6} + 6O_{2} -> 6CO_{2} + 6H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "Fe + Cl2 -> FeCl3",
+      "display": "Fe + Cl_{2} -> FeCl_{3}",
+      "coefficients": [
+        2,
+        3,
+        2
+      ],
+      "equation": "2Fe + 3Cl2 -> 2FeCl3",
+      "latex": "\\ce{2Fe + 3Cl2 -> 2FeCl3}",
+      "canonical_latex": "\\ce{2Fe + 3Cl_{2} -> 2FeCl_{3}}",
+      "verified": true
+    },
+    {
+      "input": "Fe^{3+} + 3OH^{-} -> Fe(OH)_{3} v",
+      "display": "Fe^{3+} + 3OH^{-} -> Fe(OH)_{3}↓",
+      "coefficients": [
+        1,
+        3,
+        1
+      ],
+      "equation": "Fe^{3+} + 3OH^{-} -> Fe(OH)_{3} v",
+      "latex": "\\ce{Fe^{3+} + 3OH^{-} -> Fe(OH)_{3} v}",
+      "canonical_latex": "\\ce{Fe^{3+} + 3OH^{-} -> Fe(OH)_{3}↓}",
+      "verified": true
+    },
+    {
+      "input": "H2 ^ + O2 -> H2O",
+      "display": "H_{2}↑ + O_{2} -> H_{2}O",
+      "coefficients": [
+        2,
+        1,
+        2
+      ],
+      "equation": "2H2 ^ + O2 -> 2H2O",
+      "latex": "\\ce{2H2 ^ + O2 -> 2H2O}",
+      "canonical_latex": "\\ce{2H_{2}↑ + O_{2} -> 2H_{2}O}",
+      "verified": true
+    },
+    {
+      "input": "2H2O -> 2H2 + O2",
+      "display": "2H_{2}O -> 2H_{2} + O_{2}",
+      "coefficients": [
+        2,
+        2,
+        1
+      ],
+      "equation": "2H2O -> 2H2 + O2",
+      "latex": "\\ce{2H2O -> 2H2 + O2}",
+      "canonical_latex": "\\ce{2H_{2}O -> 2H_{2} + O_{2}}",
+      "verified": true
+    },
+    {
+      "input": "Fe3+ + e- -> Fe2+",
+      "display": "Fe^{3+} + e^{-} -> Fe^{2+}",
+      "coefficients": [
+        1,
+        1,
+        1
+      ],
+      "equation": "Fe3+ + e- -> Fe2+",
+      "latex": "\\ce{Fe3+ + e- -> Fe2+}",
+      "canonical_latex": "\\ce{Fe^{3+} + e^{-} -> Fe^{2+}}",
+      "verified": true
+    },
+    {
+      "input": "2H+ + 2e- -> H2",
+      "display": "2H^{+} + 2e^{-} -> H_{2}",
+      "coefficients": [
+        2,
+        2,
+        1
+      ],
+      "equation": "2H+ + 2e- -> H2",
+      "latex": "\\ce{2H+ + 2e- -> H2}",
+      "canonical_latex": "\\ce{2H^{+} + 2e^{-} -> H_{2}}",
+      "verified": true
+    }
+  ],
+  "displays": [
+    {
+      "input": "^{238}_{92}U -> ^{234}_{90}Th + ^{4}_{2}He",
+      "display": "^{238}_{92}U -> ^{234}_{90}Th + ^{4}_{2}He"
+    },
+    {
+      "input": "CaCO3 ->[\\Delta] CaO + CO2",
+      "display": "CaCO_{3} ->[Δ] CaO + CO_{2}"
+    },
+    {
+      "input": "Fe2+(aq) + Cl-(aq) -> FeCl2(s)",
+      "display": "Fe^{2+}(aq) + Cl^{-}(aq) -> FeCl_{2}(s)"
+    },
+    {
+      "input": "MnO4- + Fe2+ + H+ -> Mn2+ + Fe3+ + H2O",
+      "display": "MnO_{4}^{-} + Fe^{2+} + H^{+} -> Mn^{2+} + Fe^{3+} + H_{2}O"
+    }
+  ],
+  "invalid": [
+    {
+      "input": "NaCl + H2O -> NaOH + Cl2",
+      "reason": "unbalanceable"
+    },
+    {
+      "input": "H2 + O2",
+      "reason": "no arrow"
+    }
+  ]
+}

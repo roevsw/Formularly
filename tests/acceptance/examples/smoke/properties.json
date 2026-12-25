@@ -1,0 +1,9 @@
+[
+  {
+    "id": "smoke.properties.trig",
+    "kind": "trig_pythagorean",
+    "description": "sin^2+cos^2=1 in degree mode.",
+    "iterations": 4,
+    "seed": 4242
+  }
+]

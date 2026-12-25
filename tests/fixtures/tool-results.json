@@ -1,0 +1,1054 @@
+{
+ "solve_quadratic": {
+  "tool": "solve_equation",
+  "arguments": {
+   "equation": "x^2 - 5x + 6 = 0",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "solve_equation",
+   "type": "single",
+   "variable": "x",
+   "equation": "x^2 - 5x + 6 = 0",
+   "equation_latex": "x^{2} - 5 x + 6 = 0",
+   "solutions": [
+    "2",
+    "3"
+   ],
+   "solutions_raw": [
+    "2",
+    "3"
+   ],
+   "solutions_latex": [
+    "2",
+    "3"
+   ],
+   "result": "[2, 3]",
+   "latex": "x = 2, x = 3",
+   "result_latex": "x = 2, x = 3",
+   "steps": [
+    {
+     "rule": "Identify coefficients",
+     "detail": "a = 1, b = -5, c = 6 for ax² + bx + c = 0",
+     "latex": "x^{2} - 5 x + 6 = 0"
+    },
+    {
+     "rule": "Compute the discriminant",
+     "detail": "Δ = b² − 4ac = (-5)² − 4(1)(6) = 1",
+     "latex": "\\Delta = b^{2} - 4ac = (-5)^{2} - 4(1)(6) = 1"
+    },
+    {
+     "rule": "Apply the quadratic formula",
+     "detail": "x = (−b ± √Δ) / (2a)",
+     "latex": "x = \\frac{-(-5) \\pm \\sqrt{1}}{2(1)}"
+    },
+    {
+     "rule": "Interpret discriminant",
+     "detail": "Δ > 0: two distinct real solutions.",
+     "latex": "\\Delta = 1 > 0"
+    }
+   ],
+   "verified": true,
+   "summary": "x = 2, 3",
+   "elapsed_ms": 23.52
+  }
+ },
+ "solve_linear": {
+  "tool": "solve_equation",
+  "arguments": {
+   "equation": "2x + 3 = 7",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "solve_equation",
+   "type": "single",
+   "variable": "x",
+   "equation": "2x + 3 = 7",
+   "equation_latex": "2 x + 3 = 7",
+   "solutions": [
+    "2"
+   ],
+   "solutions_raw": [
+    "2"
+   ],
+   "solutions_latex": [
+    "2"
+   ],
+   "result": "2",
+   "latex": "x = 2",
+   "result_latex": "x = 2",
+   "steps": [
+    {
+     "rule": "Write in standard form",
+     "detail": "Move every term to one side so the equation reads F(x) = 0.",
+     "latex": "2 x - 4 = 0"
+    },
+    {
+     "rule": "Isolate the variable term",
+     "detail": "Add the opposite of the constant term to both sides.",
+     "latex": "2x = 4"
+    },
+    {
+     "rule": "Divide by the coefficient",
+     "detail": "Divide both sides by the coefficient of the variable.",
+     "latex": "x = \\frac{4}{2} = 2"
+    },
+    {
+     "rule": "Check",
+     "detail": "Substitute x = 2 back into the original equation; both sides agree.",
+     "latex": ""
+    }
+   ],
+   "verified": true,
+   "summary": "x = 2",
+   "elapsed_ms": 1.3
+  }
+ },
+ "solve_system": {
+  "tool": "solve_equation",
+  "arguments": {
+   "equation": "2x + y = 5; x - y = 1",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "solve_equation",
+   "type": "system",
+   "solutions": [
+    {
+     "x": "2",
+     "y": "1"
+    }
+   ],
+   "result": "[{x: 2, y: 1}]",
+   "latex": "x = 2, y = 1",
+   "steps": [
+    {
+     "rule": "Form system",
+     "detail": "Write each equation in the form Fᵢ = 0.",
+     "latex": "\\begin{cases} 2 x + y - 5 = 0 \\\\ x - y - 1 = 0 \\end{cases}"
+    },
+    {
+     "rule": "Solve simultaneously",
+     "detail": "Eliminate variables or solve the system symbolically.",
+     "latex": "x = 2, y = 1"
+    }
+   ],
+   "verified": true,
+   "summary": "Solution: [{x: 2, y: 1}]",
+   "elapsed_ms": 2.97
+  }
+ },
+ "solve_complex": {
+  "tool": "solve_equation",
+  "arguments": {
+   "equation": "x^2 + 1 = 0",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "solve_equation",
+   "type": "single",
+   "variable": "x",
+   "equation": "x^2 + 1 = 0",
+   "equation_latex": "x^{2} + 1 = 0",
+   "solutions": [
+    "-I",
+    "I"
+   ],
+   "solutions_raw": [
+    "-I",
+    "I"
+   ],
+   "solutions_latex": [
+    "- i",
+    "i"
+   ],
+   "result": "[-I, I]",
+   "latex": "x = - i, x = i",
+   "result_latex": "x = - i, x = i",
+   "steps": [
+    {
+     "rule": "Identify coefficients",
+     "detail": "a = 1, b = 0, c = 1 for ax² + bx + c = 0",
+     "latex": "x^{2} + 1 = 0"
+    },
+    {
+     "rule": "Compute the discriminant",
+     "detail": "Δ = b² − 4ac = (0)² − 4(1)(1) = -4",
+     "latex": "\\Delta = b^{2} - 4ac = (0)^{2} - 4(1)(1) = -4"
+    },
+    {
+     "rule": "Apply the quadratic formula",
+     "detail": "x = (−b ± √Δ) / (2a)",
+     "latex": "x = \\frac{-(0) \\pm \\sqrt{-4}}{2(1)}"
+    },
+    {
+     "rule": "Interpret discriminant",
+     "detail": "Δ < 0: two complex-conjugate solutions.",
+     "latex": "\\Delta = -4 < 0"
+    }
+   ],
+   "verified": true,
+   "summary": "x = -I, I",
+   "elapsed_ms": 56.19
+  }
+ },
+ "solve_trig": {
+  "tool": "solve_equation",
+  "arguments": {
+   "equation": "sin(x) = 1/2",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "solve_equation",
+   "type": "single",
+   "variable": "x",
+   "equation": "sin(x) = 1/2",
+   "equation_latex": "\\sin{\\left(x \\right)} = \\frac{1}{2}",
+   "solutions": [
+    "pi/6",
+    "5*pi/6"
+   ],
+   "solutions_raw": [
+    "pi/6",
+    "5*pi/6"
+   ],
+   "solutions_latex": [
+    "\\frac{\\pi}{6}",
+    "\\frac{5 \\pi}{6}"
+   ],
+   "result": "[pi/6, 5*pi/6]",
+   "latex": "x = \\frac{\\pi}{6}, x = \\frac{5 \\pi}{6}",
+   "result_latex": "x = \\frac{\\pi}{6}, x = \\frac{5 \\pi}{6}",
+   "steps": [
+    {
+     "rule": "Move all terms to one side",
+     "detail": "Rewrite the equation so one side is zero.",
+     "latex": "\\sin{\\left(x \\right)} - \\frac{1}{2} = 0"
+    },
+    {
+     "rule": "Factor / solve",
+     "detail": "Factor the expression or isolate x symbolically.",
+     "latex": "\\frac{2 \\sin{\\left(x \\right)} - 1}{2}"
+    },
+    {
+     "rule": "State solutions",
+     "detail": "List every value of x that satisfies the equation.",
+     "latex": "x = \\frac{\\pi}{6}, x = \\frac{5 \\pi}{6}"
+    }
+   ],
+   "verified": true,
+   "summary": "x = pi/6, 5*pi/6",
+   "elapsed_ms": 17.87
+  }
+ },
+ "solve_cubic": {
+  "tool": "solve_equation",
+  "arguments": {
+   "equation": "x^3 - 6x^2 + 11x - 6 = 0",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "solve_equation",
+   "type": "single",
+   "variable": "x",
+   "equation": "x^3 - 6x^2 + 11x - 6 = 0",
+   "equation_latex": "x^{3} - 6 x^{2} + 11 x - 6 = 0",
+   "solutions": [
+    "1",
+    "2",
+    "3"
+   ],
+   "solutions_raw": [
+    "1",
+    "2",
+    "3"
+   ],
+   "solutions_latex": [
+    "1",
+    "2",
+    "3"
+   ],
+   "result": "[1, 2, 3]",
+   "latex": "x = 1, x = 2, x = 3",
+   "result_latex": "x = 1, x = 2, x = 3",
+   "steps": [
+    {
+     "rule": "Move all terms to one side",
+     "detail": "Rewrite the equation so one side is zero.",
+     "latex": "x^{3} - 6 x^{2} + 11 x - 6 = 0"
+    },
+    {
+     "rule": "Factor / solve",
+     "detail": "Factor the expression or isolate x symbolically.",
+     "latex": "\\left(x - 3\\right) \\left(x - 2\\right) \\left(x - 1\\right)"
+    },
+    {
+     "rule": "State solutions",
+     "detail": "List every value of x that satisfies the equation.",
+     "latex": "x = 1, x = 2, x = 3"
+    }
+   ],
+   "verified": true,
+   "summary": "x = 1, 2, 3",
+   "elapsed_ms": 6.87
+  }
+ },
+ "differentiate_product": {
+  "tool": "differentiate",
+  "arguments": {
+   "expression": "x*sin(x)",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "differentiate",
+   "mode": "explicit",
+   "input": "x*sin(x)",
+   "expression": "x*sin(x)",
+   "expression_latex": "x \\sin{\\left(x \\right)}",
+   "variable": "x",
+   "order": 1,
+   "derivative_raw": "x*cos(x) + sin(x)",
+   "derivative": "x*cos(x) + sin(x)",
+   "derivative_latex": "x \\cos{\\left(x \\right)} + \\sin{\\left(x \\right)}",
+   "steps": [
+    {
+     "index": 1,
+     "kind": "product_rule",
+     "rule": "product_rule",
+     "expression": "x*sin(x)",
+     "derivative": "d/dx(x*sin(x))",
+     "formula": "(f·g)' = f'·g + f·g'",
+     "factors": [
+      "x",
+      "sin(x)"
+     ],
+     "expansion": "(sin(x))*(d/dx(x)) + (x)*(d/dx(sin(x)))",
+     "explanation": "Apply the product rule to each variable-dependent factor.",
+     "result": "x*cos(x) + sin(x)",
+     "latex": "x \\cos{\\left(x \\right)} + \\sin{\\left(x \\right)}",
+     "expression_latex": "x \\sin{\\left(x \\right)}",
+     "result_latex": "x \\cos{\\left(x \\right)} + \\sin{\\left(x \\right)}",
+     "derivative_latex": "\\frac{d}{dx}\\left(x \\sin{\\left(x \\right)}\\right)",
+     "expansion_latex": "(\\sin(x))\\,(\\frac{d}{dx}\\left(x\\right)) + (x)\\,(\\frac{d}{dx}\\left(\\sin(x)\\right))",
+     "formula_latex": "(f\\cdot g)' = f'\\cdot g + f\\cdot g'",
+     "detail": "Apply the product rule to each variable-dependent factor."
+    },
+    {
+     "index": 2,
+     "kind": "variable_rule",
+     "rule": "variable_rule",
+     "expression": "x",
+     "derivative": "d/dx(x)",
+     "result": "1",
+     "explanation": "The derivative of x with respect to itself is 1.",
+     "latex": "1",
+     "expression_latex": "x",
+     "result_latex": "1",
+     "derivative_latex": "\\frac{d}{dx}\\left(x\\right)",
+     "detail": "The derivative of x with respect to itself is 1."
+    },
+    {
+     "index": 3,
+     "kind": "trig_rule",
+     "rule": "trig_rule",
+     "expression": "sin(x)",
+     "derivative": "d/dx(sin(x))",
+     "function": "sin",
+     "formula": "d/dx sin(x) = cos(x)",
+     "explanation": "Apply the standard derivative rule for sin.",
+     "result": "cos(x)",
+     "latex": "\\cos{\\left(x \\right)}",
+     "expression_latex": "\\sin{\\left(x \\right)}",
+     "result_latex": "\\cos{\\left(x \\right)}",
+     "derivative_latex": "\\frac{d}{dx}\\left(\\sin{\\left(x \\right)}\\right)",
+     "formula_latex": "\\frac{d}{dx}\\left(\\sin(x)\\right) = \\cos(x)",
+     "detail": "Apply the standard derivative rule for sin."
+    }
+   ],
+   "step_count": 3,
+   "strategy_sequence": [
+    "product_rule",
+    "variable_rule",
+    "trig_rule"
+   ],
+   "verified": true,
+   "verification": {
+    "symbolic_zero": true,
+    "numeric_checks": 0,
+    "max_error": null,
+    "verified": true,
+    "method": [
+     "sympy_diff_equivalence"
+    ],
+    "oracle": "x*cos(x) + sin(x)"
+   },
+   "warnings": [],
+   "elapsed_ms": 13.86,
+   "latex": "x \\cos{\\left(x \\right)} + \\sin{\\left(x \\right)}",
+   "result_latex": "x \\cos{\\left(x \\right)} + \\sin{\\left(x \\right)}",
+   "summary": "Derivative: x \\cos{\\left(x \\right)} + \\sin{\\left(x \\right)}"
+  }
+ },
+ "differentiate_sum": {
+  "tool": "differentiate",
+  "arguments": {
+   "expression": "x^3 + sin(x)",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "differentiate",
+   "mode": "explicit",
+   "input": "x^3 + sin(x)",
+   "expression": "x**3 + sin(x)",
+   "expression_latex": "x^{3} + \\sin{\\left(x \\right)}",
+   "variable": "x",
+   "order": 1,
+   "derivative_raw": "3*x**2 + cos(x)",
+   "derivative": "3*x**2 + cos(x)",
+   "derivative_latex": "3 x^{2} + \\cos{\\left(x \\right)}",
+   "steps": [
+    {
+     "index": 1,
+     "kind": "sum_rule",
+     "rule": "sum_rule",
+     "expression": "x**3 + sin(x)",
+     "derivative": "d/dx(x**3 + sin(x))",
+     "formula": "(f + g)' = f' + g'",
+     "terms": [
+      "x**3",
+      "sin(x)"
+     ],
+     "expansion": "(d/dx(x**3)) + (d/dx(sin(x)))",
+     "explanation": "Differentiate a sum or difference term by term.",
+     "result": "3*x**2 + cos(x)",
+     "latex": "3 x^{2} + \\cos{\\left(x \\right)}",
+     "expression_latex": "x^{3} + \\sin{\\left(x \\right)}",
+     "result_latex": "3 x^{2} + \\cos{\\left(x \\right)}",
+     "derivative_latex": "\\frac{d}{dx}\\left(x^{3} + \\sin{\\left(x \\right)}\\right)",
+     "expansion_latex": "(\\frac{d}{dx}\\left(x^{3}\\right)) + (\\frac{d}{dx}\\left(\\sin(x)\\right))",
+     "formula_latex": "(f + g)' = f' + g'",
+     "detail": "Differentiate a sum or difference term by term."
+    },
+    {
+     "index": 2,
+     "kind": "power_rule",
+     "rule": "power_rule",
+     "expression": "x**3",
+     "derivative": "d/dx(x**3)",
+     "formula": "d/dx x^n = n·x^(n-1)",
+     "base": "x",
+     "exponent": "3",
+     "explanation": "Apply the power rule.",
+     "result": "3*x**2",
+     "latex": "3 x^{2}",
+     "expression_latex": "x^{3}",
+     "result_latex": "3 x^{2}",
+     "derivative_latex": "\\frac{d}{dx}\\left(x^{3}\\right)",
+     "formula_latex": "\\frac{d}{dx}\\left(x^{n}\\right) = n\\cdot x^{n-1}",
+     "base_latex": "x",
+     "exponent_latex": "3",
+     "detail": "Apply the power rule."
+    },
+    {
+     "index": 3,
+     "kind": "trig_rule",
+     "rule": "trig_rule",
+     "expression": "sin(x)",
+     "derivative": "d/dx(sin(x))",
+     "function": "sin",
+     "formula": "d/dx sin(x) = cos(x)",
+     "explanation": "Apply the standard derivative rule for sin.",
+     "result": "cos(x)",
+     "latex": "\\cos{\\left(x \\right)}",
+     "expression_latex": "\\sin{\\left(x \\right)}",
+     "result_latex": "\\cos{\\left(x \\right)}",
+     "derivative_latex": "\\frac{d}{dx}\\left(\\sin{\\left(x \\right)}\\right)",
+     "formula_latex": "\\frac{d}{dx}\\left(\\sin(x)\\right) = \\cos(x)",
+     "detail": "Apply the standard derivative rule for sin."
+    }
+   ],
+   "step_count": 3,
+   "strategy_sequence": [
+    "sum_rule",
+    "power_rule",
+    "trig_rule"
+   ],
+   "verified": true,
+   "verification": {
+    "symbolic_zero": true,
+    "numeric_checks": 0,
+    "max_error": null,
+    "verified": true,
+    "method": [
+     "sympy_diff_equivalence"
+    ],
+    "oracle": "3*x**2 + cos(x)"
+   },
+   "warnings": [],
+   "elapsed_ms": 8.6,
+   "latex": "3 x^{2} + \\cos{\\left(x \\right)}",
+   "result_latex": "3 x^{2} + \\cos{\\left(x \\right)}",
+   "summary": "Derivative: 3 x^{2} + \\cos{\\left(x \\right)}"
+  }
+ },
+ "integrate_power": {
+  "tool": "integrate",
+  "arguments": {
+   "expression": "x^2",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "integrate",
+   "type": "indefinite",
+   "input": "x^2",
+   "expression": "x**2",
+   "expression_latex": "x^{2}",
+   "variable": "x",
+   "antiderivative": "x**3/3",
+   "antiderivative_latex": "\\frac{x^{3}}{3}",
+   "result": "x**3/3",
+   "result_with_constant": "x**3/3 + C",
+   "result_latex": "\\frac{x^{3}}{3} + C",
+   "constant_of_integration": "C",
+   "steps": [
+    {
+     "index": 1,
+     "kind": "table_rule",
+     "strategy": "table_rule",
+     "rule": "power_rule",
+     "expression": "x**2",
+     "result": "x**3/3",
+     "formula": "∫ x^n dx = x^(n+1)/(n+1)  (n ≠ −1)",
+     "explanation": "Apply the standard integral rule for power rule.",
+     "n": "2",
+     "latex": "\\frac{x^{3}}{3}",
+     "expression_latex": "x^{2}",
+     "result_latex": "\\frac{x^{3}}{3}",
+     "formula_latex": "\\int x^{n} dx = x^{n+1}/(n+1) (n \\ne -1)",
+     "detail": "Apply the standard integral rule for power rule."
+    }
+   ],
+   "step_count": 1,
+   "strategy_sequence": [
+    "table_rule"
+   ],
+   "special_functions": false,
+   "verified": true,
+   "verification": {
+    "symbolic_zero": true,
+    "numeric_checks": 0,
+    "max_error": null,
+    "verified": true,
+    "method": [
+     "sympy_diff_equivalence"
+    ]
+   },
+   "warnings": [],
+   "elapsed_ms": 2.31,
+   "latex": "\\frac{x^{3}}{3} + C",
+   "summary": "Integral: \\frac{x^{3}}{3} + C"
+  }
+ },
+ "integrate_definite": {
+  "tool": "integrate",
+  "arguments": {
+   "expression": "x^2",
+   "variable": "x",
+   "lower": "0",
+   "upper": "1"
+  },
+  "response": {
+   "ok": true,
+   "tool": "integrate",
+   "type": "definite",
+   "input": "x^2",
+   "expression": "x**2",
+   "expression_latex": "x^{2}",
+   "variable": "x",
+   "lower": "0",
+   "upper": "1",
+   "steps": [
+    {
+     "index": 1,
+     "kind": "table_rule",
+     "strategy": "table_rule",
+     "rule": "power_rule",
+     "expression": "x**2",
+     "result": "x**3/3",
+     "formula": "∫ x^n dx = x^(n+1)/(n+1)  (n ≠ −1)",
+     "explanation": "Apply the standard integral rule for power rule.",
+     "n": "2",
+     "latex": "\\frac{x^{3}}{3}",
+     "expression_latex": "x^{2}",
+     "result_latex": "\\frac{x^{3}}{3}",
+     "formula_latex": "\\int x^{n} dx = x^{n+1}/(n+1) (n \\ne -1)",
+     "detail": "Apply the standard integral rule for power rule."
+    }
+   ],
+   "step_count": 1,
+   "strategy_sequence": [
+    "table_rule"
+   ],
+   "warnings": [],
+   "converges": true,
+   "diverges": false,
+   "antiderivative": "x**3/3",
+   "antiderivative_latex": "\\frac{x^{3}}{3}",
+   "result": "1/3",
+   "result_latex": "\\frac{1}{3}",
+   "exact": true,
+   "numeric": 0.33333333333333337,
+   "method": "ftoc_splits",
+   "verified": true,
+   "verification": {
+    "method": "numerical_quadrature_comparison",
+    "numeric": 0.33333333333333337,
+    "agreement": true,
+    "tolerance": 1e-06
+   },
+   "elapsed_ms": 4.93,
+   "latex": "\\frac{1}{3}",
+   "summary": "Integral: \\frac{1}{3}"
+  }
+ },
+ "integrate_parts": {
+  "tool": "integrate",
+  "arguments": {
+   "expression": "x*exp(x)",
+   "variable": "x"
+  },
+  "response": {
+   "ok": true,
+   "tool": "integrate",
+   "type": "indefinite",
+   "input": "x*exp(x)",
+   "expression": "x*exp(x)",
+   "expression_latex": "x e^{x}",
+   "variable": "x",
+   "antiderivative": "(x - 1)*exp(x)",
+   "antiderivative_latex": "\\left(x - 1\\right) e^{x}",
+   "result": "(x - 1)*exp(x)",
+   "result_with_constant": "(x - 1)*exp(x) + C",
+   "result_latex": "\\left(x - 1\\right) e^{x} + C",
+   "constant_of_integration": "C",
+   "steps": [
+    {
+     "index": 1,
+     "kind": "integration_by_parts",
+     "strategy": "integration_by_parts",
+     "expression": "x*exp(x)",
+     "u": "x",
+     "dv": "exp(x)",
+     "formula": "∫ u dv = u·v − ∫ v du",
+     "description": "Choose u = x and dv = exp(x) dx (LIATE heuristic).",
+     "v": "exp(x)",
+     "du": "1 dx",
+     "new_integral": "exp(x)",
+     "result": "x*exp(x) - exp(x)",
+     "rule": "integration_by_parts",
+     "latex": "x e^{x} - e^{x}",
+     "expression_latex": "x e^{x}",
+     "result_latex": "x e^{x} - e^{x}",
+     "formula_latex": "\\int u dv = u\\cdot v - \\int v du",
+     "new_integral_latex": "e^{x}",
+     "u_latex": "x",
+     "dv_latex": "e^{x}",
+     "v_latex": "e^{x}",
+     "du_latex": "1\\ \\text{dx}",
+     "detail": "Choose u = x and dv = exp(x) dx (LIATE heuristic)."
+    },
+    {
+     "index": 2,
+     "kind": "table_rule",
+     "strategy": "table_rule",
+     "rule": "exponential_rule",
+     "expression": "exp(x)",
+     "result": "exp(x)",
+     "formula": "∫ e^(ax+b) dx = e^(ax+b)/a",
+     "explanation": "Apply the standard integral rule for exponential rule.",
+     "a": "1",
+     "latex": "e^{x}",
+     "expression_latex": "e^{x}",
+     "result_latex": "e^{x}",
+     "formula_latex": "\\int e^{ax+b} dx = e^{ax+b}/a",
+     "detail": "Apply the standard integral rule for exponential rule."
+    },
+    {
+     "index": 3,
+     "kind": "table_rule",
+     "strategy": "table_rule",
+     "rule": "exponential_rule",
+     "expression": "exp(x)",
+     "result": "exp(x)",
+     "formula": "∫ e^(ax+b) dx = e^(ax+b)/a",
+     "explanation": "Apply the standard integral rule for exponential rule.",
+     "a": "1",
+     "latex": "e^{x}",
+     "expression_latex": "e^{x}",
+     "result_latex": "e^{x}",
+     "formula_latex": "\\int e^{ax+b} dx = e^{ax+b}/a",
+     "detail": "Apply the standard integral rule for exponential rule."
+    },
+    {
+     "index": 4,
+     "kind": "simplify",
+     "strategy": "simplify",
+     "rule": "simplify",
+     "expression": "x*exp(x) - exp(x)",
+     "result": "(x - 1)*exp(x)",
+     "description": "Simplify the antiderivative (combine logarithms/terms, cancel common factors).",
+     "latex": "\\left(x - 1\\right) e^{x}",
+     "expression_latex": "x e^{x} - e^{x}",
+     "result_latex": "\\left(x - 1\\right) e^{x}",
+     "detail": "Simplify the antiderivative (combine logarithms/terms, cancel common factors)."
+    }
+   ],
+   "step_count": 4,
+   "strategy_sequence": [
+    "integration_by_parts",
+    "table_rule",
+    "simplify"
+   ],
+   "special_functions": false,
+   "verified": true,
+   "verification": {
+    "symbolic_zero": true,
+    "numeric_checks": 0,
+    "max_error": null,
+    "verified": true,
+    "method": [
+     "sympy_diff_equivalence"
+    ]
+   },
+   "warnings": [],
+   "elapsed_ms": 12.14,
+   "latex": "\\left(x - 1\\right) e^{x} + C",
+   "summary": "Integral: \\left(x - 1\\right) e^{x} + C"
+  }
+ },
+ "simplify": {
+  "tool": "simplify_expression",
+  "arguments": {
+   "expression": "sin(x)^2 + cos(x)^2"
+  },
+  "response": {
+   "ok": true,
+   "tool": "simplify_expression",
+   "input": "sin(x)^2 + cos(x)^2",
+   "expression": "sin(x)**2 + cos(x)**2",
+   "result": "1",
+   "result_latex": "1",
+   "latex": "1",
+   "steps": [
+    {
+     "rule": "Parse expression",
+     "detail": "Read the expression and normalise its syntax.",
+     "latex": "\\sin^{2}{\\left(x \\right)} + \\cos^{2}{\\left(x \\right)}"
+    },
+    {
+     "rule": "Combine and simplify",
+     "detail": "Apply algebraic identities, cancel common factors and simplify trig/log expressions.",
+     "latex": "1"
+    }
+   ],
+   "summary": "Simplified: 1",
+   "verified": true,
+   "elapsed_ms": 6.51
+  }
+ },
+ "expand": {
+  "tool": "expand_expression",
+  "arguments": {
+   "expression": "(x+1)^3"
+  },
+  "response": {
+   "ok": true,
+   "tool": "expand_expression",
+   "input": "(x+1)^3",
+   "result": "x**3 + 3*x**2 + 3*x + 1",
+   "result_latex": "x^{3} + 3 x^{2} + 3 x + 1",
+   "latex": "x^{3} + 3 x^{2} + 3 x + 1",
+   "steps": [
+    {
+     "rule": "Parse",
+     "detail": "Read the expression before expanding.",
+     "latex": "\\left(x + 1\\right)^{3}"
+    },
+    {
+     "rule": "Distribute products and powers",
+     "detail": "Expand using the distributive law.",
+     "latex": "x^{3} + 3 x^{2} + 3 x + 1"
+    }
+   ],
+   "summary": "Expanded: x^{3} + 3 x^{2} + 3 x + 1",
+   "verified": true,
+   "elapsed_ms": 0.59
+  }
+ },
+ "factor": {
+  "tool": "factor_expression",
+  "arguments": {
+   "expression": "x^2 - 5x + 6"
+  },
+  "response": {
+   "ok": true,
+   "tool": "factor_expression",
+   "input": "x^2 - 5x + 6",
+   "result": "(x - 3)*(x - 2)",
+   "result_latex": "\\left(x - 3\\right) \\left(x - 2\\right)",
+   "latex": "\\left(x - 3\\right) \\left(x - 2\\right)",
+   "steps": [
+    {
+     "rule": "Parse",
+     "detail": "Read the expression before factoring.",
+     "latex": "x^{2} - 5 x + 6"
+    },
+    {
+     "rule": "Factor over the rationals",
+     "detail": "Extract common factors and factor the polynomial.",
+     "latex": "\\left(x - 3\\right) \\left(x - 2\\right)"
+    }
+   ],
+   "summary": "Factored: \\left(x - 3\\right) \\left(x - 2\\right)",
+   "verified": true,
+   "elapsed_ms": 0.92
+  }
+ },
+ "check_equation": {
+  "tool": "check_equation",
+  "arguments": {
+   "equation": "sin(x)^2 + cos(x)^2 = 1"
+  },
+  "response": {
+   "ok": true,
+   "tool": "check_equation",
+   "equation": "sin(x)^2 + cos(x)^2 = 1",
+   "lhs": "sin(x)**2 + cos(x)**2",
+   "rhs": "1",
+   "difference": "0",
+   "difference_latex": "0",
+   "is_true": true,
+   "is_identity": true,
+   "verdict": "true",
+   "verified": true,
+   "explanation": "The two sides are identically equal.",
+   "steps": [
+    {
+     "rule": "Compare both sides",
+     "detail": "Form LHS − RHS = 0",
+     "latex": "0"
+    }
+   ],
+   "summary": "The two sides are identically equal.",
+   "elapsed_ms": 7.01
+  }
+ },
+ "suggest_next_step": {
+  "tool": "suggest_next_step",
+  "arguments": {
+   "equation": "x^2 - 5x + 6 = 0"
+  },
+  "response": {
+   "ok": true,
+   "tool": "suggest_next_step",
+   "input": "x^2 - 5x + 6 = 0",
+   "next_step": "Compute the discriminant Δ = b² − 4ac = 1, then apply the quadratic formula.",
+   "suggestions": [
+    {
+     "title": "Write in standard form",
+     "latex": "x^{2} - 5 x + 6 = 0"
+    },
+    {
+     "title": "Compute the discriminant",
+     "latex": "\\Delta = 1"
+    },
+    {
+     "title": "Apply the quadratic formula",
+     "latex": "x = \\frac{-(-5) \\pm \\sqrt{1}}{2(1)}"
+    }
+   ],
+   "steps": [
+    {
+     "rule": "Suggested next step",
+     "detail": "Compute the discriminant Δ = b² − 4ac = 1, then apply the quadratic formula."
+    },
+    {
+     "rule": "Write in standard form",
+     "detail": "",
+     "latex": "x^{2} - 5 x + 6 = 0"
+    },
+    {
+     "rule": "Compute the discriminant",
+     "detail": "",
+     "latex": "\\Delta = 1"
+    },
+    {
+     "rule": "Apply the quadratic formula",
+     "detail": "",
+     "latex": "x = \\frac{-(-5) \\pm \\sqrt{1}}{2(1)}"
+    }
+   ],
+   "summary": "Compute the discriminant Δ = b² − 4ac = 1, then apply the quadratic formula.",
+   "elapsed_ms": 0.43
+  }
+ },
+ "limit": {
+  "tool": "limit",
+  "arguments": {
+   "expression": "sin(x)/x",
+   "variable": "x",
+   "point": "0"
+  },
+  "response": {
+   "ok": true,
+   "tool": "limit",
+   "expression": "sin(x)/x",
+   "expression_latex": "\\frac{\\sin{\\left(x \\right)}}{x}",
+   "variable": "x",
+   "point": "0",
+   "direction": "+-",
+   "limit": "1",
+   "limit_latex": "1",
+   "verified": true,
+   "elapsed_ms": 0.7,
+   "result": "1",
+   "result_latex": "1",
+   "latex": "1",
+   "summary": "Limit: 1"
+  }
+ },
+ "series": {
+  "tool": "series",
+  "arguments": {
+   "expression": "exp(x)",
+   "variable": "x",
+   "point": "0",
+   "order": 4
+  },
+  "response": {
+   "ok": true,
+   "tool": "series",
+   "expression": "exp(x)",
+   "expression_latex": "e^{x}",
+   "variable": "x",
+   "point": "0",
+   "order": 4,
+   "series": "1 + x + x**2/2 + x**3/6 + O(x**4)",
+   "polynomial": "x**3/6 + x**2/2 + x + 1",
+   "series_latex": "\\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1",
+   "elapsed_ms": 11.73,
+   "result": "1 + x + x**2/2 + x**3/6 + O(x**4)",
+   "result_latex": "\\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1",
+   "latex": "\\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1",
+   "summary": "Series: \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1"
+  }
+ },
+ "matrix_det": {
+  "tool": "matrix_operations",
+  "arguments": {
+   "operation": "determinant",
+   "matrix": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  "response": {
+   "ok": true,
+   "tool": "matrix_operations",
+   "operation": "determinant",
+   "matrix_latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+   "dimensions": [
+    2,
+    2
+   ],
+   "result": "-2",
+   "result_latex": "-2",
+   "steps": [
+    {
+     "rule": "Determinant",
+     "detail": "Evaluate det(A) for a 2×2 matrix.",
+     "latex": "-2"
+    }
+   ],
+   "scalar": "-2",
+   "value": "-2",
+   "determinant": "-2",
+   "summary": "det(A) = -2",
+   "latex": "-2",
+   "elapsed_ms": 0.44
+  }
+ },
+ "convert_units": {
+  "tool": "convert_units",
+  "arguments": {
+   "query": "10 km to miles"
+  },
+  "response": {
+   "ok": true,
+   "input_value": 10.0,
+   "from_unit": "km",
+   "to_unit": "miles",
+   "result": 6.2137119223733395,
+   "value": 6.2137119223733395,
+   "formatted": "6.213711922 miles",
+   "expression": "6.213711922 miles",
+   "dimensions": {
+    "L": 1
+   },
+   "dimension_label": "length",
+   "factor_from": 1000.0,
+   "factor_to": 1609.344,
+   "steps": [
+    "Identify dimensions: length = length ✓",
+    "Multiply by 1000 to SI base, then divide by 1609.34.",
+    "10 km = 6.213711922 miles"
+   ],
+   "query": "10 km to miles",
+   "tool": "convert_units",
+   "latex": "6.213711922 miles",
+   "result_latex": "6.213711922 miles",
+   "summary": "6.213711922 miles",
+   "elapsed_ms": 0.45
+  }
+ },
+ "parse_error_solve": {
+  "tool": "solve_equation",
+  "arguments": {
+   "equation": "x^2 + = 0",
+   "variable": "x"
+  },
+  "response": {
+   "ok": false,
+   "tool": "solve_equation",
+   "error": {
+    "code": "parse_error",
+    "message": "Could not parse \"x^2 + = 0\": unexpected end of expression (at character 6)"
+   },
+   "error_message": "Could not parse \"x^2 + = 0\": unexpected end of expression (at character 6)",
+   "elapsed_ms": 0.22
+  }
+ },
+ "parse_error_differentiate": {
+  "tool": "differentiate",
+  "arguments": {
+   "expression": "x^+",
+   "variable": "x"
+  },
+  "response": {
+   "ok": false,
+   "tool": "differentiate",
+   "error": {
+    "code": "parse_error",
+    "message": "Could not parse \"x^+\": unexpected end of expression (at character 4)"
+   },
+   "error_message": "Could not parse \"x^+\": unexpected end of expression (at character 4)",
+   "elapsed_ms": 0.06
+  }
+ }
+}

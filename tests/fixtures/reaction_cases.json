@@ -1,0 +1,2042 @@
+[
+ {
+  "op": "predict",
+  "input": "CH4 + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CH4 + O2 ->",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C2H5OH + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C6H12O6 + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C + O2",
+  "options": {
+   "limited": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "H2 + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "S + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "P + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Au + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CO + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2S + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NH3 + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NH3 + O2",
+  "options": {
+   "catalyst": "Pt"
+  }
+ },
+ {
+  "op": "predict",
+  "input": "HCl + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2SO4 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H3PO4 + Ca(OH)2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2SO4 + Ba(OH)2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NH3 + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2HCl + Na2CO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + NaHCO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + CaCO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + Na2S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2SO3 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + CuO",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2SO4 + Fe2O3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + FeS",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + NaNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + NaC2H3O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Zn + CuSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe + CuSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + AgNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + ZnSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Zn + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + NaBr",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Br2 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "I2 + KBr",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Ca + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg + H2O",
+  "options": {
+   "steam": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Fe + H2O",
+  "options": {
+   "steam": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cu + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + CuO",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "C + CuO",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "3CO + Fe2O3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "H2 + CaO",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Al + Fe2O3",
+  "options": {
+   "ignition": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Mg + CuO",
+  "options": {
+   "ignition": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "CaCO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaCO3 (heat)",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaCO3 ->[heat] CaO + CO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2CO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2NaHCO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Ca(HCO3)2",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cu(OH)2",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "NaOH",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Fe(OH)3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2KClO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "KClO3",
+  "options": {
+   "heat": true,
+   "catalyst": "MnO2"
+  }
+ },
+ {
+  "op": "predict",
+  "input": "H2O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2O2",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2HgO",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2Ag2O",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2O",
+  "options": {
+   "electrolysis": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2H2O",
+  "options": {
+   "electrolysis": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2NaCl",
+  "options": {
+   "electrolysis": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2Al2O3",
+  "options": {
+   "electrolysis": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2KMnO4",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2KNO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Ca(NO3)2",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2AgNO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "NH4NO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "NH4NO2",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "NH4Cl",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "NH4HCO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "(NH4)2CO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "H2CO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2SO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4·5H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4·5H2O",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "O3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe + S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Ca + C",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Al + C",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg + N2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + N2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "N2 + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + I2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaO + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2O + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuO + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CO2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "SO2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "SO3 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "N2O5 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "P2O5 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NO2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CO + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "SiO2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaO + CO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2O + SO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaO + SO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "BaO + CO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuO + CO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaCO3 + CO2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2CO3 + CO2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaC2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg3N2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaH + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MgSO4 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2SO2 + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2SO2 + O2",
+  "options": {
+   "catalyst": "V2O5"
+  }
+ },
+ {
+  "op": "predict",
+  "input": "2NO + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "FeCl3 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NH4Cl + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NH4Cl + Ca(OH)2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "BaCl2 + Na2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Pb(NO3)2 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgNO3 + KBr",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaCl2 + Na2CO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaCl + KNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + AgNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2SO4 + BaCl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaOH + AgNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CO2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CO2 + NaOH",
+  "options": {
+   "excess": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "CO2 + Ca(OH)2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "SO2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaOH + KCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "HCl + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaOH + KOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2SO4 + NaCl",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "H2SO4 + NaNO3",
+  "options": {
+   "concentrated": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + Fe^2+ + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + Fe^2+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cr2O7^2- + Fe^2+ + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + H2O2 + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + C2O4^2- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + I^- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + Cl^- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + SO3^2- + OH^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + SO3^2- + H+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + H2C2O4 + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO4^- + Sn^2+ + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2O2 + Fe^2+ + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2O2 + I^- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2O2 + Fe^2+ + OH^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + FeSO4 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K2Cr2O7 + FeSO4 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + H2O2 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + Na2C2O4 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + KI + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K2Cr2O7 + KI + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + Na2SO3 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + FeSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KMnO4 + FeSO4 + H2SO4",
+  "options": {
+   "basic": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cu + HNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + HNO3",
+  "options": {
+   "dilute": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cu + HNO3",
+  "options": {
+   "concentrated": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "3Cu + 8HNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Ag + HNO3",
+  "options": {
+   "dilute": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cu + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + H2SO4",
+  "options": {
+   "concentrated": true,
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Zn + H2SO4",
+  "options": {
+   "concentrated": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "3Cl2 + 6NaOH",
+  "options": {
+   "hot": true,
+   "concentrated": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Br2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NO2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "SO2 + H2O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2Na2O2 + 2H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2Na2O2 + 2CO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2Mg + CO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2FeCl2 + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + FeCl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CO2 + C",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2Fe + 3Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na + H2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Ca + H2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + AgNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Zn + HCl -> ZnCl2 + H2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CH4 + O2 -> CO2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2H2 + O2 -> 2H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C2H6O + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CH3OH + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CH3COOH + O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4 + Fe",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe2(SO4)3 + Cu",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Ag + Cu(NO3)2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2CO3 + SiO2",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "CaO + SiO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Al + NaOH + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Zn + S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "P + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "N2 + 3H2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2Na + 2H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaHCO3 + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2CO3 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CaCO3 + CH3COOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NH3 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NH3 + H3PO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuO + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "ZnO + HNO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Ba(OH)2 + Na2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Ca(OH)2 + Na2CO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4 + BaCl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgNO3 + Na2CO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe + CuCl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg + AlCl3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Zn + FeSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Sn + ZnSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + N2",
+  "options": {
+   "catalyst": "Fe",
+   "high_pressure": true,
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + KBr",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "F2 + NaCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Br2 + NaI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + CuO",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C + Fe2O3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "CO + CuO",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "CuO + C",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Fe + CuSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2Na + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + O2",
+  "options": {
+   "ignition": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "CH4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C2H5OH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CH4 + O2 -> CO",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe2O3 + 3CO",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "SO2 + O2",
+  "options": {
+   "catalyst": "V2O5",
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "N2 + O2",
+  "options": {
+   "electric_arc": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "KClO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KClO3",
+  "options": {
+   "catalyst": "MnO2"
+  }
+ },
+ {
+  "op": "predict",
+  "input": "CaCO3",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Cu(OH)2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu(OH)2",
+  "options": {
+   "heat": true
+  }
+ },
+ {
+  "op": "balance",
+  "input": "CH4 + O2 -> CO2 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "HCl + NaOH -> NaCl + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "Zn + CuSO4 -> ZnSO4 + Cu"
+ },
+ {
+  "op": "balance",
+  "input": "AgNO3 + NaCl -> AgCl(s) + NaNO3"
+ },
+ {
+  "op": "balance",
+  "input": "Na + H2O -> NaOH + H2"
+ },
+ {
+  "op": "balance",
+  "input": "CaCO3 -> CaO + CO2"
+ },
+ {
+  "op": "balance",
+  "input": "MnO4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "Cr2O7^2- + Fe^2+ + H^+ -> Cr^3+ + Fe^3+ + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "KMnO4 + FeSO4 + H2SO4 -> MnSO4 + Fe2(SO4)3 + K2SO4 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "Cu + HNO3 -> Cu(NO3)2 + NO + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "CuSO4·5H2O -> CuSO4 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "C3H8 + O2 -> CO2 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "Fe2O3 + CO -> Fe + CO2"
+ },
+ {
+  "op": "balance",
+  "input": "N2 + H2 -> NH3"
+ },
+ {
+  "op": "balance",
+  "input": "Al + Fe2O3 -> Al2O3 + Fe"
+ },
+ {
+  "op": "balance",
+  "input": "NH4Cl + Ca(OH)2 -> CaCl2 + NH3 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "H2 + O2 -> H2O"
+ },
+ {
+  "op": "balance",
+  "input": "H2O2 -> H2O + O2"
+ },
+ {
+  "op": "balance",
+  "input": "KClO3 -> KCl + O2"
+ },
+ {
+  "op": "balance",
+  "input": "Na2CO3 + HCl -> NaCl + CO2 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "S + O2 -> SO2"
+ },
+ {
+  "op": "balance",
+  "input": "P + O2 -> P2O5"
+ },
+ {
+  "op": "balance",
+  "input": "Fe + O2 -> Fe3O4"
+ },
+ {
+  "op": "balance",
+  "input": "C + O2 -> CO2"
+ },
+ {
+  "op": "balance",
+  "input": "CO + O2 -> CO2"
+ },
+ {
+  "op": "balance",
+  "input": "Ca3(PO4)2 + H2SO4 -> Ca(H2PO4)2 + CaSO4"
+ },
+ {
+  "op": "balance",
+  "input": "Cu + HCl -> CuCl2 + H2"
+ },
+ {
+  "op": "balance",
+  "input": "H2 + O2 -> H2O + CO2"
+ },
+ {
+  "op": "balance",
+  "input": "2FeCl2 + Cl2 -> 2FeCl3"
+ },
+ {
+  "op": "balance",
+  "input": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O"
+ },
+ {
+  "op": "netionic",
+  "input": "AgNO3 + NaCl -> AgCl(s) + NaNO3"
+ },
+ {
+  "op": "netionic",
+  "input": "HCl + NaOH -> NaCl + H2O"
+ },
+ {
+  "op": "netionic",
+  "input": "Zn + CuSO4 -> ZnSO4 + Cu"
+ },
+ {
+  "op": "netionic",
+  "input": "CaCO3 + 2HCl -> CaCl2 + CO2 + H2O"
+ },
+ {
+  "op": "netionic",
+  "input": "2Na + 2H2O -> 2NaOH + H2"
+ },
+ {
+  "op": "netionic",
+  "input": "H2SO4 + 2NaOH -> Na2SO4 + 2H2O"
+ },
+ {
+  "op": "netionic",
+  "input": "NaCl + KNO3 -> NaNO3 + KCl"
+ },
+ {
+  "op": "netionic",
+  "input": "BaCl2 + Na2SO4 -> BaSO4(s) + 2NaCl"
+ },
+ {
+  "op": "netionic",
+  "input": "CH4 + 2O2 -> CO2 + 2H2O"
+ },
+ {
+  "op": "netionic",
+  "input": "FeCl3 + 3NaOH -> Fe(OH)3(s) + 3NaCl"
+ },
+ {
+  "op": "netionic",
+  "input": "Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag"
+ },
+ {
+  "op": "netionic",
+  "input": "NH4Cl + NaOH -> NaCl + NH3 + H2O"
+ },
+ {
+  "op": "netionic",
+  "input": "CaCO3 -> CaO + CO2"
+ },
+ {
+  "op": "netionic",
+  "input": "MnO4^- + 5Fe^2+ + 8H^+ -> Mn^2+ + 5Fe^3+ + 4H2O"
+ },
+ {
+  "op": "netionic",
+  "input": "Pb(NO3)2 + 2KI -> PbI2(s) + 2KNO3"
+ },
+ {
+  "op": "netionic",
+  "input": "Na2CO3 + 2HCl -> 2NaCl + CO2 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "Cu + HNO3 -> Cu(NO3)2 + NO + NO2 + H2O"
+ },
+ {
+  "op": "balance",
+  "input": "Fe + O2 -> FeO + Fe2O3 + Fe3O4"
+ },
+ {
+  "op": "balance",
+  "input": "H2O2 + MnO4^- + H+ -> Mn^2+ + O2 + H2O"
+ },
+ {
+  "op": "predict",
+  "input": "Fe^3+ + I^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "FeCl3 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe2(SO4)3 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "FeCl3 + HI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe^3+ + Cu",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "FeCl3 + Cu",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu^2+ + I^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuCl2 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "FeCl3 + H2S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe2(SO4)3 + H2S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO2 + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO2 + HBr",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "MnO2 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KIO3 + KI + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KIO3 + KI + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KBrO3 + KBr + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KClO3 + HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "IO3^- + I^- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "IO3^- + Br^- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "BrO3^- + Br^- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaClO + 2KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaClO + 2KI + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaClO + 2KI + 2HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaClO + 2HI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "ClO^- + I^- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "ClO^- + I^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaClO + Na2SO3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "ClO^- + SO3^2-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaClO + NaNO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaClO + Na2S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "ClO^- + S^2-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "ClO^- + Fe^2+ + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "I2 + 2Na2S2O3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "I2 + S2O3^2-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2S2O3 + 2HCl",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Na2S2O3 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "S2O3^2- + H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + H2S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + Na2S",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cl2 + H2O2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "SO2 + Cl2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "SO2 + Br2 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2S + SO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "S + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "P4 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "2CrO4^2- + 2H^+",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cr2O7^2- + 2OH^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K2CrO4 + H2SO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K2Cr2O7 + KOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuSO4 + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu^2+ + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CuCl2 + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Cu(OH)2 + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "ZnSO4 + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NiSO4 + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgNO3 + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgCl + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgBr + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Al(OH)3 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Zn(OH)2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Zn(OH)2 + KOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Pb(OH)2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "FeCl3 + KSCN",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe^3+ + SCN^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe2(SO4)3 + KSCN",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K4[Fe(CN)6] + FeCl3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K3[Fe(CN)6] + FeCl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "K4[Fe(CN)6] + CuSO4",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgCl + Na2S2O3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgBr + Na2S2O3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgCl + S2O3^2-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgNO3 + KCN",
+  "options": {
+   "excess": true
+  }
+ },
+ {
+  "op": "predict",
+  "input": "Ag^+ + CN^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgI + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "AgI + Na2S2O3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Mg(OH)2 + NaOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KIO3 + KI",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "IO3^- + I^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "IO3^- + I^- + OH^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KIO3 + KI + KOH",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KClO + KBr",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C2H4 + Br2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CH4 + Cl2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "C2H5OH + Na",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "CoCl2 + NH3",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe^2+ + CN^-",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "NaCl + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "KNO3 + H2O",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Xe + F2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "H2 + O2 + N2 + CO2",
+  "options": {}
+ },
+ {
+  "op": "predict",
+  "input": "Fe2O3 + H2O + NaCl",
+  "options": {}
+ }
+]

@@ -1,0 +1,30 @@
+[package]
+name = "formularly-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native desktop shell for Formularly: starts the local service, forwards links and equation files to the running window, and opens the editor in an app window or the default browser."
+
+[lib]
+name = "formularly_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "formularly-desktop"
+path = "src/main.rs"
+
+[dependencies]
+formularly-core = { path = "../formularly-core" }
+formularly-window-ipc = { path = "../formularly-window-ipc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+getrandom = "0.2"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+
+[features]
+default = ["tls"]
+tls = ["dep:rustls"]
+
+[dev-dependencies]
+rcgen = "0.13"

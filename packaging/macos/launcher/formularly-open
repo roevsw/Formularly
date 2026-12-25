@@ -1,0 +1,32 @@
+#!/bin/bash
+# Forwards a formularly:// link or equation document to the bundled command.
+set -euo pipefail
+
+MACOS_DIR="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+RESOURCES_DIR="$(CDPATH='' cd -- "$MACOS_DIR/../Resources" && pwd)"
+BINARY="${FORMULARLY_BINARY:-$MACOS_DIR/formularly-bin}"
+
+if [ ! -x "$BINARY" ]; then
+    printf 'Formularly: executable not found at %s\n' "$BINARY" >&2
+    exit 1
+fi
+
+if [ -d "$RESOURCES_DIR/app" ]; then
+    : "${FORMULARLY_ROOT:=$RESOURCES_DIR}"
+    export FORMULARLY_ROOT
+fi
+
+case "${1:-}" in
+    open|open-file)
+        exec "$BINARY" "$@"
+        ;;
+    "")
+        exec "$BINARY" serve
+        ;;
+    formularly://*|http://*|https://*|file://*)
+        exec "$BINARY" open "$1"
+        ;;
+    *)
+        exec "$BINARY" open-file "$1"
+        ;;
+esac

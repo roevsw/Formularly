@@ -1,0 +1,15 @@
+Package: formularly
+Version: @VERSION@
+Section: science
+Priority: optional
+Architecture: @ARCH@
+Depends: libc6 (>= @LIBC6_VERSION@), libgcc-s1, libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0, libjavascriptcoregtk-4.1-0, libsoup-3.0-0
+Recommends: xdg-utils
+Installed-Size: @INSTALLED_SIZE@
+Maintainer: Formularly Contributors <noreply@formularly.invalid>
+Homepage: https://github.com/formularly/formularly
+Description: WYSIWYG mathematical and chemical equation editor
+ Formularly is a free and open-source equation editor for mathematics and
+ chemistry. It provides a local web application, symbolic computation,
+ graphing, handwriting input, a scientific calculator and document export
+ for Word and PowerPoint.

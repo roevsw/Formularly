@@ -1,0 +1,139 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Verify release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Check the tag matches the product version
+        run: node scripts/ci/check_version.mjs --tag "$GITHUB_REF_NAME"
+      - name: Check version metadata
+        run: node scripts/ci/check_version.mjs --expect 0.4.1.0
+      - name: Validate workflow files
+        run: node scripts/ci/check_workflows.mjs
+      - name: Check the plain environment
+        run: node scripts/ci/check_environment.mjs
+      - name: Install Linux build libraries
+        run: node scripts/ci/install_linux_deps.mjs
+      - name: Rust tests
+        run: cargo test --workspace
+      - name: JavaScript tests
+        run: node scripts/ci/run_js_tests.mjs
+      - name: Calculator and chemistry acceptance
+        run: node scripts/ci/run_acceptance.mjs
+      - name: Validate example documents
+        run: node scripts/ci/check_examples.mjs
+      - name: Rebuild add-in packages
+        run: node scripts/build_dist.mjs
+      - name: Check add-in packages
+        run: node scripts/ci/check_dist.mjs
+
+  source:
+    name: Source archive and add-in packages
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Rebuild add-in packages
+        run: node scripts/build_dist.mjs
+      - name: Check and stage add-in packages
+        run: node scripts/ci/check_dist.mjs --copy-addins release
+      - name: Build source archive
+        run: node scripts/ci/package_source.mjs --out release
+      - name: Write checksums
+        run: node scripts/ci/release_manifest.mjs --dir release --out release --max-desktop-mb 50
+      - name: Upload source artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: source
+          path: release/*
+          if-no-files-found: error
+
+  build:
+    name: Native package (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: Linux x64
+            platform: linux
+            arch: x64
+          - os: windows-latest
+            label: Windows x64
+            platform: win
+            arch: x64
+          - os: macos-15
+            label: macOS Apple Silicon
+            platform: mac
+            arch: arm64
+          - os: macos-15-intel
+            label: macOS Intel
+            platform: mac
+            arch: x64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install Linux build libraries
+        run: node scripts/ci/install_linux_deps.mjs
+      - name: Build release binary
+        run: cargo build --release --workspace
+      - name: Package native archive
+        run: node scripts/ci/package_native.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }} --out dist/native
+      - name: Check package sizes
+        run: node scripts/ci/release_manifest.mjs --dir dist/native --all-desktop --max-desktop-mb 50 --no-write
+      - name: Upload native package
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/native/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    runs-on: ubuntu-latest
+    needs: [source, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+      - name: Write checksums and check package sizes
+        run: node scripts/ci/release_manifest.mjs --dir release --out release --max-desktop-mb 50
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --generate-notes --title "Formularly $GITHUB_REF_NAME"

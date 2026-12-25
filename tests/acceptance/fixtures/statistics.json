@@ -1,0 +1,597 @@
+[
+  {
+    "id": "statistics.mean.even-count",
+    "description": "Mean of 2,4,4,4,5,5,7,9 is 5.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "mean",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 5.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.median.even-count",
+    "description": "Median of an eight-value set is the average of the middle pair.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "median",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 4.5,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.median.odd-count",
+    "description": "Median of 1,2,3,4,5 is 3.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "median",
+      "data": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 3.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.mode.single",
+    "description": "The single mode of 2,4,4,4,5,5,7,9 is 4.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "mode",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "exact": "4"
+      }
+    }
+  },
+  {
+    "id": "statistics.mode.multiple",
+    "description": "When two values tie for highest frequency both are modes.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "mode",
+      "data": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    "expect": {
+      "result": {
+        "set": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "id": "statistics.sum",
+    "description": "The sum of the sample data is 40.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "sum",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 40.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.min",
+    "description": "The minimum is 2.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "min",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 2.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.max",
+    "description": "The maximum is 9.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "max",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 9.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.range",
+    "description": "The range is 9-2=7.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "range",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 7.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.variance.population",
+    "description": "Population variance of the sample data is 4.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "variance",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ],
+      "sample": false
+    },
+    "expect": {
+      "result": {
+        "approx": 4.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.std.population",
+    "description": "Population standard deviation is 2.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "std",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ],
+      "sample": false
+    },
+    "expect": {
+      "result": {
+        "approx": 2.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "statistics.variance.sample",
+    "description": "Sample variance divides by n-1 and is 32/7.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "variance",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ],
+      "sample": true
+    },
+    "expect": {
+      "result": {
+        "approx": 4.571428571428571,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "statistics.std.sample",
+    "description": "Sample standard deviation is sqrt(32/7).",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "std",
+      "data": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ],
+      "sample": true
+    },
+    "expect": {
+      "result": {
+        "approx": 2.138089935299395,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "statistics.correlation.example",
+    "description": "Correlation of the paired data is 0.7745966692.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "correlation",
+      "xs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ys": [
+        2,
+        4,
+        5,
+        4,
+        5
+      ]
+    },
+    "expect": {
+      "result": {
+        "approx": 0.7745966692414834,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "statistics.regression.linear-example",
+    "description": "Least-squares line for the paired data has slope 0.6 and intercept 2.2.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "regression",
+      "model": "linear",
+      "xs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ys": [
+        2,
+        4,
+        5,
+        4,
+        5
+      ]
+    },
+    "expect": {
+      "result": {
+        "fields": {
+          "slope": {
+            "approx": 0.6,
+            "tolerance": 1e-09
+          },
+          "intercept": {
+            "approx": 2.2,
+            "tolerance": 1e-09
+          },
+          "r": {
+            "approx": 0.7745966692414834,
+            "tolerance": 1e-09
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "statistics.regression.linear-exact-line",
+    "description": "Five points on y=2x+1 give slope 2, intercept 1 and r=1.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "regression",
+      "model": "linear",
+      "xs": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "ys": [
+        -3,
+        -1,
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    "expect": {
+      "result": {
+        "fields": {
+          "slope": {
+            "approx": 2.0,
+            "tolerance": 1e-09
+          },
+          "intercept": {
+            "approx": 1.0,
+            "tolerance": 1e-09
+          },
+          "r": {
+            "approx": 1.0,
+            "tolerance": 1e-09
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "statistics.regression.quadratic",
+    "description": "Five points on y=x^2+2x+3 recover coefficients 1, 2 and 3.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "regression",
+      "model": "quadratic",
+      "xs": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "ys": [
+        3,
+        2,
+        3,
+        6,
+        11
+      ]
+    },
+    "expect": {
+      "result": {
+        "fields": {
+          "a": {
+            "approx": 1.0,
+            "tolerance": 1e-08
+          },
+          "b": {
+            "approx": 2.0,
+            "tolerance": 1e-08
+          },
+          "c": {
+            "approx": 3.0,
+            "tolerance": 1e-08
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "statistics.regression.exponential",
+    "description": "Points on y=2*3^x recover a=2 and b=3.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "regression",
+      "model": "exponential",
+      "xs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "ys": [
+        2,
+        6,
+        18,
+        54,
+        162
+      ]
+    },
+    "expect": {
+      "result": {
+        "fields": {
+          "a": {
+            "approx": 2.0,
+            "tolerance": 1e-08
+          },
+          "b": {
+            "approx": 3.0,
+            "tolerance": 1e-08
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "statistics.regression.logarithmic",
+    "description": "Points on y=2+3 ln x recover a=2 and b=3.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "regression",
+      "model": "log",
+      "xs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ys": [
+        2.0,
+        4.079441541679836,
+        5.295836866004329,
+        6.1588830833596715,
+        6.828313737302301
+      ]
+    },
+    "expect": {
+      "result": {
+        "fields": {
+          "a": {
+            "approx": 2.0,
+            "tolerance": 1e-08
+          },
+          "b": {
+            "approx": 3.0,
+            "tolerance": 1e-08
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "statistics.regression.power",
+    "description": "Points on y=2*x^3 recover a=2 and b=3.",
+    "op": "stat",
+    "input": null,
+    "options": {
+      "operation": "regression",
+      "model": "power",
+      "xs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ys": [
+        2,
+        16,
+        54,
+        128,
+        250
+      ]
+    },
+    "expect": {
+      "result": {
+        "fields": {
+          "a": {
+            "approx": 2.0,
+            "tolerance": 1e-08
+          },
+          "b": {
+            "approx": 3.0,
+            "tolerance": 1e-08
+          }
+        }
+      }
+    }
+  }
+]

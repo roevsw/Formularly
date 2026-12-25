@@ -1,0 +1,70 @@
+<!--
+  Formularly — calculator bridge HTML fragment.
+
+  The bridge module creates these controls automatically when it is installed
+  inside the application shell. The fragment is provided for static markup
+  templates, server-side rendering and documentation. Keep the ids and data
+  attributes unchanged so the module can bind to existing markup.
+-->
+
+<!-- Editor toolbar group (insert before .toolbar-spacer in .editor-toolbar) -->
+<div class="tool-group calc-bridge-group" role="group" aria-label="Calculator integration">
+  <button type="button" class="tool-btn text-btn calc-bridge-btn calc-bridge-primary" id="btn-calculate"
+          title="Send the equation or selection to the calculator (Ctrl+Enter)"
+          aria-keyshortcuts="Control+Enter Meta+Enter">
+    <svg aria-hidden="true"><use href="#i-play"/></svg><span>Calculate</span>
+  </button>
+  <button type="button" class="tool-btn text-btn calc-bridge-btn" id="btn-insert-result"
+          title="Insert the calculator result at the caret as an equation (Ctrl+Shift+Enter)"
+          aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter">
+    <span>Insert result</span>
+  </button>
+  <button type="button" class="tool-btn text-btn calc-bridge-btn" id="btn-insert-equation"
+          title="Insert expression = result into the editor">
+    <span>Insert =</span>
+  </button>
+  <label class="calc-bridge-mode-wrap" title="Calculator mode">
+    <span class="sr-only">Calculator mode</span>
+    <select class="calc-bridge-mode" id="calc-bridge-mode" aria-label="Calculator mode">
+      <option value="auto">Auto mode</option>
+      <option value="calculate">Calculate</option>
+      <option value="solve">Solve</option>
+      <option value="integrate">Integrate</option>
+      <option value="differentiate">Differentiate</option>
+      <option value="balance">Balance reaction</option>
+      <option value="predict">Predict products</option>
+      <option value="simplify">Simplify</option>
+      <option value="factor">Factor</option>
+    </select>
+  </label>
+  <button type="button" class="tool-btn text-btn calc-bridge-drag" id="btn-drag-equation" draggable="true"
+          title="Drag the equation or selection into the calculator (or press to copy)"
+          aria-label="Drag equation or selection to calculator">
+    <span>Drag to calculator</span>
+  </button>
+</div>
+
+<!-- Editor card drop hint (append inside .editor-card) -->
+<div class="calc-drop-hint" id="calc-drop-hint" aria-hidden="true">
+  <strong>Drop to insert</strong><span>Release an expression, result or reaction in the editor</span>
+</div>
+
+<!--
+  Calculator panel markup contract (used by bridge.attachCalculatorSurface(root)):
+
+  <section class="calc-panel" data-calc-surface>
+    <textarea data-calc-input id="calc-input" aria-label="Calculator expression"></textarea>
+    <select data-calc-mode id="calc-mode" aria-label="Calculator mode">...</select>
+    <button data-calc-run id="calc-run" type="button">Calculate</button>
+    <div class="calc-result" data-calc-drag="result" data-calc-latex="\frac{1}{2}">
+      ... result preview ...
+      <button data-calc-copy="result">Copy result</button>
+      <button data-calc-copy="expression">Copy expression</button>
+      <button data-calc-copy="both">Copy equation</button>
+    </div>
+    <div class="calc-history-entry" data-calc-drag="both">...</div>
+  </section>
+
+  Dragging any [data-calc-drag] element carries the Formularly transfer MIME
+  types (AST JSON, LaTeX, chemistry, plain text, MathML) into the editor.
+-->

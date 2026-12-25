@@ -1,0 +1,391 @@
+[
+  {
+    "id": "solving.acceptance.quadratic",
+    "description": "Solving x^2-5x+6=0 gives x=2 and x=3 with steps.",
+    "op": "solve",
+    "input": "x²−5x+6=0",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "2",
+            "3"
+          ]
+        }
+      },
+      "steps": {
+        "minCount": 2,
+        "noRawLatex": true
+      }
+    },
+    "acceptance": "math-11",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "solving.acceptance.linear-system",
+    "description": "Solving 2x+y=5 and x-y=1 gives x=2, y=1.",
+    "op": "solve",
+    "input": "2x+y=5, x−y=1",
+    "options": {
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutions": [
+          {
+            "x": "2",
+            "y": "1"
+          }
+        ]
+      }
+    },
+    "acceptance": "math-12",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "solving.linear.two-x-plus-four",
+    "description": "2x+4=0 gives x=-2.",
+    "op": "solve",
+    "input": "2x+4=0",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "-2"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.linear.variable-t",
+    "description": "2t-4=0 gives t=2.",
+    "op": "solve",
+    "input": "2t-4=0",
+    "options": {
+      "variable": "t"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "t": [
+            "2"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.expression.quadratic",
+    "description": "An expression without =0 is solved against zero.",
+    "op": "solve",
+    "input": "x^2-5x+6",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "2",
+            "3"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.expression.difference-of-squares",
+    "description": "x^2-9=0 gives x=3 and x=-3.",
+    "op": "solve",
+    "input": "x^2-9=0",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "3",
+            "-3"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.quadratic.complex-roots",
+    "description": "x^2+1=0 gives x=i and x=-i in complex mode.",
+    "op": "solve",
+    "input": "x^2+1=0",
+    "options": {
+      "variable": "x",
+      "domain": "complex"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "i",
+            "-i"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.quadratic.rational-roots",
+    "description": "2x^2-7x+3=0 gives x=3 and x=1/2.",
+    "op": "solve",
+    "input": "2x^2-7x+3=0",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "3",
+            "1/2"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.quadratic.irrational-roots",
+    "description": "x^2-2=0 gives x=±sqrt(2).",
+    "op": "solve",
+    "input": "x^2-2=0",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutionsApprox": {
+          "x": [
+            1.4142135623730951,
+            -1.4142135623730951
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.quadratic.complex-conjugate",
+    "description": "x^2+2x+5=0 gives -1±2i.",
+    "op": "solve",
+    "input": "x^2+2x+5=0",
+    "options": {
+      "variable": "x",
+      "domain": "complex"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "-1+2i",
+            "-1-2i"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.cubic.three-roots",
+    "description": "x^3-6x^2+11x-6=0 has roots 1, 2 and 3.",
+    "op": "solve",
+    "input": "x^3-6x^2+11x-6=0",
+    "options": {
+      "variable": "x"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.cubic.rational-roots",
+    "description": "2x^3-3x^2-11x+6=0 has roots 3, -2 and 1/2.",
+    "op": "solve",
+    "input": "2x^3-3x^2-11x+6=0",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "3",
+            "-2",
+            "1/2"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.quartic.roots-of-unity",
+    "description": "x^4-1=0 has roots 1, -1, i and -i.",
+    "op": "solve",
+    "input": "x^4-1=0",
+    "options": {
+      "variable": "x",
+      "domain": "complex"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "1",
+            "-1",
+            "i",
+            "-i"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.system.three-by-three",
+    "description": "A three-variable linear system with solution (1,-2,-2).",
+    "op": "solve",
+    "input": "3x+2y-z=1, 2x-2y+4z=-2, -x+0.5y-z=0",
+    "options": {
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutions": [
+          {
+            "x": "1",
+            "y": "-2",
+            "z": "-2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "solving.system.fractions",
+    "description": "A linear system with fractional coefficients.",
+    "op": "solve",
+    "input": "x/2+y=3, x-y/2=1",
+    "options": {
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutions": [
+          {
+            "x": "2",
+            "y": "2"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "solving.system.nonlinear-circle-line",
+    "description": "The circle x^2+y^2=25 meets x+y=7 at (3,4) and (4,3).",
+    "op": "solve",
+    "input": "x^2+y^2=25, x+y=7",
+    "options": {
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutionsApprox": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ],
+        "tolerance": 1e-07
+      }
+    }
+  },
+  {
+    "id": "solving.extraneous.sqrt-equation",
+    "description": "sqrt(x+3)=x+1 has only x=1; x=-2 is extraneous.",
+    "op": "solve",
+    "input": "sqrt(x+3)=x+1",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutions": {
+          "x": [
+            "1"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "solving.numeric.cos-x",
+    "description": "The equation cos x = x has a root at 0.7390851332.",
+    "op": "solve",
+    "input": "cos(x)=x",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutionsApprox": {
+          "x": [
+            0.7390851332151607
+          ]
+        },
+        "tolerance": 1e-07
+      }
+    }
+  },
+  {
+    "id": "solving.numeric.cubic",
+    "description": "x^3-2x-5=0 has a real root at 2.0945514815.",
+    "op": "solve",
+    "input": "x^3-2x-5=0",
+    "options": {
+      "variable": "x",
+      "domain": "real"
+    },
+    "expect": {
+      "result": {
+        "solutionsApprox": {
+          "x": [
+            2.0945514815423265
+          ]
+        },
+        "tolerance": 1e-07
+      }
+    }
+  }
+]

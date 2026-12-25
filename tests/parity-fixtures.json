@@ -1,0 +1,1194 @@
+{
+  "conversions": [
+    {
+      "query": "10 km to miles",
+      "result": 6.2137119223733395,
+      "exact": "78125/12573",
+      "formatted": "6.213711922 mi"
+    },
+    {
+      "query": "3 ft in m",
+      "result": 0.9144,
+      "exact": "1143/1250",
+      "formatted": "0.9144 m"
+    },
+    {
+      "query": "1 in to cm",
+      "result": 2.54,
+      "exact": "127/50",
+      "formatted": "2.54 cm"
+    },
+    {
+      "query": "60 mph to m/s",
+      "result": 26.8224,
+      "exact": "16764/625",
+      "formatted": "26.8224 m/s"
+    },
+    {
+      "query": "1 kWh -> J",
+      "result": 3600000.0,
+      "exact": "3600000",
+      "formatted": "3600000 J"
+    },
+    {
+      "query": "1 GiB to MB",
+      "result": 1073.741824,
+      "exact": "16777216/15625",
+      "formatted": "1073.741824 MB"
+    },
+    {
+      "query": "1 day to s",
+      "result": 86400.0,
+      "exact": "86400",
+      "formatted": "86400 s"
+    },
+    {
+      "query": "5 kg m/s^2 to N",
+      "result": 5.0,
+      "exact": "5",
+      "formatted": "5 N"
+    },
+    {
+      "query": "1 eV to J",
+      "result": 1.602176634e-19,
+      "exact": "801088317/5000000000000000000000000000",
+      "formatted": "1.602176634e-19 J"
+    },
+    {
+      "query": "100 °C to K",
+      "result": 373.15,
+      "exact": "7463/20",
+      "formatted": "373.15 K"
+    },
+    {
+      "query": "32 °F to °C",
+      "result": 0.0,
+      "exact": "0",
+      "formatted": "0 °C"
+    },
+    {
+      "query": "0 °C to °F",
+      "result": 32.0,
+      "exact": "32",
+      "formatted": "32 °F"
+    },
+    {
+      "query": "72 °F in °C",
+      "result": 22.22222222222222,
+      "exact": "200/9",
+      "formatted": "22.22222222 °C"
+    },
+    {
+      "query": "-40 °C to °F",
+      "result": -40.0,
+      "exact": "-40",
+      "formatted": "-40 °F"
+    },
+    {
+      "query": "1 L to cm^3",
+      "result": 1000.0,
+      "exact": "1000",
+      "formatted": "1000 cm³"
+    },
+    {
+      "query": "1 acre to m^2",
+      "result": 4046.8564224,
+      "exact": "316160658/78125",
+      "formatted": "4046.856422 m²"
+    },
+    {
+      "query": "60 km/h to m/s",
+      "result": 16.666666666666668,
+      "exact": "50/3",
+      "formatted": "16.66666667 m/s"
+    },
+    {
+      "query": "1 atm to Pa",
+      "result": 101325.0,
+      "exact": "101325",
+      "formatted": "101325 Pa"
+    },
+    {
+      "query": "1 hp to W",
+      "result": 745.6998715822702,
+      "exact": "3728499357911351/5000000000000",
+      "formatted": "745.6998716 W"
+    },
+    {
+      "query": "1 cal to J",
+      "result": 4.184,
+      "exact": "523/125",
+      "formatted": "4.184 J"
+    },
+    {
+      "query": "1 kWh to Wh",
+      "result": 1000.0,
+      "exact": "1000",
+      "formatted": "1000 Wh"
+    },
+    {
+      "query": "1 month to days",
+      "result": 30.4375,
+      "exact": "487/16",
+      "formatted": "30.4375 d"
+    },
+    {
+      "query": "1 year to days",
+      "result": 365.25,
+      "exact": "1461/4",
+      "formatted": "365.25 d"
+    },
+    {
+      "query": "1 MiB to KiB",
+      "result": 1024.0,
+      "exact": "1024",
+      "formatted": "1024 KiB"
+    },
+    {
+      "query": "1 TB to GB",
+      "result": 1000.0,
+      "exact": "1000",
+      "formatted": "1000 GB"
+    },
+    {
+      "query": "1 mmHg to Pa",
+      "result": 133.32236842105263,
+      "exact": "20265/152",
+      "formatted": "133.3223684 Pa"
+    },
+    {
+      "query": "1 atm to psi",
+      "result": 14.69594877551422,
+      "exact": "2110937500000/143640776941",
+      "formatted": "14.69594878 psi"
+    },
+    {
+      "query": "1 psi to kPa",
+      "result": 6.894757293168,
+      "exact": "430922330823/62500000000",
+      "formatted": "6.894757293 kPa"
+    },
+    {
+      "query": "1 light year to km",
+      "result": 9460730472580.8,
+      "exact": "47303652362904/5",
+      "formatted": "9460730473000 km"
+    },
+    {
+      "query": "1 au to km",
+      "result": 149597870.7,
+      "exact": "1495978707/10",
+      "formatted": "149597870.7 km"
+    },
+    {
+      "query": "1 nmi to m",
+      "result": 1852.0,
+      "exact": "1852",
+      "formatted": "1852 m"
+    },
+    {
+      "query": "1 knot to km/h",
+      "result": 1.852,
+      "exact": "463/250",
+      "formatted": "1.852 km/h"
+    },
+    {
+      "query": "1 rpm to rad/s",
+      "result": 0.10471975511965978,
+      "exact": "98174770424681038701957605727484465131161543730472056905467/937500000000000000000000000000000000000000000000000000000000",
+      "formatted": "0.1047197551 rad/s"
+    },
+    {
+      "query": "1 GB to MiB",
+      "result": 953.67431640625,
+      "exact": "1953125/2048",
+      "formatted": "953.6743164 MiB"
+    }
+  ],
+  "exact_conversions": [
+    {
+      "value": "1",
+      "from": "in",
+      "to": "cm",
+      "exact": "127/50",
+      "result": 2.54
+    },
+    {
+      "value": "1",
+      "from": "ft",
+      "to": "in",
+      "exact": "12",
+      "result": 12.0
+    },
+    {
+      "value": "1",
+      "from": "mi",
+      "to": "ft",
+      "exact": "5280",
+      "result": 5280.0
+    },
+    {
+      "value": "1",
+      "from": "gal",
+      "to": "L",
+      "exact": "473176473/125000000",
+      "result": 3.785411784
+    },
+    {
+      "value": "1",
+      "from": "lb",
+      "to": "g",
+      "exact": "45359237/100000",
+      "result": 453.59237
+    },
+    {
+      "value": "1",
+      "from": "atm",
+      "to": "Pa",
+      "exact": "101325",
+      "result": 101325.0
+    },
+    {
+      "value": "1",
+      "from": "kWh",
+      "to": "J",
+      "exact": "3600000",
+      "result": 3600000.0
+    },
+    {
+      "value": "1",
+      "from": "GiB",
+      "to": "bit",
+      "exact": "8589934592",
+      "result": 8589934592.0
+    },
+    {
+      "value": "0",
+      "from": "°C",
+      "to": "°F",
+      "exact": "32",
+      "result": 32.0
+    },
+    {
+      "value": "100",
+      "from": "°C",
+      "to": "K",
+      "exact": "7463/20",
+      "result": 373.15
+    },
+    {
+      "value": "32",
+      "from": "°F",
+      "to": "°C",
+      "exact": "0",
+      "result": 0.0
+    },
+    {
+      "value": "-40",
+      "from": "°C",
+      "to": "°F",
+      "exact": "-40",
+      "result": -40.0
+    },
+    {
+      "value": "1",
+      "from": "N",
+      "to": "kg m/s^2",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "J",
+      "to": "N m",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "W",
+      "to": "J/s",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "V",
+      "to": "J/C",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "Ω",
+      "to": "V/A",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "L",
+      "to": "m^3",
+      "exact": "1/1000",
+      "result": 0.001
+    },
+    {
+      "value": "1",
+      "from": "ha",
+      "to": "m^2",
+      "exact": "10000",
+      "result": 10000.0
+    },
+    {
+      "value": "1",
+      "from": "km/h",
+      "to": "m/s",
+      "exact": "5/18",
+      "result": 0.2777777777777778
+    },
+    {
+      "value": "1",
+      "from": "mph",
+      "to": "m/s",
+      "exact": "1397/3125",
+      "result": 0.44704
+    },
+    {
+      "value": "1",
+      "from": "knot",
+      "to": "m/s",
+      "exact": "463/900",
+      "result": 0.5144444444444445
+    },
+    {
+      "value": "1",
+      "from": "acre",
+      "to": "ft^2",
+      "exact": "43560",
+      "result": 43560.0
+    },
+    {
+      "value": "12",
+      "from": "in",
+      "to": "ft",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "day",
+      "to": "min",
+      "exact": "1440",
+      "result": 1440.0
+    },
+    {
+      "value": "1",
+      "from": "bar",
+      "to": "Pa",
+      "exact": "100000",
+      "result": 100000.0
+    },
+    {
+      "value": "1",
+      "from": "eV",
+      "to": "J",
+      "exact": "801088317/5000000000000000000000000000",
+      "result": 1.602176634e-19
+    },
+    {
+      "value": "1",
+      "from": "u",
+      "to": "kg",
+      "exact": "41513476723/25000000000000000000000000000000000000",
+      "result": 1.66053906892e-27
+    },
+    {
+      "value": "1",
+      "from": "kWh",
+      "to": "cal",
+      "exact": "450000000/523",
+      "result": 860420.6500956023
+    },
+    {
+      "value": "1",
+      "from": "Ah",
+      "to": "C",
+      "exact": "3600",
+      "result": 3600.0
+    },
+    {
+      "value": "1",
+      "from": "N",
+      "to": "dyn",
+      "exact": "100000",
+      "result": 100000.0
+    },
+    {
+      "value": "1",
+      "from": "J",
+      "to": "erg",
+      "exact": "10000000",
+      "result": 10000000.0
+    },
+    {
+      "value": "1",
+      "from": "T",
+      "to": "G",
+      "exact": "10000",
+      "result": 10000.0
+    },
+    {
+      "value": "1",
+      "from": "H",
+      "to": "Wb/A",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "F",
+      "to": "C/V",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "Hz",
+      "to": "1/s",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "mol/L",
+      "to": "M",
+      "exact": "1",
+      "result": 1.0
+    },
+    {
+      "value": "1",
+      "from": "ppm",
+      "to": "%",
+      "exact": "1/10000",
+      "result": 0.0001
+    },
+    {
+      "value": "1",
+      "from": "byte",
+      "to": "bit",
+      "exact": "8",
+      "result": 8.0
+    },
+    {
+      "value": "1",
+      "from": "KiB",
+      "to": "byte",
+      "exact": "1024",
+      "result": 1024.0
+    }
+  ],
+  "formats": [
+    {
+      "value": "1/3",
+      "options": {
+        "sigfigs": 6
+      },
+      "expected": "0.333333"
+    },
+    {
+      "value": "2/3",
+      "options": {
+        "sigfigs": 5
+      },
+      "expected": "0.66667"
+    },
+    {
+      "value": "1/8",
+      "options": {
+        "sigfigs": 12
+      },
+      "expected": "0.125"
+    },
+    {
+      "value": "123456.789",
+      "options": {
+        "sigfigs": 6
+      },
+      "expected": "123457"
+    },
+    {
+      "value": "9.99",
+      "options": {
+        "sigfigs": 2
+      },
+      "expected": "10"
+    },
+    {
+      "value": "0.00123456789",
+      "options": {
+        "sigfigs": 12
+      },
+      "expected": "0.00123456789"
+    },
+    {
+      "value": "12345.678",
+      "options": {
+        "sigfigs": 3,
+        "format": "scientific"
+      },
+      "expected": "1.23e+4"
+    },
+    {
+      "value": "12345.678",
+      "options": {
+        "sigfigs": 3,
+        "format": "engineering"
+      },
+      "expected": "12.3e+3"
+    },
+    {
+      "value": "0.0001234",
+      "options": {
+        "sigfigs": 3,
+        "format": "engineering"
+      },
+      "expected": "123e-6"
+    },
+    {
+      "value": "2.5",
+      "options": {
+        "sigfigs": 1,
+        "rounding": "half-up"
+      },
+      "expected": "3"
+    },
+    {
+      "value": "2.5",
+      "options": {
+        "sigfigs": 1,
+        "rounding": "half-even"
+      },
+      "expected": "2"
+    },
+    {
+      "value": "3.5",
+      "options": {
+        "sigfigs": 1,
+        "rounding": "half-even"
+      },
+      "expected": "4"
+    },
+    {
+      "value": "2.5",
+      "options": {
+        "sigfigs": 1,
+        "rounding": "truncate"
+      },
+      "expected": "2"
+    },
+    {
+      "value": "-2.5",
+      "options": {
+        "sigfigs": 1,
+        "rounding": "half-up"
+      },
+      "expected": "-3"
+    },
+    {
+      "value": "1/3",
+      "options": {
+        "fraction": true
+      },
+      "expected": "1/3"
+    },
+    {
+      "value": "4/3",
+      "options": {
+        "mixed": true
+      },
+      "expected": "1 1/3"
+    },
+    {
+      "value": "-4/3",
+      "options": {
+        "mixed": true
+      },
+      "expected": "-1 1/3"
+    },
+    {
+      "value": "1000",
+      "options": {
+        "sigfigs": 3,
+        "format": "scientific"
+      },
+      "expected": "1e+3"
+    },
+    {
+      "value": "0.0000000001",
+      "options": {
+        "sigfigs": 3,
+        "format": "auto"
+      },
+      "expected": "1e-10"
+    },
+    {
+      "value": "1234567890123456",
+      "options": {
+        "sigfigs": 12,
+        "format": "auto"
+      },
+      "expected": "1.23456789012e+15"
+    },
+    {
+      "value": "0",
+      "options": {
+        "sigfigs": 12
+      },
+      "expected": "0"
+    },
+    {
+      "value": "3.141592653589793",
+      "options": {
+        "sigfigs": 8
+      },
+      "expected": "3.1415927"
+    },
+    {
+      "value": "1/7",
+      "options": {
+        "sigfigs": 20
+      },
+      "expected": "0.14285714285714285714"
+    }
+  ],
+  "constants": [
+    {
+      "id": "speed_of_light",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "value2018": "299792458",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "299792458",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "planck_constant",
+      "symbol": "h",
+      "unit": "J Hz^-1",
+      "value2018": "6.62607015e-34",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "6.62607015e-34",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "reduced_planck_constant",
+      "symbol": "ħ",
+      "unit": "J s",
+      "value2018": "1.054571817646156391262428003302280744723e-34",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "1.054571817646156391262428003302280744723e-34",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "elementary_charge",
+      "symbol": "e",
+      "unit": "C",
+      "value2018": "1.602176634e-19",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "1.602176634e-19",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "avogadro_constant",
+      "symbol": "N_A",
+      "unit": "mol^-1",
+      "value2018": "6.02214076e23",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "6.02214076e23",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "boltzmann_constant",
+      "symbol": "k_B",
+      "unit": "J K^-1",
+      "value2018": "1.380649e-23",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "1.380649e-23",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "molar_gas_constant",
+      "symbol": "R",
+      "unit": "J mol^-1 K^-1",
+      "value2018": "8.31446261815324",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "8.31446261815324",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "faraday_constant",
+      "symbol": "F",
+      "unit": "C mol^-1",
+      "value2018": "96485.3321233100184",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "96485.3321233100184",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "gravitational_constant",
+      "symbol": "G",
+      "unit": "m^3 kg^-1 s^-2",
+      "value2018": "6.67430e-11",
+      "uncertainty2018": "0.00015e-11",
+      "exact2018": false,
+      "value2022": "6.67430e-11",
+      "uncertainty2022": "0.00015e-11",
+      "exact2022": false
+    },
+    {
+      "id": "fine_structure_constant",
+      "symbol": "α",
+      "unit": "",
+      "value2018": "7.2973525693e-3",
+      "uncertainty2018": "0.0000000011e-3",
+      "exact2018": false,
+      "value2022": "7.2973525643e-3",
+      "uncertainty2022": "0.0000000011e-3",
+      "exact2022": false
+    },
+    {
+      "id": "electron_mass",
+      "symbol": "m_e",
+      "unit": "kg",
+      "value2018": "9.1093837015e-31",
+      "uncertainty2018": "0.0000000028e-31",
+      "exact2018": false,
+      "value2022": "9.1093837139e-31",
+      "uncertainty2022": "0.0000000028e-31",
+      "exact2022": false
+    },
+    {
+      "id": "proton_mass",
+      "symbol": "m_p",
+      "unit": "kg",
+      "value2018": "1.67262192369e-27",
+      "uncertainty2018": "0.00000000051e-27",
+      "exact2018": false,
+      "value2022": "1.67262192595e-27",
+      "uncertainty2022": "0.00000000052e-27",
+      "exact2022": false
+    },
+    {
+      "id": "neutron_mass",
+      "symbol": "m_n",
+      "unit": "kg",
+      "value2018": "1.67492749804e-27",
+      "uncertainty2018": "0.00000000095e-27",
+      "exact2018": false,
+      "value2022": "1.67492750056e-27",
+      "uncertainty2022": "0.00000000085e-27",
+      "exact2022": false
+    },
+    {
+      "id": "atomic_mass_constant",
+      "symbol": "m_u",
+      "unit": "kg",
+      "value2018": "1.66053906660e-27",
+      "uncertainty2018": "0.00000000050e-27",
+      "exact2018": false,
+      "value2022": "1.66053906892e-27",
+      "uncertainty2022": "0.00000000052e-27",
+      "exact2022": false
+    },
+    {
+      "id": "vacuum_permittivity",
+      "symbol": "ε₀",
+      "unit": "F m^-1",
+      "value2018": "8.8541878128e-12",
+      "uncertainty2018": "0.0000000013e-12",
+      "exact2018": false,
+      "value2022": "8.8541878188e-12",
+      "uncertainty2022": "0.0000000014e-12",
+      "exact2022": false
+    },
+    {
+      "id": "vacuum_permeability",
+      "symbol": "μ₀",
+      "unit": "N A^-2",
+      "value2018": "1.25663706212e-6",
+      "uncertainty2018": "0.00000000019e-6",
+      "exact2018": false,
+      "value2022": "1.25663706127e-6",
+      "uncertainty2022": "0.00000000020e-6",
+      "exact2022": false
+    },
+    {
+      "id": "bohr_radius",
+      "symbol": "a₀",
+      "unit": "m",
+      "value2018": "5.29177210903e-11",
+      "uncertainty2018": "0.00000000080e-11",
+      "exact2018": false,
+      "value2022": "5.29177210544e-11",
+      "uncertainty2022": "0.00000000082e-11",
+      "exact2022": false
+    },
+    {
+      "id": "rydberg_constant",
+      "symbol": "R∞",
+      "unit": "m^-1",
+      "value2018": "10973731.568160",
+      "uncertainty2018": "0.000021",
+      "exact2018": false,
+      "value2022": "10973731.568157",
+      "uncertainty2022": "0.000012",
+      "exact2022": false
+    },
+    {
+      "id": "stefan_boltzmann_constant",
+      "symbol": "σ",
+      "unit": "W m^-2 K^-4",
+      "value2018": "5.670374419184429453970996731889230875840e-8",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "5.670374419184429453970996731889230875840e-8",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "wien_constant",
+      "symbol": "b",
+      "unit": "m K",
+      "value2018": "2.897771955185172661478605448092884726802e-3",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "2.897771955185172661478605448092884726802e-3",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "molar_planck_constant",
+      "symbol": "N_A h",
+      "unit": "J Hz^-1 mol^-1",
+      "value2018": "3.9903127128934314e-10",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "3.9903127128934314e-10",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "molar_volume_stp",
+      "symbol": "V_m",
+      "unit": "m^3 mol^-1",
+      "value2018": "2.241396954501413773501110288675055514434e-2",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "2.241396954501413773501110288675055514434e-2",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "magnetic_flux_quantum",
+      "symbol": "Φ₀",
+      "unit": "Wb",
+      "value2018": "2.067833848461929323081115412147497340172e-15",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "2.067833848461929323081115412147497340172e-15",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "von_klitzing_constant",
+      "symbol": "R_K",
+      "unit": "ohm",
+      "value2018": "2.581280745930450666004551670608744304246e+4",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "2.581280745930450666004551670608744304246e+4",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "josephson_constant",
+      "symbol": "K_J",
+      "unit": "Hz V^-1",
+      "value2018": "4.835978484169836324476582850545281353534e+14",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "4.835978484169836324476582850545281353534e+14",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "conductance_quantum",
+      "symbol": "G₀",
+      "unit": "S",
+      "value2018": "7.748091729863650646680823323308763943587e-5",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "7.748091729863650646680823323308763943587e-5",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "coulomb_constant",
+      "symbol": "k_e",
+      "unit": "N m^2 C^-2",
+      "value2018": "8.98755179226117215895272495255e+9",
+      "uncertainty2018": "1.32",
+      "exact2018": false,
+      "value2022": "8.98755178617079867048120062251e+9",
+      "uncertainty2022": "1.42",
+      "exact2022": false
+    },
+    {
+      "id": "bohr_magneton",
+      "symbol": "μ_B",
+      "unit": "J T^-1",
+      "value2018": "9.2740100783e-24",
+      "uncertainty2018": "0.0000000028e-24",
+      "exact2018": false,
+      "value2022": "9.2740100657e-24",
+      "uncertainty2022": "0.0000000029e-24",
+      "exact2022": false
+    },
+    {
+      "id": "nuclear_magneton",
+      "symbol": "μ_N",
+      "unit": "J T^-1",
+      "value2018": "5.0507837461e-27",
+      "uncertainty2018": "0.0000000015e-27",
+      "exact2018": false,
+      "value2022": "5.0507837393e-27",
+      "uncertainty2022": "0.0000000016e-27",
+      "exact2022": false
+    },
+    {
+      "id": "electron_volt",
+      "symbol": "eV",
+      "unit": "J",
+      "value2018": "1.602176634e-19",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "1.602176634e-19",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "standard_gravity",
+      "symbol": "g_n",
+      "unit": "m s^-2",
+      "value2018": "9.80665",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "9.80665",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "standard_atmosphere",
+      "symbol": "atm",
+      "unit": "Pa",
+      "value2018": "101325",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "101325",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "planck_length",
+      "symbol": "l_P",
+      "unit": "m",
+      "value2018": "1.616255e-35",
+      "uncertainty2018": "0.000018e-35",
+      "exact2018": false,
+      "value2022": "1.616255e-35",
+      "uncertainty2022": "0.000018e-35",
+      "exact2022": false
+    },
+    {
+      "id": "planck_time",
+      "symbol": "t_P",
+      "unit": "s",
+      "value2018": "5.391247e-44",
+      "uncertainty2018": "0.000060e-44",
+      "exact2018": false,
+      "value2022": "5.391247e-44",
+      "uncertainty2022": "0.000060e-44",
+      "exact2022": false
+    },
+    {
+      "id": "hartree_energy",
+      "symbol": "E_h",
+      "unit": "J",
+      "value2018": "4.3597447222071e-18",
+      "uncertainty2018": "0.0000000000085e-18",
+      "exact2018": false,
+      "value2022": "4.3597447222060e-18",
+      "uncertainty2022": "0.0000000000048e-18",
+      "exact2022": false
+    },
+    {
+      "id": "compton_wavelength",
+      "symbol": "λ_C",
+      "unit": "m",
+      "value2018": "2.42631023867e-12",
+      "uncertainty2018": "0.00000000073e-12",
+      "exact2018": false,
+      "value2022": "2.42631023538e-12",
+      "uncertainty2022": "0.00000000076e-12",
+      "exact2022": false
+    },
+    {
+      "id": "classical_electron_radius",
+      "symbol": "r_e",
+      "unit": "m",
+      "value2018": "2.8179403262e-15",
+      "uncertainty2018": "0.0000000013e-15",
+      "exact2018": false,
+      "value2022": "2.8179403205e-15",
+      "uncertainty2022": "0.0000000013e-15",
+      "exact2022": false
+    },
+    {
+      "id": "electron_mass_in_u",
+      "symbol": null,
+      "unit": "u",
+      "value2018": "5.48579909065e-4",
+      "uncertainty2018": "0.00000000016e-4",
+      "exact2018": false,
+      "value2022": "5.485799090441e-4",
+      "uncertainty2022": "0.000000000097e-4",
+      "exact2022": false
+    },
+    {
+      "id": "proton_electron_mass_ratio",
+      "symbol": "m_p/m_e",
+      "unit": "",
+      "value2018": "1836.15267343",
+      "uncertainty2018": "0.00000011",
+      "exact2018": false,
+      "value2022": "1836.152673426",
+      "uncertainty2022": "0.000000032",
+      "exact2022": false
+    },
+    {
+      "id": "molar_mass_constant",
+      "symbol": "M_u",
+      "unit": "kg mol^-1",
+      "value2018": "0.99999999965e-3",
+      "uncertainty2018": "0.00000000030e-3",
+      "exact2018": false,
+      "value2022": "1.00000000105e-3",
+      "uncertainty2022": "0.00000000031e-3",
+      "exact2022": false
+    },
+    {
+      "id": "molar_mass_carbon12",
+      "symbol": "M_12C",
+      "unit": "kg mol^-1",
+      "value2018": "11.9999999958e-3",
+      "uncertainty2018": "0.0000000036e-3",
+      "exact2018": false,
+      "value2022": "12.0000000126e-3",
+      "uncertainty2022": "0.0000000037e-3",
+      "exact2022": false
+    },
+    {
+      "id": "boltzmann_ev",
+      "symbol": "k_B/eV",
+      "unit": "eV K^-1",
+      "value2018": "8.617333262145177433663659334080639201233e-5",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "8.617333262145177433663659334080639201233e-5",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "atomic_mass_energy_mev",
+      "symbol": "m_u c²",
+      "unit": "MeV",
+      "value2018": "931.49410242",
+      "uncertainty2018": "0.00000028",
+      "exact2018": false,
+      "value2022": "931.49410372",
+      "uncertainty2022": "0.00000029",
+      "exact2022": false
+    },
+    {
+      "id": "electron_energy_mev",
+      "symbol": "m_e c²",
+      "unit": "MeV",
+      "value2018": "0.51099895000",
+      "uncertainty2018": "0.00000000015",
+      "exact2018": false,
+      "value2022": "0.51099895069",
+      "uncertainty2022": "0.00000000016",
+      "exact2022": false
+    },
+    {
+      "id": "zero_celsius",
+      "symbol": "T_0",
+      "unit": "K",
+      "value2018": "273.15",
+      "uncertainty2018": null,
+      "exact2018": true,
+      "value2022": "273.15",
+      "uncertainty2022": null,
+      "exact2022": true
+    },
+    {
+      "id": "alpha_particle_mass",
+      "symbol": "m_α",
+      "unit": "kg",
+      "value2018": "6.6446573357e-27",
+      "uncertainty2018": "0.0000000020e-27",
+      "exact2018": false,
+      "value2022": "6.6446573450e-27",
+      "uncertainty2022": "0.0000000021e-27",
+      "exact2022": false
+    },
+    {
+      "id": "deuteron_mass",
+      "symbol": "m_d",
+      "unit": "kg",
+      "value2018": "3.3435837724e-27",
+      "uncertainty2018": "0.0000000010e-27",
+      "exact2018": false,
+      "value2022": "3.3435837768e-27",
+      "uncertainty2022": "0.0000000010e-27",
+      "exact2022": false
+    },
+    {
+      "id": "muon_mass",
+      "symbol": "m_μ",
+      "unit": "kg",
+      "value2018": "1.883531627e-28",
+      "uncertainty2018": "0.000000042e-28",
+      "exact2018": false,
+      "value2022": "1.883531627e-28",
+      "uncertainty2022": "0.000000042e-28",
+      "exact2022": false
+    }
+  ]
+}

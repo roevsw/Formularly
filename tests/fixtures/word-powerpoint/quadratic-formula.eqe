@@ -1,0 +1,118 @@
+{
+  "format": "equation-editor",
+  "version": 1,
+  "title": "Quadratic formula",
+  "description": "The roots of a x^2 + b x + c = 0",
+  "latex": "x=\\frac{-b\\pm \\sqrt{b^{2}-4ac}}{2a}",
+  "ast": {
+    "version": 1,
+    "type": "math",
+    "style": "display",
+    "children": [
+      {
+        "type": "char",
+        "value": "x",
+        "role": "variable"
+      },
+      {
+        "type": "char",
+        "value": "=",
+        "role": "relation"
+      },
+      {
+        "type": "template",
+        "template": "frac",
+        "slots": [
+          [
+            {
+              "type": "char",
+              "value": "-",
+              "role": "operator"
+            },
+            {
+              "type": "char",
+              "value": "b",
+              "role": "variable"
+            },
+            {
+              "type": "char",
+              "value": "±",
+              "role": "operator"
+            },
+            {
+              "type": "template",
+              "template": "root",
+              "slots": [
+                [
+                  {
+                    "type": "template",
+                    "template": "scripts",
+                    "slots": [
+                      [
+                        {
+                          "type": "char",
+                          "value": "b",
+                          "role": "variable"
+                        }
+                      ],
+                      [],
+                      [
+                        {
+                          "type": "char",
+                          "value": "2",
+                          "role": "number"
+                        }
+                      ]
+                    ],
+                    "props": {
+                      "hasSub": false,
+                      "hasSup": true
+                    }
+                  },
+                  {
+                    "type": "char",
+                    "value": "-",
+                    "role": "operator"
+                  },
+                  {
+                    "type": "char",
+                    "value": "4",
+                    "role": "number"
+                  },
+                  {
+                    "type": "char",
+                    "value": "a",
+                    "role": "variable"
+                  },
+                  {
+                    "type": "char",
+                    "value": "c",
+                    "role": "variable"
+                  }
+                ]
+              ],
+              "props": {
+                "index": false
+              }
+            }
+          ],
+          [
+            {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+            },
+            {
+              "type": "char",
+              "value": "a",
+              "role": "variable"
+            }
+          ]
+        ],
+        "props": {
+          "variant": "bar"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,4296 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "name": "statements_and_history",
+      "options": {
+        "historyLimit": 4,
+        "answerLimit": 3,
+        "now": 1700000000000
+      },
+      "ops": [
+        {
+          "op": "runStatement",
+          "text": "1/3 + 1/6",
+          "evaluate": {
+            "1/3 + 1/6": {
+              "ok": true,
+              "value": "1/2",
+              "display": "1/2",
+              "decimal": "0.5",
+              "exact": true
+            }
+          }
+        },
+        {
+          "op": "runStatement",
+          "text": "2 + 3 × 4",
+          "evaluate": {
+            "2 + 3 × 4": {
+              "ok": true,
+              "value": "14",
+              "display": "14",
+              "exact": true
+            }
+          }
+        },
+        {
+          "op": "runStatement",
+          "text": "a = 5",
+          "evaluate": {
+            "5": "5"
+          }
+        },
+        {
+          "op": "runStatement",
+          "text": "f(x) = x^2 + 1"
+        },
+        {
+          "op": "runStatement",
+          "text": "f(3)",
+          "evaluate": {
+            "f(3)": {
+              "__call__": {
+                "name": "f",
+                "args": [
+                  3
+                ]
+              }
+            },
+            "x^2 + 1": {
+              "__echo__": true
+            }
+          }
+        },
+        {
+          "op": "runStatement",
+          "text": "g(x) = f(x) + 1"
+        },
+        {
+          "op": "runStatement",
+          "text": "h(x) = h(x) + 1"
+        },
+        {
+          "op": "runStatement",
+          "text": "x^2 - 5x + 6 = 0",
+          "solver": {
+            "x^2 - 5x + 6|0": {
+              "ok": true,
+              "value": "x = 2, x = 3",
+              "display": "x = 2, x = 3",
+              "exact": true
+            }
+          }
+        },
+        {
+          "op": "runStatement",
+          "text": "x^2 = 4"
+        },
+        {
+          "op": "runStatement",
+          "text": "e = 3"
+        },
+        {
+          "op": "runStatement",
+          "text": "2 +",
+          "evaluate": {
+            "2 +": {
+              "ok": false,
+              "error": {
+                "code": "parse_error",
+                "message": "Unexpected end of expression",
+                "position": 3
+              }
+            }
+          }
+        },
+        {
+          "op": "runStatement",
+          "text": "b = 1/0",
+          "evaluate": {
+            "1/0": {
+              "__throw__": "Division by zero"
+            }
+          }
+        },
+        {
+          "op": "getHistory"
+        },
+        {
+          "op": "getHistory",
+          "options": {
+            "order": "asc",
+            "limit": 2
+          }
+        },
+        {
+          "op": "searchHistory",
+          "query": "f(x)"
+        },
+        {
+          "op": "searchHistory",
+          "query": "0.5",
+          "options": {
+            "limit": 1
+          }
+        },
+        {
+          "op": "getHistoryEntry",
+          "id": "h7"
+        },
+        {
+          "op": "getHistoryEntry",
+          "id": "h1"
+        },
+        {
+          "op": "reuseHistory",
+          "id": "h7",
+          "part": "equation"
+        },
+        {
+          "op": "reuseHistory",
+          "id": "h5",
+          "part": "result"
+        },
+        {
+          "op": "reuseHistory",
+          "id": "h6",
+          "part": "decimal"
+        },
+        {
+          "op": "reuseHistory",
+          "id": "missing",
+          "part": "input"
+        },
+        {
+          "op": "getAns"
+        },
+        {
+          "op": "getAns",
+          "index": 2
+        },
+        {
+          "op": "getAns",
+          "index": 3
+        },
+        {
+          "op": "getAns",
+          "index": 10
+        },
+        {
+          "op": "getAnswers"
+        },
+        {
+          "op": "resolveAnswerToken",
+          "token": "Ans"
+        },
+        {
+          "op": "resolveAnswerToken",
+          "token": "Ans(2)"
+        },
+        {
+          "op": "resolveAnswerToken",
+          "token": "Ans2"
+        },
+        {
+          "op": "resolveAnswerToken",
+          "token": "PrevAns"
+        },
+        {
+          "op": "resolveAnswerToken",
+          "token": "PrevAns(1)"
+        },
+        {
+          "op": "resolveAnswerToken",
+          "token": "ans"
+        },
+        {
+          "op": "resolveAnswerToken",
+          "token": "bogus"
+        },
+        {
+          "op": "getVariable",
+          "name": "a"
+        },
+        {
+          "op": "getVariableEntry",
+          "name": "a"
+        },
+        {
+          "op": "getVariable",
+          "name": "zz"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "getFunctions"
+        },
+        {
+          "op": "getFunctionReferences",
+          "name": "g"
+        },
+        {
+          "op": "getFunctionOrder"
+        },
+        {
+          "op": "deleteHistory",
+          "id": "h5"
+        },
+        {
+          "op": "deleteHistory",
+          "id": "nope"
+        },
+        {
+          "op": "clearHistory",
+          "keepAnswers": true
+        },
+        {
+          "op": "getAns"
+        },
+        {
+          "op": "getHistory"
+        },
+        {
+          "op": "clearHistory"
+        },
+        {
+          "op": "getAnswers"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "calculation",
+              "result": "1/2",
+              "display": "1/2",
+              "decimal": "0.5",
+              "exact": true,
+              "entry": {
+                "id": "h1",
+                "seq": 1,
+                "input": "1/3 + 1/6",
+                "result": "1/2",
+                "decimal": "0.5",
+                "exact": true,
+                "kind": "calculation",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {}
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "calculation",
+              "result": "14",
+              "display": "14",
+              "decimal": null,
+              "exact": true,
+              "entry": {
+                "id": "h2",
+                "seq": 2,
+                "input": "2 + 3 × 4",
+                "result": "14",
+                "decimal": null,
+                "exact": true,
+                "kind": "calculation",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {}
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "assignment",
+              "name": "a",
+              "value": "5",
+              "display": "5",
+              "decimal": null,
+              "exact": false,
+              "entry": {
+                "id": "h3",
+                "seq": 3,
+                "input": "a = 5",
+                "result": "5",
+                "decimal": null,
+                "exact": false,
+                "kind": "assignment",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "a"
+                }
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "function",
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "body": "x^2 + 1",
+              "function": {
+                "name": "f",
+                "params": [
+                  "x"
+                ],
+                "body": "x^2 + 1",
+                "updatedAt": 1700000000000,
+                "source": "f(x) = x^2 + 1"
+              },
+              "entry": {
+                "id": "h4",
+                "seq": 4,
+                "input": "f(x) = x^2 + 1",
+                "result": "f(x) = x^2 + 1",
+                "decimal": null,
+                "exact": false,
+                "kind": "function",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "f",
+                  "params": [
+                    "x"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "calculation",
+              "result": {
+                "body": "x^2 + 1",
+                "params": {
+                  "x": 3
+                }
+              },
+              "display": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}",
+              "decimal": null,
+              "exact": false,
+              "entry": {
+                "id": "h5",
+                "seq": 5,
+                "input": "f(3)",
+                "result": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}",
+                "decimal": null,
+                "exact": false,
+                "kind": "calculation",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {}
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "function",
+              "name": "g",
+              "params": [
+                "x"
+              ],
+              "body": "f(x) + 1",
+              "function": {
+                "name": "g",
+                "params": [
+                  "x"
+                ],
+                "body": "f(x) + 1",
+                "updatedAt": 1700000000000,
+                "source": "g(x) = f(x) + 1"
+              },
+              "entry": {
+                "id": "h6",
+                "seq": 6,
+                "input": "g(x) = f(x) + 1",
+                "result": "g(x) = f(x) + 1",
+                "decimal": null,
+                "exact": false,
+                "kind": "function",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "g",
+                  "params": [
+                    "x"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "kind": "function",
+              "error": {
+                "code": "recursive_function",
+                "message": "Function 'h' is recursive (h -> h)",
+                "details": {
+                  "cycle": [
+                    "h",
+                    "h"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "equation",
+              "left": "x^2 - 5x + 6",
+              "right": "0",
+              "result": "x = 2, x = 3",
+              "display": "x = 2, x = 3",
+              "decimal": null,
+              "exact": true,
+              "entry": {
+                "id": "h7",
+                "seq": 7,
+                "input": "x^2 - 5x + 6 = 0",
+                "result": "x = 2, x = 3",
+                "decimal": null,
+                "exact": true,
+                "kind": "equation",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "left": "x^2 - 5x + 6",
+                  "right": "0"
+                }
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "kind": "equation",
+              "error": {
+                "code": "equation_not_supported",
+                "message": "Provide solveEquation to evaluate equations"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "kind": "error",
+              "error": {
+                "code": "reserved_name",
+                "message": "'e' is a reserved name and cannot be assigned",
+                "position": 0
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "kind": "calculation",
+              "error": {
+                "code": "parse_error",
+                "message": "Unexpected end of expression",
+                "position": 3
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "kind": "assignment",
+              "error": {
+                "code": "evaluation_failed",
+                "message": "Division by zero"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": [
+              {
+                "id": "h7",
+                "seq": 7,
+                "input": "x^2 - 5x + 6 = 0",
+                "result": "x = 2, x = 3",
+                "decimal": null,
+                "exact": true,
+                "kind": "equation",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "left": "x^2 - 5x + 6",
+                  "right": "0"
+                }
+              },
+              {
+                "id": "h6",
+                "seq": 6,
+                "input": "g(x) = f(x) + 1",
+                "result": "g(x) = f(x) + 1",
+                "decimal": null,
+                "exact": false,
+                "kind": "function",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "g",
+                  "params": [
+                    "x"
+                  ]
+                }
+              },
+              {
+                "id": "h5",
+                "seq": 5,
+                "input": "f(3)",
+                "result": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}",
+                "decimal": null,
+                "exact": false,
+                "kind": "calculation",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {}
+              },
+              {
+                "id": "h4",
+                "seq": 4,
+                "input": "f(x) = x^2 + 1",
+                "result": "f(x) = x^2 + 1",
+                "decimal": null,
+                "exact": false,
+                "kind": "function",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "f",
+                  "params": [
+                    "x"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ok": true,
+            "value": [
+              {
+                "id": "h4",
+                "seq": 4,
+                "input": "f(x) = x^2 + 1",
+                "result": "f(x) = x^2 + 1",
+                "decimal": null,
+                "exact": false,
+                "kind": "function",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "f",
+                  "params": [
+                    "x"
+                  ]
+                }
+              },
+              {
+                "id": "h5",
+                "seq": 5,
+                "input": "f(3)",
+                "result": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}",
+                "decimal": null,
+                "exact": false,
+                "kind": "calculation",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {}
+              }
+            ]
+          },
+          {
+            "ok": true,
+            "value": [
+              {
+                "id": "h6",
+                "seq": 6,
+                "input": "g(x) = f(x) + 1",
+                "result": "g(x) = f(x) + 1",
+                "decimal": null,
+                "exact": false,
+                "kind": "function",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "g",
+                  "params": [
+                    "x"
+                  ]
+                }
+              },
+              {
+                "id": "h4",
+                "seq": 4,
+                "input": "f(x) = x^2 + 1",
+                "result": "f(x) = x^2 + 1",
+                "decimal": null,
+                "exact": false,
+                "kind": "function",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "f",
+                  "params": [
+                    "x"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "ok": true,
+            "value": []
+          },
+          {
+            "ok": true,
+            "value": {
+              "id": "h7",
+              "seq": 7,
+              "input": "x^2 - 5x + 6 = 0",
+              "result": "x = 2, x = 3",
+              "decimal": null,
+              "exact": true,
+              "kind": "equation",
+              "time": 1700000000000,
+              "tags": [],
+              "meta": {
+                "left": "x^2 - 5x + 6",
+                "right": "0"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": "x^2 - 5x + 6 = 0 -> x = 2, x = 3"
+          },
+          {
+            "ok": true,
+            "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}"
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "history_not_found",
+              "message": "No history entry with id 'missing'"
+            }
+          },
+          {
+            "ok": true,
+            "value": "x = 2, x = 3"
+          },
+          {
+            "ok": true,
+            "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}"
+          },
+          {
+            "ok": true,
+            "value": "5"
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": [
+              {
+                "value": "x = 2, x = 3",
+                "decimal": null,
+                "exact": true,
+                "entryId": "h7",
+                "seq": 7,
+                "time": 1700000000000
+              },
+              {
+                "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}",
+                "decimal": null,
+                "exact": false,
+                "entryId": "h5",
+                "seq": 5,
+                "time": 1700000000000
+              },
+              {
+                "value": "5",
+                "decimal": null,
+                "exact": false,
+                "entryId": "h3",
+                "seq": 3,
+                "time": 1700000000000
+              }
+            ]
+          },
+          {
+            "ok": true,
+            "value": "x = 2, x = 3"
+          },
+          {
+            "ok": true,
+            "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}"
+          },
+          {
+            "ok": true,
+            "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}"
+          },
+          {
+            "ok": true,
+            "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}"
+          },
+          {
+            "ok": true,
+            "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":3}}"
+          },
+          {
+            "ok": true,
+            "value": "x = 2, x = 3"
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": "5"
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "a",
+              "value": "5",
+              "updatedAt": 1700000000000,
+              "source": "a = 5"
+            }
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": "5"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "f": {
+                "name": "f",
+                "params": [
+                  "x"
+                ],
+                "body": "x^2 + 1",
+                "updatedAt": 1700000000000,
+                "source": "f(x) = x^2 + 1"
+              },
+              "g": {
+                "name": "g",
+                "params": [
+                  "x"
+                ],
+                "body": "f(x) + 1",
+                "updatedAt": 1700000000000,
+                "source": "g(x) = f(x) + 1"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "g",
+              "params": [
+                "x"
+              ],
+              "identifiers": [
+                "f",
+                "x"
+              ],
+              "calls": [
+                "f"
+              ],
+              "local": [
+                "x"
+              ],
+              "functions": [
+                "f"
+              ],
+              "builtins": [],
+              "variables": []
+            }
+          },
+          {
+            "ok": true,
+            "value": [
+              "f",
+              "g"
+            ]
+          },
+          {
+            "ok": true,
+            "value": true
+          },
+          {
+            "ok": true,
+            "value": false
+          },
+          {
+            "ok": true,
+            "value": 3
+          },
+          {
+            "ok": true,
+            "value": "x = 2, x = 3"
+          },
+          {
+            "ok": true,
+            "value": []
+          },
+          {
+            "ok": true,
+            "value": 0
+          },
+          {
+            "ok": true,
+            "value": []
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 8,
+          "history": [],
+          "answers": [],
+          "variables": {
+            "a": {
+              "value": "5",
+              "updatedAt": 1700000000000,
+              "source": "a = 5"
+            }
+          },
+          "functions": {
+            "f": {
+              "params": [
+                "x"
+              ],
+              "body": "x^2 + 1",
+              "updatedAt": 1700000000000,
+              "source": "f(x) = x^2 + 1"
+            },
+            "g": {
+              "params": [
+                "x"
+              ],
+              "body": "f(x) + 1",
+              "updatedAt": 1700000000000,
+              "source": "g(x) = f(x) + 1"
+            }
+          },
+          "memory": {
+            "value": "0",
+            "updatedAt": null
+          },
+          "settings": {}
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":8,\"history\":[],\"answers\":[],\"variables\":{\"a\":{\"value\":\"5\",\"updatedAt\":1700000000000,\"source\":\"a = 5\"}},\"functions\":{\"f\":{\"params\":[\"x\"],\"body\":\"x^2 + 1\",\"updatedAt\":1700000000000,\"source\":\"f(x) = x^2 + 1\"},\"g\":{\"params\":[\"x\"],\"body\":\"f(x) + 1\",\"updatedAt\":1700000000000,\"source\":\"g(x) = f(x) + 1\"}},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+      }
+    },
+    {
+      "name": "functions_and_calls",
+      "options": {
+        "now": 1700000000000,
+        "maxFunctionDepth": 3
+      },
+      "ops": [
+        {
+          "op": "defineFunction",
+          "name": "f",
+          "params": [
+            "x"
+          ],
+          "body": "x^2 + 1"
+        },
+        {
+          "op": "defineFunction",
+          "name": "g",
+          "params": [
+            "x",
+            "y"
+          ],
+          "body": "f(x) + y",
+          "options": {
+            "source": "g(x, y) = f(x) + y"
+          }
+        },
+        {
+          "op": "defineFunction",
+          "name": "sin",
+          "params": [
+            "x"
+          ],
+          "body": "x"
+        },
+        {
+          "op": "defineFunction",
+          "name": "bad",
+          "params": [],
+          "body": "1"
+        },
+        {
+          "op": "defineFunction",
+          "name": "bad",
+          "params": [
+            "x",
+            "x"
+          ],
+          "body": "1"
+        },
+        {
+          "op": "defineFunction",
+          "name": "bad",
+          "params": [
+            "e"
+          ],
+          "body": "1"
+        },
+        {
+          "op": "defineFunction",
+          "name": "bad",
+          "params": [
+            "bad"
+          ],
+          "body": "1"
+        },
+        {
+          "op": "defineFunction",
+          "name": "bad",
+          "params": [
+            "1x"
+          ],
+          "body": "1"
+        },
+        {
+          "op": "defineFunction",
+          "name": "bad",
+          "params": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e2",
+            "f2",
+            "g2",
+            "h2",
+            "i2"
+          ],
+          "body": "1"
+        },
+        {
+          "op": "defineFunction",
+          "name": "bad",
+          "params": [
+            "x"
+          ],
+          "body": "   "
+        },
+        {
+          "op": "defineFunction",
+          "name": "p",
+          "params": [
+            "x"
+          ],
+          "body": "q(x)"
+        },
+        {
+          "op": "defineFunction",
+          "name": "q",
+          "params": [
+            "x"
+          ],
+          "body": "p(x)"
+        },
+        {
+          "op": "defineFunction",
+          "name": "r",
+          "params": [
+            "x"
+          ],
+          "body": "r(x)"
+        },
+        {
+          "op": "setVariable",
+          "name": "k",
+          "value": "5"
+        },
+        {
+          "op": "defineFunction",
+          "name": "k",
+          "params": [
+            "x"
+          ],
+          "body": "x"
+        },
+        {
+          "op": "setVariable",
+          "name": "f",
+          "value": "5"
+        },
+        {
+          "op": "defineFunction",
+          "name": "u",
+          "params": [
+            "x"
+          ],
+          "body": "sin(x) + a + f(x)"
+        },
+        {
+          "op": "getFunctionReferences",
+          "name": "g"
+        },
+        {
+          "op": "getFunctionReferences",
+          "name": "u"
+        },
+        {
+          "op": "getFunctionReferences",
+          "name": "missing"
+        },
+        {
+          "op": "getFunctionOrder"
+        },
+        {
+          "op": "callFunction",
+          "name": "f",
+          "args": [
+            3
+          ],
+          "evaluator": "echo"
+        },
+        {
+          "op": "callFunction",
+          "name": "g",
+          "args": [
+            2,
+            5
+          ],
+          "evaluator": "echo"
+        },
+        {
+          "op": "callFunction",
+          "name": "f",
+          "args": [
+            1,
+            2
+          ],
+          "evaluator": "echo"
+        },
+        {
+          "op": "callFunction",
+          "name": "missing",
+          "args": [
+            1
+          ],
+          "evaluator": "echo"
+        },
+        {
+          "op": "callFunction",
+          "name": "f",
+          "args": "notarray",
+          "evaluator": "echo"
+        },
+        {
+          "op": "callFunction",
+          "name": "f",
+          "args": [
+            1
+          ],
+          "evaluator": {
+            "fail": "boom"
+          }
+        },
+        {
+          "op": "callFunction",
+          "name": "f",
+          "args": [
+            3
+          ],
+          "evaluator": "recurse"
+        },
+        {
+          "op": "callFunction",
+          "name": "f",
+          "args": [
+            3
+          ],
+          "evaluator": "echo",
+          "options": {
+            "depth": 5
+          }
+        },
+        {
+          "op": "runStatement",
+          "text": "y = f(4)",
+          "evaluate": {
+            "f(4)": {
+              "__call__": {
+                "name": "f",
+                "args": [
+                  4
+                ]
+              }
+            },
+            "x^2 + 1": {
+              "__echo__": true
+            }
+          }
+        },
+        {
+          "op": "getVariable",
+          "name": "y"
+        },
+        {
+          "op": "defineFunctionFromText",
+          "text": " h(t) = t^2 "
+        },
+        {
+          "op": "defineFunctionFromText",
+          "text": "2 + 3"
+        },
+        {
+          "op": "defineFunctionFromText",
+          "text": "cos(x) = x"
+        },
+        {
+          "op": "getFunction",
+          "name": "h"
+        },
+        {
+          "op": "getFunction",
+          "name": "f"
+        },
+        {
+          "op": "getFunctions"
+        },
+        {
+          "op": "deleteFunction",
+          "name": "f"
+        },
+        {
+          "op": "deleteFunction",
+          "name": "f"
+        },
+        {
+          "op": "hasFunction",
+          "name": "f"
+        },
+        {
+          "op": "clearFunctions"
+        },
+        {
+          "op": "getFunctionEntries"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "body": "x^2 + 1",
+              "updatedAt": 1700000000000,
+              "source": "f(x) = x^2 + 1"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "g",
+              "params": [
+                "x",
+                "y"
+              ],
+              "body": "f(x) + y",
+              "updatedAt": 1700000000000,
+              "source": "g(x, y) = f(x) + y"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "reserved_name",
+              "message": "'sin' is a reserved name and cannot be defined"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_parameters",
+              "message": "Function 'bad' needs between 1 and 8 parameters"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_parameters",
+              "message": "Duplicate parameter 'x'"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_parameters",
+              "message": "'e' is a reserved name and cannot be a parameter"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_parameters",
+              "message": "Parameter 'bad' cannot have the function's own name"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_parameters",
+              "message": "'1x' is not a valid parameter name"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_parameters",
+              "message": "Function 'bad' needs between 1 and 8 parameters"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_body",
+              "message": "Function body must be a non-empty expression"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "p",
+              "params": [
+                "x"
+              ],
+              "body": "q(x)",
+              "updatedAt": 1700000000000,
+              "source": "p(x) = q(x)"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "recursive_function",
+              "message": "Function 'q' is recursive (q -> p -> q)"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "recursive_function",
+              "message": "Function 'r' is recursive (r -> r)"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "k",
+              "value": "5",
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "name_conflict",
+              "message": "'k' is already defined as a variable"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "name_conflict",
+              "message": "'f' is already defined as a function"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "u",
+              "params": [
+                "x"
+              ],
+              "body": "sin(x) + a + f(x)",
+              "updatedAt": 1700000000000,
+              "source": "u(x) = sin(x) + a + f(x)"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "g",
+              "params": [
+                "x",
+                "y"
+              ],
+              "identifiers": [
+                "f",
+                "x",
+                "y"
+              ],
+              "calls": [
+                "f"
+              ],
+              "local": [
+                "x",
+                "y"
+              ],
+              "functions": [
+                "f"
+              ],
+              "builtins": [],
+              "variables": []
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "u",
+              "params": [
+                "x"
+              ],
+              "identifiers": [
+                "sin",
+                "x",
+                "a",
+                "f"
+              ],
+              "calls": [
+                "sin",
+                "f"
+              ],
+              "local": [
+                "x"
+              ],
+              "functions": [
+                "f"
+              ],
+              "builtins": [
+                "sin"
+              ],
+              "variables": [
+                "a"
+              ]
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "unknown_function",
+              "message": "Unknown function 'missing'"
+            }
+          },
+          {
+            "ok": true,
+            "value": [
+              "f",
+              "g",
+              "p",
+              "u"
+            ]
+          },
+          {
+            "ok": true,
+            "value": {
+              "body": "x^2 + 1",
+              "params": {
+                "x": 3
+              },
+              "depth": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "body": "f(x) + y",
+              "params": {
+                "x": 2,
+                "y": 5
+              },
+              "depth": 0
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "arity_mismatch",
+              "message": "Function 'f' expects 1 argument(s), got 2"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "unknown_function",
+              "message": "Unknown function 'missing'"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_arguments",
+              "message": "Function arguments must be an array"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "error",
+              "message": "boom"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "recursion_limit",
+              "message": "Function call depth exceeded 3"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "recursion_limit",
+              "message": "Function call depth exceeded 3"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "kind": "assignment",
+              "name": "y",
+              "value": {
+                "body": "x^2 + 1",
+                "params": {
+                  "x": 4
+                }
+              },
+              "display": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":4}}",
+              "decimal": null,
+              "exact": false,
+              "entry": {
+                "id": "h1",
+                "seq": 1,
+                "input": "y = f(4)",
+                "result": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":4}}",
+                "decimal": null,
+                "exact": false,
+                "kind": "assignment",
+                "time": 1700000000000,
+                "tags": [],
+                "meta": {
+                  "name": "y"
+                }
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "body": "x^2 + 1",
+              "params": {
+                "x": 4
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "h",
+              "params": [
+                "t"
+              ],
+              "body": "t^2",
+              "updatedAt": 1700000000000,
+              "source": "h(t) = t^2"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "not_a_function",
+              "message": "Expected a function definition such as f(x) = x^2 + 1"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "reserved_name",
+              "message": "'cos' is a reserved name and cannot be defined"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "h",
+              "params": [
+                "t"
+              ],
+              "body": "t^2",
+              "updatedAt": 1700000000000,
+              "source": "h(t) = t^2"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "body": "x^2 + 1",
+              "updatedAt": 1700000000000,
+              "source": "f(x) = x^2 + 1"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "f": {
+                "name": "f",
+                "params": [
+                  "x"
+                ],
+                "body": "x^2 + 1",
+                "updatedAt": 1700000000000,
+                "source": "f(x) = x^2 + 1"
+              },
+              "g": {
+                "name": "g",
+                "params": [
+                  "x",
+                  "y"
+                ],
+                "body": "f(x) + y",
+                "updatedAt": 1700000000000,
+                "source": "g(x, y) = f(x) + y"
+              },
+              "h": {
+                "name": "h",
+                "params": [
+                  "t"
+                ],
+                "body": "t^2",
+                "updatedAt": 1700000000000,
+                "source": "h(t) = t^2"
+              },
+              "p": {
+                "name": "p",
+                "params": [
+                  "x"
+                ],
+                "body": "q(x)",
+                "updatedAt": 1700000000000,
+                "source": "p(x) = q(x)"
+              },
+              "u": {
+                "name": "u",
+                "params": [
+                  "x"
+                ],
+                "body": "sin(x) + a + f(x)",
+                "updatedAt": 1700000000000,
+                "source": "u(x) = sin(x) + a + f(x)"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": true
+          },
+          {
+            "ok": true,
+            "value": false
+          },
+          {
+            "ok": true,
+            "value": false
+          },
+          {
+            "ok": true,
+            "value": 4
+          },
+          {
+            "ok": true,
+            "value": []
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 2,
+          "history": [
+            {
+              "id": "h1",
+              "seq": 1,
+              "input": "y = f(4)",
+              "result": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":4}}",
+              "decimal": null,
+              "exact": false,
+              "kind": "assignment",
+              "time": 1700000000000,
+              "tags": [],
+              "meta": {
+                "name": "y"
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "{\"body\":\"x^2 + 1\",\"params\":{\"x\":4}}",
+              "decimal": null,
+              "exact": false,
+              "entryId": "h1",
+              "seq": 1,
+              "time": 1700000000000
+            }
+          ],
+          "variables": {
+            "k": {
+              "value": "5",
+              "updatedAt": 1700000000000,
+              "source": null
+            },
+            "y": {
+              "value": {
+                "body": "x^2 + 1",
+                "params": {
+                  "x": 4
+                }
+              },
+              "updatedAt": 1700000000000,
+              "source": "y = f(4)"
+            }
+          },
+          "functions": {},
+          "memory": {
+            "value": "0",
+            "updatedAt": null
+          },
+          "settings": {}
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":2,\"history\":[{\"id\":\"h1\",\"seq\":1,\"input\":\"y = f(4)\",\"result\":\"{\\\"body\\\":\\\"x^2 + 1\\\",\\\"params\\\":{\\\"x\\\":4}}\",\"decimal\":null,\"exact\":false,\"kind\":\"assignment\",\"time\":1700000000000,\"tags\":[],\"meta\":{\"name\":\"y\"}}],\"answers\":[{\"value\":\"{\\\"body\\\":\\\"x^2 + 1\\\",\\\"params\\\":{\\\"x\\\":4}}\",\"decimal\":null,\"exact\":false,\"entryId\":\"h1\",\"seq\":1,\"time\":1700000000000}],\"variables\":{\"k\":{\"value\":\"5\",\"updatedAt\":1700000000000,\"source\":null},\"y\":{\"value\":{\"body\":\"x^2 + 1\",\"params\":{\"x\":4}},\"updatedAt\":1700000000000,\"source\":\"y = f(4)\"}},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+      }
+    },
+    {
+      "name": "memory_and_settings",
+      "options": {
+        "now": 1700000000000,
+        "undoLimit": 100
+      },
+      "ops": [
+        {
+          "op": "memoryStore",
+          "value": "0.1"
+        },
+        {
+          "op": "memoryAdd",
+          "value": "0.2"
+        },
+        {
+          "op": "memoryRecall"
+        },
+        {
+          "op": "memoryAdd",
+          "value": 0.3
+        },
+        {
+          "op": "memorySub",
+          "value": "1/6"
+        },
+        {
+          "op": "memoryRecall"
+        },
+        {
+          "op": "getMemory"
+        },
+        {
+          "op": "memoryStore",
+          "value": "2/4"
+        },
+        {
+          "op": "memoryStore",
+          "value": "-0"
+        },
+        {
+          "op": "memoryStore",
+          "value": "+1.50e2"
+        },
+        {
+          "op": "memoryAdd",
+          "value": "1e-3"
+        },
+        {
+          "op": "memoryAdd",
+          "value": "-1/3"
+        },
+        {
+          "op": "memoryStore",
+          "value": "abc"
+        },
+        {
+          "op": "memoryStore",
+          "value": ""
+        },
+        {
+          "op": "memoryAdd",
+          "value": "1/0"
+        },
+        {
+          "op": "memoryClear"
+        },
+        {
+          "op": "memoryRecall"
+        },
+        {
+          "op": "setSetting",
+          "key": "angleUnit",
+          "value": "deg"
+        },
+        {
+          "op": "setSetting",
+          "key": "precision",
+          "value": 12
+        },
+        {
+          "op": "setSetting",
+          "key": "exact",
+          "value": true
+        },
+        {
+          "op": "setSetting",
+          "key": "numberFormat",
+          "value": "scientific"
+        },
+        {
+          "op": "setSetting",
+          "key": "nested",
+          "value": {
+            "a": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "op": "getSetting",
+          "key": "angleUnit"
+        },
+        {
+          "op": "getSetting",
+          "key": "missing",
+          "fallback": "fallback"
+        },
+        {
+          "op": "getSetting",
+          "key": "nested"
+        },
+        {
+          "op": "getSettings"
+        },
+        {
+          "op": "deleteSetting",
+          "key": "precision"
+        },
+        {
+          "op": "deleteSetting",
+          "key": "missing"
+        },
+        {
+          "op": "setSetting",
+          "key": "bad key",
+          "value": 1
+        },
+        {
+          "op": "setSetting",
+          "key": "__proto__",
+          "value": 1
+        },
+        {
+          "op": "setSetting",
+          "key": "nullable",
+          "value": null
+        },
+        {
+          "op": "getSetting",
+          "key": "nullable",
+          "fallback": "x"
+        },
+        {
+          "op": "clearSettings"
+        },
+        {
+          "op": "normalizeNumeric",
+          "value": "00.500"
+        },
+        {
+          "op": "normalizeNumeric",
+          "value": ".5"
+        },
+        {
+          "op": "normalizeNumeric",
+          "value": "1e-3"
+        },
+        {
+          "op": "normalizeNumeric",
+          "value": "1/2"
+        },
+        {
+          "op": "normalizeNumeric",
+          "value": "6/4"
+        },
+        {
+          "op": "normalizeNumeric",
+          "value": "4/2"
+        },
+        {
+          "op": "normalizeNumeric",
+          "value": "abc"
+        },
+        {
+          "op": "addNumeric",
+          "a": "0.1",
+          "b": "0.2"
+        },
+        {
+          "op": "addNumeric",
+          "a": "1/3",
+          "b": "1/6"
+        },
+        {
+          "op": "addNumeric",
+          "a": "1/2",
+          "b": "0.25"
+        },
+        {
+          "op": "addNumeric",
+          "a": "-0.0",
+          "b": "0"
+        },
+        {
+          "op": "addNumeric",
+          "a": "1.5e2",
+          "b": "2.5"
+        },
+        {
+          "op": "subtractNumeric",
+          "a": "1",
+          "b": "0.25"
+        },
+        {
+          "op": "subtractNumeric",
+          "a": "1/2",
+          "b": "1/3"
+        },
+        {
+          "op": "addNumeric",
+          "a": "0.1",
+          "b": "0.2"
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "getSetting",
+          "key": "nullable"
+        },
+        {
+          "op": "redo"
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "canUndo"
+        },
+        {
+          "op": "undoLabel"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": "0.1"
+          },
+          {
+            "ok": true,
+            "value": "0.3"
+          },
+          {
+            "ok": true,
+            "value": "0.3"
+          },
+          {
+            "ok": true,
+            "value": "0.6"
+          },
+          {
+            "ok": true,
+            "value": "13/30"
+          },
+          {
+            "ok": true,
+            "value": "13/30"
+          },
+          {
+            "ok": true,
+            "value": {
+              "value": "13/30",
+              "updatedAt": 1700000000000
+            }
+          },
+          {
+            "ok": true,
+            "value": "1/2"
+          },
+          {
+            "ok": true,
+            "value": "0"
+          },
+          {
+            "ok": true,
+            "value": "150"
+          },
+          {
+            "ok": true,
+            "value": "150.001"
+          },
+          {
+            "ok": true,
+            "value": "449003/3000"
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "not_numeric",
+              "message": "Not a numeric value: 'abc'"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "not_numeric",
+              "message": "Value must not be empty"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "not_numeric",
+              "message": "Division by zero in numeric value"
+            }
+          },
+          {
+            "ok": true,
+            "value": "0"
+          },
+          {
+            "ok": true,
+            "value": "0"
+          },
+          {
+            "ok": true,
+            "value": "deg"
+          },
+          {
+            "ok": true,
+            "value": 12
+          },
+          {
+            "ok": true,
+            "value": true
+          },
+          {
+            "ok": true,
+            "value": "scientific"
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "ok": true,
+            "value": "deg"
+          },
+          {
+            "ok": true,
+            "value": "fallback"
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "angleUnit": "deg",
+              "exact": true,
+              "nested": {
+                "a": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "numberFormat": "scientific",
+              "precision": 12
+            }
+          },
+          {
+            "ok": true,
+            "value": true
+          },
+          {
+            "ok": true,
+            "value": false
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_setting",
+              "message": "'bad key' is not a valid setting key"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_setting",
+              "message": "'__proto__' is not a valid setting key"
+            }
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": 5
+          },
+          {
+            "ok": true,
+            "value": "0.5"
+          },
+          {
+            "ok": true,
+            "value": "0.5"
+          },
+          {
+            "ok": true,
+            "value": "0.001"
+          },
+          {
+            "ok": true,
+            "value": "1/2"
+          },
+          {
+            "ok": true,
+            "value": "3/2"
+          },
+          {
+            "ok": true,
+            "value": "2"
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "not_numeric",
+              "message": "Not a numeric value: 'abc'"
+            }
+          },
+          {
+            "ok": true,
+            "value": "0.3"
+          },
+          {
+            "ok": true,
+            "value": "1/2"
+          },
+          {
+            "ok": true,
+            "value": "3/4"
+          },
+          {
+            "ok": true,
+            "value": "0"
+          },
+          {
+            "ok": true,
+            "value": "152.5"
+          },
+          {
+            "ok": true,
+            "value": "0.75"
+          },
+          {
+            "ok": true,
+            "value": "1/6"
+          },
+          {
+            "ok": true,
+            "value": "0.3"
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "setting:clear"
+            }
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "setting:clear"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "setting:clear"
+            }
+          },
+          {
+            "ok": true,
+            "value": true
+          },
+          {
+            "ok": true,
+            "value": "setting:set"
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 1,
+          "history": [],
+          "answers": [],
+          "variables": {},
+          "functions": {},
+          "memory": {
+            "value": "0",
+            "updatedAt": 1700000000000
+          },
+          "settings": {
+            "angleUnit": "deg",
+            "exact": true,
+            "nested": {
+              "a": [
+                1,
+                2,
+                3
+              ]
+            },
+            "nullable": null,
+            "numberFormat": "scientific"
+          }
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":1700000000000},\"settings\":{\"angleUnit\":\"deg\",\"exact\":true,\"nested\":{\"a\":[1,2,3]},\"nullable\":null,\"numberFormat\":\"scientific\"}}"
+      }
+    },
+    {
+      "name": "undo_redo_transactions",
+      "options": {
+        "now": 1700000000000,
+        "undoLimit": 10
+      },
+      "ops": [
+        {
+          "op": "setVariable",
+          "name": "a",
+          "value": "1"
+        },
+        {
+          "op": "setVariable",
+          "name": "b",
+          "value": "2"
+        },
+        {
+          "op": "memoryStore",
+          "value": "5"
+        },
+        {
+          "op": "defineFunction",
+          "name": "f",
+          "params": [
+            "x"
+          ],
+          "body": "x + 1"
+        },
+        {
+          "op": "addHistory",
+          "entry": {
+            "input": "1+1",
+            "result": "2"
+          }
+        },
+        {
+          "op": "undoLabel"
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "undoLabel"
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "getFunctions"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "canRedo"
+        },
+        {
+          "op": "redoLabel"
+        },
+        {
+          "op": "redo"
+        },
+        {
+          "op": "getFunction",
+          "name": "f"
+        },
+        {
+          "op": "setVariable",
+          "name": "c",
+          "value": "3"
+        },
+        {
+          "op": "canRedo"
+        },
+        {
+          "op": "redo"
+        },
+        {
+          "op": "transaction",
+          "label": "bundle",
+          "ops": [
+            {
+              "op": "setVariable",
+              "name": "d",
+              "value": "4"
+            },
+            {
+              "op": "setVariable",
+              "name": "g",
+              "value": "5"
+            },
+            {
+              "op": "memoryAdd",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "memoryRecall"
+        },
+        {
+          "op": "undoLabel"
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "memoryRecall"
+        },
+        {
+          "op": "transaction",
+          "label": "failing",
+          "ops": [
+            {
+              "op": "setVariable",
+              "name": "z",
+              "value": "9"
+            },
+            {
+              "op": "throw",
+              "code": "boom",
+              "message": "boom"
+            }
+          ]
+        },
+        {
+          "op": "getVariable",
+          "name": "z"
+        },
+        {
+          "op": "undoLabel"
+        },
+        {
+          "op": "canRedo"
+        },
+        {
+          "op": "transaction",
+          "label": "noop",
+          "ops": [
+            {
+              "op": "deleteVariable",
+              "name": "not-there"
+            }
+          ]
+        },
+        {
+          "op": "undoLabel"
+        },
+        {
+          "op": "clearUndoHistory"
+        },
+        {
+          "op": "canUndo"
+        },
+        {
+          "op": "canRedo"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "name": "a",
+              "value": "1",
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "b",
+              "value": "2",
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": "5"
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "body": "x + 1",
+              "updatedAt": 1700000000000,
+              "source": "f(x) = x + 1"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "id": "h1",
+              "seq": 1,
+              "input": "1+1",
+              "result": "2",
+              "decimal": null,
+              "exact": false,
+              "kind": "calculation",
+              "time": 1700000000000,
+              "tags": [],
+              "meta": {}
+            }
+          },
+          {
+            "ok": true,
+            "value": "history:add"
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "history:add"
+            }
+          },
+          {
+            "ok": true,
+            "value": "function:define"
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "function:define"
+            }
+          },
+          {
+            "ok": true,
+            "value": {}
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": "1",
+              "b": "2"
+            }
+          },
+          {
+            "ok": true,
+            "value": true
+          },
+          {
+            "ok": true,
+            "value": "function:define"
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "function:define"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "body": "x + 1",
+              "updatedAt": 1700000000000,
+              "source": "f(x) = x + 1"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "c",
+              "value": "3",
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": false
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "label": null
+            }
+          },
+          {
+            "ok": true,
+            "value": [
+              {
+                "ok": true,
+                "value": {
+                  "name": "d",
+                  "value": "4",
+                  "updatedAt": 1700000000000,
+                  "source": null
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "name": "g",
+                  "value": "5",
+                  "updatedAt": 1700000000000,
+                  "source": null
+                }
+              },
+              {
+                "ok": true,
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": "1",
+              "b": "2",
+              "c": "3",
+              "d": "4",
+              "g": "5"
+            }
+          },
+          {
+            "ok": true,
+            "value": "6"
+          },
+          {
+            "ok": true,
+            "value": "bundle"
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "bundle"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": "1",
+              "b": "2",
+              "c": "3"
+            }
+          },
+          {
+            "ok": true,
+            "value": "5"
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "boom",
+              "message": "boom"
+            }
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": "variable:set"
+          },
+          {
+            "ok": true,
+            "value": true
+          },
+          {
+            "ok": true,
+            "value": [
+              {
+                "ok": true,
+                "value": false
+              }
+            ]
+          },
+          {
+            "ok": true,
+            "value": "variable:set"
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": false
+          },
+          {
+            "ok": true,
+            "value": false
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 1,
+          "history": [],
+          "answers": [],
+          "variables": {
+            "a": {
+              "value": "1",
+              "updatedAt": 1700000000000,
+              "source": null
+            },
+            "b": {
+              "value": "2",
+              "updatedAt": 1700000000000,
+              "source": null
+            },
+            "c": {
+              "value": "3",
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          "functions": {
+            "f": {
+              "params": [
+                "x"
+              ],
+              "body": "x + 1",
+              "updatedAt": 1700000000000,
+              "source": "f(x) = x + 1"
+            }
+          },
+          "memory": {
+            "value": "5",
+            "updatedAt": 1700000000000
+          },
+          "settings": {}
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{\"a\":{\"value\":\"1\",\"updatedAt\":1700000000000,\"source\":null},\"b\":{\"value\":\"2\",\"updatedAt\":1700000000000,\"source\":null},\"c\":{\"value\":\"3\",\"updatedAt\":1700000000000,\"source\":null}},\"functions\":{\"f\":{\"params\":[\"x\"],\"body\":\"x + 1\",\"updatedAt\":1700000000000,\"source\":\"f(x) = x + 1\"}},\"memory\":{\"value\":\"5\",\"updatedAt\":1700000000000},\"settings\":{}}"
+      }
+    },
+    {
+      "name": "undo_limit",
+      "options": {
+        "now": 1700000000000,
+        "undoLimit": 2
+      },
+      "ops": [
+        {
+          "op": "setVariable",
+          "name": "a",
+          "value": 1
+        },
+        {
+          "op": "setVariable",
+          "name": "b",
+          "value": 2
+        },
+        {
+          "op": "setVariable",
+          "name": "c",
+          "value": 3
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "canUndo"
+        },
+        {
+          "op": "undo"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "name": "a",
+              "value": 1,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "b",
+              "value": 2,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "c",
+              "value": 3,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "variable:set"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": 1,
+              "b": 2
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "label": "variable:set"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": 1
+            }
+          },
+          {
+            "ok": true,
+            "value": false
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "label": null
+            }
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 1,
+          "history": [],
+          "answers": [],
+          "variables": {
+            "a": {
+              "value": 1,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          "functions": {},
+          "memory": {
+            "value": "0",
+            "updatedAt": null
+          },
+          "settings": {}
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{\"a\":{\"value\":1,\"updatedAt\":1700000000000,\"source\":null}},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+      }
+    },
+    {
+      "name": "serialization_roundtrip",
+      "options": {
+        "now": 1700000000000
+      },
+      "ops": [
+        {
+          "op": "setVariable",
+          "name": "a",
+          "value": "5",
+          "options": {
+            "source": "a = 5"
+          }
+        },
+        {
+          "op": "defineFunction",
+          "name": "f",
+          "params": [
+            "x"
+          ],
+          "body": "x^2 + 1"
+        },
+        {
+          "op": "memoryStore",
+          "value": "0.3"
+        },
+        {
+          "op": "setSetting",
+          "key": "angleUnit",
+          "value": "rad"
+        },
+        {
+          "op": "addHistory",
+          "entry": {
+            "input": "1/3 + 1/6",
+            "result": "1/2",
+            "decimal": "0.5",
+            "exact": true,
+            "tags": [
+              "fractions"
+            ],
+            "meta": {
+              "latex": "\\frac{1}{2}"
+            }
+          }
+        },
+        {
+          "op": "serialize"
+        },
+        {
+          "op": "getState"
+        },
+        {
+          "op": "reset"
+        },
+        {
+          "op": "getState"
+        },
+        {
+          "op": "restore",
+          "state": {
+            "version": 1,
+            "nextSeq": 5,
+            "history": [
+              {
+                "id": "h1",
+                "seq": 1,
+                "input": "1+1",
+                "result": "2",
+                "kind": "calculation",
+                "time": 10,
+                "tags": [],
+                "meta": {}
+              },
+              {
+                "id": "bad",
+                "seq": 2,
+                "input": "",
+                "result": "x"
+              },
+              {
+                "id": "h3",
+                "seq": 3,
+                "input": "2+2",
+                "result": "4",
+                "kind": "calculation",
+                "time": 20,
+                "tags": [],
+                "meta": {}
+              }
+            ],
+            "variables": {
+              "q": 7,
+              "e": 1,
+              "a": {
+                "value": "5",
+                "updatedAt": 1,
+                "source": "a = 5"
+              }
+            },
+            "functions": {
+              "f": {
+                "params": [
+                  "x"
+                ],
+                "body": "x^2 + 1",
+                "updatedAt": 1,
+                "source": null
+              },
+              "broken": {
+                "params": [
+                  "e"
+                ],
+                "body": "x"
+              },
+              "cyc1": {
+                "params": [
+                  "x"
+                ],
+                "body": "cyc2(x)"
+              },
+              "cyc2": {
+                "params": [
+                  "x"
+                ],
+                "body": "cyc1(x)"
+              }
+            },
+            "memory": {
+              "value": "abc",
+              "updatedAt": 5
+            },
+            "settings": {
+              "angleUnit": "deg",
+              "bad key": 1,
+              "ok": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "op": "getState"
+        },
+        {
+          "op": "deserialize",
+          "state": {
+            "version": 1,
+            "history": [],
+            "answers": [
+              {
+                "value": "9",
+                "decimal": "9",
+                "exact": true,
+                "entryId": "h1",
+                "seq": 1,
+                "time": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "deserialize",
+          "state": {
+            "version": 99
+          }
+        },
+        {
+          "op": "deserialize",
+          "text": "{not json"
+        },
+        {
+          "op": "deserialize",
+          "state": {
+            "version": "x"
+          }
+        },
+        {
+          "op": "deserialize",
+          "state": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "op": "restore",
+          "text": "{broken"
+        },
+        {
+          "op": "getVariable",
+          "name": "a"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "name": "a",
+              "value": "5",
+              "updatedAt": 1700000000000,
+              "source": "a = 5"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "body": "x^2 + 1",
+              "updatedAt": 1700000000000,
+              "source": "f(x) = x^2 + 1"
+            }
+          },
+          {
+            "ok": true,
+            "value": "0.3"
+          },
+          {
+            "ok": true,
+            "value": "rad"
+          },
+          {
+            "ok": true,
+            "value": {
+              "id": "h1",
+              "seq": 1,
+              "input": "1/3 + 1/6",
+              "result": "1/2",
+              "decimal": "0.5",
+              "exact": true,
+              "kind": "calculation",
+              "time": 1700000000000,
+              "tags": [
+                "fractions"
+              ],
+              "meta": {
+                "latex": "\\frac{1}{2}"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": "{\"version\":1,\"nextSeq\":2,\"history\":[{\"id\":\"h1\",\"seq\":1,\"input\":\"1/3 + 1/6\",\"result\":\"1/2\",\"decimal\":\"0.5\",\"exact\":true,\"kind\":\"calculation\",\"time\":1700000000000,\"tags\":[\"fractions\"],\"meta\":{\"latex\":\"\\\\frac{1}{2}\"}}],\"answers\":[{\"value\":\"1/2\",\"decimal\":\"0.5\",\"exact\":true,\"entryId\":\"h1\",\"seq\":1,\"time\":1700000000000}],\"variables\":{\"a\":{\"value\":\"5\",\"updatedAt\":1700000000000,\"source\":\"a = 5\"}},\"functions\":{\"f\":{\"params\":[\"x\"],\"body\":\"x^2 + 1\",\"updatedAt\":1700000000000,\"source\":\"f(x) = x^2 + 1\"}},\"memory\":{\"value\":\"0.3\",\"updatedAt\":1700000000000},\"settings\":{\"angleUnit\":\"rad\"}}"
+          },
+          {
+            "ok": true,
+            "value": {
+              "version": 1,
+              "nextSeq": 2,
+              "history": [
+                {
+                  "id": "h1",
+                  "seq": 1,
+                  "input": "1/3 + 1/6",
+                  "result": "1/2",
+                  "decimal": "0.5",
+                  "exact": true,
+                  "kind": "calculation",
+                  "time": 1700000000000,
+                  "tags": [
+                    "fractions"
+                  ],
+                  "meta": {
+                    "latex": "\\frac{1}{2}"
+                  }
+                }
+              ],
+              "answers": [
+                {
+                  "value": "1/2",
+                  "decimal": "0.5",
+                  "exact": true,
+                  "entryId": "h1",
+                  "seq": 1,
+                  "time": 1700000000000
+                }
+              ],
+              "variables": {
+                "a": {
+                  "value": "5",
+                  "updatedAt": 1700000000000,
+                  "source": "a = 5"
+                }
+              },
+              "functions": {
+                "f": {
+                  "params": [
+                    "x"
+                  ],
+                  "body": "x^2 + 1",
+                  "updatedAt": 1700000000000,
+                  "source": "f(x) = x^2 + 1"
+                }
+              },
+              "memory": {
+                "value": "0.3",
+                "updatedAt": 1700000000000
+              },
+              "settings": {
+                "angleUnit": "rad"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "version": 1,
+              "nextSeq": 1,
+              "history": [],
+              "answers": [],
+              "variables": {},
+              "functions": {},
+              "memory": {
+                "value": "0",
+                "updatedAt": null
+              },
+              "settings": {}
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "version": 1,
+              "nextSeq": 1,
+              "history": [],
+              "answers": [],
+              "variables": {},
+              "functions": {},
+              "memory": {
+                "value": "0",
+                "updatedAt": null
+              },
+              "settings": {}
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "warnings": [
+                {
+                  "code": "invalid_history_entry",
+                  "message": "An invalid history entry was dropped"
+                },
+                {
+                  "code": "bare_variable_value",
+                  "message": "Variable 'q' had a bare value and was wrapped"
+                },
+                {
+                  "code": "invalid_variable_name",
+                  "message": "Variable name 'e' is not allowed and was dropped"
+                },
+                {
+                  "code": "invalid_function",
+                  "message": "Function 'broken' has invalid parameters and was dropped"
+                },
+                {
+                  "code": "recursive_function",
+                  "message": "Function 'cyc1' is recursive and was dropped"
+                },
+                {
+                  "code": "recursive_function",
+                  "message": "Function 'cyc2' is recursive and was dropped"
+                },
+                {
+                  "code": "invalid_memory",
+                  "message": "Memory value was not numeric and was reset to 0"
+                },
+                {
+                  "code": "invalid_setting",
+                  "message": "Setting key 'bad key' is not allowed and was dropped"
+                }
+              ]
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "version": 1,
+              "nextSeq": 5,
+              "history": [
+                {
+                  "id": "h1",
+                  "seq": 1,
+                  "input": "1+1",
+                  "result": "2",
+                  "decimal": null,
+                  "exact": false,
+                  "kind": "calculation",
+                  "time": 10,
+                  "tags": [],
+                  "meta": {}
+                },
+                {
+                  "id": "h3",
+                  "seq": 3,
+                  "input": "2+2",
+                  "result": "4",
+                  "decimal": null,
+                  "exact": false,
+                  "kind": "calculation",
+                  "time": 20,
+                  "tags": [],
+                  "meta": {}
+                }
+              ],
+              "answers": [
+                {
+                  "value": "4",
+                  "decimal": null,
+                  "exact": false,
+                  "entryId": "h3",
+                  "seq": 3,
+                  "time": 20
+                },
+                {
+                  "value": "2",
+                  "decimal": null,
+                  "exact": false,
+                  "entryId": "h1",
+                  "seq": 1,
+                  "time": 10
+                }
+              ],
+              "variables": {
+                "a": {
+                  "value": "5",
+                  "updatedAt": 1,
+                  "source": "a = 5"
+                },
+                "q": {
+                  "value": 7,
+                  "updatedAt": null,
+                  "source": null
+                }
+              },
+              "functions": {
+                "f": {
+                  "params": [
+                    "x"
+                  ],
+                  "body": "x^2 + 1",
+                  "updatedAt": 1,
+                  "source": null
+                }
+              },
+              "memory": {
+                "value": "0",
+                "updatedAt": 5
+              },
+              "settings": {
+                "angleUnit": "deg",
+                "ok": [
+                  1,
+                  2
+                ]
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "state": {
+                "version": 1,
+                "nextSeq": 1,
+                "history": [],
+                "answers": [
+                  {
+                    "value": "9",
+                    "decimal": "9",
+                    "exact": true,
+                    "entryId": "h1",
+                    "seq": 1,
+                    "time": 1
+                  }
+                ],
+                "variables": {},
+                "functions": {},
+                "memory": {
+                  "value": "0",
+                  "updatedAt": null
+                },
+                "settings": {}
+              },
+              "warnings": []
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "unsupported_version",
+              "message": "Session version 99 is newer than supported version 1"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_json",
+              "message": "Session data is not valid JSON"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_session",
+              "message": "Unsupported session version: x"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_session",
+              "message": "Session state must be a JSON object"
+            }
+          },
+          {
+            "ok": false,
+            "error": {
+              "code": "invalid_json",
+              "message": "Session data is not valid JSON"
+            }
+          },
+          {
+            "ok": true,
+            "value": "5"
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 5,
+          "history": [
+            {
+              "id": "h1",
+              "seq": 1,
+              "input": "1+1",
+              "result": "2",
+              "decimal": null,
+              "exact": false,
+              "kind": "calculation",
+              "time": 10,
+              "tags": [],
+              "meta": {}
+            },
+            {
+              "id": "h3",
+              "seq": 3,
+              "input": "2+2",
+              "result": "4",
+              "decimal": null,
+              "exact": false,
+              "kind": "calculation",
+              "time": 20,
+              "tags": [],
+              "meta": {}
+            }
+          ],
+          "answers": [
+            {
+              "value": "4",
+              "decimal": null,
+              "exact": false,
+              "entryId": "h3",
+              "seq": 3,
+              "time": 20
+            },
+            {
+              "value": "2",
+              "decimal": null,
+              "exact": false,
+              "entryId": "h1",
+              "seq": 1,
+              "time": 10
+            }
+          ],
+          "variables": {
+            "a": {
+              "value": "5",
+              "updatedAt": 1,
+              "source": "a = 5"
+            },
+            "q": {
+              "value": 7,
+              "updatedAt": null,
+              "source": null
+            }
+          },
+          "functions": {
+            "f": {
+              "params": [
+                "x"
+              ],
+              "body": "x^2 + 1",
+              "updatedAt": 1,
+              "source": null
+            }
+          },
+          "memory": {
+            "value": "0",
+            "updatedAt": 5
+          },
+          "settings": {
+            "angleUnit": "deg",
+            "ok": [
+              1,
+              2
+            ]
+          }
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":5,\"history\":[{\"id\":\"h1\",\"seq\":1,\"input\":\"1+1\",\"result\":\"2\",\"decimal\":null,\"exact\":false,\"kind\":\"calculation\",\"time\":10,\"tags\":[],\"meta\":{}},{\"id\":\"h3\",\"seq\":3,\"input\":\"2+2\",\"result\":\"4\",\"decimal\":null,\"exact\":false,\"kind\":\"calculation\",\"time\":20,\"tags\":[],\"meta\":{}}],\"answers\":[{\"value\":\"4\",\"decimal\":null,\"exact\":false,\"entryId\":\"h3\",\"seq\":3,\"time\":20},{\"value\":\"2\",\"decimal\":null,\"exact\":false,\"entryId\":\"h1\",\"seq\":1,\"time\":10}],\"variables\":{\"a\":{\"value\":\"5\",\"updatedAt\":1,\"source\":\"a = 5\"},\"q\":{\"value\":7,\"updatedAt\":null,\"source\":null}},\"functions\":{\"f\":{\"params\":[\"x\"],\"body\":\"x^2 + 1\",\"updatedAt\":1,\"source\":null}},\"memory\":{\"value\":\"0\",\"updatedAt\":5},\"settings\":{\"angleUnit\":\"deg\",\"ok\":[1,2]}}"
+      }
+    },
+    {
+      "name": "storage_persistence",
+      "options": {
+        "now": 1700000000000
+      },
+      "storage": {
+        "formularly.calculator.session": "{broken"
+      },
+      "ops": [
+        {
+          "op": "loadFromStorage"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "setVariable",
+          "name": "a",
+          "value": 1
+        },
+        {
+          "op": "saveToStorage"
+        },
+        {
+          "op": "storageGet"
+        },
+        {
+          "op": "setVariable",
+          "name": "b",
+          "value": 2
+        },
+        {
+          "op": "loadFromStorage"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "clearStorage"
+        },
+        {
+          "op": "storageGet"
+        },
+        {
+          "op": "loadFromStorage"
+        },
+        {
+          "op": "getVariables"
+        },
+        {
+          "op": "setVariable",
+          "name": "c",
+          "value": 3
+        },
+        {
+          "op": "storageGet"
+        },
+        {
+          "op": "clearStorage"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "restored": false,
+              "error": {
+                "code": "corrupt_storage",
+                "message": "Session data is not valid JSON"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {}
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "a",
+              "value": 1,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true
+            }
+          },
+          {
+            "ok": true,
+            "value": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{\"a\":{\"value\":1,\"updatedAt\":1700000000000,\"source\":null}},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "b",
+              "value": 2,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "restored": true,
+              "warnings": []
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": 1,
+              "b": 2
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true
+            }
+          },
+          {
+            "ok": true,
+            "value": null
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true,
+              "restored": false,
+              "warnings": []
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "a": 1,
+              "b": 2
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "name": "c",
+              "value": 3,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          {
+            "ok": true,
+            "value": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{\"a\":{\"value\":1,\"updatedAt\":1700000000000,\"source\":null},\"b\":{\"value\":2,\"updatedAt\":1700000000000,\"source\":null},\"c\":{\"value\":3,\"updatedAt\":1700000000000,\"source\":null}},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+          },
+          {
+            "ok": true,
+            "value": {
+              "ok": true
+            }
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 1,
+          "history": [],
+          "answers": [],
+          "variables": {
+            "a": {
+              "value": 1,
+              "updatedAt": 1700000000000,
+              "source": null
+            },
+            "b": {
+              "value": 2,
+              "updatedAt": 1700000000000,
+              "source": null
+            },
+            "c": {
+              "value": 3,
+              "updatedAt": 1700000000000,
+              "source": null
+            }
+          },
+          "functions": {},
+          "memory": {
+            "value": "0",
+            "updatedAt": null
+          },
+          "settings": {}
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{\"a\":{\"value\":1,\"updatedAt\":1700000000000,\"source\":null},\"b\":{\"value\":2,\"updatedAt\":1700000000000,\"source\":null},\"c\":{\"value\":3,\"updatedAt\":1700000000000,\"source\":null}},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+      }
+    },
+    {
+      "name": "storage_newer_version",
+      "options": {
+        "now": 1700000000000
+      },
+      "storage": {
+        "formularly.calculator.session": "{\"version\":99,\"history\":[]}"
+      },
+      "ops": [
+        {
+          "op": "loadFromStorage"
+        },
+        {
+          "op": "getState"
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "ok": false,
+              "restored": false,
+              "error": {
+                "code": "unsupported_version",
+                "message": "Session version 99 is newer than supported version 1"
+              }
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "version": 1,
+              "nextSeq": 1,
+              "history": [],
+              "answers": [],
+              "variables": {},
+              "functions": {},
+              "memory": {
+                "value": "0",
+                "updatedAt": null
+              },
+              "settings": {}
+            }
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 1,
+          "history": [],
+          "answers": [],
+          "variables": {},
+          "functions": {},
+          "memory": {
+            "value": "0",
+            "updatedAt": null
+          },
+          "settings": {}
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+      }
+    },
+    {
+      "name": "parser_and_identifiers",
+      "options": {
+        "now": 1700000000000
+      },
+      "ops": [
+        {
+          "op": "parseStatement",
+          "text": "2+3×4"
+        },
+        {
+          "op": "parseStatement",
+          "text": "a = 5"
+        },
+        {
+          "op": "parseStatement",
+          "text": "  a  :=  2*3 "
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(x) = x^2 + 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(x, y) := x + y"
+        },
+        {
+          "op": "parseStatement",
+          "text": "x^2 - 5x + 6 = 0"
+        },
+        {
+          "op": "parseStatement",
+          "text": "x = 2"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(x) = "
+        },
+        {
+          "op": "parseStatement",
+          "text": "= 5"
+        },
+        {
+          "op": "parseStatement",
+          "text": "a = b = c"
+        },
+        {
+          "op": "parseStatement",
+          "text": "sin(x) = 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "e = 5"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f() = 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(x,) = 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(x,x) = 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(f) = 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(e) = 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(1) = 1"
+        },
+        {
+          "op": "parseStatement",
+          "text": "   "
+        },
+        {
+          "op": "parseStatement",
+          "text": "2x := 4"
+        },
+        {
+          "op": "parseStatement",
+          "text": "1/2 + 1/3"
+        },
+        {
+          "op": "parseStatement",
+          "text": "\\frac{1}{2} = 0.5"
+        },
+        {
+          "op": "parseStatement",
+          "text": "x == 2"
+        },
+        {
+          "op": "parseStatement",
+          "text": "x <= 2"
+        },
+        {
+          "op": "parseStatement",
+          "text": "x >= 2"
+        },
+        {
+          "op": "parseStatement",
+          "text": "a = x != 2"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(x) = \\frac{x^2}{2}"
+        },
+        {
+          "op": "parseStatement",
+          "text": "θ = 30"
+        },
+        {
+          "op": "parseStatement",
+          "text": "θ1 = 2"
+        },
+        {
+          "op": "parseStatement",
+          "text": "π = 3"
+        },
+        {
+          "op": "parseStatement",
+          "text": "2(x+1) = 4"
+        },
+        {
+          "op": "parseStatement",
+          "text": "f(x) = 1 + 2 = 3"
+        },
+        {
+          "op": "parseStatement",
+          "text": "a ＝ 5"
+        },
+        {
+          "op": "parseStatement",
+          "text": 42
+        },
+        {
+          "op": "extractIdentifiers",
+          "text": "2x + 1e5 + sin(x) + \\frac{a}{b}"
+        },
+        {
+          "op": "extractIdentifiers",
+          "text": "2e-3 + 2ex + theta"
+        },
+        {
+          "op": "extractIdentifiers",
+          "text": "f( x ) + g(2) + f(y)"
+        },
+        {
+          "op": "extractIdentifiers",
+          "text": "\\sin(x) + \\sqrt{y}"
+        },
+        {
+          "op": "extractIdentifiers",
+          "text": "Ans + Ans2 + PrevAns"
+        },
+        {
+          "op": "extractIdentifiers",
+          "text": "1E10 + x_1 + αβ"
+        },
+        {
+          "op": "extractIdentifiers",
+          "text": ""
+        }
+      ],
+      "expect": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "kind": "expression",
+              "expression": "2+3×4",
+              "source": "2+3×4"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "assignment",
+              "name": "a",
+              "expression": "5",
+              "source": "a = 5"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "assignment",
+              "name": "a",
+              "expression": "2*3",
+              "source": "a  :=  2*3"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "function",
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "expression": "x^2 + 1",
+              "source": "f(x) = x^2 + 1"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "function",
+              "name": "f",
+              "params": [
+                "x",
+                "y"
+              ],
+              "expression": "x + y",
+              "source": "f(x, y) := x + y"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "equation",
+              "left": "x^2 - 5x + 6",
+              "right": "0",
+              "source": "x^2 - 5x + 6 = 0"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "assignment",
+              "name": "x",
+              "expression": "2",
+              "source": "x = 2"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "missing_right_side",
+              "message": "Missing expression after the equals sign",
+              "position": 6
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "missing_left_side",
+              "message": "Missing expression before the equals sign",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "multiple_equals",
+              "message": "Only one top-level equals sign is allowed",
+              "position": 6
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "reserved_name",
+              "message": "'sin' is a reserved name and cannot be defined",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "reserved_name",
+              "message": "'e' is a reserved name and cannot be assigned",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_parameters",
+              "message": "A function definition needs at least one parameter",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_parameters",
+              "message": "Empty parameter in function definition",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_parameters",
+              "message": "Duplicate parameter 'x'",
+              "position": 2
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_parameters",
+              "message": "Parameter 'f' cannot have the function's own name",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_parameters",
+              "message": "'e' is a reserved name and cannot be a parameter",
+              "position": 2
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_parameters",
+              "message": "'1' is not a valid parameter name",
+              "position": 2
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "empty_statement",
+              "message": "Enter an expression",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_assignment",
+              "message": "The left side of := must be a variable or function definition",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "expression",
+              "expression": "1/2 + 1/3",
+              "source": "1/2 + 1/3"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "equation",
+              "left": "\\frac{1}{2}",
+              "right": "0.5",
+              "source": "\\frac{1}{2} = 0.5"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "equation",
+              "left": "x",
+              "right": "2",
+              "source": "x == 2"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "expression",
+              "expression": "x <= 2",
+              "source": "x <= 2"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "expression",
+              "expression": "x >= 2",
+              "source": "x >= 2"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "assignment",
+              "name": "a",
+              "expression": "x != 2",
+              "source": "a = x != 2"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "function",
+              "name": "f",
+              "params": [
+                "x"
+              ],
+              "expression": "\\frac{x^2}{2}",
+              "source": "f(x) = \\frac{x^2}{2}"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "assignment",
+              "name": "θ",
+              "expression": "30",
+              "source": "θ = 30"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "assignment",
+              "name": "θ1",
+              "expression": "2",
+              "source": "θ1 = 2"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "reserved_name",
+              "message": "'π' is a reserved name and cannot be assigned",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "equation",
+              "left": "2(x+1)",
+              "right": "4",
+              "source": "2(x+1) = 4"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "multiple_equals",
+              "message": "Only one top-level equals sign is allowed",
+              "position": 13
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "assignment",
+              "name": "a",
+              "expression": "5",
+              "source": "a ＝ 5"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "kind": "error",
+              "code": "invalid_input",
+              "message": "Statement must be a string",
+              "position": 0
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "identifiers": [
+                "x",
+                "sin",
+                "a",
+                "b"
+              ],
+              "calls": [
+                "sin"
+              ]
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "identifiers": [
+                "ex",
+                "theta"
+              ],
+              "calls": []
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "identifiers": [
+                "f",
+                "x",
+                "g",
+                "y"
+              ],
+              "calls": [
+                "f",
+                "g"
+              ]
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "identifiers": [
+                "x",
+                "y"
+              ],
+              "calls": []
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "identifiers": [
+                "Ans",
+                "Ans2",
+                "PrevAns"
+              ],
+              "calls": []
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "identifiers": [
+                "x_1",
+                "αβ"
+              ],
+              "calls": []
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "identifiers": [],
+              "calls": []
+            }
+          }
+        ],
+        "state": {
+          "version": 1,
+          "nextSeq": 1,
+          "history": [],
+          "answers": [],
+          "variables": {},
+          "functions": {},
+          "memory": {
+            "value": "0",
+            "updatedAt": null
+          },
+          "settings": {}
+        },
+        "serialized": "{\"version\":1,\"nextSeq\":1,\"history\":[],\"answers\":[],\"variables\":{},\"functions\":{},\"memory\":{\"value\":\"0\",\"updatedAt\":null},\"settings\":{}}"
+      }
+    }
+  ]
+}

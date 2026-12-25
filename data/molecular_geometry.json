@@ -1,0 +1,4971 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "Reference data for main-group Lewis structures, VSEPR electron-domain geometries, molecular shapes, hybridisation and reference bond angles.",
+    "sources": [
+      "IUPAC Periodic Table of the Elements (2022), iupac.org: element symbols, names, atomic numbers, groups and periods.",
+      "CRC Handbook of Chemistry and Physics, 97th ed. (2016-2017): Pauling electronegativity values; selected reference bond angles.",
+      "Housecroft & Constable, Chemistry, 4th ed. (Pearson, 2010) and standard general-chemistry VSEPR tables: electron-domain geometries, molecular shapes and ideal bond angles."
+    ],
+    "licence": "Numerical facts and reference values compiled from publicly available tables; released under the project MIT licence. No third-party text is reproduced."
+  },
+  "elements": {
+    "H": {
+      "z": 1,
+      "name": "Hydrogen",
+      "group": 1,
+      "period": 1,
+      "mainGroup": true,
+      "valenceElectrons": 1,
+      "electronegativity": 2.2,
+      "maxTerminalOrder": 1
+    },
+    "He": {
+      "z": 2,
+      "name": "Helium",
+      "group": 18,
+      "period": 1,
+      "mainGroup": true,
+      "valenceElectrons": 2,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Li": {
+      "z": 3,
+      "name": "Lithium",
+      "group": 1,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 1,
+      "electronegativity": 0.98,
+      "maxTerminalOrder": 1
+    },
+    "Be": {
+      "z": 4,
+      "name": "Beryllium",
+      "group": 2,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 2,
+      "electronegativity": 1.57,
+      "maxTerminalOrder": 2
+    },
+    "B": {
+      "z": 5,
+      "name": "Boron",
+      "group": 13,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 3,
+      "electronegativity": 2.04,
+      "maxTerminalOrder": 3
+    },
+    "C": {
+      "z": 6,
+      "name": "Carbon",
+      "group": 14,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 4,
+      "electronegativity": 2.55,
+      "maxTerminalOrder": 4
+    },
+    "N": {
+      "z": 7,
+      "name": "Nitrogen",
+      "group": 15,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 5,
+      "electronegativity": 3.04,
+      "maxTerminalOrder": 3
+    },
+    "O": {
+      "z": 8,
+      "name": "Oxygen",
+      "group": 16,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 6,
+      "electronegativity": 3.44,
+      "maxTerminalOrder": 3
+    },
+    "F": {
+      "z": 9,
+      "name": "Fluorine",
+      "group": 17,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 7,
+      "electronegativity": 3.98,
+      "maxTerminalOrder": 1
+    },
+    "Ne": {
+      "z": 10,
+      "name": "Neon",
+      "group": 18,
+      "period": 2,
+      "mainGroup": true,
+      "valenceElectrons": 8,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Na": {
+      "z": 11,
+      "name": "Sodium",
+      "group": 1,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 1,
+      "electronegativity": 0.93,
+      "maxTerminalOrder": 1
+    },
+    "Mg": {
+      "z": 12,
+      "name": "Magnesium",
+      "group": 2,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 2,
+      "electronegativity": 1.31,
+      "maxTerminalOrder": 2
+    },
+    "Al": {
+      "z": 13,
+      "name": "Aluminium",
+      "group": 13,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 3,
+      "electronegativity": 1.61,
+      "maxTerminalOrder": 3
+    },
+    "Si": {
+      "z": 14,
+      "name": "Silicon",
+      "group": 14,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 4,
+      "electronegativity": 1.9,
+      "maxTerminalOrder": 4
+    },
+    "P": {
+      "z": 15,
+      "name": "Phosphorus",
+      "group": 15,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 5,
+      "electronegativity": 2.19,
+      "maxTerminalOrder": 3
+    },
+    "S": {
+      "z": 16,
+      "name": "Sulfur",
+      "group": 16,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 6,
+      "electronegativity": 2.58,
+      "maxTerminalOrder": 3
+    },
+    "Cl": {
+      "z": 17,
+      "name": "Chlorine",
+      "group": 17,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 7,
+      "electronegativity": 3.16,
+      "maxTerminalOrder": 1
+    },
+    "Ar": {
+      "z": 18,
+      "name": "Argon",
+      "group": 18,
+      "period": 3,
+      "mainGroup": true,
+      "valenceElectrons": 8,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "K": {
+      "z": 19,
+      "name": "Potassium",
+      "group": 1,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 1,
+      "electronegativity": 0.82,
+      "maxTerminalOrder": 1
+    },
+    "Ca": {
+      "z": 20,
+      "name": "Calcium",
+      "group": 2,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 2,
+      "electronegativity": 1.0,
+      "maxTerminalOrder": 2
+    },
+    "Sc": {
+      "z": 21,
+      "name": "Scandium",
+      "group": 3,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ti": {
+      "z": 22,
+      "name": "Titanium",
+      "group": 4,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "V": {
+      "z": 23,
+      "name": "Vanadium",
+      "group": 5,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Cr": {
+      "z": 24,
+      "name": "Chromium",
+      "group": 6,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Mn": {
+      "z": 25,
+      "name": "Manganese",
+      "group": 7,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Fe": {
+      "z": 26,
+      "name": "Iron",
+      "group": 8,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Co": {
+      "z": 27,
+      "name": "Cobalt",
+      "group": 9,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ni": {
+      "z": 28,
+      "name": "Nickel",
+      "group": 10,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Cu": {
+      "z": 29,
+      "name": "Copper",
+      "group": 11,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Zn": {
+      "z": 30,
+      "name": "Zinc",
+      "group": 12,
+      "period": 4,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ga": {
+      "z": 31,
+      "name": "Gallium",
+      "group": 13,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 3,
+      "electronegativity": 1.81,
+      "maxTerminalOrder": 3
+    },
+    "Ge": {
+      "z": 32,
+      "name": "Germanium",
+      "group": 14,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 4,
+      "electronegativity": 2.01,
+      "maxTerminalOrder": 4
+    },
+    "As": {
+      "z": 33,
+      "name": "Arsenic",
+      "group": 15,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 5,
+      "electronegativity": 2.18,
+      "maxTerminalOrder": 3
+    },
+    "Se": {
+      "z": 34,
+      "name": "Selenium",
+      "group": 16,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 6,
+      "electronegativity": 2.55,
+      "maxTerminalOrder": 3
+    },
+    "Br": {
+      "z": 35,
+      "name": "Bromine",
+      "group": 17,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 7,
+      "electronegativity": 2.96,
+      "maxTerminalOrder": 1
+    },
+    "Kr": {
+      "z": 36,
+      "name": "Krypton",
+      "group": 18,
+      "period": 4,
+      "mainGroup": true,
+      "valenceElectrons": 8,
+      "electronegativity": 3.0,
+      "maxTerminalOrder": 1
+    },
+    "Rb": {
+      "z": 37,
+      "name": "Rubidium",
+      "group": 1,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 1,
+      "electronegativity": 0.82,
+      "maxTerminalOrder": 1
+    },
+    "Sr": {
+      "z": 38,
+      "name": "Strontium",
+      "group": 2,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 2,
+      "electronegativity": 0.95,
+      "maxTerminalOrder": 2
+    },
+    "Y": {
+      "z": 39,
+      "name": "Yttrium",
+      "group": 3,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Zr": {
+      "z": 40,
+      "name": "Zirconium",
+      "group": 4,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Nb": {
+      "z": 41,
+      "name": "Niobium",
+      "group": 5,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Mo": {
+      "z": 42,
+      "name": "Molybdenum",
+      "group": 6,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Tc": {
+      "z": 43,
+      "name": "Technetium",
+      "group": 7,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ru": {
+      "z": 44,
+      "name": "Ruthenium",
+      "group": 8,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Rh": {
+      "z": 45,
+      "name": "Rhodium",
+      "group": 9,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Pd": {
+      "z": 46,
+      "name": "Palladium",
+      "group": 10,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ag": {
+      "z": 47,
+      "name": "Silver",
+      "group": 11,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Cd": {
+      "z": 48,
+      "name": "Cadmium",
+      "group": 12,
+      "period": 5,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "In": {
+      "z": 49,
+      "name": "Indium",
+      "group": 13,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 3,
+      "electronegativity": 1.78,
+      "maxTerminalOrder": 3
+    },
+    "Sn": {
+      "z": 50,
+      "name": "Tin",
+      "group": 14,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 4,
+      "electronegativity": 1.96,
+      "maxTerminalOrder": 4
+    },
+    "Sb": {
+      "z": 51,
+      "name": "Antimony",
+      "group": 15,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 5,
+      "electronegativity": 2.05,
+      "maxTerminalOrder": 3
+    },
+    "Te": {
+      "z": 52,
+      "name": "Tellurium",
+      "group": 16,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 6,
+      "electronegativity": 2.1,
+      "maxTerminalOrder": 3
+    },
+    "I": {
+      "z": 53,
+      "name": "Iodine",
+      "group": 17,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 7,
+      "electronegativity": 2.66,
+      "maxTerminalOrder": 1
+    },
+    "Xe": {
+      "z": 54,
+      "name": "Xenon",
+      "group": 18,
+      "period": 5,
+      "mainGroup": true,
+      "valenceElectrons": 8,
+      "electronegativity": 2.6,
+      "maxTerminalOrder": 1
+    },
+    "Cs": {
+      "z": 55,
+      "name": "Caesium",
+      "group": 1,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 1,
+      "electronegativity": 0.79,
+      "maxTerminalOrder": 1
+    },
+    "Ba": {
+      "z": 56,
+      "name": "Barium",
+      "group": 2,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 2,
+      "electronegativity": 0.89,
+      "maxTerminalOrder": 2
+    },
+    "La": {
+      "z": 57,
+      "name": "Lanthanum",
+      "group": 3,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ce": {
+      "z": 58,
+      "name": "Cerium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Pr": {
+      "z": 59,
+      "name": "Praseodymium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Nd": {
+      "z": 60,
+      "name": "Neodymium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Pm": {
+      "z": 61,
+      "name": "Promethium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Sm": {
+      "z": 62,
+      "name": "Samarium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Eu": {
+      "z": 63,
+      "name": "Europium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Gd": {
+      "z": 64,
+      "name": "Gadolinium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Tb": {
+      "z": 65,
+      "name": "Terbium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Dy": {
+      "z": 66,
+      "name": "Dysprosium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ho": {
+      "z": 67,
+      "name": "Holmium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Er": {
+      "z": 68,
+      "name": "Erbium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Tm": {
+      "z": 69,
+      "name": "Thulium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Yb": {
+      "z": 70,
+      "name": "Ytterbium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Lu": {
+      "z": 71,
+      "name": "Lutetium",
+      "group": null,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Hf": {
+      "z": 72,
+      "name": "Hafnium",
+      "group": 4,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ta": {
+      "z": 73,
+      "name": "Tantalum",
+      "group": 5,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "W": {
+      "z": 74,
+      "name": "Tungsten",
+      "group": 6,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Re": {
+      "z": 75,
+      "name": "Rhenium",
+      "group": 7,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Os": {
+      "z": 76,
+      "name": "Osmium",
+      "group": 8,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ir": {
+      "z": 77,
+      "name": "Iridium",
+      "group": 9,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Pt": {
+      "z": 78,
+      "name": "Platinum",
+      "group": 10,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Au": {
+      "z": 79,
+      "name": "Gold",
+      "group": 11,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Hg": {
+      "z": 80,
+      "name": "Mercury",
+      "group": 12,
+      "period": 6,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Tl": {
+      "z": 81,
+      "name": "Thallium",
+      "group": 13,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 3,
+      "electronegativity": 1.62,
+      "maxTerminalOrder": 3
+    },
+    "Pb": {
+      "z": 82,
+      "name": "Lead",
+      "group": 14,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 4,
+      "electronegativity": 2.33,
+      "maxTerminalOrder": 4
+    },
+    "Bi": {
+      "z": 83,
+      "name": "Bismuth",
+      "group": 15,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 5,
+      "electronegativity": 2.02,
+      "maxTerminalOrder": 3
+    },
+    "Po": {
+      "z": 84,
+      "name": "Polonium",
+      "group": 16,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 6,
+      "electronegativity": 2.0,
+      "maxTerminalOrder": 3
+    },
+    "At": {
+      "z": 85,
+      "name": "Astatine",
+      "group": 17,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 7,
+      "electronegativity": 2.2,
+      "maxTerminalOrder": 1
+    },
+    "Rn": {
+      "z": 86,
+      "name": "Radon",
+      "group": 18,
+      "period": 6,
+      "mainGroup": true,
+      "valenceElectrons": 8,
+      "electronegativity": 2.2,
+      "maxTerminalOrder": 1
+    },
+    "Fr": {
+      "z": 87,
+      "name": "Francium",
+      "group": 1,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 1,
+      "electronegativity": 0.7,
+      "maxTerminalOrder": 1
+    },
+    "Ra": {
+      "z": 88,
+      "name": "Radium",
+      "group": 2,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 2,
+      "electronegativity": 0.9,
+      "maxTerminalOrder": 2
+    },
+    "Ac": {
+      "z": 89,
+      "name": "Actinium",
+      "group": 3,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Th": {
+      "z": 90,
+      "name": "Thorium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Pa": {
+      "z": 91,
+      "name": "Protactinium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "U": {
+      "z": 92,
+      "name": "Uranium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Np": {
+      "z": 93,
+      "name": "Neptunium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Pu": {
+      "z": 94,
+      "name": "Plutonium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Am": {
+      "z": 95,
+      "name": "Americium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Cm": {
+      "z": 96,
+      "name": "Curium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Bk": {
+      "z": 97,
+      "name": "Berkelium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Cf": {
+      "z": 98,
+      "name": "Californium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Es": {
+      "z": 99,
+      "name": "Einsteinium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Fm": {
+      "z": 100,
+      "name": "Fermium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Md": {
+      "z": 101,
+      "name": "Mendelevium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "No": {
+      "z": 102,
+      "name": "Nobelium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Lr": {
+      "z": 103,
+      "name": "Lawrencium",
+      "group": null,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Rf": {
+      "z": 104,
+      "name": "Rutherfordium",
+      "group": 4,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Db": {
+      "z": 105,
+      "name": "Dubnium",
+      "group": 5,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Sg": {
+      "z": 106,
+      "name": "Seaborgium",
+      "group": 6,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Bh": {
+      "z": 107,
+      "name": "Bohrium",
+      "group": 7,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Hs": {
+      "z": 108,
+      "name": "Hassium",
+      "group": 8,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Mt": {
+      "z": 109,
+      "name": "Meitnerium",
+      "group": 9,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ds": {
+      "z": 110,
+      "name": "Darmstadtium",
+      "group": 10,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Rg": {
+      "z": 111,
+      "name": "Roentgenium",
+      "group": 11,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Cn": {
+      "z": 112,
+      "name": "Copernicium",
+      "group": 12,
+      "period": 7,
+      "mainGroup": false,
+      "valenceElectrons": null,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Nh": {
+      "z": 113,
+      "name": "Nihonium",
+      "group": 13,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 3,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Fl": {
+      "z": 114,
+      "name": "Flerovium",
+      "group": 14,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 4,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Mc": {
+      "z": 115,
+      "name": "Moscovium",
+      "group": 15,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 5,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Lv": {
+      "z": 116,
+      "name": "Livermorium",
+      "group": 16,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 6,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Ts": {
+      "z": 117,
+      "name": "Tennessine",
+      "group": 17,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 7,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    },
+    "Og": {
+      "z": 118,
+      "name": "Oganesson",
+      "group": 18,
+      "period": 7,
+      "mainGroup": true,
+      "valenceElectrons": 8,
+      "electronegativity": null,
+      "maxTerminalOrder": 0
+    }
+  },
+  "hybridization": {
+    "1": "s",
+    "2": "sp",
+    "3": "sp2",
+    "4": "sp3",
+    "5": "sp3d",
+    "6": "sp3d2",
+    "7": "sp3d3"
+  },
+  "electronGeometries": {
+    "1": {
+      "name": "linear",
+      "idealAngles": [],
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "2": {
+      "name": "linear",
+      "idealAngles": [
+        180
+      ],
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ]
+    },
+    "3": {
+      "name": "trigonal planar",
+      "idealAngles": [
+        120
+      ],
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -0.5,
+          0.8660254037844386,
+          0
+        ],
+        [
+          -0.5,
+          -0.8660254037844386,
+          0
+        ]
+      ]
+    },
+    "4": {
+      "name": "tetrahedral",
+      "idealAngles": [
+        109.47
+      ],
+      "directions": [
+        [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        [
+          0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          0.5773502691896258
+        ]
+      ]
+    },
+    "5": {
+      "name": "trigonal bipyramidal",
+      "idealAngles": [
+        90,
+        120,
+        180
+      ],
+      "directions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -0.5,
+          0.8660254037844386,
+          0
+        ],
+        [
+          -0.5,
+          -0.8660254037844386,
+          0
+        ]
+      ]
+    },
+    "6": {
+      "name": "octahedral",
+      "idealAngles": [
+        90,
+        180
+      ],
+      "directions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ]
+    },
+    "7": {
+      "name": "pentagonal bipyramidal",
+      "idealAngles": [
+        72,
+        90,
+        180
+      ],
+      "directions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.30901699437494745,
+          0.9510565162951535,
+          0
+        ],
+        [
+          -0.8090169943749473,
+          0.5877852522924732,
+          0
+        ],
+        [
+          -0.8090169943749475,
+          -0.587785252292473,
+          0
+        ],
+        [
+          0.30901699437494723,
+          -0.9510565162951536,
+          0
+        ]
+      ]
+    }
+  },
+  "shapes": {
+    "1-0": {
+      "notation": "AX1",
+      "name": "linear",
+      "idealAngles": [],
+      "predictedAngles": [],
+      "bondSlots": [
+        0
+      ],
+      "loneSlots": [],
+      "example": "H2",
+      "note": "Two-atom molecule; no bond angle."
+    },
+    "2-0": {
+      "notation": "AX2",
+      "name": "linear",
+      "idealAngles": [
+        180
+      ],
+      "predictedAngles": [
+        180
+      ],
+      "bondSlots": [
+        0,
+        1
+      ],
+      "loneSlots": [],
+      "example": "CO2, BeCl2"
+    },
+    "2-1": {
+      "notation": "AX1E1",
+      "name": "linear",
+      "idealAngles": [],
+      "predictedAngles": [],
+      "bondSlots": [
+        0
+      ],
+      "loneSlots": [
+        1
+      ],
+      "example": "CO, HF",
+      "note": "Two-atom molecule; no bond angle."
+    },
+    "3-0": {
+      "notation": "AX3",
+      "name": "trigonal planar",
+      "idealAngles": [
+        120
+      ],
+      "predictedAngles": [
+        120
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2
+      ],
+      "loneSlots": [],
+      "example": "BF3, SO3, NO3-"
+    },
+    "3-1": {
+      "notation": "AX2E1",
+      "name": "bent",
+      "idealAngles": [
+        120
+      ],
+      "predictedAngles": [
+        119
+      ],
+      "bondSlots": [
+        0,
+        1
+      ],
+      "loneSlots": [
+        2
+      ],
+      "example": "SO2, O3, NO2-",
+      "note": "One lone pair compresses the ideal 120 degree angle slightly."
+    },
+    "3-2": {
+      "notation": "AX1E2",
+      "name": "linear",
+      "idealAngles": [],
+      "predictedAngles": [],
+      "bondSlots": [
+        0
+      ],
+      "loneSlots": [
+        1,
+        2
+      ],
+      "example": "O2",
+      "note": "Two-atom molecule; no bond angle."
+    },
+    "4-0": {
+      "notation": "AX4",
+      "name": "tetrahedral",
+      "idealAngles": [
+        109.47
+      ],
+      "predictedAngles": [
+        109.5
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loneSlots": [],
+      "example": "CH4, NH4+, SO4^2-"
+    },
+    "4-1": {
+      "notation": "AX3E1",
+      "name": "trigonal pyramidal",
+      "idealAngles": [
+        109.47
+      ],
+      "predictedAngles": [
+        107
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2
+      ],
+      "loneSlots": [
+        3
+      ],
+      "example": "NH3, H3O+, PCl3",
+      "note": "One lone pair compresses the tetrahedral angle to about 107 degrees."
+    },
+    "4-2": {
+      "notation": "AX2E2",
+      "name": "bent",
+      "idealAngles": [
+        109.47
+      ],
+      "predictedAngles": [
+        104.5
+      ],
+      "bondSlots": [
+        0,
+        1
+      ],
+      "loneSlots": [
+        2,
+        3
+      ],
+      "example": "H2O, H2S, OF2",
+      "note": "Two lone pairs compress the tetrahedral angle to about 104.5 degrees."
+    },
+    "4-3": {
+      "notation": "AX1E3",
+      "name": "linear",
+      "idealAngles": [],
+      "predictedAngles": [],
+      "bondSlots": [
+        0
+      ],
+      "loneSlots": [
+        1,
+        2,
+        3
+      ],
+      "example": "HF",
+      "note": "Two-atom molecule; no bond angle."
+    },
+    "5-0": {
+      "notation": "AX5",
+      "name": "trigonal bipyramidal",
+      "idealAngles": [
+        90,
+        120,
+        180
+      ],
+      "predictedAngles": [
+        90,
+        120,
+        180
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "loneSlots": [],
+      "example": "PCl5"
+    },
+    "5-1": {
+      "notation": "AX4E1",
+      "name": "seesaw",
+      "idealAngles": [
+        90,
+        120,
+        180
+      ],
+      "predictedAngles": [
+        173,
+        102
+      ],
+      "bondSlots": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "loneSlots": [
+        2
+      ],
+      "example": "SF4",
+      "note": "The lone pair occupies an equatorial site; axial angle opens to about 173 degrees and equatorial angle closes to about 102 degrees."
+    },
+    "5-2": {
+      "notation": "AX3E2",
+      "name": "T-shaped",
+      "idealAngles": [
+        90,
+        120,
+        180
+      ],
+      "predictedAngles": [
+        87.5
+      ],
+      "bondSlots": [
+        0,
+        1,
+        4
+      ],
+      "loneSlots": [
+        2,
+        3
+      ],
+      "example": "ClF3, BrF3",
+      "note": "Both lone pairs occupy equatorial sites; the axial-equatorial angle is close to 87.5 degrees."
+    },
+    "5-3": {
+      "notation": "AX2E3",
+      "name": "linear",
+      "idealAngles": [
+        180
+      ],
+      "predictedAngles": [
+        180
+      ],
+      "bondSlots": [
+        0,
+        1
+      ],
+      "loneSlots": [
+        2,
+        3,
+        4
+      ],
+      "example": "XeF2, I3-"
+    },
+    "6-0": {
+      "notation": "AX6",
+      "name": "octahedral",
+      "idealAngles": [
+        90,
+        180
+      ],
+      "predictedAngles": [
+        90,
+        180
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "loneSlots": [],
+      "example": "SF6"
+    },
+    "6-1": {
+      "notation": "AX5E1",
+      "name": "square pyramidal",
+      "idealAngles": [
+        90,
+        180
+      ],
+      "predictedAngles": [
+        84.8
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "loneSlots": [
+        5
+      ],
+      "example": "BrF5, IF5",
+      "note": "The lone pair pushes the apical bonds slightly below 90 degrees."
+    },
+    "6-2": {
+      "notation": "AX4E2",
+      "name": "square planar",
+      "idealAngles": [
+        90,
+        180
+      ],
+      "predictedAngles": [
+        90
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loneSlots": [
+        4,
+        5
+      ],
+      "example": "XeF4",
+      "note": "The two lone pairs are trans, leaving a square planar arrangement of bonds."
+    },
+    "6-3": {
+      "notation": "AX3E3",
+      "name": "T-shaped",
+      "idealAngles": [
+        90,
+        180
+      ],
+      "predictedAngles": [
+        90
+      ],
+      "bondSlots": [
+        1,
+        2,
+        3
+      ],
+      "loneSlots": [
+        4,
+        5,
+        0
+      ],
+      "example": "rare"
+    },
+    "7-0": {
+      "notation": "AX7",
+      "name": "pentagonal bipyramidal",
+      "idealAngles": [
+        72,
+        90,
+        180
+      ],
+      "predictedAngles": [
+        72,
+        90,
+        180
+      ],
+      "bondSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "loneSlots": [],
+      "example": "IF7"
+    },
+    "7-1": {
+      "notation": "AX6E1",
+      "name": "pentagonal pyramidal",
+      "idealAngles": [
+        72,
+        90
+      ],
+      "predictedAngles": [
+        72,
+        90
+      ],
+      "bondSlots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "loneSlots": [
+        0
+      ],
+      "example": "XeF6",
+      "note": "Often described as a distorted octahedron; the lone pair occupies an axial site of the pentagonal bipyramid."
+    },
+    "7-2": {
+      "notation": "AX5E2",
+      "name": "pentagonal planar",
+      "idealAngles": [
+        72
+      ],
+      "predictedAngles": [
+        72
+      ],
+      "bondSlots": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "loneSlots": [
+        0,
+        1
+      ],
+      "example": "XeF5-"
+    }
+  },
+  "referenceAngles": [
+    {
+      "formula": "H2O",
+      "charge": 0,
+      "angles": [
+        104.5
+      ],
+      "note": "Gas-phase H-O-H angle."
+    },
+    {
+      "formula": "H2S",
+      "charge": 0,
+      "angles": [
+        92.1
+      ],
+      "note": "H-S-H angle; the larger sulfur atom allows a wider lone-pair opening."
+    },
+    {
+      "formula": "H2Se",
+      "charge": 0,
+      "angles": [
+        91.0
+      ],
+      "note": "H-Se-H angle."
+    },
+    {
+      "formula": "H2Te",
+      "charge": 0,
+      "angles": [
+        90.0
+      ],
+      "note": "H-Te-H angle."
+    },
+    {
+      "formula": "NH3",
+      "charge": 0,
+      "angles": [
+        107.0
+      ],
+      "note": "H-N-H angle (approximately 107 degrees)."
+    },
+    {
+      "formula": "PH3",
+      "charge": 0,
+      "angles": [
+        93.5
+      ],
+      "note": "H-P-H angle."
+    },
+    {
+      "formula": "NF3",
+      "charge": 0,
+      "angles": [
+        102.5
+      ],
+      "note": "F-N-F angle."
+    },
+    {
+      "formula": "PCl3",
+      "charge": 0,
+      "angles": [
+        100.3
+      ],
+      "note": "Cl-P-Cl angle."
+    },
+    {
+      "formula": "H3O+",
+      "charge": 1,
+      "angles": [
+        113.0
+      ],
+      "note": "H-O-H angle in the hydronium ion."
+    },
+    {
+      "formula": "NH4+",
+      "charge": 1,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral H-N-H angle."
+    },
+    {
+      "formula": "CH4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral H-C-H angle."
+    },
+    {
+      "formula": "CF4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral F-C-F angle."
+    },
+    {
+      "formula": "CCl4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral Cl-C-Cl angle."
+    },
+    {
+      "formula": "SiH4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral H-Si-H angle."
+    },
+    {
+      "formula": "SiCl4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral Cl-Si-Cl angle."
+    },
+    {
+      "formula": "CO2",
+      "charge": 0,
+      "angles": [
+        180
+      ],
+      "note": "Linear O=C=O."
+    },
+    {
+      "formula": "CS2",
+      "charge": 0,
+      "angles": [
+        180
+      ],
+      "note": "Linear S=C=S."
+    },
+    {
+      "formula": "BeCl2",
+      "charge": 0,
+      "angles": [
+        180
+      ],
+      "note": "Linear Cl-Be-Cl in the gas phase."
+    },
+    {
+      "formula": "N2O",
+      "charge": 0,
+      "angles": [
+        180
+      ],
+      "note": "Linear N-N-O skeleton."
+    },
+    {
+      "formula": "HCN",
+      "charge": 0,
+      "angles": [
+        180
+      ],
+      "note": "Linear H-C-N."
+    },
+    {
+      "formula": "C2H2",
+      "charge": 0,
+      "angles": [
+        180
+      ],
+      "note": "Linear H-C-C-H."
+    },
+    {
+      "formula": "BF3",
+      "charge": 0,
+      "angles": [
+        120
+      ],
+      "note": "Trigonal planar F-B-F angle."
+    },
+    {
+      "formula": "BCl3",
+      "charge": 0,
+      "angles": [
+        120
+      ],
+      "note": "Trigonal planar Cl-B-Cl angle."
+    },
+    {
+      "formula": "AlCl3",
+      "charge": 0,
+      "angles": [
+        120
+      ],
+      "note": "Trigonal planar monomer Cl-Al-Cl angle."
+    },
+    {
+      "formula": "SO3",
+      "charge": 0,
+      "angles": [
+        120
+      ],
+      "note": "Trigonal planar O-S-O angle."
+    },
+    {
+      "formula": "CO3",
+      "charge": -2,
+      "angles": [
+        120
+      ],
+      "note": "Trigonal planar carbonate O-C-O angle."
+    },
+    {
+      "formula": "NO3",
+      "charge": -1,
+      "angles": [
+        120
+      ],
+      "note": "Trigonal planar nitrate O-N-O angle."
+    },
+    {
+      "formula": "C2H4",
+      "charge": 0,
+      "angles": [
+        117.4,
+        121.3
+      ],
+      "note": "H-C-H 117.4 degrees and H-C=C 121.3 degrees."
+    },
+    {
+      "formula": "C6H6",
+      "charge": 0,
+      "angles": [
+        120
+      ],
+      "note": "Planar hexagonal ring C-C-C angle."
+    },
+    {
+      "formula": "SO2",
+      "charge": 0,
+      "angles": [
+        119.0
+      ],
+      "note": "Bent O-S-O angle."
+    },
+    {
+      "formula": "O3",
+      "charge": 0,
+      "angles": [
+        116.8
+      ],
+      "note": "Bent O-O-O angle in ozone."
+    },
+    {
+      "formula": "NO2",
+      "charge": 0,
+      "angles": [
+        134.1
+      ],
+      "note": "Bent O-N-O angle in the nitrogen dioxide radical."
+    },
+    {
+      "formula": "NO2",
+      "charge": -1,
+      "angles": [
+        115.4
+      ],
+      "note": "Bent O-N-O angle in the nitrite ion."
+    },
+    {
+      "formula": "ClO2",
+      "charge": 0,
+      "angles": [
+        117.5
+      ],
+      "note": "Bent O-Cl-O angle in the chlorine dioxide radical."
+    },
+    {
+      "formula": "SO4",
+      "charge": -2,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral O-S-O angle in sulfate."
+    },
+    {
+      "formula": "PO4",
+      "charge": -3,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral O-P-O angle in phosphate."
+    },
+    {
+      "formula": "ClO4",
+      "charge": -1,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral O-Cl-O angle in perchlorate."
+    },
+    {
+      "formula": "H2O2",
+      "charge": 0,
+      "angles": [
+        94.8
+      ],
+      "note": "H-O-O angle; dihedral angle about 111.5 degrees."
+    },
+    {
+      "formula": "N2H4",
+      "charge": 0,
+      "angles": [
+        107.0
+      ],
+      "note": "H-N-H angle (approximately 107 degrees)."
+    },
+    {
+      "formula": "CH3OH",
+      "charge": 0,
+      "angles": [
+        108.5
+      ],
+      "note": "C-O-H angle (approximately 108.5 degrees)."
+    },
+    {
+      "formula": "CH3OCH3",
+      "charge": 0,
+      "angles": [
+        111.7
+      ],
+      "note": "C-O-C angle (approximately 111.7 degrees)."
+    },
+    {
+      "formula": "HCOOH",
+      "charge": 0,
+      "angles": [
+        124.9
+      ],
+      "note": "O=C-O angle (approximately 124.9 degrees)."
+    },
+    {
+      "formula": "C2H6",
+      "charge": 0,
+      "angles": [
+        107.7,
+        111.2
+      ],
+      "note": "H-C-H 107.7 degrees and H-C-C 111.2 degrees."
+    },
+    {
+      "formula": "SF4",
+      "charge": 0,
+      "angles": [
+        173.1,
+        101.6
+      ],
+      "note": "Axial-equatorial 173.1 degrees and equatorial-equatorial 101.6 degrees."
+    },
+    {
+      "formula": "ClF3",
+      "charge": 0,
+      "angles": [
+        87.5
+      ],
+      "note": "Axial-equatorial F-Cl-F angle in T-shaped ClF3."
+    },
+    {
+      "formula": "XeF2",
+      "charge": 0,
+      "angles": [
+        180
+      ],
+      "note": "Linear F-Xe-F."
+    },
+    {
+      "formula": "XeF4",
+      "charge": 0,
+      "angles": [
+        90
+      ],
+      "note": "Square planar F-Xe-F angle."
+    },
+    {
+      "formula": "BrF5",
+      "charge": 0,
+      "angles": [
+        84.8
+      ],
+      "note": "Basal-apical F-Br-F angle in square pyramidal BrF5."
+    },
+    {
+      "formula": "SF6",
+      "charge": 0,
+      "angles": [
+        90,
+        180
+      ],
+      "note": "Octahedral F-S-F angles."
+    },
+    {
+      "formula": "PCl5",
+      "charge": 0,
+      "angles": [
+        90,
+        120,
+        180
+      ],
+      "note": "Trigonal bipyramidal Cl-P-Cl angles."
+    },
+    {
+      "formula": "IF7",
+      "charge": 0,
+      "angles": [
+        72,
+        90,
+        180
+      ],
+      "note": "Pentagonal bipyramidal F-I-F angles."
+    },
+    {
+      "formula": "H2SO4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral O-S-O angle (approximately 109.5 degrees)."
+    },
+    {
+      "formula": "H3PO4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral O-P-O angle (approximately 109.5 degrees)."
+    },
+    {
+      "formula": "HClO4",
+      "charge": 0,
+      "angles": [
+        109.5
+      ],
+      "note": "Tetrahedral O-Cl-O angle (approximately 109.5 degrees)."
+    },
+    {
+      "formula": "HNO3",
+      "charge": 0,
+      "angles": [
+        120
+      ],
+      "note": "Planar O-N-O angle (approximately 120 degrees)."
+    },
+    {
+      "formula": "H2CO3",
+      "charge": 0,
+      "angles": [
+        120
+      ],
+      "note": "Planar O-C-O angle (approximately 120 degrees)."
+    }
+  ],
+  "templates": [
+    {
+      "name": "hydrogen cyanide",
+      "formula": "HCN",
+      "charge": 0,
+      "atoms": [
+        "H",
+        "C",
+        "N"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Linear chain; the C-H and C-N bond dipoles reinforce.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "ethyne",
+      "formula": "C2H2",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": false,
+      "polarityNote": "Linear and symmetrical; the bond dipoles cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "ethene",
+      "formula": "C2H4",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": false,
+      "polarityNote": "Planar and symmetrical; the C-H bond dipoles cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "ethane",
+      "formula": "C2H6",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          1,
+          7,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": false,
+      "polarityNote": "Symmetrical staggered C-C skeleton; the C-H bond dipoles cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "hydrogen peroxide",
+      "formula": "H2O2",
+      "charge": 0,
+      "atoms": [
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Non-planar chain; the O-H bonds and the two oxygen lone pairs do not cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "hydrazine",
+      "formula": "N2H4",
+      "charge": 0,
+      "atoms": [
+        "N",
+        "N",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Two trigonal pyramidal nitrogen centres; the lone-pair dipoles do not cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "methanol",
+      "formula": "CH3OH",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Bent C-O-H group; the C-O and O-H bond dipoles do not cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "ethanol",
+      "formula": "C2H5OH",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          1,
+          7,
+          1
+        ],
+        [
+          2,
+          8,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Unsymmetrical chain; the C-O and O-H bond dipoles reinforce.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "dimethyl ether",
+      "formula": "CH3OCH3",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "O",
+        "C",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          2,
+          6,
+          1
+        ],
+        [
+          2,
+          7,
+          1
+        ],
+        [
+          2,
+          8,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Bent C-O-C skeleton; the two C-O bond dipoles do not cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "formic acid",
+      "formula": "HCOOH",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Planar carboxyl group; the C=O, C-O and O-H bond dipoles reinforce.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "acetic acid",
+      "formula": "CH3COOH",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          3,
+          7,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "The carboxyl group is unsymmetrical and polar.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "acetate",
+      "formula": "CH3COO",
+      "charge": -1,
+      "atoms": [
+        "C",
+        "C",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Resonance-delocalised carboxylate; the net dipole points towards the oxygen end.",
+      "resonanceCount": 2,
+      "equivalentBonds": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "benzene",
+      "formula": "C6H6",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          5,
+          2
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          1,
+          7,
+          1
+        ],
+        [
+          2,
+          8,
+          1
+        ],
+        [
+          3,
+          9,
+          1
+        ],
+        [
+          4,
+          10,
+          1
+        ],
+        [
+          5,
+          11,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": false,
+      "polarityNote": "Planar hexagonal ring; the Kekule resonance averages all C-C bonds and the bond dipoles cancel.",
+      "resonanceCount": 2,
+      "equivalentBonds": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "carbonic acid",
+      "formula": "H2CO3",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Planar carboxyl-like group with two polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "nitric acid",
+      "formula": "HNO3",
+      "charge": 0,
+      "atoms": [
+        "N",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Planar nitrate group with a polar O-H bond; the two terminal oxygens are equivalent by resonance.",
+      "resonanceCount": 2,
+      "equivalentBonds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "sulfurous acid",
+      "formula": "H2SO3",
+      "charge": 0,
+      "atoms": [
+        "S",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Trigonal pyramidal sulfur centre with a lone pair and two polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "sulfuric acid",
+      "formula": "H2SO4",
+      "charge": 0,
+      "atoms": [
+        "S",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ],
+        [
+          4,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral sulfur centre with two polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "phosphoric acid",
+      "formula": "H3PO4",
+      "charge": 0,
+      "atoms": [
+        "P",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          6,
+          1
+        ],
+        [
+          4,
+          7,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral phosphorus centre with three polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "perchloric acid",
+      "formula": "HClO4",
+      "charge": 0,
+      "atoms": [
+        "Cl",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral chlorine centre with one polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "methylamine",
+      "formula": "CH3NH2",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "N",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral carbon attached to a pyramidal nitrogen; the C-N and N-H dipoles do not cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "acetaldehyde",
+      "formula": "CH3CHO",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Polar carbonyl group attached to a methyl group; the bond dipoles reinforce.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "acetone",
+      "formula": "CH3COCH3",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          1
+        ],
+        [
+          2,
+          7,
+          1
+        ],
+        [
+          2,
+          8,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Polar carbonyl group between two methyl groups; the bond dipoles reinforce.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "thiosulfate",
+      "formula": "S2O3",
+      "charge": -2,
+      "atoms": [
+        "S",
+        "S",
+        "O",
+        "O",
+        "O"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        1,
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral sulfur centre with a polar S-S bond and delocalised S-O bonds.",
+      "resonanceCount": 3,
+      "equivalentBonds": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "oxalic acid",
+      "formula": "H2C2O4",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "C",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          3,
+          6,
+          1
+        ],
+        [
+          1,
+          4,
+          2
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          5,
+          7,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Two planar carboxyl groups; the bond dipoles do not cancel.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "urea",
+      "formula": "CO(NH2)2",
+      "charge": 0,
+      "atoms": [
+        "C",
+        "N",
+        "N",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          2,
+          6,
+          1
+        ],
+        [
+          2,
+          7,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Polar carbonyl group flanked by two pyramidal amino groups.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "chlorous acid",
+      "formula": "HClO2",
+      "charge": 0,
+      "atoms": [
+        "Cl",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Bent chlorine centre with two lone pairs and a polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "chloric acid",
+      "formula": "HClO3",
+      "charge": 0,
+      "atoms": [
+        "Cl",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Trigonal pyramidal chlorine centre with one lone pair and a polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "bromous acid",
+      "formula": "HBrO2",
+      "charge": 0,
+      "atoms": [
+        "Br",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Bent bromine centre with two lone pairs and a polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "bromic acid",
+      "formula": "HBrO3",
+      "charge": 0,
+      "atoms": [
+        "Br",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Trigonal pyramidal bromine centre with one lone pair and a polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "perbromic acid",
+      "formula": "HBrO4",
+      "charge": 0,
+      "atoms": [
+        "Br",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral bromine centre with one polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "iodous acid",
+      "formula": "HIO2",
+      "charge": 0,
+      "atoms": [
+        "I",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Bent iodine centre with two lone pairs and a polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "iodic acid",
+      "formula": "HIO3",
+      "charge": 0,
+      "atoms": [
+        "I",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Trigonal pyramidal iodine centre with one lone pair and a polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "periodic acid",
+      "formula": "HIO4",
+      "charge": 0,
+      "atoms": [
+        "I",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral iodine centre with one polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "nitrous acid",
+      "formula": "HNO2",
+      "charge": 0,
+      "atoms": [
+        "N",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Bent nitrogen centre with one lone pair and a polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "phosphorous acid",
+      "formula": "H3PO3",
+      "charge": 0,
+      "atoms": [
+        "P",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral phosphorus centre with a P-H bond and two polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "hypophosphorous acid",
+      "formula": "H3PO2",
+      "charge": 0,
+      "atoms": [
+        "P",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral phosphorus centre with two P-H bonds and one polar O-H bond.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "selenic acid",
+      "formula": "H2SeO4",
+      "charge": 0,
+      "atoms": [
+        "Se",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ],
+        [
+          4,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral selenium centre with two polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "selenous acid",
+      "formula": "H2SeO3",
+      "charge": 0,
+      "atoms": [
+        "Se",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Trigonal pyramidal selenium centre with one lone pair and two polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "boric acid",
+      "formula": "H3BO3",
+      "charge": 0,
+      "atoms": [
+        "B",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": false,
+      "polarityNote": "Trigonal planar boron centre with three symmetry-equivalent B-O and O-H bonds; the bond dipoles cancel, although boron has an incomplete octet.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "orthosilicic acid",
+      "formula": "H4SiO4",
+      "charge": 0,
+      "atoms": [
+        "Si",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          2,
+          6,
+          1
+        ],
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          4,
+          8,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral silicon centre with four polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "arsenic acid",
+      "formula": "H3AsO4",
+      "charge": 0,
+      "atoms": [
+        "As",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          6,
+          1
+        ],
+        [
+          4,
+          7,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral arsenic centre with three polar O-H bonds.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "hydroxylamine",
+      "formula": "NH2OH",
+      "charge": 0,
+      "atoms": [
+        "N",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Pyramidal nitrogen attached to a bent O-H group; the bond dipoles reinforce.",
+      "resonanceCount": 1,
+      "equivalentBonds": []
+    },
+    {
+      "name": "bicarbonate",
+      "formula": "HCO3",
+      "charge": -1,
+      "atoms": [
+        "C",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Planar carbonate group with a polar O-H bond; the two terminal oxygens are equivalent by resonance.",
+      "resonanceCount": 2,
+      "equivalentBonds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "bisulfate",
+      "formula": "HSO4",
+      "charge": -1,
+      "atoms": [
+        "S",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          3,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral sulfur centre with a polar O-H bond; three terminal oxygens are equivalent by resonance.",
+      "resonanceCount": 3,
+      "equivalentBonds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "bisulfite",
+      "formula": "HSO3",
+      "charge": -1,
+      "atoms": [
+        "S",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Trigonal pyramidal sulfur centre with a lone pair and a polar O-H bond; two oxygens are equivalent by resonance.",
+      "resonanceCount": 2,
+      "equivalentBonds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "dihydrogen phosphate",
+      "formula": "H2PO4",
+      "charge": -1,
+      "atoms": [
+        "P",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          6,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral phosphorus centre with two polar O-H bonds; two terminal oxygens are equivalent by resonance.",
+      "resonanceCount": 2,
+      "equivalentBonds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "hydrogen phosphate",
+      "formula": "HPO4",
+      "charge": -2,
+      "atoms": [
+        "P",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H"
+      ],
+      "bonds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          4,
+          5,
+          1
+        ]
+      ],
+      "formalCharges": [
+        0,
+        0,
+        -1,
+        -1,
+        0,
+        0
+      ],
+      "polar": true,
+      "polarityNote": "Tetrahedral phosphorus centre with one polar O-H bond; three terminal oxygens are equivalent by resonance.",
+      "resonanceCount": 3,
+      "equivalentBonds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "ambiguousFormulas": {
+    "C2H6O": [
+      "C2H5OH (ethanol)",
+      "CH3OCH3 (dimethyl ether)"
+    ],
+    "C2H4O": [
+      "CH3CHO (acetaldehyde)",
+      "C2H4O (ethylene oxide)"
+    ],
+    "C2H4O2": [
+      "CH3COOH (acetic acid)",
+      "HCOOCH3 (methyl formate)"
+    ],
+    "C3H6O": [
+      "CH3COCH3 (acetone)",
+      "CH3CH2CHO (propanal)",
+      "CH2=CHCH2OH (allyl alcohol)"
+    ],
+    "CH4N2O": [
+      "CO(NH2)2 (urea)",
+      "NH4OCN (ammonium cyanate)"
+    ]
+  }
+}

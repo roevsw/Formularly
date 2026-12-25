@@ -1,0 +1,405 @@
+[
+  {
+    "id": "complex.acceptance.product",
+    "description": "The product (1+2i)(3-i) is 5+5i.",
+    "op": "evaluate",
+    "input": "(1+2i)(3−i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "5+5i",
+        "approxComplex": {
+          "re": 5,
+          "im": 5
+        },
+        "tolerance": 1e-12
+      }
+    },
+    "acceptance": "math-08",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "complex.acceptance.sqrt-negative-four",
+    "description": "The square root of -4 in complex mode is 2i.",
+    "op": "evaluate",
+    "input": "√(−4)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "2i",
+        "approxComplex": {
+          "re": 0,
+          "im": 2
+        },
+        "tolerance": 1e-12
+      }
+    },
+    "acceptance": "math-09",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "complex.power.one-plus-i-squared",
+    "description": "(1+i)^2=2i.",
+    "op": "evaluate",
+    "input": "(1+i)^2",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "2i"
+      }
+    }
+  },
+  {
+    "id": "complex.power.i-squared",
+    "description": "i^2=-1.",
+    "op": "evaluate",
+    "input": "i^2",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-1"
+      }
+    }
+  },
+  {
+    "id": "complex.power.i-cubed",
+    "description": "i^3=-i.",
+    "op": "evaluate",
+    "input": "i^3",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-i"
+      }
+    }
+  },
+  {
+    "id": "complex.power.i-fourth",
+    "description": "i^4=1.",
+    "op": "evaluate",
+    "input": "i^4",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "complex.power.one-plus-i-tenth",
+    "description": "(1+i)^10=32i.",
+    "op": "evaluate",
+    "input": "(1+i)^10",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "32i"
+      }
+    }
+  },
+  {
+    "id": "complex.division.reciprocal-one-plus-i",
+    "description": "1/(1+i)=1/2-1/2i.",
+    "op": "evaluate",
+    "input": "1/(1+i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2-1/2i"
+      }
+    }
+  },
+  {
+    "id": "complex.division.three-plus-four-i",
+    "description": "(3+4i)/(1-2i)=-1+2i.",
+    "op": "evaluate",
+    "input": "(3+4i)/(1-2i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-1+2i"
+      }
+    }
+  },
+  {
+    "id": "complex.arithmetic.add",
+    "description": "(2+3i)+(4-5i)=6-2i.",
+    "op": "evaluate",
+    "input": "(2+3i)+(4-5i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "6-2i"
+      }
+    }
+  },
+  {
+    "id": "complex.arithmetic.subtract",
+    "description": "(2+3i)-(4-5i)=-2+8i.",
+    "op": "evaluate",
+    "input": "(2+3i)-(4-5i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-2+8i"
+      }
+    }
+  },
+  {
+    "id": "complex.conjugate.three-plus-four-i",
+    "description": "The conjugate of 3+4i is 3-4i.",
+    "op": "evaluate",
+    "input": "conj(3+4i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "3-4i"
+      }
+    }
+  },
+  {
+    "id": "complex.abs.three-plus-four-i",
+    "description": "The modulus of 3+4i is 5.",
+    "op": "evaluate",
+    "input": "abs(3+4i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "5"
+      }
+    }
+  },
+  {
+    "id": "complex.arg.i-deg",
+    "description": "arg(i)=90 degrees.",
+    "op": "evaluate",
+    "input": "arg(i)",
+    "options": {
+      "complex": true,
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 90.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "complex.arg.one-plus-i-deg",
+    "description": "arg(1+i)=45 degrees.",
+    "op": "evaluate",
+    "input": "arg(1+i)",
+    "options": {
+      "complex": true,
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 45.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "complex.arg.minus-one-deg",
+    "description": "arg(-1)=180 degrees.",
+    "op": "evaluate",
+    "input": "arg(-1)",
+    "options": {
+      "complex": true,
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 180.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "complex.parts.real",
+    "description": "The real part of 3+4i is 3.",
+    "op": "evaluate",
+    "input": "re(3+4i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "complex.parts.imaginary",
+    "description": "The imaginary part of 3+4i is 4.",
+    "op": "evaluate",
+    "input": "im(3+4i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "4"
+      }
+    }
+  },
+  {
+    "id": "complex.exp.i-pi",
+    "description": "exp(i*pi)=-1.",
+    "op": "evaluate",
+    "input": "exp(i*pi)",
+    "options": {
+      "complex": true,
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approxComplex": {
+          "re": -1,
+          "im": 0
+        },
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "id": "complex.sqrt.minus-one",
+    "description": "The principal square root of -1 is i.",
+    "op": "evaluate",
+    "input": "sqrt(-1)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "i"
+      }
+    }
+  },
+  {
+    "id": "complex.sqrt.minus-one-minus-i",
+    "description": "The principal square root of -1-i.",
+    "op": "evaluate",
+    "input": "sqrt(-1-i)",
+    "options": {
+      "complex": true,
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approxComplex": {
+          "re": 0.45508986056222733,
+          "im": -1.09868411346781
+        },
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "complex.polar.four-sixty-deg",
+    "description": "4∠60 in degree mode is 2+2√3 i.",
+    "op": "evaluate",
+    "input": "4∠60",
+    "options": {
+      "complex": true,
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approxComplex": {
+          "re": 2,
+          "im": 3.4641016151377544
+        },
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "complex.polar.four-pi-over-three",
+    "description": "4∠(pi/3) in radian mode is 2+2√3 i.",
+    "op": "evaluate",
+    "input": "4∠(pi/3)",
+    "options": {
+      "complex": true,
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approxComplex": {
+          "re": 2,
+          "im": 3.4641016151377544
+        },
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "complex.abs.one-plus-i",
+    "description": "|1+i|=sqrt(2).",
+    "op": "evaluate",
+    "input": "abs(1+i)",
+    "options": {
+      "complex": true,
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 1.4142135623730951,
+        "tolerance": 1e-12
+      }
+    }
+  }
+]

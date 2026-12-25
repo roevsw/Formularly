@@ -1,0 +1,546 @@
+{
+  "file_count": 54,
+  "files": [
+    {
+      "bytes": 7099,
+      "kind": "png",
+      "path": "app/assets/icons/apple-touch-icon-180.png",
+      "sha256": "6a7c483c2e0564c6c6a7ed084abfb7306564a231b91fe0eceae1de11d5a71da7",
+      "sizes": [
+        180
+      ]
+    },
+    {
+      "bytes": 1208,
+      "kind": "png",
+      "path": "app/assets/icons/favicon-32.png",
+      "sha256": "f6bfbb6fae62875f0796cc6aca531576cefcd054fb76779977856eed53bcebd6",
+      "sizes": [
+        32
+      ]
+    },
+    {
+      "bytes": 2873,
+      "kind": "svg",
+      "path": "app/assets/icons/formularly-mark.svg",
+      "sha256": "8ad536a8403185b89472bf31f5187ce184c8edb5222b70396ca9e49065420ed1",
+      "sizes": []
+    },
+    {
+      "bytes": 4865,
+      "kind": "png",
+      "path": "app/assets/icons/icon-128.png",
+      "sha256": "0606cf6d511b1c19506f9d2b14ce62ad010f0ae0d5f0b9bca3b5efa6978ce736",
+      "sizes": [
+        128
+      ]
+    },
+    {
+      "bytes": 5620,
+      "kind": "png",
+      "path": "app/assets/icons/icon-144.png",
+      "sha256": "99a634d2270f324e1a4b0baaeb9c91b8a13addf721d50a7eefaecee513d894fe",
+      "sizes": [
+        144
+      ]
+    },
+    {
+      "bytes": 5953,
+      "kind": "png",
+      "path": "app/assets/icons/icon-152.png",
+      "sha256": "6e17154c65202693df112e5dcc761b287ffe700a5231f4066f7d847f7e78999f",
+      "sizes": [
+        152
+      ]
+    },
+    {
+      "bytes": 7555,
+      "kind": "png",
+      "path": "app/assets/icons/icon-192.png",
+      "sha256": "fe982cc27a9fb6ea20a78940a175cea19053a8f26ecada11348ce6bd24442b5f",
+      "sizes": [
+        192
+      ]
+    },
+    {
+      "bytes": 10603,
+      "kind": "png",
+      "path": "app/assets/icons/icon-256.png",
+      "sha256": "5b18679639ae1c473fa3fad02526fa375dcaf860fd6af2817258f2e228f7c738",
+      "sizes": [
+        256
+      ]
+    },
+    {
+      "bytes": 18240,
+      "kind": "png",
+      "path": "app/assets/icons/icon-384.png",
+      "sha256": "5aaa3ba15541852ecc1e3445a15f4e317247a1bb906154f4bddac3504a06fa9a",
+      "sizes": [
+        384
+      ]
+    },
+    {
+      "bytes": 27612,
+      "kind": "png",
+      "path": "app/assets/icons/icon-512.png",
+      "sha256": "a4bf40e3e60203f1c818cbba53eb88eb60481c51950c949e442afef3904d07cb",
+      "sizes": [
+        512
+      ]
+    },
+    {
+      "bytes": 2965,
+      "kind": "png",
+      "path": "app/assets/icons/icon-72.png",
+      "sha256": "d99b3dec686fbf9c9c6efac0916854dc4c4ef8578cbe6e183222fd37e418454b",
+      "sizes": [
+        72
+      ]
+    },
+    {
+      "bytes": 4061,
+      "kind": "png",
+      "path": "app/assets/icons/icon-96.png",
+      "sha256": "fe94aa07c7e240794b2916680ca71bf2c599e00ad90d5cb35c3ff4807b314cab",
+      "sizes": [
+        96
+      ]
+    },
+    {
+      "bytes": 15086,
+      "kind": "ico",
+      "path": "app/favicon.ico",
+      "sha256": "eebcf969c13e358f1a476fdea0461219ede813d8e237ee74cf11bcbe157164a6",
+      "sizes": [
+        16,
+        32,
+        48
+      ]
+    },
+    {
+      "bytes": 151030,
+      "kind": "icns",
+      "path": "desktop/build/icon.icns",
+      "sha256": "463658b10187d7ca580dbcb958913f3c6423e2220e09c0f5dd68caef273e13cb",
+      "sizes": [
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        32,
+        64,
+        256,
+        512
+      ]
+    },
+    {
+      "bytes": 112753,
+      "kind": "ico",
+      "path": "desktop/build/icon.ico",
+      "sha256": "3db71a92d40325f1d3ce64d2482d9ab782e92be5e4d173ca8054efc9a4a3ba4a",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ]
+    },
+    {
+      "bytes": 27612,
+      "kind": "png",
+      "path": "desktop/build/icon.png",
+      "sha256": "a4bf40e3e60203f1c818cbba53eb88eb60481c51950c949e442afef3904d07cb",
+      "sizes": [
+        512
+      ]
+    },
+    {
+      "bytes": 4865,
+      "kind": "png",
+      "path": "desktop/build/icons/128x128.png",
+      "sha256": "0606cf6d511b1c19506f9d2b14ce62ad010f0ae0d5f0b9bca3b5efa6978ce736",
+      "sizes": [
+        128
+      ]
+    },
+    {
+      "bytes": 537,
+      "kind": "png",
+      "path": "desktop/build/icons/16x16.png",
+      "sha256": "1ec35cdd907fb1ad7bfe9ab9e90fd876ad5caf84ed7f52ecbe9b62278be99d3a",
+      "sizes": [
+        16
+      ]
+    },
+    {
+      "bytes": 882,
+      "kind": "png",
+      "path": "desktop/build/icons/24x24.png",
+      "sha256": "51012b6b4d5b17d3ab6010f2c5ef9f45747791cb2476f02e90a1fb2d3414b0ef",
+      "sizes": [
+        24
+      ]
+    },
+    {
+      "bytes": 10603,
+      "kind": "png",
+      "path": "desktop/build/icons/256x256.png",
+      "sha256": "5b18679639ae1c473fa3fad02526fa375dcaf860fd6af2817258f2e228f7c738",
+      "sizes": [
+        256
+      ]
+    },
+    {
+      "bytes": 1208,
+      "kind": "png",
+      "path": "desktop/build/icons/32x32.png",
+      "sha256": "f6bfbb6fae62875f0796cc6aca531576cefcd054fb76779977856eed53bcebd6",
+      "sizes": [
+        32
+      ]
+    },
+    {
+      "bytes": 1948,
+      "kind": "png",
+      "path": "desktop/build/icons/48x48.png",
+      "sha256": "45cc9f8d5230586216ca0e3c8bd59d0fbb26795a03aed6c151288d0537cf806b",
+      "sizes": [
+        48
+      ]
+    },
+    {
+      "bytes": 27612,
+      "kind": "png",
+      "path": "desktop/build/icons/512x512.png",
+      "sha256": "a4bf40e3e60203f1c818cbba53eb88eb60481c51950c949e442afef3904d07cb",
+      "sizes": [
+        512
+      ]
+    },
+    {
+      "bytes": 2576,
+      "kind": "png",
+      "path": "desktop/build/icons/64x64.png",
+      "sha256": "a95eb5e1d3457388bf2d62e1d38a2aab896873f1ce4fcc4a13539be5cd450aec",
+      "sizes": [
+        64
+      ]
+    },
+    {
+      "bytes": 537,
+      "kind": "png",
+      "path": "office/powerpoint-addin/assets/icon-16.png",
+      "sha256": "1ec35cdd907fb1ad7bfe9ab9e90fd876ad5caf84ed7f52ecbe9b62278be99d3a",
+      "sizes": [
+        16
+      ]
+    },
+    {
+      "bytes": 1208,
+      "kind": "png",
+      "path": "office/powerpoint-addin/assets/icon-32.png",
+      "sha256": "f6bfbb6fae62875f0796cc6aca531576cefcd054fb76779977856eed53bcebd6",
+      "sizes": [
+        32
+      ]
+    },
+    {
+      "bytes": 2576,
+      "kind": "png",
+      "path": "office/powerpoint-addin/assets/icon-64.png",
+      "sha256": "a95eb5e1d3457388bf2d62e1d38a2aab896873f1ce4fcc4a13539be5cd450aec",
+      "sizes": [
+        64
+      ]
+    },
+    {
+      "bytes": 3342,
+      "kind": "png",
+      "path": "office/powerpoint-addin/assets/icon-80.png",
+      "sha256": "7b3e3ba86f3d842c9b4469a7e894f3821946a36208c36aad44ad814b614c3cf0",
+      "sizes": [
+        80
+      ]
+    },
+    {
+      "bytes": 537,
+      "kind": "png",
+      "path": "office/word-addin/assets/icon-16.png",
+      "sha256": "1ec35cdd907fb1ad7bfe9ab9e90fd876ad5caf84ed7f52ecbe9b62278be99d3a",
+      "sizes": [
+        16
+      ]
+    },
+    {
+      "bytes": 1208,
+      "kind": "png",
+      "path": "office/word-addin/assets/icon-32.png",
+      "sha256": "f6bfbb6fae62875f0796cc6aca531576cefcd054fb76779977856eed53bcebd6",
+      "sizes": [
+        32
+      ]
+    },
+    {
+      "bytes": 2576,
+      "kind": "png",
+      "path": "office/word-addin/assets/icon-64.png",
+      "sha256": "a95eb5e1d3457388bf2d62e1d38a2aab896873f1ce4fcc4a13539be5cd450aec",
+      "sizes": [
+        64
+      ]
+    },
+    {
+      "bytes": 3342,
+      "kind": "png",
+      "path": "office/word-addin/assets/icon-80.png",
+      "sha256": "7b3e3ba86f3d842c9b4469a7e894f3821946a36208c36aad44ad814b614c3cf0",
+      "sizes": [
+        80
+      ]
+    },
+    {
+      "bytes": 4865,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/128x128/apps/formularly.png",
+      "sha256": "0606cf6d511b1c19506f9d2b14ce62ad010f0ae0d5f0b9bca3b5efa6978ce736",
+      "sizes": [
+        128
+      ]
+    },
+    {
+      "bytes": 3912,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/128x128/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "d93f26a330ebd1f63617579f774109022f972bc5356dfc4a927627d2008797d4",
+      "sizes": [
+        128
+      ]
+    },
+    {
+      "bytes": 537,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/16x16/apps/formularly.png",
+      "sha256": "1ec35cdd907fb1ad7bfe9ab9e90fd876ad5caf84ed7f52ecbe9b62278be99d3a",
+      "sizes": [
+        16
+      ]
+    },
+    {
+      "bytes": 501,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/16x16/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "985ce0286a31436989a5aa3f0ec36e3c8bfa07add72ffcdc8c84c6a444a2afc7",
+      "sizes": [
+        16
+      ]
+    },
+    {
+      "bytes": 882,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/24x24/apps/formularly.png",
+      "sha256": "51012b6b4d5b17d3ab6010f2c5ef9f45747791cb2476f02e90a1fb2d3414b0ef",
+      "sizes": [
+        24
+      ]
+    },
+    {
+      "bytes": 891,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/24x24/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "3f62e48abee799fa8e6b0d8133117590ef27e99cd83d0282ca8ebff8c6362889",
+      "sizes": [
+        24
+      ]
+    },
+    {
+      "bytes": 10603,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/256x256/apps/formularly.png",
+      "sha256": "5b18679639ae1c473fa3fad02526fa375dcaf860fd6af2817258f2e228f7c738",
+      "sizes": [
+        256
+      ]
+    },
+    {
+      "bytes": 7280,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/256x256/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "96c0cdf61e881a374e28e7248b08b623a0f0ef676a44a996ca146dc2ddf92ad8",
+      "sizes": [
+        256
+      ]
+    },
+    {
+      "bytes": 1208,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/32x32/apps/formularly.png",
+      "sha256": "f6bfbb6fae62875f0796cc6aca531576cefcd054fb76779977856eed53bcebd6",
+      "sizes": [
+        32
+      ]
+    },
+    {
+      "bytes": 1153,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/32x32/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "237360901b7605fe68a3d62721d9626d2c5dee06950c71cc8d2606c618cc2ef9",
+      "sizes": [
+        32
+      ]
+    },
+    {
+      "bytes": 1948,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/48x48/apps/formularly.png",
+      "sha256": "45cc9f8d5230586216ca0e3c8bd59d0fbb26795a03aed6c151288d0537cf806b",
+      "sizes": [
+        48
+      ]
+    },
+    {
+      "bytes": 1713,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/48x48/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "b08c52396cd8d58ea9b470d937f79c1d8e3163284ab3497dee3d69ed6f917400",
+      "sizes": [
+        48
+      ]
+    },
+    {
+      "bytes": 27612,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/512x512/apps/formularly.png",
+      "sha256": "a4bf40e3e60203f1c818cbba53eb88eb60481c51950c949e442afef3904d07cb",
+      "sizes": [
+        512
+      ]
+    },
+    {
+      "bytes": 15522,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/512x512/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "c2ec2adad2a98173991957a41a751f985361be5e39df883ddc43c232642ad121",
+      "sizes": [
+        512
+      ]
+    },
+    {
+      "bytes": 2576,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/64x64/apps/formularly.png",
+      "sha256": "a95eb5e1d3457388bf2d62e1d38a2aab896873f1ce4fcc4a13539be5cd450aec",
+      "sizes": [
+        64
+      ]
+    },
+    {
+      "bytes": 2245,
+      "kind": "png",
+      "path": "packaging/linux/hicolor/64x64/mimetypes/application-x-formularly-eqe.png",
+      "sha256": "0a8e038798a0c4de8f3c277ad3ab07c65ff2ae0c2220e18e110c186d66603803",
+      "sizes": [
+        64
+      ]
+    },
+    {
+      "bytes": 30669,
+      "kind": "icns",
+      "path": "packaging/macos/formularly-eqe.icns",
+      "sha256": "6e8693d52e6bb6c1a348793b043a8027fd606ed532326cd77d072edf63e65210",
+      "sizes": [
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ]
+    },
+    {
+      "bytes": 151030,
+      "kind": "icns",
+      "path": "packaging/macos/formularly.icns",
+      "sha256": "463658b10187d7ca580dbcb958913f3c6423e2220e09c0f5dd68caef273e13cb",
+      "sizes": [
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        32,
+        64,
+        256,
+        512
+      ]
+    },
+    {
+      "bytes": 7280,
+      "kind": "png",
+      "path": "packaging/windows/formularly-eqe-256.png",
+      "sha256": "96c0cdf61e881a374e28e7248b08b623a0f0ef676a44a996ca146dc2ddf92ad8",
+      "sizes": [
+        256
+      ]
+    },
+    {
+      "bytes": 109430,
+      "kind": "ico",
+      "path": "packaging/windows/formularly-eqe.ico",
+      "sha256": "33dca30f7c91b52bba0c80823954972a9c8b5793024f81e2900c9433b53118f1",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ]
+    },
+    {
+      "bytes": 112753,
+      "kind": "ico",
+      "path": "packaging/windows/formularly.ico",
+      "sha256": "3db71a92d40325f1d3ce64d2482d9ab782e92be5e4d173ca8054efc9a4a3ba4a",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ]
+    },
+    {
+      "bytes": 112753,
+      "kind": "ico",
+      "path": "scripts/windows/payload/formularly.ico",
+      "sha256": "3db71a92d40325f1d3ce64d2482d9ab782e92be5e4d173ca8054efc9a4a3ba4a",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ]
+    }
+  ],
+  "generator": "scripts/build_icons.py",
+  "sources": [
+    "formularly-eqe.svg",
+    "formularly-mark.svg"
+  ],
+  "total_bytes": 1078055
+}

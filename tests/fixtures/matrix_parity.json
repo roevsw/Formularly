@@ -1,0 +1,6757 @@
+{
+ "version": 1,
+ "description": "Shared matrix/vector/scalar expectations for the JavaScript and Python engines.",
+ "scalar": [
+  {
+   "expr": "2+3*4",
+   "exact": "14",
+   "decimal": "14",
+   "latex": "14",
+   "exactFlag": true
+  },
+  {
+   "expr": "2+3×4",
+   "exact": "14",
+   "decimal": "14",
+   "latex": "14",
+   "exactFlag": true
+  },
+  {
+   "expr": "0.1+0.2",
+   "exact": "3/10",
+   "decimal": "0.3",
+   "latex": "\\frac{3}{10}",
+   "exactFlag": true
+  },
+  {
+   "expr": "1/3 + 1/6",
+   "exact": "1/2",
+   "decimal": "0.5",
+   "latex": "\\frac{1}{2}",
+   "exactFlag": true
+  },
+  {
+   "expr": "(1+2i)(3-i)",
+   "exact": "5 + 5i",
+   "decimal": "5 + 5i",
+   "latex": "5 + 5i",
+   "exactFlag": true
+  },
+  {
+   "expr": "sqrt(-4)",
+   "exact": "2i",
+   "decimal": "2i",
+   "latex": "2i",
+   "exactFlag": true
+  },
+  {
+   "expr": "sqrt(1/4)+sqrt(9/16)",
+   "exact": "5/4",
+   "decimal": "1.25",
+   "latex": "\\frac{5}{4}",
+   "exactFlag": true
+  },
+  {
+   "expr": "cbrt(-27)+cbrt(8/27)",
+   "exact": "-7/3",
+   "decimal": "-2.3333333333",
+   "latex": "-\\frac{7}{3}",
+   "exactFlag": true
+  },
+  {
+   "expr": "2^10",
+   "exact": "1024",
+   "decimal": "1024",
+   "latex": "1024",
+   "exactFlag": true
+  },
+  {
+   "expr": "2^-3",
+   "exact": "1/8",
+   "decimal": "0.125",
+   "latex": "\\frac{1}{8}",
+   "exactFlag": true
+  },
+  {
+   "expr": "(2/3)^-2",
+   "exact": "9/4",
+   "decimal": "2.25",
+   "latex": "\\frac{9}{4}",
+   "exactFlag": true
+  },
+  {
+   "expr": "(-8)^(1/3)",
+   "exact": "-2",
+   "decimal": "-2",
+   "latex": "-2",
+   "exactFlag": true
+  },
+  {
+   "expr": "4^(1/2)",
+   "exact": "2",
+   "decimal": "2",
+   "latex": "2",
+   "exactFlag": true
+  },
+  {
+   "expr": "(3+4i)/(1-2i)",
+   "exact": "-1 + 2i",
+   "decimal": "-1 + 2i",
+   "latex": "-1 + 2i",
+   "exactFlag": true
+  },
+  {
+   "expr": "abs(3+4i)",
+   "exact": "5",
+   "decimal": "5",
+   "latex": "5",
+   "exactFlag": true
+  },
+  {
+   "expr": "conj(2-3i)",
+   "exact": "2 + 3i",
+   "decimal": "2 + 3i",
+   "latex": "2 + 3i",
+   "exactFlag": true
+  },
+  {
+   "expr": "re(5-2i)+im(5-2i)",
+   "exact": "3",
+   "decimal": "3",
+   "latex": "3",
+   "exactFlag": true
+  },
+  {
+   "expr": "10!",
+   "exact": "3628800",
+   "decimal": "3628800",
+   "latex": "3628800",
+   "exactFlag": true
+  },
+  {
+   "expr": "0!",
+   "exact": "1",
+   "decimal": "1",
+   "latex": "1",
+   "exactFlag": true
+  },
+  {
+   "expr": "50%",
+   "exact": "1/2",
+   "decimal": "0.5",
+   "latex": "\\frac{1}{2}",
+   "exactFlag": true
+  },
+  {
+   "expr": "5% + 1/4",
+   "exact": "3/10",
+   "decimal": "0.3",
+   "latex": "\\frac{3}{10}",
+   "exactFlag": true
+  },
+  {
+   "expr": "sin(30)",
+   "angleMode": "deg",
+   "exact": "1/2",
+   "decimal": "0.5",
+   "latex": "\\frac{1}{2}",
+   "exactFlag": true
+  },
+  {
+   "expr": "cos(60)",
+   "angleMode": "deg",
+   "exact": "1/2",
+   "decimal": "0.5",
+   "latex": "\\frac{1}{2}",
+   "exactFlag": true
+  },
+  {
+   "expr": "tan(45)",
+   "angleMode": "deg",
+   "exact": "1",
+   "decimal": "1",
+   "latex": "1",
+   "exactFlag": true
+  },
+  {
+   "expr": "sin(90)",
+   "angleMode": "deg",
+   "exact": "1",
+   "decimal": "1",
+   "latex": "1",
+   "exactFlag": true
+  },
+  {
+   "expr": "cos(180)",
+   "angleMode": "deg",
+   "exact": "-1",
+   "decimal": "-1",
+   "latex": "-1",
+   "exactFlag": true
+  },
+  {
+   "expr": "sin(100)",
+   "angleMode": "grad",
+   "exact": "1",
+   "decimal": "1",
+   "latex": "1",
+   "exactFlag": true
+  },
+  {
+   "expr": "sin(pi/2)",
+   "angleMode": "rad",
+   "exact": "1",
+   "decimal": "1",
+   "latex": "1",
+   "exactFlag": false
+  },
+  {
+   "expr": "cos(pi)",
+   "angleMode": "rad",
+   "exact": "-1",
+   "decimal": "-1",
+   "latex": "-1",
+   "exactFlag": false
+  },
+  {
+   "expr": "tan(pi/4)",
+   "angleMode": "rad",
+   "exact": "1",
+   "decimal": "1",
+   "latex": "1",
+   "exactFlag": false
+  },
+  {
+   "expr": "asin(1/2)",
+   "angleMode": "deg",
+   "exact": "30",
+   "decimal": "30",
+   "latex": "30",
+   "exactFlag": true
+  },
+  {
+   "expr": "acos(0)",
+   "angleMode": "deg",
+   "exact": "90",
+   "decimal": "90",
+   "latex": "90",
+   "exactFlag": true
+  },
+  {
+   "expr": "atan(1)",
+   "angleMode": "deg",
+   "exact": "45",
+   "decimal": "45",
+   "latex": "45",
+   "exactFlag": true
+  },
+  {
+   "expr": "atan2(1,1)",
+   "angleMode": "deg",
+   "exact": "45",
+   "decimal": "45",
+   "latex": "45",
+   "exactFlag": true
+  },
+  {
+   "expr": "ln(e^2)",
+   "exact": "2",
+   "decimal": "2",
+   "latex": "2",
+   "exactFlag": false
+  },
+  {
+   "expr": "ln(1)",
+   "exact": "0",
+   "decimal": "0",
+   "latex": "0",
+   "exactFlag": true
+  },
+  {
+   "expr": "log(1000)",
+   "exact": "3",
+   "decimal": "3",
+   "latex": "3",
+   "exactFlag": true
+  },
+  {
+   "expr": "log(8,2)",
+   "exact": "3",
+   "decimal": "3",
+   "latex": "3",
+   "exactFlag": true
+  },
+  {
+   "expr": "log2(1024)",
+   "exact": "10",
+   "decimal": "10",
+   "latex": "10",
+   "exactFlag": true
+  },
+  {
+   "expr": "log10(0.001)",
+   "exact": "-3",
+   "decimal": "-3",
+   "latex": "-3",
+   "exactFlag": true
+  },
+  {
+   "expr": "exp(0)",
+   "exact": "1",
+   "decimal": "1",
+   "latex": "1",
+   "exactFlag": true
+  },
+  {
+   "expr": "floor(-3/2)+ceil(-3/2)+round(5/2)",
+   "exact": "0",
+   "decimal": "0",
+   "latex": "0",
+   "exactFlag": true
+  },
+  {
+   "expr": "round(-5/2)+trunc(-7/3)",
+   "exact": "-5",
+   "decimal": "-5",
+   "latex": "-5",
+   "exactFlag": true
+  },
+  {
+   "expr": "round(2.5)",
+   "exact": "3",
+   "decimal": "3",
+   "latex": "3",
+   "exactFlag": true
+  },
+  {
+   "expr": "round(-2.5)",
+   "exact": "-3",
+   "decimal": "-3",
+   "latex": "-3",
+   "exactFlag": true
+  },
+  {
+   "expr": "gcd(48,180)+lcm(12,18)",
+   "exact": "48",
+   "decimal": "48",
+   "latex": "48",
+   "exactFlag": true
+  },
+  {
+   "expr": "mod(17,5)+mod(-1,5)",
+   "exact": "6",
+   "decimal": "6",
+   "latex": "6",
+   "exactFlag": true
+  },
+  {
+   "expr": "min(3,1,2)+max(3,1,2)",
+   "exact": "4",
+   "decimal": "4",
+   "latex": "4",
+   "exactFlag": true
+  },
+  {
+   "expr": "2(3+4)",
+   "exact": "14",
+   "decimal": "14",
+   "latex": "14",
+   "exactFlag": true
+  },
+  {
+   "expr": "(1+2)(3+4)",
+   "exact": "21",
+   "decimal": "21",
+   "latex": "21",
+   "exactFlag": true
+  },
+  {
+   "expr": "-2^2",
+   "exact": "-4",
+   "decimal": "-4",
+   "latex": "-4",
+   "exactFlag": true
+  },
+  {
+   "expr": "2^3^2",
+   "exact": "512",
+   "decimal": "512",
+   "latex": "512",
+   "exactFlag": true
+  },
+  {
+   "expr": "|-5|",
+   "exact": "5",
+   "decimal": "5",
+   "latex": "5",
+   "exactFlag": true
+  },
+  {
+   "expr": "3!^2",
+   "exact": "36",
+   "decimal": "36",
+   "latex": "36",
+   "exactFlag": true
+  },
+  {
+   "expr": "\\frac{1}{2}+\\frac{1}{3}",
+   "exact": "5/6",
+   "decimal": "0.8333333333",
+   "latex": "\\frac{5}{6}",
+   "exactFlag": true
+  },
+  {
+   "expr": "\\sqrt{16}+\\sqrt[3]{8}",
+   "exact": "6",
+   "decimal": "6",
+   "latex": "6",
+   "exactFlag": true
+  },
+  {
+   "expr": "√16 + ∛27",
+   "exact": "7",
+   "decimal": "7",
+   "latex": "7",
+   "exactFlag": true
+  },
+  {
+   "expr": "2²+3³",
+   "exact": "31",
+   "decimal": "31",
+   "latex": "31",
+   "exactFlag": true
+  },
+  {
+   "expr": "5!/(2!3!)",
+   "exact": "10",
+   "decimal": "10",
+   "latex": "10",
+   "exactFlag": true
+  },
+  {
+   "expr": "i^2",
+   "exact": "-1",
+   "decimal": "-1",
+   "latex": "-1",
+   "exactFlag": true
+  },
+  {
+   "expr": "i^3+i^4",
+   "exact": "1 - i",
+   "decimal": "1 - i",
+   "latex": "1 - i",
+   "exactFlag": true
+  },
+  {
+   "expr": "(1+i)^4",
+   "exact": "-4",
+   "decimal": "-4",
+   "latex": "-4",
+   "exactFlag": true
+  },
+  {
+   "expr": "1/(1+i)",
+   "exact": "1/2 - 1/2i",
+   "decimal": "0.5 - 0.5i",
+   "latex": "\\frac{1}{2} - \\frac{1}{2}i",
+   "exactFlag": true
+  },
+  {
+   "expr": "2^100",
+   "exact": "1267650600228229401496703205376",
+   "decimal": "1267650600228229401496703205376",
+   "latex": "1267650600228229401496703205376",
+   "exactFlag": true
+  },
+  {
+   "expr": "1/7",
+   "exact": "1/7",
+   "decimal": "0.1428571429",
+   "latex": "\\frac{1}{7}",
+   "exactFlag": true
+  },
+  {
+   "expr": "2/3",
+   "exact": "2/3",
+   "decimal": "0.6666666667",
+   "latex": "\\frac{2}{3}",
+   "exactFlag": true
+  },
+  {
+   "expr": "3.14159",
+   "exact": "314159/100000",
+   "decimal": "3.14159",
+   "latex": "\\frac{314159}{100000}",
+   "exactFlag": true
+  }
+ ],
+ "scalar_approx": [
+  {
+   "expr": "sqrt(2)",
+   "re": 1.4142135623730951,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "2pi",
+   "re": 6.283185307179586,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "pi",
+   "re": 3.141592653589793,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "e",
+   "re": 2.718281828459045,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "tau",
+   "re": 6.283185307179586,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "phi",
+   "re": 1.618033988749895,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "sqrt(3)",
+   "re": 1.7320508075688772,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "2^(1/3)",
+   "re": 1.2599210498948732,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "sin(45)",
+   "angleMode": "deg",
+   "re": 0.7071067811865475,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "cos(30)",
+   "angleMode": "deg",
+   "re": 0.8660254037844387,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "sin(1)",
+   "angleMode": "rad",
+   "re": 0.8414709848078965,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "ln(2)",
+   "re": 0.6931471805599453,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "exp(1)",
+   "re": 2.718281828459045,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "pi^2",
+   "re": 9.869604401089358,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "log(2, 10)",
+   "re": 0.30102999566398114,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "sqrt(2)+sqrt(3)",
+   "re": 3.1462643699419726,
+   "im": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "(1+i)^(1/2)",
+   "re": 1.0986841134678098,
+   "im": 0.45508986056222733,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "sqrt(-2)",
+   "re": 0.0,
+   "im": 1.4142135623730951,
+   "tolerance": 1e-09
+  },
+  {
+   "expr": "1/3",
+   "re": 0.3333333333333333,
+   "im": 0.0,
+   "tolerance": 1e-09
+  }
+ ],
+ "parse_matrix": [
+  {
+   "input": "[[1,2],[3,4]]",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "[1 2; 3 4]",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "1,2;3,4",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "1 2\n3 4",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "\\begin{bmatrix} 1/2 & -3/4 \\\\ \\sqrt{4} & 2^{3} \\end{bmatrix}",
+   "array": [
+    [
+     "1/2",
+     "-3/4"
+    ],
+    [
+     "2",
+     "8"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} \\frac{1}{2} & -\\frac{3}{4} \\\\ 2 & 8 \\end{pmatrix}"
+  },
+  {
+   "input": "\\begin{array}{cc} 1 & 2 \\\\ 3 & 4 \\end{array}",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix}",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "[1, 2; 3, 4]",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "[[1 2],[3 4]]",
+   "array": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+  },
+  {
+   "input": "(1, 2)",
+   "array": [
+    [
+     "1",
+     "2"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 \\end{pmatrix}"
+  },
+  {
+   "input": "1 2 3",
+   "array": [
+    [
+     "1",
+     "2",
+     "3"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 1 & 2 & 3 \\end{pmatrix}"
+  },
+  {
+   "input": "\\begin{pmatrix} \\frac{1}{3} & 0.5 & 1e-3 \\\\ -i & 2+3i & 4! \\end{pmatrix}",
+   "array": [
+    [
+     "1/3",
+     "1/2",
+     "1/1000"
+    ],
+    [
+     "-i",
+     "2 + 3i",
+     "24"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} \\frac{1}{3} & \\frac{1}{2} & \\frac{1}{1000} \\\\ -i & 2 + 3i & 24 \\end{pmatrix}"
+  },
+  {
+   "input": "0.1 & 0.2 \\\\ 0.3 & 0.4",
+   "array": [
+    [
+     "1/10",
+     "1/5"
+    ],
+    [
+     "3/10",
+     "2/5"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} \\frac{1}{10} & \\frac{1}{5} \\\\ \\frac{3}{10} & \\frac{2}{5} \\end{pmatrix}"
+  },
+  {
+   "input": "\\begin{pmatrix} \\dfrac{-1}{2} & \\left(3\\right) \\\\ \\sqrt[3]{27} & \\pi \\end{pmatrix}",
+   "array": [
+    [
+     "-1/2",
+     "3"
+    ],
+    [
+     "3",
+     "3.14159265359"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} -\\frac{1}{2} & 3 \\\\ 3 & 3.14159265359 \\end{pmatrix}"
+  },
+  {
+   "input": "$\\begin{pmatrix} 5 \\end{pmatrix}$",
+   "array": [
+    [
+     "5"
+    ]
+   ],
+   "latex": "\\begin{pmatrix} 5 \\end{pmatrix}"
+  }
+ ],
+ "parse_vector": [
+  {
+   "input": "(1, 2, 3)",
+   "components": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "input": "<1,2,3>",
+   "components": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "input": "\\langle 1, 2, 3 \\rangle",
+   "components": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "input": "[1, 2, 3]",
+   "components": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "input": "1,2,3",
+   "components": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "input": "1 2 3",
+   "components": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "input": "\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}",
+   "components": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "input": "(1/2, -1/3, 2)",
+   "components": [
+    "1/2",
+    "-1/3",
+    "2"
+   ]
+  },
+  {
+   "input": "\\begin{pmatrix} 3 & 4 \\end{pmatrix}",
+   "components": [
+    "3",
+    "4"
+   ]
+  }
+ ],
+ "matrix_ops": [
+  {
+   "name": "determinant 2x2",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": "-2",
+    "result_latex": "-2",
+    "value": "-2",
+    "scalar": "-2",
+    "summary": "det(A) = -2",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "-2",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 2×2 matrix.",
+      "latex": "-2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant 1x1",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      7
+     ]
+    ]
+   },
+   "expect": {
+    "result": "7",
+    "result_latex": "7",
+    "value": "7",
+    "scalar": "7",
+    "summary": "det(A) = 7",
+    "dimensions": [
+     1,
+     1
+    ],
+    "determinant": "7",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 1×1 matrix.",
+      "latex": "7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant 3x3",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      6,
+      1,
+      1
+     ],
+     [
+      4,
+      -2,
+      5
+     ],
+     [
+      2,
+      8,
+      7
+     ]
+    ]
+   },
+   "expect": {
+    "result": "-306",
+    "result_latex": "-306",
+    "value": "-306",
+    "scalar": "-306",
+    "summary": "det(A) = -306",
+    "dimensions": [
+     3,
+     3
+    ],
+    "determinant": "-306",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 3×3 matrix.",
+      "latex": "-306"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant upper triangular 4x4",
+   "args": {
+    "operation": "det",
+    "matrix": [
+     [
+      2,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      3,
+      4,
+      2
+     ],
+     [
+      0,
+      0,
+      4,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      5
+     ]
+    ]
+   },
+   "expect": {
+    "result": "120",
+    "result_latex": "120",
+    "value": "120",
+    "scalar": "120",
+    "summary": "det(A) = 120",
+    "dimensions": [
+     4,
+     4
+    ],
+    "determinant": "120",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 4×4 matrix.",
+      "latex": "120"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant diagonal",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "expect": {
+    "result": "6",
+    "result_latex": "6",
+    "value": "6",
+    "scalar": "6",
+    "summary": "det(A) = 6",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "6",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 2×2 matrix.",
+      "latex": "6"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant decimals exact",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      "0.1",
+      "0.2"
+     ],
+     [
+      "0.3",
+      "0.4"
+     ]
+    ]
+   },
+   "expect": {
+    "result": "-1/50",
+    "result_latex": "-\\frac{1}{50}",
+    "value": "-1/50",
+    "scalar": "-1/50",
+    "summary": "det(A) = -1/50",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "-1/50",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 2×2 matrix.",
+      "latex": "-\\frac{1}{50}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant fractions exact",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      "1/2",
+      "1/3"
+     ],
+     [
+      "1/4",
+      "1/5"
+     ]
+    ]
+   },
+   "expect": {
+    "result": "1/60",
+    "result_latex": "\\frac{1}{60}",
+    "value": "1/60",
+    "scalar": "1/60",
+    "summary": "det(A) = 1/60",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "1/60",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 2×2 matrix.",
+      "latex": "\\frac{1}{60}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant zero matrix",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "expect": {
+    "result": "0",
+    "result_latex": "0",
+    "value": "0",
+    "scalar": "0",
+    "summary": "det(A) = 0",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "0",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 2×2 matrix.",
+      "latex": "0"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant needs row swap",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   },
+   "expect": {
+    "result": "16",
+    "result_latex": "16",
+    "value": "16",
+    "scalar": "16",
+    "summary": "det(A) = 16",
+    "dimensions": [
+     3,
+     3
+    ],
+    "determinant": "16",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 3×3 matrix.",
+      "latex": "16"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant complex exact",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      "1",
+      "i"
+     ],
+     [
+      "i",
+      "1"
+     ]
+    ]
+   },
+   "expect": {
+    "result": "2",
+    "result_latex": "2",
+    "value": "2",
+    "scalar": "2",
+    "summary": "det(A) = 2",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "2",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 2×2 matrix.",
+      "latex": "2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinant latex input",
+   "args": {
+    "operation": "determinant",
+    "matrix": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+   },
+   "expect": {
+    "result": "-2",
+    "result_latex": "-2",
+    "value": "-2",
+    "scalar": "-2",
+    "summary": "det(A) = -2",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "-2",
+    "steps": [
+     {
+      "rule": "Determinant",
+      "detail": "Evaluate det(A) for a 2×2 matrix.",
+      "latex": "-2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inverse 2x2",
+   "args": {
+    "operation": "inverse",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "-2",
+      "1"
+     ],
+     [
+      "3/2",
+      "-1/2"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -2 & 1 \\\\ \\frac{3}{2} & -\\frac{1}{2} \\end{pmatrix}",
+    "summary": "inverse: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "-2",
+    "steps": [
+     {
+      "rule": "Adjugate / Gauss-Jordan",
+      "detail": "Compute A⁻¹ = adj(A)/det(A) (or row-reduce [A | I]).",
+      "latex": "\\begin{pmatrix} -2 & 1 \\\\ \\frac{3}{2} & -\\frac{1}{2} \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inverse 2x2 fractions",
+   "args": {
+    "operation": "inverse",
+    "matrix": [
+     [
+      4,
+      7
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "3/5",
+      "-7/10"
+     ],
+     [
+      "-1/5",
+      "2/5"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{3}{5} & -\\frac{7}{10} \\\\ -\\frac{1}{5} & \\frac{2}{5} \\end{pmatrix}",
+    "summary": "inverse: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "10",
+    "steps": [
+     {
+      "rule": "Adjugate / Gauss-Jordan",
+      "detail": "Compute A⁻¹ = adj(A)/det(A) (or row-reduce [A | I]).",
+      "latex": "\\begin{pmatrix} \\frac{3}{5} & -\\frac{7}{10} \\\\ -\\frac{1}{5} & \\frac{2}{5} \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inverse 1x1",
+   "args": {
+    "operation": "inverse",
+    "matrix": [
+     [
+      2
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1/2"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{1}{2} \\end{pmatrix}",
+    "summary": "inverse: 1×1 matrix result",
+    "dimensions": [
+     1,
+     1
+    ],
+    "determinant": "2",
+    "steps": [
+     {
+      "rule": "Adjugate / Gauss-Jordan",
+      "detail": "Compute A⁻¹ = adj(A)/det(A) (or row-reduce [A | I]).",
+      "latex": "\\begin{pmatrix} \\frac{1}{2} \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inverse 3x3",
+   "args": {
+    "operation": "inverse",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      0,
+      1,
+      4
+     ],
+     [
+      5,
+      6,
+      0
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "-24",
+      "18",
+      "5"
+     ],
+     [
+      "20",
+      "-15",
+      "-4"
+     ],
+     [
+      "-5",
+      "4",
+      "1"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -24 & 18 & 5 \\\\ 20 & -15 & -4 \\\\ -5 & 4 & 1 \\end{pmatrix}",
+    "summary": "inverse: 3×3 matrix result",
+    "dimensions": [
+     3,
+     3
+    ],
+    "determinant": "1",
+    "steps": [
+     {
+      "rule": "Adjugate / Gauss-Jordan",
+      "detail": "Compute A⁻¹ = adj(A)/det(A) (or row-reduce [A | I]).",
+      "latex": "\\begin{pmatrix} -24 & 18 & 5 \\\\ 20 & -15 & -4 \\\\ -5 & 4 & 1 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inverse decimals",
+   "args": {
+    "operation": "inverse",
+    "matrix": [
+     [
+      "0.5",
+      "0.5"
+     ],
+     [
+      "0.5",
+      "0"
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "0",
+      "2"
+     ],
+     [
+      "2",
+      "-2"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 0 & 2 \\\\ 2 & -2 \\end{pmatrix}",
+    "summary": "inverse: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "-1/4",
+    "steps": [
+     {
+      "rule": "Adjugate / Gauss-Jordan",
+      "detail": "Compute A⁻¹ = adj(A)/det(A) (or row-reduce [A | I]).",
+      "latex": "\\begin{pmatrix} 0 & 2 \\\\ 2 & -2 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inverse alias inv",
+   "args": {
+    "operation": "inv",
+    "matrix": [
+     [
+      4,
+      7
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "3/5",
+      "-7/10"
+     ],
+     [
+      "-1/5",
+      "2/5"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{3}{5} & -\\frac{7}{10} \\\\ -\\frac{1}{5} & \\frac{2}{5} \\end{pmatrix}",
+    "summary": "inverse: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "determinant": "10",
+    "steps": [
+     {
+      "rule": "Adjugate / Gauss-Jordan",
+      "detail": "Compute A⁻¹ = adj(A)/det(A) (or row-reduce [A | I]).",
+      "latex": "\\begin{pmatrix} \\frac{3}{5} & -\\frac{7}{10} \\\\ -\\frac{1}{5} & \\frac{2}{5} \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "transpose rectangular",
+   "args": {
+    "operation": "transpose",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "2",
+      "5"
+     ],
+     [
+      "3",
+      "6"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \\end{pmatrix}",
+    "summary": "transpose: 3×2 matrix result",
+    "dimensions": [
+     2,
+     3
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "transpose 1x1",
+   "args": {
+    "operation": "transpose",
+    "matrix": [
+     [
+      9
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "9"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 9 \\end{pmatrix}",
+    "summary": "transpose: 1×1 matrix result",
+    "dimensions": [
+     1,
+     1
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "multiply 2x2",
+   "args": {
+    "operation": "multiply",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "b": [
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "19",
+      "22"
+     ],
+     [
+      "43",
+      "50"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}",
+    "summary": "multiply: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Matrix product",
+      "detail": "Cᵢⱼ = Σₖ Aᵢₖ Bₖⱼ",
+      "latex": "\\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "multiply rectangular",
+   "args": {
+    "operation": "multiply",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "b": [
+     [
+      7,
+      8
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      11,
+      12
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "58",
+      "64"
+     ],
+     [
+      "139",
+      "154"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 58 & 64 \\\\ 139 & 154 \\end{pmatrix}",
+    "summary": "multiply: 2×2 matrix result",
+    "dimensions": [
+     2,
+     3
+    ],
+    "steps": [
+     {
+      "rule": "Matrix product",
+      "detail": "Cᵢⱼ = Σₖ Aᵢₖ Bₖⱼ",
+      "latex": "\\begin{pmatrix} 58 & 64 \\\\ 139 & 154 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "multiply fractions",
+   "args": {
+    "operation": "multiply",
+    "matrix": [
+     [
+      "1/2",
+      "2/3"
+     ],
+     [
+      "3/4",
+      "4/5"
+     ]
+    ],
+    "b": [
+     [
+      "5/6",
+      "6/7"
+     ],
+     [
+      "7/8",
+      "8/9"
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "193/189"
+     ],
+     [
+      "53/40",
+      "853/630"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & \\frac{193}{189} \\\\ \\frac{53}{40} & \\frac{853}{630} \\end{pmatrix}",
+    "summary": "multiply: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Matrix product",
+      "detail": "Cᵢⱼ = Σₖ Aᵢₖ Bₖⱼ",
+      "latex": "\\begin{pmatrix} 1 & \\frac{193}{189} \\\\ \\frac{53}{40} & \\frac{853}{630} \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "multiply complex",
+   "args": {
+    "operation": "multiply",
+    "matrix": [
+     [
+      "1+i",
+      "2"
+     ],
+     [
+      "0",
+      "1-i"
+     ]
+    ],
+    "b": [
+     [
+      "1-i",
+      "1"
+     ],
+     [
+      "i",
+      "2"
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "2 + 2i",
+      "5 + i"
+     ],
+     [
+      "1 + i",
+      "2 - 2i"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 2 + 2i & 5 + i \\\\ 1 + i & 2 - 2i \\end{pmatrix}",
+    "summary": "multiply: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Matrix product",
+      "detail": "Cᵢⱼ = Σₖ Aᵢₖ Bₖⱼ",
+      "latex": "\\begin{pmatrix} 2 + 2i & 5 + i \\\\ 1 + i & 2 - 2i \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "multiply by identity",
+   "args": {
+    "operation": "matmul",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "b": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "3",
+      "4"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+    "summary": "multiply: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Matrix product",
+      "detail": "Cᵢⱼ = Σₖ Aᵢₖ Bₖⱼ",
+      "latex": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "add matrices",
+   "args": {
+    "operation": "add",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "b": [
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "6",
+      "8"
+     ],
+     [
+      "10",
+      "12"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 6 & 8 \\\\ 10 & 12 \\end{pmatrix}",
+    "summary": "add: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "subtract matrices",
+   "args": {
+    "operation": "subtract",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "b": [
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "-4",
+      "-4"
+     ],
+     [
+      "-4",
+      "-4"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -4 & -4 \\\\ -4 & -4 \\end{pmatrix}",
+    "summary": "subtract: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "add fractions",
+   "args": {
+    "operation": "add",
+    "matrix": [
+     [
+      "1/2",
+      "1/3"
+     ]
+    ],
+    "b": [
+     [
+      "1/4",
+      "1/6"
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "3/4",
+      "1/2"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{3}{4} & \\frac{1}{2} \\end{pmatrix}",
+    "summary": "add: 1×2 matrix result",
+    "dimensions": [
+     1,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "trace 2x2",
+   "args": {
+    "operation": "trace",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": "5",
+    "result_latex": "5",
+    "value": "5",
+    "scalar": "5",
+    "summary": "trace(A) = 5",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "trace 3x3 fractions",
+   "args": {
+    "operation": "trace",
+    "matrix": [
+     [
+      "1/2",
+      0,
+      0
+     ],
+     [
+      0,
+      "1/3",
+      0
+     ],
+     [
+      0,
+      0,
+      "1/6"
+     ]
+    ]
+   },
+   "expect": {
+    "result": "1",
+    "result_latex": "1",
+    "value": "1",
+    "scalar": "1",
+    "summary": "trace(A) = 1",
+    "dimensions": [
+     3,
+     3
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "rank dependent",
+   "args": {
+    "operation": "rank",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      4,
+      6
+     ]
+    ]
+   },
+   "expect": {
+    "result": "1",
+    "result_latex": "1",
+    "value": "1",
+    "scalar": "1",
+    "summary": "rank(A) = 1",
+    "dimensions": [
+     2,
+     3
+    ],
+    "steps": [
+     {
+      "rule": "Row reduction",
+      "detail": "Rank = number of pivots in the reduced row-echelon form.",
+      "latex": "1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rank 3x3",
+   "args": {
+    "operation": "rank",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ]
+   },
+   "expect": {
+    "result": "2",
+    "result_latex": "2",
+    "value": "2",
+    "scalar": "2",
+    "summary": "rank(A) = 2",
+    "dimensions": [
+     3,
+     3
+    ],
+    "steps": [
+     {
+      "rule": "Row reduction",
+      "detail": "Rank = number of pivots in the reduced row-echelon form.",
+      "latex": "2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rank zero",
+   "args": {
+    "operation": "rank",
+    "matrix": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "expect": {
+    "result": "0",
+    "result_latex": "0",
+    "value": "0",
+    "scalar": "0",
+    "summary": "rank(A) = 0",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Row reduction",
+      "detail": "Rank = number of pivots in the reduced row-echelon form.",
+      "latex": "0"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rank full rectangular",
+   "args": {
+    "operation": "rank",
+    "matrix": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1
+     ]
+    ]
+   },
+   "expect": {
+    "result": "2",
+    "result_latex": "2",
+    "value": "2",
+    "scalar": "2",
+    "summary": "rank(A) = 2",
+    "dimensions": [
+     2,
+     3
+    ],
+    "steps": [
+     {
+      "rule": "Row reduction",
+      "detail": "Rank = number of pivots in the reduced row-echelon form.",
+      "latex": "2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rref 2x2",
+   "args": {
+    "operation": "rref",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}",
+    "summary": "RREF computed (pivot columns: [1, 2])",
+    "dimensions": [
+     2,
+     2
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (3)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 2 \\\\ 0 & -2 \\end{pmatrix}"
+     },
+     {
+      "rule": "Scale pivot row",
+      "detail": "R# ← R# / (-2)",
+      "matrix": "\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}"
+     },
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (2)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}"
+     },
+     {
+      "rule": "Reduced row-echelon form",
+      "detail": "Pivot columns: [1, 2]",
+      "matrix": "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rref 3x3 singular",
+   "args": {
+    "operation": "rref",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "0",
+      "-1"
+     ],
+     [
+      "0",
+      "1",
+      "2"
+     ],
+     [
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}",
+    "summary": "RREF computed (pivot columns: [1, 2])",
+    "dimensions": [
+     3,
+     3
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (4)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & -3 & -6 \\\\ 7 & 8 & 9 \\end{pmatrix}"
+     },
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (7)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & -3 & -6 \\\\ 0 & -6 & -12 \\end{pmatrix}"
+     },
+     {
+      "rule": "Scale pivot row",
+      "detail": "R# ← R# / (-3)",
+      "matrix": "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 2 \\\\ 0 & -6 & -12 \\end{pmatrix}"
+     },
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (2)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\\\ 0 & -6 & -12 \\end{pmatrix}"
+     },
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (-6)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}"
+     },
+     {
+      "rule": "Reduced row-echelon form",
+      "detail": "Pivot columns: [1, 2]",
+      "matrix": "\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rref rank 1",
+   "args": {
+    "operation": "rref",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      4,
+      6
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "2",
+      "3"
+     ],
+     [
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}",
+    "summary": "RREF computed (pivot columns: [1])",
+    "dimensions": [
+     2,
+     3
+    ],
+    "pivots": [
+     1
+    ],
+    "steps": [
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (2)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}"
+     },
+     {
+      "rule": "Reduced row-echelon form",
+      "detail": "Pivot columns: [1]",
+      "matrix": "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rref fractions",
+   "args": {
+    "operation": "rref",
+    "matrix": [
+     [
+      "1/2",
+      "1/3",
+      "1"
+     ],
+     [
+      "1/4",
+      "1/5",
+      "2"
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "0",
+      "-28"
+     ],
+     [
+      "0",
+      "1",
+      "45"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & 0 & -28 \\\\ 0 & 1 & 45 \\end{pmatrix}",
+    "summary": "RREF computed (pivot columns: [1, 2])",
+    "dimensions": [
+     2,
+     3
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "steps": [
+     {
+      "rule": "Scale pivot row",
+      "detail": "R# ← R# / (1/2)",
+      "matrix": "\\begin{pmatrix} 1 & \\frac{2}{3} & 2 \\\\ \\frac{1}{4} & \\frac{1}{5} & 2 \\end{pmatrix}"
+     },
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (1/4)·R#",
+      "matrix": "\\begin{pmatrix} 1 & \\frac{2}{3} & 2 \\\\ 0 & \\frac{1}{30} & \\frac{3}{2} \\end{pmatrix}"
+     },
+     {
+      "rule": "Scale pivot row",
+      "detail": "R# ← R# / (1/30)",
+      "matrix": "\\begin{pmatrix} 1 & \\frac{2}{3} & 2 \\\\ 0 & 1 & 45 \\end{pmatrix}"
+     },
+     {
+      "rule": "Eliminate column",
+      "detail": "R# ← R# − (2/3)·R#",
+      "matrix": "\\begin{pmatrix} 1 & 0 & -28 \\\\ 0 & 1 & 45 \\end{pmatrix}"
+     },
+     {
+      "rule": "Reduced row-echelon form",
+      "detail": "Pivot columns: [1, 2]",
+      "matrix": "\\begin{pmatrix} 1 & 0 & -28 \\\\ 0 & 1 & 45 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rref zero matrix",
+   "args": {
+    "operation": "rref",
+    "matrix": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}",
+    "summary": "RREF computed (pivot columns: [])",
+    "dimensions": [
+     2,
+     2
+    ],
+    "pivots": [],
+    "steps": [
+     {
+      "rule": "Reduced row-echelon form",
+      "detail": "Pivot columns: []",
+      "matrix": "\\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "adjugate 2x2",
+   "args": {
+    "operation": "adjugate",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "4",
+      "-2"
+     ],
+     [
+      "-3",
+      "1"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix}",
+    "summary": "adjugate: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "adjugate 3x3",
+   "args": {
+    "operation": "adjugate",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      10
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "2",
+      "4",
+      "-3"
+     ],
+     [
+      "2",
+      "-11",
+      "6"
+     ],
+     [
+      "-3",
+      "6",
+      "-3"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 2 & 4 & -3 \\\\ 2 & -11 & 6 \\\\ -3 & 6 & -3 \\end{pmatrix}",
+    "summary": "adjugate: 3×3 matrix result",
+    "dimensions": [
+     3,
+     3
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "adjugate 1x1",
+   "args": {
+    "operation": "adjugate",
+    "matrix": [
+     [
+      5
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 \\end{pmatrix}",
+    "summary": "adjugate: 1×1 matrix result",
+    "dimensions": [
+     1,
+     1
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "power square",
+   "args": {
+    "operation": "power",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "exponent": 2
+   },
+   "expect": {
+    "result": [
+     [
+      "7",
+      "10"
+     ],
+     [
+      "15",
+      "22"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 7 & 10 \\\\ 15 & 22 \\end{pmatrix}",
+    "summary": "power: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "power zero",
+   "args": {
+    "operation": "power",
+    "matrix": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "exponent": 0
+   },
+   "expect": {
+    "result": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}",
+    "summary": "power: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "power negative",
+   "args": {
+    "operation": "power",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "exponent": -1
+   },
+   "expect": {
+    "result": [
+     [
+      "-2",
+      "1"
+     ],
+     [
+      "3/2",
+      "-1/2"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -2 & 1 \\\\ \\frac{3}{2} & -\\frac{1}{2} \\end{pmatrix}",
+    "summary": "power: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "power fibonacci 10",
+   "args": {
+    "operation": "pow",
+    "matrix": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "exponent": 10
+   },
+   "expect": {
+    "result": [
+     [
+      "89",
+      "55"
+     ],
+     [
+      "55",
+      "34"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 89 & 55 \\\\ 55 & 34 \\end{pmatrix}",
+    "summary": "power: 2×2 matrix result",
+    "dimensions": [
+     2,
+     2
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "charpoly 2x2",
+   "args": {
+    "operation": "charpoly",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": "λ^2 - 5λ - 2",
+    "result_latex": "\\lambda^{2} - 5\\lambda - 2",
+    "summary": "Characteristic polynomial: λ^2 - 5λ - 2",
+    "dimensions": [
+     2,
+     2
+    ],
+    "coefficients": [
+     "1",
+     "-5",
+     "-2"
+    ],
+    "degree": 2,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "det(A − λI)",
+      "latex": "\\lambda^{2} - 5\\lambda - 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "charpoly diagonal 3x3",
+   "args": {
+    "operation": "charpoly",
+    "matrix": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": "λ^3 - 9λ^2 + 26λ - 24",
+    "result_latex": "\\lambda^{3} - 9\\lambda^{2} + 26\\lambda - 24",
+    "summary": "Characteristic polynomial: λ^3 - 9λ^2 + 26λ - 24",
+    "dimensions": [
+     3,
+     3
+    ],
+    "coefficients": [
+     "1",
+     "-9",
+     "26",
+     "-24"
+    ],
+    "degree": 3,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "det(A − λI)",
+      "latex": "\\lambda^{3} - 9\\lambda^{2} + 26\\lambda - 24"
+     }
+    ]
+   }
+  },
+  {
+   "name": "charpoly 1x1",
+   "args": {
+    "operation": "charpoly",
+    "matrix": [
+     [
+      5
+     ]
+    ]
+   },
+   "expect": {
+    "result": "λ - 5",
+    "result_latex": "\\lambda - 5",
+    "summary": "Characteristic polynomial: λ - 5",
+    "dimensions": [
+     1,
+     1
+    ],
+    "coefficients": [
+     "1",
+     "-5"
+    ],
+    "degree": 1,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "det(A − λI)",
+      "latex": "\\lambda - 5"
+     }
+    ]
+   }
+  },
+  {
+   "name": "charpoly fractions",
+   "args": {
+    "operation": "charpoly",
+    "matrix": [
+     [
+      "1/2",
+      "1/3"
+     ],
+     [
+      "1/4",
+      "1/5"
+     ]
+    ]
+   },
+   "expect": {
+    "result": "λ^2 - (7/10)λ + 1/60",
+    "result_latex": "\\lambda^{2} - \\frac{7}{10}\\lambda + \\frac{1}{60}",
+    "summary": "Characteristic polynomial: λ^2 - (7/10)λ + 1/60",
+    "dimensions": [
+     2,
+     2
+    ],
+    "coefficients": [
+     "1",
+     "-7/10",
+     "1/60"
+    ],
+    "degree": 2,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "det(A − λI)",
+      "latex": "\\lambda^{2} - \\frac{7}{10}\\lambda + \\frac{1}{60}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "nullspace rank 1",
+   "args": {
+    "operation": "nullspace",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      4,
+      6
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      [
+       "-2"
+      ],
+      [
+       "1"
+      ],
+      [
+       "0"
+      ]
+     ],
+     [
+      [
+       "-3"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1"
+      ]
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -2 \\\\ 1 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} -3 \\\\ 0 \\\\ 1 \\end{pmatrix}",
+    "summary": "Nullspace dimension: 2",
+    "dimensions": [
+     2,
+     3
+    ],
+    "nullity": 2,
+    "basis_latex": [
+     "\\begin{pmatrix} -2 \\\\ 1 \\\\ 0 \\end{pmatrix}",
+     "\\begin{pmatrix} -3 \\\\ 0 \\\\ 1 \\end{pmatrix}"
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "nullspace 2x2",
+   "args": {
+    "operation": "nullspace",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      [
+       "-2"
+      ],
+      [
+       "1"
+      ]
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}",
+    "summary": "Nullspace dimension: 1",
+    "dimensions": [
+     2,
+     2
+    ],
+    "nullity": 1,
+    "basis_latex": [
+     "\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}"
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "nullspace invertible",
+   "args": {
+    "operation": "nullspace",
+    "matrix": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "expect": {
+    "result": [],
+    "result_latex": "",
+    "summary": "Nullspace dimension: 0",
+    "dimensions": [
+     2,
+     2
+    ],
+    "nullity": 0,
+    "basis_latex": [],
+    "steps": []
+   }
+  },
+  {
+   "name": "nullspace 1x3",
+   "args": {
+    "operation": "nullspace",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      [
+       "-2"
+      ],
+      [
+       "1"
+      ],
+      [
+       "0"
+      ]
+     ],
+     [
+      [
+       "-3"
+      ],
+      [
+       "0"
+      ],
+      [
+       "1"
+      ]
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -2 \\\\ 1 \\\\ 0 \\end{pmatrix}, \\begin{pmatrix} -3 \\\\ 0 \\\\ 1 \\end{pmatrix}",
+    "summary": "Nullspace dimension: 2",
+    "dimensions": [
+     1,
+     3
+    ],
+    "nullity": 2,
+    "basis_latex": [
+     "\\begin{pmatrix} -2 \\\\ 1 \\\\ 0 \\end{pmatrix}",
+     "\\begin{pmatrix} -3 \\\\ 0 \\\\ 1 \\end{pmatrix}"
+    ],
+    "steps": []
+   }
+  },
+  {
+   "name": "solve 2x2",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "b": [
+     5,
+     10
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1"
+     ],
+     [
+      "3"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}",
+    "summary": "solve: solution vector computed",
+    "dimensions": [
+     2,
+     2
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "nullity": 0,
+    "status": "unique",
+    "consistent": true,
+    "rank": 2,
+    "free_columns": [],
+    "parametric": null,
+    "solution": [
+     [
+      "1"
+     ],
+     [
+      "3"
+     ]
+    ],
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "Row-reduce the augmented matrix [A | b]; solution is the last column.",
+      "latex": "\\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solve 3x3",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      2,
+      5
+     ],
+     [
+      2,
+      5,
+      -1
+     ]
+    ],
+    "b": [
+     6,
+     -4,
+     27
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "5"
+     ],
+     [
+      "3"
+     ],
+     [
+      "-2"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 5 \\\\ 3 \\\\ -2 \\end{pmatrix}",
+    "summary": "solve: solution vector computed",
+    "dimensions": [
+     3,
+     3
+    ],
+    "pivots": [
+     1,
+     2,
+     3
+    ],
+    "nullity": 0,
+    "status": "unique",
+    "consistent": true,
+    "rank": 3,
+    "free_columns": [],
+    "parametric": null,
+    "solution": [
+     [
+      "5"
+     ],
+     [
+      "3"
+     ],
+     [
+      "-2"
+     ]
+    ],
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "Row-reduce the augmented matrix [A | b]; solution is the last column.",
+      "latex": "\\begin{pmatrix} 5 \\\\ 3 \\\\ -2 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solve fractions",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      "1/2",
+      "1/3"
+     ],
+     [
+      "1/4",
+      "1/5"
+     ]
+    ],
+    "b": [
+     1,
+     1
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "-8"
+     ],
+     [
+      "15"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} -8 \\\\ 15 \\end{pmatrix}",
+    "summary": "solve: solution vector computed",
+    "dimensions": [
+     2,
+     2
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "nullity": 0,
+    "status": "unique",
+    "consistent": true,
+    "rank": 2,
+    "free_columns": [],
+    "parametric": null,
+    "solution": [
+     [
+      "-8"
+     ],
+     [
+      "15"
+     ]
+    ],
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "Row-reduce the augmented matrix [A | b]; solution is the last column.",
+      "latex": "\\begin{pmatrix} -8 \\\\ 15 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solve underdetermined",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "b": [
+     1,
+     2
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "-1/3"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "0"
+     ]
+    ],
+    "result_latex": "x = -\\frac{1}{3} + t_1, \\quad y = \\frac{2}{3} - 2t_1, \\quad z = t_1",
+    "summary": "Linear system has infinitely many solutions",
+    "dimensions": [
+     2,
+     3
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "nullity": 1,
+    "status": "infinite",
+    "consistent": true,
+    "rank": 2,
+    "free_columns": [
+     3
+    ],
+    "parametric": {
+     "variables": [
+      "x",
+      "y",
+      "z"
+     ],
+     "parameters": [
+      "t_1"
+     ],
+     "freeColumns": [
+      3
+     ],
+     "particular": [
+      [
+       "-1/3"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "0"
+      ]
+     ],
+     "basis": [
+      [
+       [
+        "1"
+       ],
+       [
+        "-2"
+       ],
+       [
+        "1"
+       ]
+      ]
+     ],
+     "text": "x = -1/3 + t_1, y = 2/3 - 2t_1, z = t_1",
+     "latex": "x = -\\frac{1}{3} + t_1, \\quad y = \\frac{2}{3} - 2t_1, \\quad z = t_1"
+    },
+    "particular": [
+     [
+      "-1/3"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "0"
+     ]
+    ],
+    "nullspace": [
+     [
+      [
+       "1"
+      ],
+      [
+       "-2"
+      ],
+      [
+       "1"
+      ]
+     ]
+    ],
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "Row-reduce the augmented matrix [A | b]; express pivot variables in terms of the free variables.",
+      "latex": "x = -\\frac{1}{3} + t_1, \\quad y = \\frac{2}{3} - 2t_1, \\quad z = t_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solve inconsistent",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "b": [
+     1,
+     2
+    ]
+   },
+   "expect": {
+    "result": null,
+    "result_latex": null,
+    "summary": "Linear system has no solution",
+    "dimensions": [
+     2,
+     2
+    ],
+    "pivots": [
+     1
+    ],
+    "nullity": 0,
+    "status": "inconsistent",
+    "consistent": false,
+    "rank": 1,
+    "free_columns": [],
+    "parametric": null,
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "The augmented matrix contains a contradiction 0 = c with c ≠ 0, so the system has no solution.",
+      "latex": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "solve multiple rhs",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "b": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "1/2",
+      "1"
+     ],
+     [
+      "1",
+      "4/3"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{1}{2} & 1 \\\\ 1 & \\frac{4}{3} \\end{pmatrix}",
+    "summary": "solve: solution vector computed",
+    "dimensions": [
+     2,
+     2
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "nullity": 0,
+    "status": "unique",
+    "consistent": true,
+    "rank": 2,
+    "free_columns": [],
+    "parametric": null,
+    "solution": [
+     [
+      "1/2",
+      "1"
+     ],
+     [
+      "1",
+      "4/3"
+     ]
+    ],
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "Row-reduce the augmented matrix [A | b]; solution is the last column.",
+      "latex": "\\begin{pmatrix} \\frac{1}{2} & 1 \\\\ 1 & \\frac{4}{3} \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solve 1x1",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      5
+     ]
+    ],
+    "b": [
+     10
+    ]
+   },
+   "expect": {
+    "result": [
+     [
+      "2"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 2 \\end{pmatrix}",
+    "summary": "solve: solution vector computed",
+    "dimensions": [
+     1,
+     1
+    ],
+    "pivots": [
+     1
+    ],
+    "nullity": 0,
+    "status": "unique",
+    "consistent": true,
+    "rank": 1,
+    "free_columns": [],
+    "parametric": null,
+    "solution": [
+     [
+      "2"
+     ]
+    ],
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "Row-reduce the augmented matrix [A | b]; solution is the last column.",
+      "latex": "\\begin{pmatrix} 2 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solve row vector b",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "b": "5, 10"
+   },
+   "expect": {
+    "result": [
+     [
+      "1"
+     ],
+     [
+      "3"
+     ]
+    ],
+    "result_latex": "\\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}",
+    "summary": "solve: solution vector computed",
+    "dimensions": [
+     2,
+     2
+    ],
+    "pivots": [
+     1,
+     2
+    ],
+    "nullity": 0,
+    "status": "unique",
+    "consistent": true,
+    "rank": 2,
+    "free_columns": [],
+    "parametric": null,
+    "solution": [
+     [
+      "1"
+     ],
+     [
+      "3"
+     ]
+    ],
+    "steps": [
+     {
+      "rule": "Gaussian elimination",
+      "detail": "Row-reduce the augmented matrix [A | b]; solution is the last column.",
+      "latex": "\\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvalues symmetric 2x2",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "value": "1",
+      "latex": "1",
+      "multiplicity": 1
+     },
+     {
+      "value": "3",
+      "latex": "3",
+      "multiplicity": 1
+     }
+    ],
+    "result_latex": "1, 3",
+    "summary": "Eigenvalues: 1, 3",
+    "dimensions": [
+     2,
+     2
+    ],
+    "exact": true,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "Solve det(A − λI) = 0; characteristic polynomial: \\lambda^{2} - 4\\lambda + 3",
+      "latex": "\\lambda^{2} - 4\\lambda + 3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvalues rotation",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "value": "-i",
+      "latex": "-i",
+      "multiplicity": 1
+     },
+     {
+      "value": "i",
+      "latex": "i",
+      "multiplicity": 1
+     }
+    ],
+    "result_latex": "-i, i",
+    "summary": "Eigenvalues: -i, i",
+    "dimensions": [
+     2,
+     2
+    ],
+    "exact": true,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "Solve det(A − λI) = 0; characteristic polynomial: \\lambda^{2} + 1",
+      "latex": "\\lambda^{2} + 1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvalues defective",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "value": "1",
+      "latex": "1",
+      "multiplicity": 2
+     }
+    ],
+    "result_latex": "1",
+    "summary": "Eigenvalues: 1",
+    "dimensions": [
+     2,
+     2
+    ],
+    "exact": true,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "Solve det(A − λI) = 0; characteristic polynomial: \\lambda^{2} - 2\\lambda + 1",
+      "latex": "\\lambda^{2} - 2\\lambda + 1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvalues triangular repeated",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      1
+     ],
+     [
+      0,
+      0,
+      3
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "value": "2",
+      "latex": "2",
+      "multiplicity": 1
+     },
+     {
+      "value": "3",
+      "latex": "3",
+      "multiplicity": 2
+     }
+    ],
+    "result_latex": "2, 3",
+    "summary": "Eigenvalues: 2, 3",
+    "dimensions": [
+     3,
+     3
+    ],
+    "exact": true,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "Solve det(A − λI) = 0; characteristic polynomial: \\lambda^{3} - 8\\lambda^{2} + 21\\lambda - 18",
+      "latex": "\\lambda^{3} - 8\\lambda^{2} + 21\\lambda - 18"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvalues block rotation",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      2
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "value": "-i",
+      "latex": "-i",
+      "multiplicity": 1
+     },
+     {
+      "value": "i",
+      "latex": "i",
+      "multiplicity": 1
+     },
+     {
+      "value": "2",
+      "latex": "2",
+      "multiplicity": 1
+     }
+    ],
+    "result_latex": "-i, i, 2",
+    "summary": "Eigenvalues: -i, i, 2",
+    "dimensions": [
+     3,
+     3
+    ],
+    "exact": true,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "Solve det(A − λI) = 0; characteristic polynomial: \\lambda^{3} - 2\\lambda^{2} + \\lambda - 2",
+      "latex": "\\lambda^{3} - 2\\lambda^{2} + \\lambda - 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvalues diagonal 3x3",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      5,
+      0,
+      0
+     ],
+     [
+      0,
+      -2,
+      0
+     ],
+     [
+      0,
+      0,
+      5
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "value": "-2",
+      "latex": "-2",
+      "multiplicity": 1
+     },
+     {
+      "value": "5",
+      "latex": "5",
+      "multiplicity": 2
+     }
+    ],
+    "result_latex": "-2, 5",
+    "summary": "Eigenvalues: -2, 5",
+    "dimensions": [
+     3,
+     3
+    ],
+    "exact": true,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "Solve det(A − λI) = 0; characteristic polynomial: \\lambda^{3} - 8\\lambda^{2} + 5\\lambda + 50",
+      "latex": "\\lambda^{3} - 8\\lambda^{2} + 5\\lambda + 50"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvalues 1x1",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      "3/2"
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "value": "3/2",
+      "latex": "\\frac{3}{2}",
+      "multiplicity": 1
+     }
+    ],
+    "result_latex": "\\frac{3}{2}",
+    "summary": "Eigenvalues: 3/2",
+    "dimensions": [
+     1,
+     1
+    ],
+    "exact": true,
+    "steps": [
+     {
+      "rule": "Characteristic polynomial",
+      "detail": "Solve det(A − λI) = 0; characteristic polynomial: \\lambda - \\frac{3}{2}",
+      "latex": "\\lambda - \\frac{3}{2}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenvectors symmetric 2x2",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "eigenvalue": "1",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "-1"
+        ],
+        [
+         "1"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix}"
+      ],
+      "exact": true
+     },
+     {
+      "eigenvalue": "3",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "1"
+        ],
+        [
+         "1"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}"
+      ],
+      "exact": true
+     }
+    ],
+    "result_latex": "\\lambda = 1, \\quad \\lambda = 3",
+    "summary": "λ = 1 (×1); λ = 3 (×1)",
+    "dimensions": [
+     2,
+     2
+    ],
+    "exact": true,
+    "steps": []
+   }
+  },
+  {
+   "name": "eigenvectors rotation",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "eigenvalue": "-i",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "-i"
+        ],
+        [
+         "1"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} -i \\\\ 1 \\end{pmatrix}"
+      ],
+      "exact": true
+     },
+     {
+      "eigenvalue": "i",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "i"
+        ],
+        [
+         "1"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} i \\\\ 1 \\end{pmatrix}"
+      ],
+      "exact": true
+     }
+    ],
+    "result_latex": "\\lambda = -i, \\quad \\lambda = i",
+    "summary": "λ = -i (×1); λ = i (×1)",
+    "dimensions": [
+     2,
+     2
+    ],
+    "exact": true,
+    "steps": []
+   }
+  },
+  {
+   "name": "eigenvectors identity",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "eigenvalue": "1",
+      "multiplicity": 2,
+      "vectors": [
+       [
+        [
+         "1"
+        ],
+        [
+         "0"
+        ]
+       ],
+       [
+        [
+         "0"
+        ],
+        [
+         "1"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}",
+       "\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}"
+      ],
+      "exact": true
+     }
+    ],
+    "result_latex": "\\lambda = 1",
+    "summary": "λ = 1 (×2)",
+    "dimensions": [
+     2,
+     2
+    ],
+    "exact": true,
+    "steps": []
+   }
+  },
+  {
+   "name": "eigenvectors repeated 3x3",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      3
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "eigenvalue": "2",
+      "multiplicity": 2,
+      "vectors": [
+       [
+        [
+         "1"
+        ],
+        [
+         "0"
+        ],
+        [
+         "0"
+        ]
+       ],
+       [
+        [
+         "0"
+        ],
+        [
+         "1"
+        ],
+        [
+         "0"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+       "\\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix}"
+      ],
+      "exact": true
+     },
+     {
+      "eigenvalue": "3",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "0"
+        ],
+        [
+         "0"
+        ],
+        [
+         "1"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}"
+      ],
+      "exact": true
+     }
+    ],
+    "result_latex": "\\lambda = 2, \\quad \\lambda = 3",
+    "summary": "λ = 2 (×2); λ = 3 (×1)",
+    "dimensions": [
+     3,
+     3
+    ],
+    "exact": true,
+    "steps": []
+   }
+  },
+  {
+   "name": "eigenvectors defective",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "eigenvalue": "1",
+      "multiplicity": 2,
+      "vectors": [
+       [
+        [
+         "1"
+        ],
+        [
+         "0"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}"
+      ],
+      "exact": true
+     }
+    ],
+    "result_latex": "\\lambda = 1",
+    "summary": "λ = 1 (×2)",
+    "dimensions": [
+     2,
+     2
+    ],
+    "exact": true,
+    "steps": []
+   }
+  },
+  {
+   "name": "eigenvectors block rotation",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      2
+     ]
+    ]
+   },
+   "expect": {
+    "result": [
+     {
+      "eigenvalue": "-i",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "-i"
+        ],
+        [
+         "1"
+        ],
+        [
+         "0"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} -i \\\\ 1 \\\\ 0 \\end{pmatrix}"
+      ],
+      "exact": true
+     },
+     {
+      "eigenvalue": "i",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "i"
+        ],
+        [
+         "1"
+        ],
+        [
+         "0"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} i \\\\ 1 \\\\ 0 \\end{pmatrix}"
+      ],
+      "exact": true
+     },
+     {
+      "eigenvalue": "2",
+      "multiplicity": 1,
+      "vectors": [
+       [
+        [
+         "0"
+        ],
+        [
+         "0"
+        ],
+        [
+         "1"
+        ]
+       ]
+      ],
+      "vectors_latex": [
+       "\\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}"
+      ],
+      "exact": true
+     }
+    ],
+    "result_latex": "\\lambda = -i, \\quad \\lambda = i, \\quad \\lambda = 2",
+    "summary": "λ = -i (×1); λ = i (×1); λ = 2 (×1)",
+    "dimensions": [
+     3,
+     3
+    ],
+    "exact": true,
+    "steps": []
+   }
+  }
+ ],
+ "matrix_ops_approx_eigenvalues": [
+  {
+   "name": "eigenvalues irrational 2x2",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "values": [
+    [
+     -0.372281323269,
+     0.0
+    ],
+    [
+     5.37228132327,
+     0.0
+    ]
+   ],
+   "tolerance": 1e-08,
+   "multiplicity_sum": 2
+  },
+  {
+   "name": "eigenvalues sqrt2 pair",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "values": [
+    [
+     -1.41421356237,
+     0.0
+    ],
+    [
+     1.41421356237,
+     0.0
+    ]
+   ],
+   "tolerance": 1e-08,
+   "multiplicity_sum": 2
+  },
+  {
+   "name": "eigenvalues cube roots of unity",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "values": [
+    [
+     -0.5,
+     -0.866025403784
+    ],
+    [
+     -0.5,
+     0.866025403784
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "tolerance": 1e-07,
+   "multiplicity_sum": 3
+  },
+  {
+   "name": "eigenvalues companion x4+1",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      0,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "values": [
+    [
+     -0.707106781187,
+     -0.707106781187
+    ],
+    [
+     -0.707106781187,
+     0.707106781187
+    ],
+    [
+     0.707106781187,
+     -0.707106781187
+    ],
+    [
+     0.707106781187,
+     0.707106781187
+    ]
+   ],
+   "tolerance": 1e-06,
+   "multiplicity_sum": 4
+  },
+  {
+   "name": "eigenvalues 3x3 general",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      10
+     ]
+    ]
+   },
+   "values": [
+    [
+     -0.905740179522,
+     0.0
+    ],
+    [
+     0.198246863397,
+     0.0
+    ],
+    [
+     16.7074933161,
+     0.0
+    ]
+   ],
+   "tolerance": 1e-06,
+   "multiplicity_sum": 3
+  },
+  {
+   "name": "eigenvalues 4x4 random",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      4,
+      1,
+      2,
+      0
+     ],
+     [
+      1,
+      3,
+      -1,
+      2
+     ],
+     [
+      2,
+      -1,
+      5,
+      1
+     ],
+     [
+      0,
+      2,
+      1,
+      2
+     ]
+    ]
+   },
+   "values": [
+    [
+     -0.319882668086,
+     0.0
+    ],
+    [
+     2.81900825891,
+     0.0
+    ],
+    [
+     4.79759633985,
+     0.0
+    ],
+    [
+     6.70327806933,
+     0.0
+    ]
+   ],
+   "tolerance": 1e-05,
+   "multiplicity_sum": 4
+  }
+ ],
+ "matrix_ops_verify_eigenvectors": [
+  {
+   "name": "eigenvectors numerical 2x2",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "tolerance": 1e-07
+  },
+  {
+   "name": "eigenvectors general 3x3",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      10
+     ]
+    ]
+   },
+   "tolerance": 1e-06
+  },
+  {
+   "name": "eigenvectors companion x4+1",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      0,
+      0,
+      0,
+      -1
+     ],
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "tolerance": 1e-05
+  },
+  {
+   "name": "eigenvectors cube roots",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "tolerance": 1e-06
+  }
+ ],
+ "vector_ops": [
+  {
+   "name": "dot integers",
+   "args": {
+    "operation": "dot",
+    "a": [
+     1,
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5,
+     6
+    ]
+   },
+   "expect": {
+    "result": "32",
+    "result_latex": "32",
+    "text": "32",
+    "exact": true,
+    "summary": "dot = 32",
+    "dimensions": [
+     3
+    ],
+    "value": "32",
+    "scalar": "32"
+   }
+  },
+  {
+   "name": "dot fractions",
+   "args": {
+    "operation": "dot",
+    "a": [
+     "1/2",
+     "2/3"
+    ],
+    "b": [
+     "3/4",
+     "4/5"
+    ]
+   },
+   "expect": {
+    "result": "109/120",
+    "result_latex": "\\frac{109}{120}",
+    "text": "109/120",
+    "exact": true,
+    "summary": "dot = 109/120",
+    "dimensions": [
+     2
+    ],
+    "value": "109/120",
+    "scalar": "109/120"
+   }
+  },
+  {
+   "name": "dot text",
+   "args": {
+    "operation": "dot",
+    "a": "(1, 2, 3)",
+    "b": "(4, 5, 6)"
+   },
+   "expect": {
+    "result": "32",
+    "result_latex": "32",
+    "text": "32",
+    "exact": true,
+    "summary": "dot = 32",
+    "dimensions": [
+     3
+    ],
+    "value": "32",
+    "scalar": "32"
+   }
+  },
+  {
+   "name": "cross standard",
+   "args": {
+    "operation": "cross",
+    "a": [
+     1,
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5,
+     6
+    ]
+   },
+   "expect": {
+    "result": [
+     "-3",
+     "6",
+     "-3"
+    ],
+    "result_latex": "\\begin{pmatrix} -3 \\\\ 6 \\\\ -3 \\end{pmatrix}",
+    "text": "(-3, 6, -3)",
+    "exact": true,
+    "summary": "cross = (-3, 6, -3)",
+    "dimensions": [
+     3
+    ]
+   }
+  },
+  {
+   "name": "cross basis",
+   "args": {
+    "operation": "cross",
+    "a": [
+     1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0
+    ]
+   },
+   "expect": {
+    "result": [
+     "0",
+     "0",
+     "1"
+    ],
+    "result_latex": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}",
+    "text": "(0, 0, 1)",
+    "exact": true,
+    "summary": "cross = (0, 0, 1)",
+    "dimensions": [
+     3
+    ]
+   }
+  },
+  {
+   "name": "cross angle input",
+   "args": {
+    "operation": "cross",
+    "a": "<1,2,3>",
+    "b": "<0,1,4>"
+   },
+   "expect": {
+    "result": [
+     "5",
+     "-4",
+     "1"
+    ],
+    "result_latex": "\\begin{pmatrix} 5 \\\\ -4 \\\\ 1 \\end{pmatrix}",
+    "text": "(5, -4, 1)",
+    "exact": true,
+    "summary": "cross = (5, -4, 1)",
+    "dimensions": [
+     3
+    ]
+   }
+  },
+  {
+   "name": "norm 3-4-5",
+   "args": {
+    "operation": "norm",
+    "a": [
+     3,
+     4
+    ]
+   },
+   "expect": {
+    "result": "5",
+    "result_latex": "5",
+    "text": "5",
+    "exact": true,
+    "summary": "norm = 5",
+    "dimensions": [
+     2
+    ],
+    "value": "5",
+    "scalar": "5"
+   }
+  },
+  {
+   "name": "norm sqrt2",
+   "args": {
+    "operation": "norm",
+    "a": [
+     1,
+     1
+    ]
+   },
+   "expect": {
+    "result": "1.41421356237",
+    "result_latex": "1.41421356237",
+    "text": "1.41421356237",
+    "exact": false,
+    "summary": "norm = 1.41421356237",
+    "dimensions": [
+     2
+    ],
+    "value": "1.41421356237",
+    "scalar": "1.41421356237"
+   }
+  },
+  {
+   "name": "norm fractions",
+   "args": {
+    "operation": "norm",
+    "a": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ]
+   },
+   "expect": {
+    "result": "1",
+    "result_latex": "1",
+    "text": "1",
+    "exact": true,
+    "summary": "norm = 1",
+    "dimensions": [
+     4
+    ],
+    "value": "1",
+    "scalar": "1"
+   }
+  },
+  {
+   "name": "norm latex column",
+   "args": {
+    "operation": "norm",
+    "a": "\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}"
+   },
+   "expect": {
+    "result": "5",
+    "result_latex": "5",
+    "text": "5",
+    "exact": true,
+    "summary": "norm = 5",
+    "dimensions": [
+     2
+    ],
+    "value": "5",
+    "scalar": "5"
+   }
+  },
+  {
+   "name": "angle orthogonal deg",
+   "args": {
+    "operation": "angle",
+    "a": [
+     1,
+     0
+    ],
+    "b": [
+     0,
+     1
+    ],
+    "unit": "deg"
+   },
+   "expect": {
+    "result": "90",
+    "result_latex": "90",
+    "text": "90",
+    "exact": true,
+    "summary": "angle = 90",
+    "dimensions": [
+     2
+    ],
+    "unit": "deg",
+    "value": "90",
+    "scalar": "90"
+   }
+  },
+  {
+   "name": "angle 45 deg",
+   "args": {
+    "operation": "angle",
+    "a": [
+     1,
+     0
+    ],
+    "b": [
+     1,
+     1
+    ],
+    "unit": "deg"
+   },
+   "expect": {
+    "result": "45",
+    "result_latex": "45",
+    "text": "45",
+    "exact": true,
+    "summary": "angle = 45",
+    "dimensions": [
+     2
+    ],
+    "unit": "deg",
+    "value": "45",
+    "scalar": "45"
+   }
+  },
+  {
+   "name": "angle 45 rad",
+   "args": {
+    "operation": "angle",
+    "a": [
+     1,
+     0
+    ],
+    "b": [
+     1,
+     1
+    ],
+    "unit": "rad"
+   },
+   "expect": {
+    "result": "0.785398163397",
+    "result_latex": "0.785398163397",
+    "text": "0.785398163397",
+    "exact": false,
+    "summary": "angle = 0.785398163397",
+    "dimensions": [
+     2
+    ],
+    "unit": "rad",
+    "value": "0.785398163397",
+    "scalar": "0.785398163397"
+   }
+  },
+  {
+   "name": "angle opposite deg",
+   "args": {
+    "operation": "angle",
+    "a": [
+     1,
+     0
+    ],
+    "b": [
+     -1,
+     0
+    ],
+    "unit": "deg"
+   },
+   "expect": {
+    "result": "180",
+    "result_latex": "180",
+    "text": "180",
+    "exact": true,
+    "summary": "angle = 180",
+    "dimensions": [
+     2
+    ],
+    "unit": "deg",
+    "value": "180",
+    "scalar": "180"
+   }
+  },
+  {
+   "name": "angle 3d grad",
+   "args": {
+    "operation": "angle",
+    "a": [
+     1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0
+    ],
+    "unit": "grad"
+   },
+   "expect": {
+    "result": "100",
+    "result_latex": "100",
+    "text": "100",
+    "exact": true,
+    "summary": "angle = 100",
+    "dimensions": [
+     3
+    ],
+    "unit": "grad",
+    "value": "100",
+    "scalar": "100"
+   }
+  },
+  {
+   "name": "unit 3-4",
+   "args": {
+    "operation": "unit",
+    "a": [
+     3,
+     4
+    ]
+   },
+   "expect": {
+    "result": [
+     "3/5",
+     "4/5"
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{3}{5} \\\\ \\frac{4}{5} \\end{pmatrix}",
+    "text": "(3/5, 4/5)",
+    "exact": true,
+    "summary": "unit = (3/5, 4/5)",
+    "dimensions": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "unit sqrt2",
+   "args": {
+    "operation": "unit",
+    "a": [
+     1,
+     1
+    ]
+   },
+   "expect": {
+    "result": [
+     "0.707106781187",
+     "0.707106781187"
+    ],
+    "result_latex": "\\begin{pmatrix} 0.707106781187 \\\\ 0.707106781187 \\end{pmatrix}",
+    "text": "(0.707106781187, 0.707106781187)",
+    "exact": false,
+    "summary": "unit = (0.707106781187, 0.707106781187)",
+    "dimensions": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "projection",
+   "args": {
+    "operation": "projection",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     3,
+     4
+    ]
+   },
+   "expect": {
+    "result": [
+     "33/25",
+     "44/25"
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{33}{25} \\\\ \\frac{44}{25} \\end{pmatrix}",
+    "text": "(33/25, 44/25)",
+    "exact": true,
+    "summary": "projection = (33/25, 44/25)",
+    "dimensions": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "rejection",
+   "args": {
+    "operation": "rejection",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     3,
+     4
+    ]
+   },
+   "expect": {
+    "result": [
+     "-8/25",
+     "6/25"
+    ],
+    "result_latex": "\\begin{pmatrix} -\\frac{8}{25} \\\\ \\frac{6}{25} \\end{pmatrix}",
+    "text": "(-8/25, 6/25)",
+    "exact": true,
+    "summary": "rejection = (-8/25, 6/25)",
+    "dimensions": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "distance",
+   "args": {
+    "operation": "distance",
+    "a": [
+     1,
+     2,
+     3
+    ],
+    "b": [
+     4,
+     6,
+     8
+    ]
+   },
+   "expect": {
+    "result": "7.07106781187",
+    "result_latex": "7.07106781187",
+    "text": "7.07106781187",
+    "exact": false,
+    "summary": "distance = 7.07106781187",
+    "dimensions": [
+     3
+    ],
+    "value": "7.07106781187",
+    "scalar": "7.07106781187"
+   }
+  },
+  {
+   "name": "vector add",
+   "args": {
+    "operation": "add",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     3,
+     4
+    ]
+   },
+   "expect": {
+    "result": [
+     "4",
+     "6"
+    ],
+    "result_latex": "\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}",
+    "text": "(4, 6)",
+    "exact": true,
+    "summary": "add = (4, 6)",
+    "dimensions": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "vector subtract",
+   "args": {
+    "operation": "subtract",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     3,
+     4
+    ]
+   },
+   "expect": {
+    "result": [
+     "-2",
+     "-2"
+    ],
+    "result_latex": "\\begin{pmatrix} -2 \\\\ -2 \\end{pmatrix}",
+    "text": "(-2, -2)",
+    "exact": true,
+    "summary": "subtract = (-2, -2)",
+    "dimensions": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "vector scale",
+   "args": {
+    "operation": "scale",
+    "a": [
+     1,
+     2
+    ],
+    "k": "3/2"
+   },
+   "expect": {
+    "result": [
+     "3/2",
+     "3"
+    ],
+    "result_latex": "\\begin{pmatrix} \\frac{3}{2} \\\\ 3 \\end{pmatrix}",
+    "text": "(3/2, 3)",
+    "exact": true,
+    "summary": "scale = (3/2, 3)",
+    "dimensions": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "orthogonal true",
+   "args": {
+    "operation": "orthogonal",
+    "a": [
+     1,
+     0
+    ],
+    "b": [
+     0,
+     1
+    ]
+   },
+   "expect": {
+    "result": true,
+    "result_latex": "true",
+    "text": "true",
+    "exact": true,
+    "summary": "orthogonal = true",
+    "dimensions": [
+     2
+    ],
+    "value": true,
+    "scalar": true
+   }
+  },
+  {
+   "name": "orthogonal false",
+   "args": {
+    "operation": "orthogonal",
+    "a": [
+     1,
+     1
+    ],
+    "b": [
+     1,
+     0
+    ]
+   },
+   "expect": {
+    "result": false,
+    "result_latex": "false",
+    "text": "false",
+    "exact": true,
+    "summary": "orthogonal = false",
+    "dimensions": [
+     2
+    ],
+    "value": false,
+    "scalar": false
+   }
+  },
+  {
+   "name": "parallel true",
+   "args": {
+    "operation": "parallel",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     2,
+     4
+    ]
+   },
+   "expect": {
+    "result": true,
+    "result_latex": "true",
+    "text": "true",
+    "exact": true,
+    "summary": "parallel = true",
+    "dimensions": [
+     2
+    ],
+    "value": true,
+    "scalar": true
+   }
+  },
+  {
+   "name": "parallel false",
+   "args": {
+    "operation": "parallel",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     2,
+     5
+    ]
+   },
+   "expect": {
+    "result": false,
+    "result_latex": "false",
+    "text": "false",
+    "exact": true,
+    "summary": "parallel = false",
+    "dimensions": [
+     2
+    ],
+    "value": false,
+    "scalar": false
+   }
+  },
+  {
+   "name": "scalar triple",
+   "args": {
+    "operation": "triple",
+    "a": [
+     1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     1,
+     0
+    ],
+    "c": [
+     0,
+     0,
+     1
+    ]
+   },
+   "expect": {
+    "result": "1",
+    "result_latex": "1",
+    "text": "1",
+    "exact": true,
+    "summary": "triple = 1",
+    "dimensions": [
+     3
+    ],
+    "value": "1",
+    "scalar": "1"
+   }
+  }
+ ],
+ "vector_ops_approx": [
+  {
+   "name": "angle 45 rad approx",
+   "args": {
+    "operation": "angle",
+    "a": [
+     1,
+     0
+    ],
+    "b": [
+     1,
+     1
+    ],
+    "unit": "rad"
+   },
+   "expected_result": "0.785398163397"
+  },
+  {
+   "name": "projection approx",
+   "args": {
+    "operation": "projection",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     1,
+     1
+    ]
+   },
+   "expected_result": [
+    "3/2",
+    "3/2"
+   ]
+  },
+  {
+   "name": "unit approx",
+   "args": {
+    "operation": "unit",
+    "a": [
+     1,
+     1
+    ]
+   },
+   "expected_result": [
+    "0.707106781187",
+    "0.707106781187"
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "name": "singular inverse",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "inverse",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "code": "singular_matrix"
+  },
+  {
+   "name": "non-square determinant",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "determinant",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "non-square inverse",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "inverse",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "non-square trace",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "trace",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "non-square adjugate",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "adjugate",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "non-square power",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "power",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "non-square eigenvalues",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "eigenvalues",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "non-square eigenvectors",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "eigenvectors",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "non-square charpoly",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "charpoly",
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "not_square"
+  },
+  {
+   "name": "multiply missing b",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "multiply",
+    "matrix": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "code": "missing_argument"
+  },
+  {
+   "name": "multiply incompatible",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "multiply",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "b": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "code": "dimension_error"
+  },
+  {
+   "name": "add incompatible",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "add",
+    "matrix": [
+     [
+      1,
+      2
+     ]
+    ],
+    "b": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "code": "dimension_error"
+  },
+  {
+   "name": "subtract missing b",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "subtract",
+    "matrix": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "code": "missing_argument"
+  },
+  {
+   "name": "solve missing b",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "code": "missing_argument"
+  },
+  {
+   "name": "solve incompatible b",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "solve",
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "b": [
+     1,
+     2,
+     3
+    ]
+   },
+   "code": "dimension_error"
+  },
+  {
+   "name": "missing matrix",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "determinant"
+   },
+   "code": "missing_argument"
+  },
+  {
+   "name": "unknown matrix operation",
+   "kind": "matrix_ops",
+   "args": {
+    "operation": "frobnicate",
+    "matrix": [
+     [
+      1
+     ]
+    ]
+   },
+   "code": "unknown_operation"
+  },
+  {
+   "name": "empty matrix text",
+   "kind": "parse_matrix",
+   "input": "",
+   "code": "parse_error"
+  },
+  {
+   "name": "ragged matrix rows",
+   "kind": "parse_matrix",
+   "input": "[[1,2],[3]]",
+   "code": "dimension_error"
+  },
+  {
+   "name": "empty latex cell",
+   "kind": "parse_matrix",
+   "input": "1 & & 2",
+   "code": "parse_error"
+  },
+  {
+   "name": "missing latex end",
+   "kind": "parse_matrix",
+   "input": "\\begin{pmatrix} 1 & 2",
+   "code": "parse_error"
+  },
+  {
+   "name": "bad matrix entry",
+   "kind": "parse_matrix",
+   "input": "1 & foo",
+   "code": "parse_error"
+  },
+  {
+   "name": "bad fraction entry",
+   "kind": "parse_matrix",
+   "input": "1/0 & 2",
+   "code": "division_by_zero"
+  },
+  {
+   "name": "parse scalar division by zero",
+   "kind": "scalar",
+   "expr": "1/0",
+   "code": "division_by_zero"
+  },
+  {
+   "name": "parse scalar unknown function",
+   "kind": "scalar",
+   "expr": "foo(1)",
+   "code": "parse_error"
+  },
+  {
+   "name": "parse scalar unknown symbol",
+   "kind": "scalar",
+   "expr": "x+1",
+   "code": "parse_error"
+  },
+  {
+   "name": "parse scalar unclosed paren",
+   "kind": "scalar",
+   "expr": "sqrt(",
+   "code": "parse_error"
+  },
+  {
+   "name": "parse scalar wrong arity",
+   "kind": "scalar",
+   "expr": "sin()",
+   "code": "arity_error"
+  },
+  {
+   "name": "parse scalar log zero",
+   "kind": "scalar",
+   "expr": "log(0)",
+   "code": "domain_error"
+  },
+  {
+   "name": "parse scalar tan 90 deg",
+   "kind": "scalar",
+   "expr": "tan(90)",
+   "angleMode": "deg",
+   "code": "domain_error"
+  },
+  {
+   "name": "parse scalar negative factorial",
+   "kind": "scalar",
+   "expr": "(-1)!",
+   "code": "domain_error"
+  },
+  {
+   "name": "parse scalar trailing operator",
+   "kind": "scalar",
+   "expr": "1++",
+   "code": "parse_error"
+  },
+  {
+   "name": "vector cross 2d",
+   "kind": "vector_ops",
+   "args": {
+    "operation": "cross",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     3,
+     4
+    ]
+   },
+   "code": "dimension_error"
+  },
+  {
+   "name": "vector missing b",
+   "kind": "vector_ops",
+   "args": {
+    "operation": "dot",
+    "a": [
+     1,
+     2
+    ]
+   },
+   "code": "missing_argument"
+  },
+  {
+   "name": "vector unknown op",
+   "kind": "vector_ops",
+   "args": {
+    "operation": "wobble",
+    "a": [
+     1,
+     2
+    ]
+   },
+   "code": "unknown_operation"
+  },
+  {
+   "name": "vector angle zero",
+   "kind": "vector_ops",
+   "args": {
+    "operation": "angle",
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     1,
+     0
+    ]
+   },
+   "code": "domain_error"
+  },
+  {
+   "name": "vector unit zero",
+   "kind": "vector_ops",
+   "args": {
+    "operation": "unit",
+    "a": [
+     0,
+     0
+    ]
+   },
+   "code": "domain_error"
+  },
+  {
+   "name": "vector dimension mismatch",
+   "kind": "vector_ops",
+   "args": {
+    "operation": "dot",
+    "a": [
+     1,
+     2
+    ],
+    "b": [
+     1,
+     2,
+     3
+    ]
+   },
+   "code": "dimension_error"
+  },
+  {
+   "name": "parse vector empty",
+   "kind": "parse_vector",
+   "input": "",
+   "code": "parse_error"
+  },
+  {
+   "name": "parse vector from 2x2 matrix",
+   "kind": "parse_vector_matrix",
+   "matrix": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "code": "not_vector"
+  }
+ ],
+ "editor_roundtrip": [
+  {
+   "matrix": [
+    [
+     1,
+     "1/2"
+    ],
+    [
+     "-2",
+     "3/4"
+    ]
+   ],
+   "ast": {
+    "type": "matrix",
+    "rows": [
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "1",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ]
+      ]
+     },
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "-",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "4",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "props": {
+     "align": "c",
+     "fence": "paren"
+    }
+   },
+   "expected_ast": {
+    "type": "matrix",
+    "rows": [
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "1",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ]
+      ]
+     },
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "-",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "4",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "props": {
+     "align": "c",
+     "fence": "paren"
+    }
+   },
+   "expected_array": [
+    [
+     "1",
+     "1/2"
+    ],
+    [
+     "-2",
+     "3/4"
+    ]
+   ],
+   "document_type": "math"
+  },
+  {
+   "matrix": [
+    [
+     "1/3",
+     "2+3i"
+    ],
+    [
+     "-i",
+     "5"
+    ]
+   ],
+   "ast": {
+    "type": "matrix",
+    "rows": [
+     {
+      "cells": [
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "1",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "i",
+         "role": "variable"
+        }
+       ]
+      ]
+     },
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "-",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "i",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "5",
+         "role": "number"
+        }
+       ]
+      ]
+     }
+    ],
+    "props": {
+     "align": "c",
+     "fence": "paren"
+    }
+   },
+   "expected_ast": {
+    "type": "matrix",
+    "rows": [
+     {
+      "cells": [
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "1",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "+",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "i",
+         "role": "variable"
+        }
+       ]
+      ]
+     },
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "-",
+         "role": "operator"
+        },
+        {
+         "type": "char",
+         "value": "i",
+         "role": "variable"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "5",
+         "role": "number"
+        }
+       ]
+      ]
+     }
+    ],
+    "props": {
+     "align": "c",
+     "fence": "paren"
+    }
+   },
+   "expected_array": [
+    [
+     "1/3",
+     "2 + 3i"
+    ],
+    [
+     "-i",
+     "5"
+    ]
+   ],
+   "document_type": "math"
+  },
+  {
+   "matrix": [
+    [
+     "sqrt(4)",
+     "2^3"
+    ],
+    [
+     "sqrt(2)",
+     "1.5"
+    ]
+   ],
+   "ast": {
+    "type": "matrix",
+    "rows": [
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "8",
+         "role": "number"
+        }
+       ]
+      ]
+     },
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ".",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "4",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "4",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "5",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "6",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "7",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "props": {
+     "align": "c",
+     "fence": "paren"
+    }
+   },
+   "expected_ast": {
+    "type": "matrix",
+    "rows": [
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "char",
+         "value": "8",
+         "role": "number"
+        }
+       ]
+      ]
+     },
+     {
+      "cells": [
+       [
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": ".",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "4",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "4",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "1",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "5",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "6",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "2",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "3",
+         "role": "number"
+        },
+        {
+         "type": "char",
+         "value": "7",
+         "role": "number"
+        }
+       ],
+       [
+        {
+         "type": "template",
+         "template": "frac",
+         "slots": [
+          [
+           {
+            "type": "char",
+            "value": "3",
+            "role": "number"
+           }
+          ],
+          [
+           {
+            "type": "char",
+            "value": "2",
+            "role": "number"
+           }
+          ]
+         ],
+         "props": {
+          "variant": "bar"
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "props": {
+     "align": "c",
+     "fence": "paren"
+    }
+   },
+   "expected_array": [
+    [
+     "2",
+     "8"
+    ],
+    [
+     "141421356237/100000000000",
+     "3/2"
+    ]
+   ],
+   "document_type": "math"
+  }
+ ],
+ "editor_ast_parse": [
+  {
+   "name": "editor AST with frac/root/script",
+   "ast": {
+    "type": "math",
+    "style": "display",
+    "children": [
+     {
+      "type": "matrix",
+      "rows": [
+       {
+        "cells": [
+         [
+          {
+           "type": "template",
+           "template": "frac",
+           "slots": [
+            [
+             {
+              "type": "char",
+              "value": "1",
+              "role": "number"
+             }
+            ],
+            [
+             {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+             }
+            ]
+           ],
+           "props": {
+            "variant": "bar"
+           }
+          }
+         ],
+         [
+          {
+           "type": "char",
+           "value": "-",
+           "role": "operator"
+          },
+          {
+           "type": "char",
+           "value": "2",
+           "role": "number"
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "type": "template",
+           "template": "root",
+           "slots": [
+            [
+             {
+              "type": "char",
+              "value": "4",
+              "role": "number"
+             }
+            ]
+           ],
+           "props": {
+            "index": false
+           }
+          }
+         ],
+         [
+          {
+           "type": "template",
+           "template": "scripts",
+           "slots": [
+            [
+             {
+              "type": "char",
+              "value": "2",
+              "role": "number"
+             }
+            ],
+            [],
+            [
+             {
+              "type": "char",
+              "value": "3",
+              "role": "number"
+             }
+            ]
+           ],
+           "props": {
+            "hasSub": false,
+            "hasSup": true
+           }
+          }
+         ]
+        ]
+       }
+      ],
+      "props": {
+       "align": "c",
+       "fence": "paren"
+      }
+     }
+    ]
+   },
+   "expected_array": [
+    [
+     "1/2",
+     "-2"
+    ],
+    [
+     "2",
+     "8"
+    ]
+   ]
+  }
+ ]
+}

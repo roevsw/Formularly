@@ -1,0 +1,15 @@
+{
+  "name": "formularly-calculator-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Conformance and acceptance suite for Formularly's scientific calculator engines",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "acceptance": "node run.mjs",
+    "validate": "node run.mjs --validate",
+    "smoke": "node run.mjs --suite examples/smoke --adapter examples/smoke-adapter.mjs --no-self-tests"
+  }
+}

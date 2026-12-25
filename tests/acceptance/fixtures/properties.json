@@ -1,0 +1,121 @@
+[
+  {
+    "id": "properties.rational.add-commutes",
+    "kind": "rational_add_commutes",
+    "description": "Exact fraction addition is commutative for generated fractions.",
+    "iterations": 20,
+    "seed": 101
+  },
+  {
+    "id": "properties.rational.field-laws",
+    "kind": "rational_field_laws",
+    "description": "Associativity of addition and distributivity of multiplication hold for exact fractions.",
+    "iterations": 10,
+    "seed": 102
+  },
+  {
+    "id": "properties.decimal.sum-exact",
+    "kind": "decimal_sum_exact",
+    "description": "Generated finite decimals add exactly with no binary floating-point residue.",
+    "iterations": 25,
+    "seed": 103
+  },
+  {
+    "id": "properties.trig.pythagorean",
+    "kind": "trig_pythagorean",
+    "description": "sin^2(theta)+cos^2(theta)=1 in degree mode for generated angles.",
+    "iterations": 12,
+    "seed": 104
+  },
+  {
+    "id": "properties.log.exp-roundtrip",
+    "kind": "log_exp_roundtrip",
+    "description": "exp(ln x)=x and ln(exp y)=y for generated values.",
+    "iterations": 10,
+    "seed": 105
+  },
+  {
+    "id": "properties.base.roundtrip",
+    "kind": "base_roundtrip",
+    "description": "Decimal, hexadecimal and binary conversions round-trip for generated integers.",
+    "iterations": 8,
+    "seed": 106
+  },
+  {
+    "id": "properties.complex.norm",
+    "kind": "complex_norm",
+    "description": "(a+bi)(a-bi)=a^2+b^2 and |a+bi|=sqrt(a^2+b^2) for generated integers.",
+    "iterations": 12,
+    "seed": 107
+  },
+  {
+    "id": "properties.matrix.inverse-identity",
+    "kind": "matrix_inverse_identity",
+    "description": "A times its inverse is the identity for generated invertible 2x2 integer matrices.",
+    "iterations": 8,
+    "seed": 108
+  },
+  {
+    "id": "properties.statistics.shift",
+    "kind": "statistics_shift",
+    "description": "Shifting data shifts the mean and leaves the standard deviation unchanged.",
+    "iterations": 8,
+    "seed": 109
+  },
+  {
+    "id": "properties.regression.line",
+    "kind": "regression_line_exact",
+    "description": "Linear regression recovers the slope and intercept of generated exact lines.",
+    "iterations": 6,
+    "seed": 110
+  },
+  {
+    "id": "properties.solve.quadratic",
+    "kind": "quadratic_roots",
+    "description": "Solving (x-r1)(x-r2)=0 recovers the generated integer roots.",
+    "iterations": 10,
+    "seed": 111
+  },
+  {
+    "id": "properties.integral.power",
+    "kind": "integral_power",
+    "description": "The definite integral of x^n from 0 to 1 is 1/(n+1) for n=0..6.",
+    "iterations": 7,
+    "seed": 112
+  },
+  {
+    "id": "properties.derivative.polynomial",
+    "kind": "derivative_polynomial",
+    "description": "Symbolic derivatives of generated cubics agree with the power rule at sample points.",
+    "iterations": 8,
+    "seed": 113
+  },
+  {
+    "id": "properties.distribution.inverse-roundtrip",
+    "kind": "distribution_inverse_roundtrip",
+    "description": "CDF(inverseCDF(p)) equals p for continuous distributions and generated parameters.",
+    "iterations": 9,
+    "seed": 114
+  },
+  {
+    "id": "properties.number-theory.gcd-lcm",
+    "kind": "number_theory_gcd_lcm",
+    "description": "gcd(a,b)*lcm(a,b)=a*b for generated positive integers.",
+    "iterations": 10,
+    "seed": 115
+  },
+  {
+    "id": "properties.combinatorics.symmetry",
+    "kind": "combinatorics_symmetry",
+    "description": "nCr(n,k)=nCr(n,n-k) for generated n and k.",
+    "iterations": 10,
+    "seed": 116
+  },
+  {
+    "id": "properties.format.precision-bound",
+    "kind": "decimal_precision_bound",
+    "description": "1/3 rounded to p significant digits is within half a unit in the last place.",
+    "iterations": 8,
+    "seed": 117
+  }
+]

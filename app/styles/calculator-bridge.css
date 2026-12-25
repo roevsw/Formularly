@@ -1,0 +1,227 @@
+/*
+ * Formularly — editor ↔ calculator integration styles.
+ * Uses the design tokens from styles/main.css so light, dark and high-contrast
+ * themes stay in sync with the rest of the application.
+ */
+
+.calc-bridge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.calc-bridge-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  border-radius: 7px;
+  min-height: 30px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.calc-bridge-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.calc-bridge-btn:focus-visible,
+.calc-bridge-drag:focus-visible,
+.calc-bridge-mode:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.calc-bridge-btn.calc-bridge-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary, #ffffff);
+  font-weight: 650;
+}
+
+.calc-bridge-btn.calc-bridge-primary:hover {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: var(--on-primary, #ffffff);
+}
+
+html[data-contrast="high"] .calc-bridge-btn,
+html[data-contrast="high"] .calc-bridge-mode {
+  border: 2px solid var(--border);
+}
+
+.calc-bridge-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.calc-bridge-mode-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.calc-bridge-mode {
+  height: 30px;
+  max-width: 132px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 550;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+.calc-bridge-drag {
+  border-style: dashed;
+  cursor: grab;
+}
+
+.calc-bridge-drag:active {
+  cursor: grabbing;
+}
+
+.calc-bridge-drag.calc-dragging {
+  opacity: .55;
+}
+
+.calc-bridge-status {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editor drop target and hint */
+.calc-editor-card {
+  position: relative;
+}
+
+.calc-editor-dropzone.calc-drop-active {
+  box-shadow: inset 0 0 0 2px var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.calc-drop-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translate(-50%, 6px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 2px dashed var(--primary);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s ease, transform .15s ease;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+
+.calc-drop-hint strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.calc-editor-card.calc-drop-over .calc-drop-hint,
+.calc-editor-card.calc-drop-over .calc-drop-hint[aria-hidden="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Generic calculator-side drop target and drag sources */
+.calc-drop-target {
+  position: relative;
+}
+
+.calc-drop-target.calc-drop-over {
+  outline: 2px dashed var(--primary);
+  outline-offset: -3px;
+  background: var(--primary-soft);
+  border-radius: var(--radius);
+}
+
+.calc-drag-source {
+  cursor: grab;
+}
+
+.calc-drag-source:active {
+  cursor: grabbing;
+}
+
+.calc-drag-source.calc-dragging {
+  opacity: .55;
+}
+
+.calc-history-entry {
+  cursor: grab;
+}
+
+/* Range selection highlight inside the editor SVG */
+.eqe-selection-layer {
+  pointer-events: none;
+}
+
+.eqe-selection-rect {
+  fill: var(--selection);
+  fill-opacity: .72;
+}
+
+html[data-theme="dark"] .eqe-selection-rect {
+  fill: #3b82f6;
+  fill-opacity: .34;
+}
+
+html[data-contrast="high"] .eqe-selection-rect {
+  fill: var(--primary);
+  fill-opacity: .32;
+  stroke: var(--primary);
+  stroke-width: 1;
+}
+
+html[data-contrast="high"][data-theme="dark"] .eqe-selection-rect {
+  fill: #9ec1ff;
+  fill-opacity: .34;
+  stroke: #ffffff;
+}
+
+/* Calculator surface helpers */
+.calc-calculator-surface.calc-drop-over {
+  outline: 2px dashed var(--primary);
+  outline-offset: -4px;
+}
+
+@media (max-width: 880px) {
+  .calc-bridge-group {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .calc-drop-hint {
+    bottom: 60px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-drop-hint {
+    transition: none;
+  }
+}

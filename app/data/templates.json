@@ -1,0 +1,4245 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "fences",
+   "name": "Fences",
+   "icon": "( )",
+   "templates": [
+    {
+     "id": "fence-paren",
+     "name": "Parentheses",
+     "template": "fence",
+     "props": {
+      "left": "(",
+      "right": ")"
+     },
+     "slots": 1,
+     "latex": "\\left( #1 \\right)"
+    },
+    {
+     "id": "fence-bracket",
+     "name": "Square brackets",
+     "template": "fence",
+     "props": {
+      "left": "[",
+      "right": "]"
+     },
+     "slots": 1,
+     "latex": "\\left[ #1 \\right]"
+    },
+    {
+     "id": "fence-brace",
+     "name": "Braces",
+     "template": "fence",
+     "props": {
+      "left": "{",
+      "right": "}"
+     },
+     "slots": 1,
+     "latex": "\\left\\{ #1 \\right\\}"
+    },
+    {
+     "id": "fence-angle",
+     "name": "Angle brackets",
+     "template": "fence",
+     "props": {
+      "left": "⟨",
+      "right": "⟩"
+     },
+     "slots": 1,
+     "latex": "\\left\\langle #1 \\right\\rangle"
+    },
+    {
+     "id": "fence-abs",
+     "name": "Absolute value",
+     "template": "fence",
+     "props": {
+      "left": "|",
+      "right": "|"
+     },
+     "slots": 1,
+     "latex": "\\left| #1 \\right|"
+    },
+    {
+     "id": "fence-norm",
+     "name": "Norm",
+     "template": "fence",
+     "props": {
+      "left": "‖",
+      "right": "‖"
+     },
+     "slots": 1,
+     "latex": "\\left\\| #1 \\right\\|"
+    },
+    {
+     "id": "fence-floor",
+     "name": "Floor",
+     "template": "fence",
+     "props": {
+      "left": "⌊",
+      "right": "⌋"
+     },
+     "slots": 1,
+     "latex": "\\left\\lfloor #1 \\right\\rfloor"
+    },
+    {
+     "id": "fence-ceil",
+     "name": "Ceiling",
+     "template": "fence",
+     "props": {
+      "left": "⌈",
+      "right": "⌉"
+     },
+     "slots": 1,
+     "latex": "\\left\\lceil #1 \\right\\rceil"
+    },
+    {
+     "id": "fence-double",
+     "name": "Double brackets",
+     "template": "fence",
+     "props": {
+      "left": "⟦",
+      "right": "⟧"
+     },
+     "slots": 1,
+     "latex": "\\left\\llbracket #1 \\right\\rrbracket"
+    },
+    {
+     "id": "fence-left",
+     "name": "Left only",
+     "template": "fence",
+     "props": {
+      "left": "(",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left( #1 \\right."
+    },
+    {
+     "id": "fence-right",
+     "name": "Right only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": ")"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right)"
+    },
+    {
+     "id": "fence-mixed",
+     "name": "Mixed",
+     "template": "fence",
+     "props": {
+      "left": "[",
+      "right": ")"
+     },
+     "slots": 1,
+     "latex": "\\left[ #1 \\right)"
+    },
+    {
+     "id": "fence-int-closed-open",
+     "name": "[a, b)",
+     "template": "fence",
+     "props": {
+      "left": "[",
+      "right": ")"
+     },
+     "slots": 1,
+     "latex": "\\left[ #1 \\right)",
+     "example": "a, b"
+    },
+    {
+     "id": "fence-int-open-closed",
+     "name": "(a, b]",
+     "template": "fence",
+     "props": {
+      "left": "(",
+      "right": "]"
+     },
+     "slots": 1,
+     "latex": "\\left( #1 \\right]",
+     "example": "a, b"
+    },
+    {
+     "id": "fence-cases",
+     "name": "Cases / piecewise",
+     "template": "cases",
+     "props": {},
+     "slots": 2,
+     "latex": "\\begin{cases} #1 \\\\ #2 \\end{cases}"
+    },
+    {
+     "id": "fence-bra",
+     "name": "Dirac bra",
+     "template": "fence",
+     "props": {
+      "left": "⟨",
+      "right": "|"
+     },
+     "slots": 1,
+     "latex": "\\langle #1 |"
+    },
+    {
+     "id": "fence-ket",
+     "name": "Dirac ket",
+     "template": "fence",
+     "props": {
+      "left": "|",
+      "right": "⟩"
+     },
+     "slots": 1,
+     "latex": "| #1 \\rangle"
+    },
+    {
+     "id": "fence-braket",
+     "name": "Bra-ket",
+     "template": "fence",
+     "props": {
+      "left": "⟨",
+      "right": "⟩",
+      "middle": "|"
+     },
+     "slots": 2,
+     "latex": "\\langle #1 | #2 \\rangle"
+    },
+    {
+     "id": "fence-left-bracket",
+     "name": "Left bracket only",
+     "template": "fence",
+     "props": {
+      "left": "[",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left[ #1 \\right."
+    },
+    {
+     "id": "fence-right-bracket",
+     "name": "Right bracket only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "]"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right]"
+    },
+    {
+     "id": "fence-left-brace",
+     "name": "Left brace only",
+     "template": "fence",
+     "props": {
+      "left": "{",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left\\{ #1 \\right."
+    },
+    {
+     "id": "fence-right-brace",
+     "name": "Right brace only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "}"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right\\}"
+    },
+    {
+     "id": "fence-left-angle",
+     "name": "Left angle bracket only",
+     "template": "fence",
+     "props": {
+      "left": "⟨",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left\\langle #1 \\right."
+    },
+    {
+     "id": "fence-right-angle",
+     "name": "Right angle bracket only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "⟩"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right\\rangle"
+    },
+    {
+     "id": "fence-left-bar",
+     "name": "Left bar only",
+     "template": "fence",
+     "props": {
+      "left": "|",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left| #1 \\right."
+    },
+    {
+     "id": "fence-right-bar",
+     "name": "Right bar only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "|"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right|"
+    },
+    {
+     "id": "fence-left-double",
+     "name": "Left double bar only",
+     "template": "fence",
+     "props": {
+      "left": "‖",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left\\| #1 \\right."
+    },
+    {
+     "id": "fence-right-double",
+     "name": "Right double bar only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "‖"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right\\|"
+    },
+    {
+     "id": "fence-left-floor",
+     "name": "Left floor only",
+     "template": "fence",
+     "props": {
+      "left": "⌊",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left\\lfloor #1 \\right."
+    },
+    {
+     "id": "fence-right-floor",
+     "name": "Right floor only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "⌋"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right\\rfloor"
+    },
+    {
+     "id": "fence-left-ceil",
+     "name": "Left ceiling only",
+     "template": "fence",
+     "props": {
+      "left": "⌈",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left\\lceil #1 \\right."
+    },
+    {
+     "id": "fence-right-ceil",
+     "name": "Right ceiling only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "⌉"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right\\rceil"
+    },
+    {
+     "id": "fence-left-dbracket",
+     "name": "Left double bracket only",
+     "template": "fence",
+     "props": {
+      "left": "⟦",
+      "right": ""
+     },
+     "slots": 1,
+     "latex": "\\left\\llbracket #1 \\right."
+    },
+    {
+     "id": "fence-right-dbracket",
+     "name": "Right double bracket only",
+     "template": "fence",
+     "props": {
+      "left": "",
+      "right": "⟧"
+     },
+     "slots": 1,
+     "latex": "\\left. #1 \\right\\rrbracket"
+    }
+   ]
+  },
+  {
+   "id": "fractions",
+   "name": "Fractions",
+   "icon": "a/b",
+   "templates": [
+    {
+     "id": "frac",
+     "name": "Fraction",
+     "template": "frac",
+     "props": {
+      "variant": "bar"
+     },
+     "slots": 2,
+     "latex": "\\frac{#1}{#2}"
+    },
+    {
+     "id": "frac-piece",
+     "name": "Piece fraction",
+     "template": "frac",
+     "props": {
+      "variant": "piece"
+     },
+     "slots": 2,
+     "latex": "{\\textstyle \\frac{#1}{#2}}"
+    },
+    {
+     "id": "frac-slash",
+     "name": "Slash fraction",
+     "template": "frac",
+     "props": {
+      "variant": "slash"
+     },
+     "slots": 2,
+     "latex": "{}^{#1}\\!/\\!_{#2}"
+    },
+    {
+     "id": "frac-beveled",
+     "name": "Beveled fraction",
+     "template": "frac",
+     "props": {
+      "variant": "beveled"
+     },
+     "slots": 2,
+     "latex": "\\frac{#1}{#2}"
+    },
+    {
+     "id": "frac-continued",
+     "name": "Continued fraction",
+     "template": "frac",
+     "props": {
+      "variant": "bar",
+      "continued": true
+     },
+     "slots": 2,
+     "latex": "a_0 + \\cfrac{1}{a_1 + \\cfrac{1}{a_2}}"
+    },
+    {
+     "id": "mixed",
+     "name": "Mixed number",
+     "template": "mixed",
+     "props": {},
+     "slots": 2,
+     "latex": "#1\\frac{#2}{#3}"
+    },
+    {
+     "id": "binom",
+     "name": "Binomial",
+     "template": "binom",
+     "props": {},
+     "slots": 2,
+     "latex": "\\binom{#1}{#2}"
+    },
+    {
+     "id": "sqrt",
+     "name": "Square root",
+     "template": "root",
+     "props": {},
+     "slots": 1,
+     "latex": "\\sqrt{#1}"
+    },
+    {
+     "id": "root-nth",
+     "name": "nth root",
+     "template": "root",
+     "props": {
+      "index": true
+     },
+     "slots": 2,
+     "latex": "\\sqrt[#2]{#1}"
+    },
+    {
+     "id": "root-cube",
+     "name": "Cube root",
+     "template": "root",
+     "props": {
+      "index": true,
+      "indexValue": "3"
+     },
+     "slots": 2,
+     "latex": "\\sqrt[3]{#1}"
+    },
+    {
+     "id": "longdiv",
+     "name": "Long division",
+     "template": "longdiv",
+     "props": {},
+     "slots": 2,
+     "latex": "\\longdiv{#1}{#2}"
+    }
+   ]
+  },
+  {
+   "id": "scripts",
+   "name": "Scripts",
+   "icon": "x²",
+   "templates": [
+    {
+     "id": "sup",
+     "name": "Superscript",
+     "template": "scripts",
+     "props": {
+      "hasSup": true
+     },
+     "slots": 2,
+     "latex": "#1^{#2}"
+    },
+    {
+     "id": "sub",
+     "name": "Subscript",
+     "template": "scripts",
+     "props": {
+      "hasSub": true
+     },
+     "slots": 2,
+     "latex": "#1_{#2}"
+    },
+    {
+     "id": "subsup",
+     "name": "Sub + superscript",
+     "template": "scripts",
+     "props": {
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 3,
+     "latex": "#1_{#2}^{#3}"
+    },
+    {
+     "id": "presup",
+     "name": "Pre-superscript",
+     "template": "scripts",
+     "props": {
+      "pre": true,
+      "hasSup": true
+     },
+     "slots": 2,
+     "latex": "{}^{#2}#1"
+    },
+    {
+     "id": "presub",
+     "name": "Pre-subscript",
+     "template": "scripts",
+     "props": {
+      "pre": true,
+      "hasSub": true
+     },
+     "slots": 2,
+     "latex": "{}_{#2}#1"
+    },
+    {
+     "id": "presubsup",
+     "name": "Pre sub + super",
+     "template": "scripts",
+     "props": {
+      "pre": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 3,
+     "latex": "{}_{#2}^{#3}#1"
+    },
+    {
+     "id": "tensor",
+     "name": "Tensor (4 corners)",
+     "template": "scripts",
+     "props": {
+      "pre": true,
+      "hasSub": true,
+      "hasSup": true,
+      "post": true
+     },
+     "slots": 5,
+     "latex": "{}_{#2}^{#3}#1_{#4}^{#5}"
+    },
+    {
+     "id": "stacked",
+     "name": "Stacked scripts",
+     "template": "scripts",
+     "props": {
+      "hasSub": true,
+      "hasSup": true,
+      "stacked": true
+     },
+     "slots": 3,
+     "latex": "#1_{#2}^{#3}"
+    }
+   ]
+  },
+  {
+   "id": "nary",
+   "name": "Sums & Integrals",
+   "icon": "∑∫",
+   "templates": [
+    {
+     "id": "sum",
+     "name": "Sum",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "auto",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\sum_{#2}^{#3} #1"
+    },
+    {
+     "id": "sum-limits",
+     "name": "Sum (above/below)",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\sum\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "sum-inline",
+     "name": "Sum (inline)",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\sum\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "prod",
+     "name": "Product",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "auto",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\prod_{#2}^{#3} #1"
+    },
+    {
+     "id": "coprod",
+     "name": "Coproduct",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "auto",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\coprod_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigcup",
+     "name": "Union",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "auto",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcup_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigcap",
+     "name": "Intersection",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "auto",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcap_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigoplus",
+     "name": "Direct sum",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "auto",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigoplus_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigotimes",
+     "name": "Tensor product",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "auto",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigotimes_{#2}^{#3} #1"
+    },
+    {
+     "id": "int",
+     "name": "Integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∫",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\int #1"
+    },
+    {
+     "id": "int-def",
+     "name": "Integral with limits",
+     "template": "nary",
+     "props": {
+      "op": "∫",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\int_{#2}^{#3} #1"
+    },
+    {
+     "id": "int-def-abovebelow",
+     "name": "Integral (above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∫",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\int\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "int-lower",
+     "name": "Integral (lower limit)",
+     "template": "nary",
+     "props": {
+      "op": "∫",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\int_{#2} #1"
+    },
+    {
+     "id": "int-upper",
+     "name": "Integral (upper limit)",
+     "template": "nary",
+     "props": {
+      "op": "∫",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\int^{#3} #1"
+    },
+    {
+     "id": "int-lower-below",
+     "name": "Integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∫",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\int\\limits_{#2} #1"
+    },
+    {
+     "id": "int-upper-above",
+     "name": "Integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∫",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\int\\limits^{#3} #1"
+    },
+    {
+     "id": "iint",
+     "name": "Double integral",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iint_{#2}^{#3} #1"
+    },
+    {
+     "id": "iiint",
+     "name": "Triple integral",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiint_{#2}^{#3} #1"
+    },
+    {
+     "id": "oint",
+     "name": "Contour integral",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oint_{#2}^{#3} #1"
+    },
+    {
+     "id": "oiint",
+     "name": "Surface integral",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiint_{#2}^{#3} #1"
+    },
+    {
+     "id": "oiiint",
+     "name": "Volume integral",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint_{#2}^{#3} #1"
+    },
+    {
+     "id": "oint-clockwise",
+     "name": "Clockwise integral",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱}_{#2}^{#3} #1"
+    },
+    {
+     "id": "oint-cw-contour",
+     "name": "Clockwise contour",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲}_{#2}^{#3} #1"
+    },
+    {
+     "id": "oint-ccw-contour",
+     "name": "Counterclockwise contour",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳}_{#2}^{#3} #1"
+    },
+    {
+     "id": "custom-op",
+     "name": "Any symbol as large op",
+     "template": "nary",
+     "props": {
+      "op": "◆",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{◆}\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "iint-none",
+     "name": "Double integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\iint #1"
+    },
+    {
+     "id": "iint-lower",
+     "name": "Double integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\iint_{#2} #1"
+    },
+    {
+     "id": "iint-upper",
+     "name": "Double integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iint^{#3} #1"
+    },
+    {
+     "id": "iint-beside",
+     "name": "Double integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iint_{#2}^{#3} #1"
+    },
+    {
+     "id": "iint-lower-below",
+     "name": "Double integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\iint\\limits_{#2} #1"
+    },
+    {
+     "id": "iint-upper-above",
+     "name": "Double integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iint\\limits^{#3} #1"
+    },
+    {
+     "id": "iint-abovebelow",
+     "name": "Double integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∬",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iint\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "iiint-none",
+     "name": "Triple integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\iiint #1"
+    },
+    {
+     "id": "iiint-lower",
+     "name": "Triple integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\iiint_{#2} #1"
+    },
+    {
+     "id": "iiint-upper",
+     "name": "Triple integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiint^{#3} #1"
+    },
+    {
+     "id": "iiint-beside",
+     "name": "Triple integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiint_{#2}^{#3} #1"
+    },
+    {
+     "id": "iiint-lower-below",
+     "name": "Triple integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\iiint\\limits_{#2} #1"
+    },
+    {
+     "id": "iiint-upper-above",
+     "name": "Triple integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiint\\limits^{#3} #1"
+    },
+    {
+     "id": "iiint-abovebelow",
+     "name": "Triple integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∭",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiint\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "iiiint-none",
+     "name": "Quadruple integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⨌",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\iiiint #1"
+    },
+    {
+     "id": "iiiint-lower",
+     "name": "Quadruple integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨌",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\iiiint_{#2} #1"
+    },
+    {
+     "id": "iiiint-upper",
+     "name": "Quadruple integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨌",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiiint^{#3} #1"
+    },
+    {
+     "id": "iiiint-beside",
+     "name": "Quadruple integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨌",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiiint_{#2}^{#3} #1"
+    },
+    {
+     "id": "iiiint-lower-below",
+     "name": "Quadruple integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "⨌",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\iiiint\\limits_{#2} #1"
+    },
+    {
+     "id": "iiiint-upper-above",
+     "name": "Quadruple integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "⨌",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiiint\\limits^{#3} #1"
+    },
+    {
+     "id": "iiiint-abovebelow",
+     "name": "Quadruple integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⨌",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\iiiint\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "oint-none",
+     "name": "Contour integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\oint #1"
+    },
+    {
+     "id": "oint-lower",
+     "name": "Contour integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\oint_{#2} #1"
+    },
+    {
+     "id": "oint-upper",
+     "name": "Contour integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oint^{#3} #1"
+    },
+    {
+     "id": "oint-beside",
+     "name": "Contour integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oint_{#2}^{#3} #1"
+    },
+    {
+     "id": "oint-lower-below",
+     "name": "Contour integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\oint\\limits_{#2} #1"
+    },
+    {
+     "id": "oint-upper-above",
+     "name": "Contour integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oint\\limits^{#3} #1"
+    },
+    {
+     "id": "oint-abovebelow",
+     "name": "Contour integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∮",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oint\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "oiint-none",
+     "name": "Surface integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\oiint #1"
+    },
+    {
+     "id": "oiint-lower",
+     "name": "Surface integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\oiint_{#2} #1"
+    },
+    {
+     "id": "oiint-upper",
+     "name": "Surface integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiint^{#3} #1"
+    },
+    {
+     "id": "oiint-beside",
+     "name": "Surface integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiint_{#2}^{#3} #1"
+    },
+    {
+     "id": "oiint-lower-below",
+     "name": "Surface integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\oiint\\limits_{#2} #1"
+    },
+    {
+     "id": "oiint-upper-above",
+     "name": "Surface integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiint\\limits^{#3} #1"
+    },
+    {
+     "id": "oiint-abovebelow",
+     "name": "Surface integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∯",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiint\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "oiiint-none",
+     "name": "Volume integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint #1"
+    },
+    {
+     "id": "oiiint-lower",
+     "name": "Volume integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint_{#2} #1"
+    },
+    {
+     "id": "oiiint-upper",
+     "name": "Volume integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint^{#3} #1"
+    },
+    {
+     "id": "oiiint-beside",
+     "name": "Volume integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint_{#2}^{#3} #1"
+    },
+    {
+     "id": "oiiint-lower-below",
+     "name": "Volume integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint\\limits_{#2} #1"
+    },
+    {
+     "id": "oiiint-upper-above",
+     "name": "Volume integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint\\limits^{#3} #1"
+    },
+    {
+     "id": "oiiint-abovebelow",
+     "name": "Volume integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∰",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\oiiint\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "cwint-none",
+     "name": "Clockwise integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱} #1"
+    },
+    {
+     "id": "cwint-lower",
+     "name": "Clockwise integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱}_{#2} #1"
+    },
+    {
+     "id": "cwint-upper",
+     "name": "Clockwise integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱}^{#3} #1"
+    },
+    {
+     "id": "cwint-beside",
+     "name": "Clockwise integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱}_{#2}^{#3} #1"
+    },
+    {
+     "id": "cwint-lower-below",
+     "name": "Clockwise integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱}\\limits_{#2} #1"
+    },
+    {
+     "id": "cwint-upper-above",
+     "name": "Clockwise integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱}\\limits^{#3} #1"
+    },
+    {
+     "id": "cwint-abovebelow",
+     "name": "Clockwise integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∱",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∱}\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "cwcontour-none",
+     "name": "Clockwise contour integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲} #1"
+    },
+    {
+     "id": "cwcontour-lower",
+     "name": "Clockwise contour integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲}_{#2} #1"
+    },
+    {
+     "id": "cwcontour-upper",
+     "name": "Clockwise contour integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲}^{#3} #1"
+    },
+    {
+     "id": "cwcontour-beside",
+     "name": "Clockwise contour integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲}_{#2}^{#3} #1"
+    },
+    {
+     "id": "cwcontour-lower-below",
+     "name": "Clockwise contour integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲}\\limits_{#2} #1"
+    },
+    {
+     "id": "cwcontour-upper-above",
+     "name": "Clockwise contour integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲}\\limits^{#3} #1"
+    },
+    {
+     "id": "cwcontour-abovebelow",
+     "name": "Clockwise contour integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∲",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∲}\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "ccwcontour-none",
+     "name": "Counterclockwise contour integral (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "auto",
+      "integral": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳} #1"
+    },
+    {
+     "id": "ccwcontour-lower",
+     "name": "Counterclockwise contour integral (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "auto",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳}_{#2} #1"
+    },
+    {
+     "id": "ccwcontour-upper",
+     "name": "Counterclockwise contour integral (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "auto",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳}^{#3} #1"
+    },
+    {
+     "id": "ccwcontour-beside",
+     "name": "Counterclockwise contour integral (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "scripts",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳}_{#2}^{#3} #1"
+    },
+    {
+     "id": "ccwcontour-lower-below",
+     "name": "Counterclockwise contour integral (lower limit below)",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳}\\limits_{#2} #1"
+    },
+    {
+     "id": "ccwcontour-upper-above",
+     "name": "Counterclockwise contour integral (upper limit above)",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳}\\limits^{#3} #1"
+    },
+    {
+     "id": "ccwcontour-abovebelow",
+     "name": "Counterclockwise contour integral (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∳",
+      "limits": "abovebelow",
+      "integral": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{∳}\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "sum-none",
+     "name": "Sum (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\sum #1"
+    },
+    {
+     "id": "sum-lower",
+     "name": "Sum (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\sum_{#2} #1"
+    },
+    {
+     "id": "sum-upper",
+     "name": "Sum (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\sum^{#3} #1"
+    },
+    {
+     "id": "sum-lower-beside",
+     "name": "Sum (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\sum\\nolimits_{#2} #1"
+    },
+    {
+     "id": "sum-upper-beside",
+     "name": "Sum (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∑",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\sum\\nolimits^{#3} #1"
+    },
+    {
+     "id": "prod-none",
+     "name": "Product (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\prod #1"
+    },
+    {
+     "id": "prod-lower",
+     "name": "Product (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\prod_{#2} #1"
+    },
+    {
+     "id": "prod-upper",
+     "name": "Product (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\prod^{#3} #1"
+    },
+    {
+     "id": "prod-abovebelow",
+     "name": "Product (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\prod\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "prod-beside",
+     "name": "Product (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\prod\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "prod-lower-beside",
+     "name": "Product (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\prod\\nolimits_{#2} #1"
+    },
+    {
+     "id": "prod-upper-beside",
+     "name": "Product (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∏",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\prod\\nolimits^{#3} #1"
+    },
+    {
+     "id": "coprod-none",
+     "name": "Coproduct (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\coprod #1"
+    },
+    {
+     "id": "coprod-lower",
+     "name": "Coproduct (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\coprod_{#2} #1"
+    },
+    {
+     "id": "coprod-upper",
+     "name": "Coproduct (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\coprod^{#3} #1"
+    },
+    {
+     "id": "coprod-abovebelow",
+     "name": "Coproduct (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\coprod\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "coprod-beside",
+     "name": "Coproduct (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\coprod\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "coprod-lower-beside",
+     "name": "Coproduct (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\coprod\\nolimits_{#2} #1"
+    },
+    {
+     "id": "coprod-upper-beside",
+     "name": "Coproduct (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∐",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\coprod\\nolimits^{#3} #1"
+    },
+    {
+     "id": "bigcup-none",
+     "name": "Union (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\bigcup #1"
+    },
+    {
+     "id": "bigcup-lower",
+     "name": "Union (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigcup_{#2} #1"
+    },
+    {
+     "id": "bigcup-upper",
+     "name": "Union (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcup^{#3} #1"
+    },
+    {
+     "id": "bigcup-abovebelow",
+     "name": "Union (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcup\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigcup-beside",
+     "name": "Union (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcup\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigcup-lower-beside",
+     "name": "Union (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigcup\\nolimits_{#2} #1"
+    },
+    {
+     "id": "bigcup-upper-beside",
+     "name": "Union (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋃",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcup\\nolimits^{#3} #1"
+    },
+    {
+     "id": "bigcap-none",
+     "name": "Intersection (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\bigcap #1"
+    },
+    {
+     "id": "bigcap-lower",
+     "name": "Intersection (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigcap_{#2} #1"
+    },
+    {
+     "id": "bigcap-upper",
+     "name": "Intersection (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcap^{#3} #1"
+    },
+    {
+     "id": "bigcap-abovebelow",
+     "name": "Intersection (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcap\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigcap-beside",
+     "name": "Intersection (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcap\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigcap-lower-beside",
+     "name": "Intersection (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigcap\\nolimits_{#2} #1"
+    },
+    {
+     "id": "bigcap-upper-beside",
+     "name": "Intersection (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋂",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigcap\\nolimits^{#3} #1"
+    },
+    {
+     "id": "cup-none",
+     "name": "Set union (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∪",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cup} #1"
+    },
+    {
+     "id": "cup-lower",
+     "name": "Set union (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∪",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cup}_{#2} #1"
+    },
+    {
+     "id": "cup-upper",
+     "name": "Set union (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∪",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cup}^{#3} #1"
+    },
+    {
+     "id": "cup-abovebelow",
+     "name": "Set union (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∪",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cup}\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "cup-beside",
+     "name": "Set union (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∪",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cup}\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "cup-lower-beside",
+     "name": "Set union (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∪",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cup}\\nolimits_{#2} #1"
+    },
+    {
+     "id": "cup-upper-beside",
+     "name": "Set union (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∪",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cup}\\nolimits^{#3} #1"
+    },
+    {
+     "id": "cap-none",
+     "name": "Set intersection (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "∩",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cap} #1"
+    },
+    {
+     "id": "cap-lower",
+     "name": "Set intersection (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∩",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cap}_{#2} #1"
+    },
+    {
+     "id": "cap-upper",
+     "name": "Set intersection (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "∩",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cap}^{#3} #1"
+    },
+    {
+     "id": "cap-abovebelow",
+     "name": "Set intersection (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "∩",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cap}\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "cap-beside",
+     "name": "Set intersection (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "∩",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cap}\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "cap-lower-beside",
+     "name": "Set intersection (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∩",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cap}\\nolimits_{#2} #1"
+    },
+    {
+     "id": "cap-upper-beside",
+     "name": "Set intersection (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "∩",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\mathop{\\cap}\\nolimits^{#3} #1"
+    },
+    {
+     "id": "bigoplus-none",
+     "name": "Direct sum (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\bigoplus #1"
+    },
+    {
+     "id": "bigoplus-lower",
+     "name": "Direct sum (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigoplus_{#2} #1"
+    },
+    {
+     "id": "bigoplus-upper",
+     "name": "Direct sum (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigoplus^{#3} #1"
+    },
+    {
+     "id": "bigoplus-abovebelow",
+     "name": "Direct sum (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigoplus\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigoplus-beside",
+     "name": "Direct sum (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigoplus\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigoplus-lower-beside",
+     "name": "Direct sum (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigoplus\\nolimits_{#2} #1"
+    },
+    {
+     "id": "bigoplus-upper-beside",
+     "name": "Direct sum (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨁",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigoplus\\nolimits^{#3} #1"
+    },
+    {
+     "id": "bigotimes-none",
+     "name": "Tensor product (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\bigotimes #1"
+    },
+    {
+     "id": "bigotimes-lower",
+     "name": "Tensor product (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigotimes_{#2} #1"
+    },
+    {
+     "id": "bigotimes-upper",
+     "name": "Tensor product (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigotimes^{#3} #1"
+    },
+    {
+     "id": "bigotimes-abovebelow",
+     "name": "Tensor product (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigotimes\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigotimes-beside",
+     "name": "Tensor product (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigotimes\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigotimes-lower-beside",
+     "name": "Tensor product (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigotimes\\nolimits_{#2} #1"
+    },
+    {
+     "id": "bigotimes-upper-beside",
+     "name": "Tensor product (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨂",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigotimes\\nolimits^{#3} #1"
+    },
+    {
+     "id": "bigvee-none",
+     "name": "Join (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⋁",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\bigvee #1"
+    },
+    {
+     "id": "bigvee-lower",
+     "name": "Join (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋁",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigvee_{#2} #1"
+    },
+    {
+     "id": "bigvee-upper",
+     "name": "Join (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋁",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigvee^{#3} #1"
+    },
+    {
+     "id": "bigvee-abovebelow",
+     "name": "Join (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⋁",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigvee\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigvee-beside",
+     "name": "Join (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋁",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigvee\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigvee-lower-beside",
+     "name": "Join (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋁",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigvee\\nolimits_{#2} #1"
+    },
+    {
+     "id": "bigvee-upper-beside",
+     "name": "Join (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋁",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigvee\\nolimits^{#3} #1"
+    },
+    {
+     "id": "bigwedge-none",
+     "name": "Meet (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⋀",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\bigwedge #1"
+    },
+    {
+     "id": "bigwedge-lower",
+     "name": "Meet (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋀",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigwedge_{#2} #1"
+    },
+    {
+     "id": "bigwedge-upper",
+     "name": "Meet (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⋀",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigwedge^{#3} #1"
+    },
+    {
+     "id": "bigwedge-abovebelow",
+     "name": "Meet (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⋀",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigwedge\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigwedge-beside",
+     "name": "Meet (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋀",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigwedge\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigwedge-lower-beside",
+     "name": "Meet (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋀",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigwedge\\nolimits_{#2} #1"
+    },
+    {
+     "id": "bigwedge-upper-beside",
+     "name": "Meet (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⋀",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigwedge\\nolimits^{#3} #1"
+    },
+    {
+     "id": "biguplus-none",
+     "name": "Multiset union (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⨄",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\biguplus #1"
+    },
+    {
+     "id": "biguplus-lower",
+     "name": "Multiset union (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨄",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\biguplus_{#2} #1"
+    },
+    {
+     "id": "biguplus-upper",
+     "name": "Multiset union (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨄",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\biguplus^{#3} #1"
+    },
+    {
+     "id": "biguplus-abovebelow",
+     "name": "Multiset union (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⨄",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\biguplus\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "biguplus-beside",
+     "name": "Multiset union (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨄",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\biguplus\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "biguplus-lower-beside",
+     "name": "Multiset union (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨄",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\biguplus\\nolimits_{#2} #1"
+    },
+    {
+     "id": "biguplus-upper-beside",
+     "name": "Multiset union (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨄",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\biguplus\\nolimits^{#3} #1"
+    },
+    {
+     "id": "bigsqcup-none",
+     "name": "Disjoint union (no limits)",
+     "template": "nary",
+     "props": {
+      "op": "⨆",
+      "limits": "auto"
+     },
+     "slots": 4,
+     "latex": "\\bigsqcup #1"
+    },
+    {
+     "id": "bigsqcup-lower",
+     "name": "Disjoint union (lower limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨆",
+      "limits": "auto",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigsqcup_{#2} #1"
+    },
+    {
+     "id": "bigsqcup-upper",
+     "name": "Disjoint union (upper limit only)",
+     "template": "nary",
+     "props": {
+      "op": "⨆",
+      "limits": "auto",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigsqcup^{#3} #1"
+    },
+    {
+     "id": "bigsqcup-abovebelow",
+     "name": "Disjoint union (limits above / below)",
+     "template": "nary",
+     "props": {
+      "op": "⨆",
+      "limits": "abovebelow",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigsqcup\\limits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigsqcup-beside",
+     "name": "Disjoint union (limits beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨆",
+      "limits": "scripts",
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigsqcup\\nolimits_{#2}^{#3} #1"
+    },
+    {
+     "id": "bigsqcup-lower-beside",
+     "name": "Disjoint union (lower limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨆",
+      "limits": "scripts",
+      "hasSub": true
+     },
+     "slots": 4,
+     "latex": "\\bigsqcup\\nolimits_{#2} #1"
+    },
+    {
+     "id": "bigsqcup-upper-beside",
+     "name": "Disjoint union (upper limit beside)",
+     "template": "nary",
+     "props": {
+      "op": "⨆",
+      "limits": "scripts",
+      "hasSup": true
+     },
+     "slots": 4,
+     "latex": "\\bigsqcup\\nolimits^{#3} #1"
+    }
+   ]
+  },
+  {
+   "id": "accents",
+   "name": "Accents",
+   "icon": "x̂",
+   "templates": [
+    {
+     "id": "acc-dot",
+     "name": "Dot",
+     "template": "accent",
+     "props": {
+      "kind": "dot"
+     },
+     "slots": 1,
+     "latex": "\\dot{#1}"
+    },
+    {
+     "id": "acc-ddot",
+     "name": "Double dot",
+     "template": "accent",
+     "props": {
+      "kind": "ddot"
+     },
+     "slots": 1,
+     "latex": "\\ddot{#1}"
+    },
+    {
+     "id": "acc-dddot",
+     "name": "Triple dot",
+     "template": "accent",
+     "props": {
+      "kind": "dddot"
+     },
+     "slots": 1,
+     "latex": "\\dddot{#1}"
+    },
+    {
+     "id": "acc-hat",
+     "name": "Hat",
+     "template": "accent",
+     "props": {
+      "kind": "hat"
+     },
+     "slots": 1,
+     "latex": "\\hat{#1}"
+    },
+    {
+     "id": "acc-widehat",
+     "name": "Wide hat",
+     "template": "accent",
+     "props": {
+      "kind": "widehat"
+     },
+     "slots": 1,
+     "latex": "\\widehat{#1}"
+    },
+    {
+     "id": "acc-tilde",
+     "name": "Tilde",
+     "template": "accent",
+     "props": {
+      "kind": "tilde"
+     },
+     "slots": 1,
+     "latex": "\\tilde{#1}"
+    },
+    {
+     "id": "acc-widetilde",
+     "name": "Wide tilde",
+     "template": "accent",
+     "props": {
+      "kind": "widetilde"
+     },
+     "slots": 1,
+     "latex": "\\widetilde{#1}"
+    },
+    {
+     "id": "acc-bar",
+     "name": "Bar",
+     "template": "accent",
+     "props": {
+      "kind": "bar"
+     },
+     "slots": 1,
+     "latex": "\\bar{#1}"
+    },
+    {
+     "id": "acc-vec",
+     "name": "Vector arrow",
+     "template": "accent",
+     "props": {
+      "kind": "vec"
+     },
+     "slots": 1,
+     "latex": "\\vec{#1}"
+    },
+    {
+     "id": "acc-check",
+     "name": "Check",
+     "template": "accent",
+     "props": {
+      "kind": "check"
+     },
+     "slots": 1,
+     "latex": "\\check{#1}"
+    },
+    {
+     "id": "acc-breve",
+     "name": "Breve",
+     "template": "accent",
+     "props": {
+      "kind": "breve"
+     },
+     "slots": 1,
+     "latex": "\\breve{#1}"
+    },
+    {
+     "id": "acc-ring",
+     "name": "Ring",
+     "template": "accent",
+     "props": {
+      "kind": "ring"
+     },
+     "slots": 1,
+     "latex": "\\mathring{#1}"
+    },
+    {
+     "id": "acc-leftarrow",
+     "name": "Left arrow",
+     "template": "accent",
+     "props": {
+      "kind": "overleftarrow"
+     },
+     "slots": 1,
+     "latex": "\\overleftarrow{#1}"
+    },
+    {
+     "id": "acc-rightarrow",
+     "name": "Right arrow",
+     "template": "accent",
+     "props": {
+      "kind": "overrightarrow"
+     },
+     "slots": 1,
+     "latex": "\\overrightarrow{#1}"
+    },
+    {
+     "id": "acc-leftrightarrow",
+     "name": "Bidirectional arrow",
+     "template": "accent",
+     "props": {
+      "kind": "overleftrightarrow"
+     },
+     "slots": 1,
+     "latex": "\\overleftrightarrow{#1}"
+    },
+    {
+     "id": "acc-underdot",
+     "name": "Under dot",
+     "template": "accent",
+     "props": {
+      "kind": "underdot"
+     },
+     "slots": 1,
+     "latex": "\\dotunder{#1}"
+    },
+    {
+     "id": "acc-underbar",
+     "name": "Under bar",
+     "template": "accent",
+     "props": {
+      "kind": "underbar"
+     },
+     "slots": 1,
+     "latex": "\\underline{#1}"
+    },
+    {
+     "id": "acc-undertilde",
+     "name": "Under tilde",
+     "template": "accent",
+     "props": {
+      "kind": "undertilde"
+     },
+     "slots": 1,
+     "latex": "\\undertilde{#1}"
+    },
+    {
+     "id": "acc-prime",
+     "name": "Prime",
+     "template": "accent",
+     "props": {
+      "kind": "prime"
+     },
+     "slots": 1,
+     "latex": "{#1}'"
+    },
+    {
+     "id": "acc-not",
+     "name": "Not / slash",
+     "template": "accent",
+     "props": {
+      "kind": "not"
+     },
+     "slots": 1,
+     "latex": "\\not{#1}"
+    },
+    {
+     "id": "acc-overstrike",
+     "name": "Overstrike",
+     "template": "strike",
+     "props": {
+      "kind": "single"
+     },
+     "slots": 1,
+     "latex": "\\cancel{#1}"
+    },
+    {
+     "id": "acc-doublestrike",
+     "name": "Double strike",
+     "template": "strike",
+     "props": {
+      "kind": "double"
+     },
+     "slots": 1,
+     "latex": "\\xcancel{#1}"
+    },
+    {
+     "id": "acc-cross",
+     "name": "Cross out",
+     "template": "strike",
+     "props": {
+      "kind": "cross"
+     },
+     "slots": 1,
+     "latex": "\\bcancel{#1}"
+    },
+    {
+     "id": "acc-underarrow",
+     "name": "Under arrow",
+     "template": "accent",
+     "props": {
+      "kind": "underarrow"
+     },
+     "slots": 1,
+     "latex": "\\underrightarrow{#1}"
+    },
+    {
+     "id": "acc-underleftarrow",
+     "name": "Under left arrow",
+     "template": "accent",
+     "props": {
+      "kind": "underleftarrow"
+     },
+     "slots": 1,
+     "latex": "\\underleftarrow{#1}"
+    }
+   ]
+  },
+  {
+   "id": "overunder",
+   "name": "Over / Under",
+   "icon": "x̅",
+   "templates": [
+    {
+     "id": "overline",
+     "name": "Overline",
+     "template": "overunder",
+     "props": {
+      "kind": "overline"
+     },
+     "slots": 1,
+     "latex": "\\overline{#1}"
+    },
+    {
+     "id": "underline",
+     "name": "Underline",
+     "template": "overunder",
+     "props": {
+      "kind": "underline"
+     },
+     "slots": 1,
+     "latex": "\\underline{#1}"
+    },
+    {
+     "id": "overbrace",
+     "name": "Overbrace with label",
+     "template": "overunder",
+     "props": {
+      "kind": "overbrace"
+     },
+     "slots": 2,
+     "latex": "\\overbrace{#1}^{#2}"
+    },
+    {
+     "id": "underbrace",
+     "name": "Underbrace with label",
+     "template": "overunder",
+     "props": {
+      "kind": "underbrace"
+     },
+     "slots": 2,
+     "latex": "\\underbrace{#1}_{#2}"
+    },
+    {
+     "id": "overarrow",
+     "name": "Over arrow",
+     "template": "overunder",
+     "props": {
+      "kind": "overarrow"
+     },
+     "slots": 1,
+     "latex": "\\overrightarrow{#1}"
+    },
+    {
+     "id": "underarrow",
+     "name": "Under arrow",
+     "template": "overunder",
+     "props": {
+      "kind": "underarrow"
+     },
+     "slots": 1,
+     "latex": "\\underrightarrow{#1}"
+    },
+    {
+     "id": "overset",
+     "name": "Overset",
+     "template": "overunder",
+     "props": {
+      "kind": "overset"
+     },
+     "slots": 2,
+     "latex": "\\overset{#2}{#1}"
+    },
+    {
+     "id": "underset",
+     "name": "Underset",
+     "template": "overunder",
+     "props": {
+      "kind": "underset"
+     },
+     "slots": 2,
+     "latex": "\\underset{#2}{#1}"
+    },
+    {
+     "id": "stackrel",
+     "name": "Stacked relation",
+     "template": "overunder",
+     "props": {
+      "kind": "stackrel"
+     },
+     "slots": 2,
+     "latex": "\\stackrel{#2}{#1}"
+    },
+    {
+     "id": "overbrace-nolabel",
+     "name": "Overbrace (no label)",
+     "template": "overunder",
+     "props": {
+      "kind": "overbrace",
+      "hasLabel": false
+     },
+     "slots": 1,
+     "latex": "\\overbrace{#1}"
+    },
+    {
+     "id": "underbrace-nolabel",
+     "name": "Underbrace (no label)",
+     "template": "overunder",
+     "props": {
+      "kind": "underbrace",
+      "hasLabel": false
+     },
+     "slots": 1,
+     "latex": "\\underbrace{#1}"
+    },
+    {
+     "id": "overleftarrow",
+     "name": "Over left arrow",
+     "template": "overunder",
+     "props": {
+      "kind": "overleftarrow"
+     },
+     "slots": 1,
+     "latex": "\\overleftarrow{#1}"
+    },
+    {
+     "id": "underleftarrow",
+     "name": "Under left arrow",
+     "template": "overunder",
+     "props": {
+      "kind": "underleftarrow"
+     },
+     "slots": 1,
+     "latex": "\\underleftarrow{#1}"
+    }
+   ]
+  },
+  {
+   "id": "arrows",
+   "name": "Arrows",
+   "icon": "→",
+   "templates": [
+    {
+     "id": "arrow-right-above",
+     "name": "Right arrow, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "rightarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xrightarrow{#1}"
+    },
+    {
+     "id": "arrow-right-below",
+     "name": "Right arrow, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "rightarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xrightarrow[#2]{}"
+    },
+    {
+     "id": "arrow-right",
+     "name": "Right arrow, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "rightarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xrightarrow[#2]{#1}"
+    },
+    {
+     "id": "arrow-left-above",
+     "name": "Left arrow, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "leftarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xleftarrow{#1}"
+    },
+    {
+     "id": "arrow-left-below",
+     "name": "Left arrow, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "leftarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xleftarrow[#2]{}"
+    },
+    {
+     "id": "arrow-left",
+     "name": "Left arrow, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "leftarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xleftarrow[#2]{#1}"
+    },
+    {
+     "id": "arrow-both-above",
+     "name": "Bidirectional, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "leftrightarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xleftrightarrow{#1}"
+    },
+    {
+     "id": "arrow-both-below",
+     "name": "Bidirectional, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "leftrightarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xleftrightarrow[#2]{}"
+    },
+    {
+     "id": "arrow-both",
+     "name": "Bidirectional, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "leftrightarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xleftrightarrow[#2]{#1}"
+    },
+    {
+     "id": "arrow-double-above",
+     "name": "Double arrow, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "Rightarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xRightarrow{#1}"
+    },
+    {
+     "id": "arrow-double-below",
+     "name": "Double arrow, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "Rightarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xRightarrow[#2]{}"
+    },
+    {
+     "id": "arrow-double",
+     "name": "Double arrow, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "Rightarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xRightarrow[#2]{#1}"
+    },
+    {
+     "id": "arrow-doubleleft-above",
+     "name": "Double left, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "Leftarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xLeftarrow{#1}"
+    },
+    {
+     "id": "arrow-doubleleft-below",
+     "name": "Double left, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "Leftarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xLeftarrow[#2]{}"
+    },
+    {
+     "id": "arrow-doubleleft",
+     "name": "Double left, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "Leftarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xLeftarrow[#2]{#1}"
+    },
+    {
+     "id": "arrow-doubleboth-above",
+     "name": "Double bidirectional, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "Leftrightarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xLeftrightarrow{#1}"
+    },
+    {
+     "id": "arrow-doubleboth-below",
+     "name": "Double bidirectional, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "Leftrightarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xLeftrightarrow[#2]{}"
+    },
+    {
+     "id": "arrow-doubleboth",
+     "name": "Double bidirectional, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "Leftrightarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xLeftrightarrow[#2]{#1}"
+    },
+    {
+     "id": "arrow-harpoonright-above",
+     "name": "Right harpoon, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "rightharpoonup",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xrightharpoonup{#1}"
+    },
+    {
+     "id": "arrow-harpoonright-below",
+     "name": "Right harpoon, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "rightharpoonup",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xrightharpoonup[#2]{}"
+    },
+    {
+     "id": "arrow-harpoonright",
+     "name": "Right harpoon, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "rightharpoonup",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xrightharpoonup[#2]{#1}"
+    },
+    {
+     "id": "arrow-harpoonleft-above",
+     "name": "Left harpoon, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "leftharpoonup",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xleftharpoonup{#1}"
+    },
+    {
+     "id": "arrow-harpoonleft-below",
+     "name": "Left harpoon, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "leftharpoonup",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xleftharpoonup[#2]{}"
+    },
+    {
+     "id": "arrow-harpoonleft",
+     "name": "Left harpoon, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "leftharpoonup",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xleftharpoonup[#2]{#1}"
+    },
+    {
+     "id": "arrow-mapsto-above",
+     "name": "Maps to, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "mapsto",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xmapsto{#1}"
+    },
+    {
+     "id": "arrow-mapsto-below",
+     "name": "Maps to, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "mapsto",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xmapsto[#2]{}"
+    },
+    {
+     "id": "arrow-mapsto",
+     "name": "Maps to, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "mapsto",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xmapsto[#2]{#1}"
+    },
+    {
+     "id": "arrow-longright-above",
+     "name": "Long right arrow, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "longrightarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\longrightarrow"
+    },
+    {
+     "id": "arrow-longright-below",
+     "name": "Long right arrow, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "longrightarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\longrightarrow"
+    },
+    {
+     "id": "arrow-longright",
+     "name": "Long right arrow, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "longrightarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\longrightarrow"
+    },
+    {
+     "id": "arrow-longboth-above",
+     "name": "Long bidirectional, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "longleftrightarrow",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\longleftrightarrow"
+    },
+    {
+     "id": "arrow-longboth-below",
+     "name": "Long bidirectional, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "longleftrightarrow",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\longleftrightarrow"
+    },
+    {
+     "id": "arrow-longboth",
+     "name": "Long bidirectional, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "longleftrightarrow",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\longleftrightarrow"
+    },
+    {
+     "id": "arrow-equilibrium-above",
+     "name": "Equilibrium arrow, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "equilibrium",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xrightleftharpoons{#1}"
+    },
+    {
+     "id": "arrow-equilibrium-below",
+     "name": "Equilibrium arrow, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "equilibrium",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xrightleftharpoons[#2]{}"
+    },
+    {
+     "id": "arrow-equilibrium",
+     "name": "Equilibrium arrow, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "equilibrium",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xrightleftharpoons[#2]{#1}"
+    },
+    {
+     "id": "arrow-longequal-above",
+     "name": "Long equals, label above",
+     "template": "arrow",
+     "props": {
+      "kind": "longequal",
+      "hasAbove": true,
+      "hasBelow": false
+     },
+     "slots": 2,
+     "latex": "\\xlongequal{#1}"
+    },
+    {
+     "id": "arrow-longequal-below",
+     "name": "Long equals, label below",
+     "template": "arrow",
+     "props": {
+      "kind": "longequal",
+      "hasAbove": false,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xlongequal[#2]{}"
+    },
+    {
+     "id": "arrow-longequal",
+     "name": "Long equals, labels above and below",
+     "template": "arrow",
+     "props": {
+      "kind": "longequal",
+      "hasAbove": true,
+      "hasBelow": true
+     },
+     "slots": 2,
+     "latex": "\\xlongequal[#2]{#1}"
+    }
+   ]
+  },
+  {
+   "id": "matrices",
+   "name": "Matrices",
+   "icon": "▦",
+   "templates": [
+    {
+     "id": "mat-2x2",
+     "name": "2×2 matrix",
+     "template": "matrix",
+     "props": {
+      "rows": 2,
+      "cols": 2,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 4,
+     "latex": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}"
+    },
+    {
+     "id": "mat-3x3",
+     "name": "3×3 matrix",
+     "template": "matrix",
+     "props": {
+      "rows": 3,
+      "cols": 3,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 9,
+     "latex": "\\begin{matrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{matrix}"
+    },
+    {
+     "id": "mat-1x2",
+     "name": "1×2 row",
+     "template": "matrix",
+     "props": {
+      "rows": 1,
+      "cols": 2,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 2,
+     "latex": "\\begin{matrix} a & b \\end{matrix}"
+    },
+    {
+     "id": "mat-2x1",
+     "name": "2×1 column",
+     "template": "matrix",
+     "props": {
+      "rows": 2,
+      "cols": 1,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 2,
+     "latex": "\\begin{matrix} a \\\\ b \\end{matrix}"
+    },
+    {
+     "id": "mat-aug",
+     "name": "Matrix with a column line",
+     "template": "matrix",
+     "props": {
+      "rows": 2,
+      "cols": 3,
+      "align": "c",
+      "fence": null,
+      "colLines": [
+       {
+        "after": 1,
+        "style": "solid"
+       }
+      ]
+     },
+     "slots": 6,
+     "latex": "\\begin{array}{cc|c} a & b & c \\\\ d & e & f \\end{array}"
+    },
+    {
+     "id": "mat-3x3-l",
+     "name": "Left-aligned 3×3",
+     "template": "matrix",
+     "props": {
+      "rows": 3,
+      "cols": 3,
+      "align": "l",
+      "fence": null
+     },
+     "slots": 9,
+     "latex": "\\begin{array}{lll} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{array}"
+    },
+    {
+     "id": "mat-3x3-r",
+     "name": "Right-aligned 3×3",
+     "template": "matrix",
+     "props": {
+      "rows": 3,
+      "cols": 3,
+      "align": "r",
+      "fence": null
+     },
+     "slots": 9,
+     "latex": "\\begin{array}{rrr} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{array}"
+    },
+    {
+     "id": "mat-custom",
+     "name": "Variable-size matrix…",
+     "template": "matrix",
+     "props": {
+      "rows": 3,
+      "cols": 3,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 9,
+     "latex": "\\begin{matrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{matrix}",
+     "variable": true
+    },
+    {
+     "id": "mat-1x1",
+     "name": "1×1 matrix",
+     "template": "matrix",
+     "props": {
+      "rows": 1,
+      "cols": 1,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 1,
+     "latex": "\\begin{matrix} a \\end{matrix}"
+    },
+    {
+     "id": "mat-2x3",
+     "name": "2×3 matrix",
+     "template": "matrix",
+     "props": {
+      "rows": 2,
+      "cols": 3,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 6,
+     "latex": "\\begin{matrix} a & b & c \\\\ d & e & f \\end{matrix}"
+    },
+    {
+     "id": "mat-3x2",
+     "name": "3×2 matrix",
+     "template": "matrix",
+     "props": {
+      "rows": 3,
+      "cols": 2,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 6,
+     "latex": "\\begin{matrix} a & b \\\\ c & d \\\\ e & f \\end{matrix}"
+    },
+    {
+     "id": "mat-4x4",
+     "name": "4×4 matrix",
+     "template": "matrix",
+     "props": {
+      "rows": 4,
+      "cols": 4,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 16,
+     "latex": "\\begin{matrix} a & b & c & d \\\\ e & f & g & h \\\\ i & j & k & l \\\\ m & n & o & p \\end{matrix}"
+    },
+    {
+     "id": "mat-vec-row3",
+     "name": "1×3 row",
+     "template": "matrix",
+     "props": {
+      "rows": 1,
+      "cols": 3,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 3,
+     "latex": "\\begin{matrix} a & b & c \\end{matrix}"
+    },
+    {
+     "id": "mat-vec-col3",
+     "name": "3×1 column",
+     "template": "matrix",
+     "props": {
+      "rows": 3,
+      "cols": 1,
+      "align": "c",
+      "fence": null
+     },
+     "slots": 3,
+     "latex": "\\begin{matrix} a \\\\ b \\\\ c \\end{matrix}"
+    }
+   ]
+  },
+  {
+   "id": "piles",
+   "name": "Piles",
+   "icon": "⋮",
+   "templates": [
+    {
+     "id": "pile-2",
+     "name": "2-line pile",
+     "template": "pile",
+     "props": {
+      "rows": 2,
+      "align": "c"
+     },
+     "slots": 2,
+     "latex": "\\begin{gathered} #1 \\\\ #2 \\end{gathered}"
+    },
+    {
+     "id": "pile-3",
+     "name": "3-line pile",
+     "template": "pile",
+     "props": {
+      "rows": 3,
+      "align": "c"
+     },
+     "slots": 3,
+     "latex": "\\begin{gathered} #1 \\\\ #2 \\\\ #3 \\end{gathered}"
+    },
+    {
+     "id": "pile-left",
+     "name": "Left-aligned pile",
+     "template": "pile",
+     "props": {
+      "rows": 2,
+      "align": "l"
+     },
+     "slots": 2,
+     "latex": "\\begin{array}{l} #1 \\\\ #2 \\end{array}"
+    },
+    {
+     "id": "pile-right",
+     "name": "Right-aligned pile",
+     "template": "pile",
+     "props": {
+      "rows": 2,
+      "align": "r"
+     },
+     "slots": 2,
+     "latex": "\\begin{array}{r} #1 \\\\ #2 \\end{array}"
+    },
+    {
+     "id": "system",
+     "name": "System of equations",
+     "template": "cases",
+     "props": {
+      "left": "{",
+      "right": ""
+     },
+     "slots": 2,
+     "latex": "\\begin{cases} #1 \\\\ #2 \\end{cases}"
+    },
+    {
+     "id": "align",
+     "name": "Aligned equations",
+     "template": "pile",
+     "props": {
+      "rows": 2,
+      "align": "al"
+     },
+     "slots": 2,
+     "latex": "\\begin{aligned} #1 &= #2 \\\\ #3 &= #4 \\end{aligned}"
+    },
+    {
+     "id": "matrix-array",
+     "name": "Equation array",
+     "template": "pile",
+     "props": {
+      "rows": 2,
+      "align": "l"
+     },
+     "slots": 2,
+     "latex": "\\begin{eqnarray} #1 \\\\ #2 \\end{eqnarray}"
+    }
+   ]
+  },
+  {
+   "id": "boxes",
+   "name": "Boxes",
+   "icon": "▭",
+   "templates": [
+    {
+     "id": "box-rect",
+     "name": "Box",
+     "template": "box",
+     "props": {
+      "shape": "rect"
+     },
+     "slots": 1,
+     "latex": "\\boxed{#1}"
+    },
+    {
+     "id": "box-rounded",
+     "name": "Rounded box",
+     "template": "box",
+     "props": {
+      "shape": "rounded"
+     },
+     "slots": 1,
+     "latex": "\\boxed{#1}"
+    },
+    {
+     "id": "box-circle",
+     "name": "Circle",
+     "template": "box",
+     "props": {
+      "shape": "circle"
+     },
+     "slots": 1,
+     "latex": "\\boxed{#1}"
+    },
+    {
+     "id": "box-color",
+     "name": "Colored box",
+     "template": "box",
+     "props": {
+      "shape": "rect",
+      "fill": "#fff3bf",
+      "stroke": "#b7791f"
+     },
+     "slots": 1,
+     "latex": "\\colorbox{#fff3bf}{#1}"
+    },
+    {
+     "id": "strike",
+     "name": "Strike-through",
+     "template": "strike",
+     "props": {
+      "kind": "single"
+     },
+     "slots": 1,
+     "latex": "\\cancel{#1}"
+    },
+    {
+     "id": "strike-double",
+     "name": "Double strike-through",
+     "template": "strike",
+     "props": {
+      "kind": "double"
+     },
+     "slots": 1,
+     "latex": "\\xcancel{#1}"
+    },
+    {
+     "id": "strike-cross",
+     "name": "Cross out",
+     "template": "strike",
+     "props": {
+      "kind": "cross"
+     },
+     "slots": 1,
+     "latex": "\\bcancel{#1}"
+    }
+   ]
+  },
+  {
+   "id": "spaces",
+   "name": "Spaces",
+   "icon": "␣",
+   "templates": [
+    {
+     "id": "space-thin",
+     "name": "Thin (3/18 em)",
+     "template": "space",
+     "props": {
+      "width": "thin"
+     },
+     "slots": 0,
+     "latex": "\\,"
+    },
+    {
+     "id": "space-medium",
+     "name": "Medium (4/18 em)",
+     "template": "space",
+     "props": {
+      "width": "medium"
+     },
+     "slots": 0,
+     "latex": "\\:"
+    },
+    {
+     "id": "space-thick",
+     "name": "Thick (5/18 em)",
+     "template": "space",
+     "props": {
+      "width": "thick"
+     },
+     "slots": 0,
+     "latex": "\\;"
+    },
+    {
+     "id": "space-quad",
+     "name": "Quad (1 em)",
+     "template": "space",
+     "props": {
+      "width": "quad"
+     },
+     "slots": 0,
+     "latex": "\\quad"
+    },
+    {
+     "id": "space-negthin",
+     "name": "Negative thin (-3/18 em)",
+     "template": "space",
+     "props": {
+      "width": "negthin"
+     },
+     "slots": 0,
+     "latex": "\\!"
+    },
+    {
+     "id": "space-custom",
+     "name": "Custom space…",
+     "template": "space",
+     "props": {
+      "width": "custom",
+      "em": 0.5
+     },
+     "slots": 0,
+     "latex": "\\hspace{0.5em}"
+    }
+   ]
+  },
+  {
+   "id": "chemistry",
+   "name": "Chemistry",
+   "icon": "⚗",
+   "templates": [
+    {
+     "id": "chem-formula",
+     "name": "Chemical formula",
+     "template": "chem-formula",
+     "props": {},
+     "slots": 1,
+     "latex": "\\ce{H2O}"
+    },
+    {
+     "id": "chem-equation",
+     "name": "Reaction equation",
+     "template": "chem-equation",
+     "props": {},
+     "slots": 1,
+     "latex": "\\ce{2H2 + O2 -> 2H2O}"
+    },
+    {
+     "id": "chem-arrow-reversible",
+     "name": "Equilibrium arrow",
+     "template": "arrow",
+     "props": {
+      "kind": "equilibrium"
+     },
+     "slots": 2,
+     "latex": "\\ce{<=>}"
+    },
+    {
+     "id": "chem-arrow-conditions",
+     "name": "Arrow with conditions",
+     "template": "arrow",
+     "props": {
+      "kind": "rightarrow"
+     },
+     "slots": 2,
+     "latex": "\\xrightarrow[#2]{#1}"
+    },
+    {
+     "id": "chem-isotope",
+     "name": "Isotope",
+     "template": "scripts",
+     "props": {
+      "pre": true,
+      "hasSub": true,
+      "hasSup": true
+     },
+     "slots": 3,
+     "latex": "{}^{#2}_{#3}#1"
+    },
+    {
+     "id": "chem-structure",
+     "name": "Structural formula",
+     "template": "chem-structure",
+     "props": {
+      "smiles": "CCO"
+     },
+     "slots": 0,
+     "latex": "\\chemfig{CCO}"
+    },
+    {
+     "id": "chem-lewis",
+     "name": "Lewis structure",
+     "template": "lewis",
+     "props": {
+      "element": "O"
+     },
+     "slots": 0,
+     "latex": "\\ce{[O]}"
+    },
+    {
+     "id": "chem-orbital",
+     "name": "Orbital diagram",
+     "template": "orbital",
+     "props": {
+      "config": "1s2 2s2 2p3"
+     },
+     "slots": 0,
+     "latex": "\\orbital{1s2 2s2 2p3}"
+    },
+    {
+     "id": "chem-electron",
+     "name": "Electron configuration",
+     "template": "chem-formula",
+     "props": {
+      "mode": "config"
+     },
+     "slots": 1,
+     "latex": "\\ce{1s^2 2s^2 2p^6}"
+    },
+    {
+     "id": "chem-thermo",
+     "name": "Thermodynamics",
+     "template": "chem-formula",
+     "props": {
+      "mode": "thermo"
+     },
+     "slots": 1,
+     "latex": "\\\\ce{\\\\Delta H^\\circ = -285.8 kJ/mol}"
+    }
+   ]
+  }
+ ]
+}

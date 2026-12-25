@@ -1,0 +1,729 @@
+[
+  {
+    "id": "functions.acceptance.sin-30-deg",
+    "description": "sin(30) in degree mode is exactly 1/2.",
+    "op": "evaluate",
+    "input": "sin(30)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    },
+    "acceptance": "math-04",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "functions.trig.cos-60-deg",
+    "description": "cos(60) in degree mode is 1/2.",
+    "op": "evaluate",
+    "input": "cos(60)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.tan-45-deg",
+    "description": "tan(45) in degree mode is 1.",
+    "op": "evaluate",
+    "input": "tan(45)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.sin-90-deg",
+    "description": "sin(90) in degree mode is 1.",
+    "op": "evaluate",
+    "input": "sin(90)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.cos-90-deg",
+    "description": "cos(90) in degree mode is 0.",
+    "op": "evaluate",
+    "input": "cos(90)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.sin-180-deg",
+    "description": "sin(180) in degree mode is 0.",
+    "op": "evaluate",
+    "input": "sin(180)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.sin-negative-30-deg",
+    "description": "sin(-30) in degree mode is -1/2.",
+    "op": "evaluate",
+    "input": "sin(-30)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-1/2",
+        "decimal": "-0.5"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.cos-120-deg",
+    "description": "cos(120) in degree mode is -1/2.",
+    "op": "evaluate",
+    "input": "cos(120)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-1/2",
+        "decimal": "-0.5"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.sin-pi-over-6",
+    "description": "sin(pi/6) in radian mode is 1/2.",
+    "op": "evaluate",
+    "input": "sin(pi/6)",
+    "options": {
+      "angleMode": "rad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.cos-pi-over-3",
+    "description": "cos(pi/3) in radian mode is 1/2.",
+    "op": "evaluate",
+    "input": "cos(pi/3)",
+    "options": {
+      "angleMode": "rad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.tan-pi-over-4",
+    "description": "tan(pi/4) in radian mode is 1.",
+    "op": "evaluate",
+    "input": "tan(pi/4)",
+    "options": {
+      "angleMode": "rad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.sin-pi-over-2",
+    "description": "sin(pi/2) in radian mode is 1.",
+    "op": "evaluate",
+    "input": "sin(pi/2)",
+    "options": {
+      "angleMode": "rad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.cos-pi",
+    "description": "cos(pi) in radian mode is -1.",
+    "op": "evaluate",
+    "input": "cos(pi)",
+    "options": {
+      "angleMode": "rad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-1"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.sin-two-pi",
+    "description": "sin(2pi) in radian mode is 0.",
+    "op": "evaluate",
+    "input": "sin(2*pi)",
+    "options": {
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 0.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.trig.sin-100-grad",
+    "description": "sin(100) in gradian mode is 1.",
+    "op": "evaluate",
+    "input": "sin(100)",
+    "options": {
+      "angleMode": "grad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.cos-200-grad",
+    "description": "cos(200) in gradian mode is -1.",
+    "op": "evaluate",
+    "input": "cos(200)",
+    "options": {
+      "angleMode": "grad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "-1"
+      }
+    }
+  },
+  {
+    "id": "functions.trig.tan-50-grad",
+    "description": "tan(50) in gradian mode is 1.",
+    "op": "evaluate",
+    "input": "tan(50)",
+    "options": {
+      "angleMode": "grad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.inverse.asin-half-deg",
+    "description": "asin(1/2) in degree mode is 30.",
+    "op": "evaluate",
+    "input": "asin(1/2)",
+    "options": {
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 30.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.inverse.acos-half-deg",
+    "description": "acos(1/2) in degree mode is 60.",
+    "op": "evaluate",
+    "input": "acos(1/2)",
+    "options": {
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 60.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.inverse.atan-one-deg",
+    "description": "atan(1) in degree mode is 45.",
+    "op": "evaluate",
+    "input": "atan(1)",
+    "options": {
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 45.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.inverse.asin-half-rad",
+    "description": "asin(1/2) in radian mode is pi/6.",
+    "op": "evaluate",
+    "input": "asin(1/2)",
+    "options": {
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 0.5235987755982988,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.inverse.acos-half-rad",
+    "description": "acos(1/2) in radian mode is pi/3.",
+    "op": "evaluate",
+    "input": "acos(1/2)",
+    "options": {
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 1.0471975511965976,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.inverse.atan-one-rad",
+    "description": "atan(1) in radian mode is pi/4.",
+    "op": "evaluate",
+    "input": "atan(1)",
+    "options": {
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 0.7853981633974483,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.hyperbolic.sinh-zero",
+    "description": "sinh(0)=0.",
+    "op": "evaluate",
+    "input": "sinh(0)",
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "functions.hyperbolic.cosh-zero",
+    "description": "cosh(0)=1.",
+    "op": "evaluate",
+    "input": "cosh(0)",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.hyperbolic.tanh-zero",
+    "description": "tanh(0)=0.",
+    "op": "evaluate",
+    "input": "tanh(0)",
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "functions.hyperbolic.sinh-ln2",
+    "description": "sinh(ln 2) is 3/4.",
+    "op": "evaluate",
+    "input": "sinh(ln(2))",
+    "expect": {
+      "result": {
+        "approx": 0.75,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.hyperbolic.cosh-ln3",
+    "description": "cosh(ln 3) is 5/3.",
+    "op": "evaluate",
+    "input": "cosh(ln(3))",
+    "expect": {
+      "result": {
+        "approx": 1.6666666666666667,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.hyperbolic.tanh-ln2",
+    "description": "tanh(ln 2) is 3/5.",
+    "op": "evaluate",
+    "input": "tanh(ln(2))",
+    "expect": {
+      "result": {
+        "approx": 0.6,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.exp.zero",
+    "description": "exp(0)=1.",
+    "op": "evaluate",
+    "input": "exp(0)",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.exp.one",
+    "description": "exp(1)=e.",
+    "op": "evaluate",
+    "input": "exp(1)",
+    "expect": {
+      "result": {
+        "approx": 2.718281828459045,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.log.ln-e",
+    "description": "ln(e)=1.",
+    "op": "evaluate",
+    "input": "ln(e)",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "functions.log.ln-one",
+    "description": "ln(1)=0.",
+    "op": "evaluate",
+    "input": "ln(1)",
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "functions.acceptance.ln-e-squared",
+    "description": "ln(e^2)=2.",
+    "op": "evaluate",
+    "input": "ln(e^2)",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "2"
+      }
+    },
+    "acceptance": "math-05",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "functions.log.log10-1000",
+    "description": "log10(1000)=3.",
+    "op": "evaluate",
+    "input": "log10(1000)",
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "functions.log.log-base-two",
+    "description": "log base 2 of 8 is 3.",
+    "op": "evaluate",
+    "input": "log(8,2)",
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "functions.log.log2-1024",
+    "description": "log2(1024)=10.",
+    "op": "evaluate",
+    "input": "log2(1024)",
+    "expect": {
+      "result": {
+        "exact": "10"
+      }
+    }
+  },
+  {
+    "id": "functions.log.log-100-base-10",
+    "description": "log base 10 of 100 is 2.",
+    "op": "evaluate",
+    "input": "log(100,10)",
+    "expect": {
+      "result": {
+        "exact": "2"
+      }
+    }
+  },
+  {
+    "id": "functions.log.exp-ln-five",
+    "description": "exp(ln 5)=5.",
+    "op": "evaluate",
+    "input": "exp(ln(5))",
+    "expect": {
+      "result": {
+        "approx": 5.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.basic.abs-negative",
+    "description": "abs(-7)=7.",
+    "op": "evaluate",
+    "input": "abs(-7)",
+    "expect": {
+      "result": {
+        "exact": "7"
+      }
+    }
+  },
+  {
+    "id": "functions.basic.abs-complex",
+    "description": "abs(3+4i)=5.",
+    "op": "evaluate",
+    "input": "abs(3+4i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "5"
+      }
+    }
+  },
+  {
+    "id": "functions.basic.floor-positive",
+    "description": "floor(2.9)=2.",
+    "op": "evaluate",
+    "input": "floor(2.9)",
+    "expect": {
+      "result": {
+        "exact": "2"
+      }
+    }
+  },
+  {
+    "id": "functions.basic.ceil-positive",
+    "description": "ceil(2.1)=3.",
+    "op": "evaluate",
+    "input": "ceil(2.1)",
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "functions.basic.round-down",
+    "description": "round(2.4)=2.",
+    "op": "evaluate",
+    "input": "round(2.4)",
+    "expect": {
+      "result": {
+        "exact": "2"
+      }
+    }
+  },
+  {
+    "id": "functions.basic.round-half",
+    "description": "round(2.5)=3.",
+    "op": "evaluate",
+    "input": "round(2.5)",
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "functions.root.sqrt-144",
+    "description": "sqrt(144)=12.",
+    "op": "evaluate",
+    "input": "sqrt(144)",
+    "expect": {
+      "result": {
+        "exact": "12"
+      }
+    }
+  },
+  {
+    "id": "functions.root.sqrt-two",
+    "description": "sqrt(2) to double precision.",
+    "op": "evaluate",
+    "input": "sqrt(2)",
+    "expect": {
+      "result": {
+        "approx": 1.4142135623730951,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.root.cbrt-27",
+    "description": "cbrt(27)=3.",
+    "op": "evaluate",
+    "input": "cbrt(27)",
+    "expect": {
+      "result": {
+        "exact": "3"
+      }
+    }
+  },
+  {
+    "id": "functions.root.cbrt-negative-eight",
+    "description": "cbrt(-8)=-2.",
+    "op": "evaluate",
+    "input": "cbrt(-8)",
+    "expect": {
+      "result": {
+        "exact": "-2"
+      }
+    }
+  },
+  {
+    "id": "functions.root.fifth-root-32",
+    "description": "The fifth root of 32 is 2.",
+    "op": "evaluate",
+    "input": "root(32,5)",
+    "expect": {
+      "result": {
+        "exact": "2"
+      }
+    }
+  },
+  {
+    "id": "functions.root.sqrt-squared",
+    "description": "sqrt(2)*sqrt(2)=2.",
+    "op": "evaluate",
+    "input": "sqrt(2)*sqrt(2)",
+    "expect": {
+      "result": {
+        "approx": 2.0,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "functions.acceptance.ncr-10-3",
+    "description": "nCr(10,3)=120.",
+    "op": "evaluate",
+    "input": "nCr(10,3)",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "120"
+      }
+    },
+    "acceptance": "math-07",
+    "tags": [
+      "acceptance"
+    ]
+  },
+  {
+    "id": "functions.combinatorics.npr-10-3",
+    "description": "nPr(10,3)=720.",
+    "op": "evaluate",
+    "input": "nPr(10,3)",
+    "expect": {
+      "result": {
+        "exact": "720"
+      }
+    }
+  },
+  {
+    "id": "functions.combinatorics.ncr-zero-zero",
+    "description": "nCr(0,0)=1.",
+    "op": "evaluate",
+    "input": "nCr(0,0)",
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  }
+]

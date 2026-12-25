@@ -1,0 +1,326 @@
+{
+  "schema": "formularly.isotope-masses/1",
+  "title": "Nuclide relative atomic masses",
+  "accessed": "2026-12-21",
+  "source": {
+    "name": "NIST Physical Measurement Laboratory, Atomic Weights and Isotopic Compositions",
+    "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl",
+    "citation": "NIST Standard Reference Database 144, Atomic Weights and Isotopic Compositions (accessed 2026-12-21)",
+    "licence": "Public-domain U.S. Government data (NIST); redistributable with attribution"
+  },
+  "coverage": "20 elements: H, He, Li, B, C, N, O, F, Na, Mg, P, S, Cl, K, Ca, Fe, Cu, Br, I, U. Other nuclides fall back to the mass number.",
+  "isotopes": [
+    {
+      "element": "H",
+      "massNumber": 1,
+      "mass": "1.00782503223",
+      "abundance": 0.999885
+    },
+    {
+      "element": "H",
+      "massNumber": 2,
+      "mass": "2.01410177812",
+      "abundance": 0.000115
+    },
+    {
+      "element": "H",
+      "massNumber": 3,
+      "mass": "3.0160492779",
+      "abundance": null
+    },
+    {
+      "element": "He",
+      "massNumber": 3,
+      "mass": "3.0160293201",
+      "abundance": 1.34e-06
+    },
+    {
+      "element": "He",
+      "massNumber": 4,
+      "mass": "4.00260325413",
+      "abundance": 0.99999866
+    },
+    {
+      "element": "Li",
+      "massNumber": 6,
+      "mass": "6.0151228874",
+      "abundance": 0.0759
+    },
+    {
+      "element": "Li",
+      "massNumber": 7,
+      "mass": "7.0160034366",
+      "abundance": 0.9241
+    },
+    {
+      "element": "B",
+      "massNumber": 10,
+      "mass": "10.01293695",
+      "abundance": 0.199
+    },
+    {
+      "element": "B",
+      "massNumber": 11,
+      "mass": "11.00930536",
+      "abundance": 0.801
+    },
+    {
+      "element": "C",
+      "massNumber": 12,
+      "mass": "12.0000000",
+      "abundance": 0.9893
+    },
+    {
+      "element": "C",
+      "massNumber": 13,
+      "mass": "13.00335483507",
+      "abundance": 0.0107
+    },
+    {
+      "element": "C",
+      "massNumber": 14,
+      "mass": "14.0032419884",
+      "abundance": null
+    },
+    {
+      "element": "N",
+      "massNumber": 14,
+      "mass": "14.00307400443",
+      "abundance": 0.99636
+    },
+    {
+      "element": "N",
+      "massNumber": 15,
+      "mass": "15.00010889888",
+      "abundance": 0.00364
+    },
+    {
+      "element": "O",
+      "massNumber": 16,
+      "mass": "15.99491461957",
+      "abundance": 0.99757
+    },
+    {
+      "element": "O",
+      "massNumber": 17,
+      "mass": "16.99913175650",
+      "abundance": 0.00038
+    },
+    {
+      "element": "O",
+      "massNumber": 18,
+      "mass": "17.99915961286",
+      "abundance": 0.00205
+    },
+    {
+      "element": "F",
+      "massNumber": 19,
+      "mass": "18.99840316273",
+      "abundance": 1.0
+    },
+    {
+      "element": "Na",
+      "massNumber": 23,
+      "mass": "22.9897692820",
+      "abundance": 1.0
+    },
+    {
+      "element": "Mg",
+      "massNumber": 24,
+      "mass": "23.985041697",
+      "abundance": 0.7899
+    },
+    {
+      "element": "Mg",
+      "massNumber": 25,
+      "mass": "24.985836976",
+      "abundance": 0.1
+    },
+    {
+      "element": "Mg",
+      "massNumber": 26,
+      "mass": "25.982592968",
+      "abundance": 0.1101
+    },
+    {
+      "element": "P",
+      "massNumber": 31,
+      "mass": "30.97376199842",
+      "abundance": 1.0
+    },
+    {
+      "element": "S",
+      "massNumber": 32,
+      "mass": "31.9720711744",
+      "abundance": 0.9499
+    },
+    {
+      "element": "S",
+      "massNumber": 33,
+      "mass": "32.9714589098",
+      "abundance": 0.0075
+    },
+    {
+      "element": "S",
+      "massNumber": 34,
+      "mass": "33.967867004",
+      "abundance": 0.0425
+    },
+    {
+      "element": "S",
+      "massNumber": 36,
+      "mass": "35.96708071",
+      "abundance": 0.0001
+    },
+    {
+      "element": "Cl",
+      "massNumber": 35,
+      "mass": "34.968852682",
+      "abundance": 0.7576
+    },
+    {
+      "element": "Cl",
+      "massNumber": 37,
+      "mass": "36.965902602",
+      "abundance": 0.2424
+    },
+    {
+      "element": "K",
+      "massNumber": 39,
+      "mass": "38.9637064864",
+      "abundance": 0.932581
+    },
+    {
+      "element": "K",
+      "massNumber": 40,
+      "mass": "39.963998166",
+      "abundance": 0.000117
+    },
+    {
+      "element": "K",
+      "massNumber": 41,
+      "mass": "40.9618252579",
+      "abundance": 0.067302
+    },
+    {
+      "element": "Ca",
+      "massNumber": 40,
+      "mass": "39.962590863",
+      "abundance": 0.96941
+    },
+    {
+      "element": "Ca",
+      "massNumber": 42,
+      "mass": "41.95861783",
+      "abundance": 0.00647
+    },
+    {
+      "element": "Ca",
+      "massNumber": 43,
+      "mass": "42.95876644",
+      "abundance": 0.00135
+    },
+    {
+      "element": "Ca",
+      "massNumber": 44,
+      "mass": "43.95548156",
+      "abundance": 0.02086
+    },
+    {
+      "element": "Ca",
+      "massNumber": 46,
+      "mass": "45.9536890",
+      "abundance": 4e-05
+    },
+    {
+      "element": "Ca",
+      "massNumber": 48,
+      "mass": "47.95252276",
+      "abundance": 0.00187
+    },
+    {
+      "element": "Fe",
+      "massNumber": 54,
+      "mass": "53.93960899",
+      "abundance": 0.05845
+    },
+    {
+      "element": "Fe",
+      "massNumber": 56,
+      "mass": "55.93493633",
+      "abundance": 0.91754
+    },
+    {
+      "element": "Fe",
+      "massNumber": 57,
+      "mass": "56.93539284",
+      "abundance": 0.02119
+    },
+    {
+      "element": "Fe",
+      "massNumber": 58,
+      "mass": "57.93327443",
+      "abundance": 0.00282
+    },
+    {
+      "element": "Cu",
+      "massNumber": 63,
+      "mass": "62.92959772",
+      "abundance": 0.6915
+    },
+    {
+      "element": "Cu",
+      "massNumber": 65,
+      "mass": "64.92778970",
+      "abundance": 0.3085
+    },
+    {
+      "element": "Br",
+      "massNumber": 79,
+      "mass": "78.9183376",
+      "abundance": 0.5069
+    },
+    {
+      "element": "Br",
+      "massNumber": 81,
+      "mass": "80.9162897",
+      "abundance": 0.4931
+    },
+    {
+      "element": "I",
+      "massNumber": 127,
+      "mass": "126.9044719",
+      "abundance": 1.0
+    },
+    {
+      "element": "U",
+      "massNumber": 233,
+      "mass": "233.0396355",
+      "abundance": null
+    },
+    {
+      "element": "U",
+      "massNumber": 234,
+      "mass": "234.0409523",
+      "abundance": 5.4e-05
+    },
+    {
+      "element": "U",
+      "massNumber": 235,
+      "mass": "235.0439301",
+      "abundance": 0.007204
+    },
+    {
+      "element": "U",
+      "massNumber": 236,
+      "mass": "236.0455682",
+      "abundance": null
+    },
+    {
+      "element": "U",
+      "massNumber": 238,
+      "mass": "238.0507884",
+      "abundance": 0.992742
+    }
+  ]
+}

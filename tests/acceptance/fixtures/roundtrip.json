@@ -1,0 +1,382 @@
+[
+  {
+    "id": "roundtrip.base.dec-hex-dec",
+    "description": "255 converts to FF.",
+    "op": "convertBase",
+    "input": "255",
+    "options": {
+      "from": "dec",
+      "to": "hex"
+    },
+    "expect": {
+      "result": {
+        "value": "FF"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.base.hex-dec",
+    "description": "FF converts back to 255.",
+    "op": "convertBase",
+    "input": "FF",
+    "options": {
+      "from": "hex",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "255"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.base.dec-bin",
+    "description": "0.5 converts to binary 0.1.",
+    "op": "convertBase",
+    "input": "0.5",
+    "options": {
+      "from": "dec",
+      "to": "bin"
+    },
+    "expect": {
+      "result": {
+        "value": "0.1"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.base.bin-dec",
+    "description": "Binary 0.1 converts back to 0.5.",
+    "op": "convertBase",
+    "input": "0.1",
+    "options": {
+      "from": "bin",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "0.5"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.base.dec-hex-fraction",
+    "description": "0.5 converts to hexadecimal 0.8.",
+    "op": "convertBase",
+    "input": "0.5",
+    "options": {
+      "from": "dec",
+      "to": "hex"
+    },
+    "expect": {
+      "result": {
+        "value": "0.8"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.base.hex-dec-fraction",
+    "description": "Hexadecimal 0.8 converts back to 0.5.",
+    "op": "convertBase",
+    "input": "0.8",
+    "options": {
+      "from": "hex",
+      "to": "dec"
+    },
+    "expect": {
+      "result": {
+        "value": "0.5"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.base.dec-bin-five-eighths",
+    "description": "0.625 converts to binary 0.101.",
+    "op": "convertBase",
+    "input": "0.625",
+    "options": {
+      "from": "dec",
+      "to": "bin"
+    },
+    "expect": {
+      "result": {
+        "value": "0.101"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.angle.sin-deg",
+    "description": "sin(30) in degrees is 1/2.",
+    "op": "evaluate",
+    "input": "sin(30)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.angle.sin-rad",
+    "description": "sin(pi/6) in radians is 1/2.",
+    "op": "evaluate",
+    "input": "sin(pi/6)",
+    "options": {
+      "angleMode": "rad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.angle.sin-grad",
+    "description": "sin(100) in gradians is 1.",
+    "op": "evaluate",
+    "input": "sin(100)",
+    "options": {
+      "angleMode": "grad",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.complex.abs",
+    "description": "The modulus of 3+4i is 5.",
+    "op": "evaluate",
+    "input": "abs(3+4i)",
+    "options": {
+      "complex": true,
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "5"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.complex.arg-deg",
+    "description": "arg(3+4i) in degrees.",
+    "op": "evaluate",
+    "input": "arg(3+4i)",
+    "options": {
+      "complex": true,
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 53.13010235415598,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "roundtrip.complex.arg-rad",
+    "description": "arg(3+4i) in radians.",
+    "op": "evaluate",
+    "input": "arg(3+4i)",
+    "options": {
+      "complex": true,
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 0.9272952180016122,
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "roundtrip.complex.polar-deg",
+    "description": "2∠90 in degree mode is 2i.",
+    "op": "evaluate",
+    "input": "2∠90",
+    "options": {
+      "complex": true,
+      "angleMode": "deg",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approxComplex": {
+          "re": 0,
+          "im": 2
+        },
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "roundtrip.complex.polar-rad",
+    "description": "2∠(pi/2) in radian mode is 2i.",
+    "op": "evaluate",
+    "input": "2∠(pi/2)",
+    "options": {
+      "complex": true,
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approxComplex": {
+          "re": 0,
+          "im": 2
+        },
+        "tolerance": 1e-12
+      }
+    }
+  },
+  {
+    "id": "roundtrip.decimal.to-exact-half",
+    "description": "The terminating decimal 0.5 is exactly 1/2.",
+    "op": "evaluate",
+    "input": "0.5",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/2",
+        "decimal": "0.5"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.exact.to-decimal-half",
+    "description": "The exact fraction 1/2 toggles to 0.5.",
+    "op": "evaluate",
+    "input": "1/2",
+    "options": {
+      "exact": false,
+      "precision": 12
+    },
+    "expect": {
+      "result": {
+        "decimal": "0.5",
+        "value": "0.5"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.decimal.periodic-input",
+    "description": "The ten-digit decimal 0.3333333333 is parsed as an exact fraction.",
+    "op": "evaluate",
+    "input": "0.3333333333",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "3333333333/10000000000"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.format.two-thirds-input",
+    "description": "The rounded decimal 0.666667 is an exact terminating decimal.",
+    "op": "evaluate",
+    "input": "0.666667",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "666667/1000000"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.percent.quarter",
+    "description": "25% is exactly 1/4.",
+    "op": "evaluate",
+    "input": "25%",
+    "expect": {
+      "result": {
+        "exact": "1/4",
+        "decimal": "0.25"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.decimal.quarter-to-exact",
+    "description": "0.25 is exactly 1/4.",
+    "op": "evaluate",
+    "input": "0.25",
+    "options": {
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "1/4",
+        "decimal": "0.25"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.notation.scientific",
+    "description": "Scientific notation with e is parsed.",
+    "op": "evaluate",
+    "input": "1.235e4",
+    "expect": {
+      "result": {
+        "exact": "12350"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.notation.times-ten",
+    "description": "Calculator notation 1.235×10^4 is parsed.",
+    "op": "evaluate",
+    "input": "1.235×10^4",
+    "expect": {
+      "result": {
+        "exact": "12350"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.angle.sin-180-deg",
+    "description": "sin(180) in degrees is 0.",
+    "op": "evaluate",
+    "input": "sin(180)",
+    "options": {
+      "angleMode": "deg",
+      "exact": true
+    },
+    "expect": {
+      "result": {
+        "exact": "0"
+      }
+    }
+  },
+  {
+    "id": "roundtrip.angle.sin-pi-rad",
+    "description": "sin(pi) in radians is 0.",
+    "op": "evaluate",
+    "input": "sin(pi)",
+    "options": {
+      "angleMode": "rad",
+      "exact": false
+    },
+    "expect": {
+      "result": {
+        "approx": 0.0,
+        "tolerance": 1e-12
+      }
+    }
+  }
+]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-formularly-eqe">
+    <comment>Formularly equation</comment>
+    <sub-class-of type="application/json"/>
+    <glob pattern="*.eqe"/>
+  </mime-type>
+</mime-info>

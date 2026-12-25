@@ -1,0 +1,19 @@
+[package]
+name = "formularly-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Model Context Protocol server and tool runtime of the Formularly native application"
+
+[lib]
+name = "formularly_mcp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "formularly-mcp"
+path = "src/bin/formularly-mcp.rs"
+
+[dependencies]
+formularly-core = { path = "../formularly-core" }
+serde_json = "1"
+sha2 = "0.10"

@@ -1,0 +1,4124 @@
+{
+  "nameToFormula": [
+    {
+      "input": "sodium chloride",
+      "formula": "NaCl",
+      "name": "sodium chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "table salt"
+      ]
+    },
+    {
+      "input": "magnesium chloride",
+      "formula": "MgCl2",
+      "name": "magnesium chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "aluminum oxide",
+      "formula": "Al2O3",
+      "name": "aluminum oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "alumina"
+      ]
+    },
+    {
+      "input": "aluminium oxide",
+      "formula": "Al2O3",
+      "name": "aluminum oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "alumina"
+      ]
+    },
+    {
+      "input": "calcium nitride",
+      "formula": "Ca3N2",
+      "name": "calcium nitride",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium bromide",
+      "formula": "KBr",
+      "name": "potassium bromide",
+      "kind": "ionic"
+    },
+    {
+      "input": "lithium phosphide",
+      "formula": "Li3P",
+      "name": "lithium phosphide",
+      "kind": "ionic"
+    },
+    {
+      "input": "cesium iodide",
+      "formula": "CsI",
+      "name": "cesium iodide",
+      "kind": "ionic"
+    },
+    {
+      "input": "caesium iodide",
+      "formula": "CsI",
+      "name": "cesium iodide",
+      "kind": "ionic"
+    },
+    {
+      "input": "barium oxide",
+      "formula": "BaO",
+      "name": "barium oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "zinc oxide",
+      "formula": "ZnO",
+      "name": "zinc oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "silver chloride",
+      "formula": "AgCl",
+      "name": "silver chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium sulfide",
+      "formula": "Na2S",
+      "name": "sodium sulfide",
+      "kind": "ionic"
+    },
+    {
+      "input": "aluminum sulfide",
+      "formula": "Al2S3",
+      "name": "aluminum sulfide",
+      "kind": "ionic"
+    },
+    {
+      "input": "magnesium nitride",
+      "formula": "Mg3N2",
+      "name": "magnesium nitride",
+      "kind": "ionic"
+    },
+    {
+      "input": "iron(II) chloride",
+      "formula": "FeCl2",
+      "name": "iron(II) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferrous chloride"
+      ]
+    },
+    {
+      "input": "iron(III) chloride",
+      "formula": "FeCl3",
+      "name": "iron(III) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferric chloride"
+      ]
+    },
+    {
+      "input": "iron(3) chloride",
+      "formula": "FeCl3",
+      "name": "iron(III) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "iron(III) oxide",
+      "formula": "Fe2O3",
+      "name": "iron(III) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferric oxide",
+        "hematite"
+      ]
+    },
+    {
+      "input": "iron(II) oxide",
+      "formula": "FeO",
+      "name": "iron(II) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferrous oxide"
+      ]
+    },
+    {
+      "input": "ferric chloride",
+      "formula": "FeCl3",
+      "name": "iron(III) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "ferrous sulfate",
+      "formula": "FeSO4",
+      "name": "iron(II) sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "copper(II) sulfate",
+      "formula": "CuSO4",
+      "name": "copper(II) sulfate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "cupric sulfate"
+      ]
+    },
+    {
+      "input": "cupric sulfate",
+      "formula": "CuSO4",
+      "name": "copper(II) sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "cuprous oxide",
+      "formula": "Cu2O",
+      "name": "copper(I) oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "copper(I) oxide",
+      "formula": "Cu2O",
+      "name": "copper(I) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "cuprous oxide"
+      ]
+    },
+    {
+      "input": "copper(II) oxide",
+      "formula": "CuO",
+      "name": "copper(II) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "cupric oxide"
+      ]
+    },
+    {
+      "input": "lead(IV) oxide",
+      "formula": "PbO2",
+      "name": "lead(IV) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "plumbic oxide",
+        "lead dioxide"
+      ]
+    },
+    {
+      "input": "plumbous chloride",
+      "formula": "PbCl2",
+      "name": "lead(II) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "tin(IV) chloride",
+      "formula": "SnCl4",
+      "name": "tin(IV) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "stannic chloride"
+      ]
+    },
+    {
+      "input": "stannous chloride",
+      "formula": "SnCl2",
+      "name": "tin(II) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "chromium(III) oxide",
+      "formula": "Cr2O3",
+      "name": "chromium(III) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "chromic oxide"
+      ]
+    },
+    {
+      "input": "chromium(VI) oxide",
+      "formula": "CrO3",
+      "name": "chromium(VI) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "chromium trioxide"
+      ]
+    },
+    {
+      "input": "manganese(IV) oxide",
+      "formula": "MnO2",
+      "name": "manganese(IV) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "manganese dioxide"
+      ]
+    },
+    {
+      "input": "manganese(VII) oxide",
+      "formula": "Mn2O7",
+      "name": "manganese(VII) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "manganese heptoxide"
+      ]
+    },
+    {
+      "input": "cobalt(II) nitrate",
+      "formula": "Co(NO3)2",
+      "name": "cobalt(II) nitrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "cobalt(III) fluoride",
+      "formula": "CoF3",
+      "name": "cobalt(III) fluoride",
+      "kind": "ionic"
+    },
+    {
+      "input": "mercury(I) chloride",
+      "formula": "Hg2Cl2",
+      "name": "mercury(I) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "mercurous chloride",
+        "calomel"
+      ]
+    },
+    {
+      "input": "mercurous chloride",
+      "formula": "Hg2Cl2",
+      "name": "mercury(I) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "mercuric oxide",
+      "formula": "HgO",
+      "name": "mercury(II) oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "mercury(II) nitrate",
+      "formula": "Hg(NO3)2",
+      "name": "mercury(II) nitrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "gold(III) chloride",
+      "formula": "AuCl3",
+      "name": "gold(III) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "auric chloride"
+      ]
+    },
+    {
+      "input": "aurous chloride",
+      "formula": "AuCl",
+      "name": "gold(I) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "nickel(II) sulfate",
+      "formula": "NiSO4",
+      "name": "nickel sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "titanium(IV) oxide",
+      "formula": "TiO2",
+      "name": "titanium(IV) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "titanium dioxide",
+        "rutile"
+      ]
+    },
+    {
+      "input": "vanadium(V) oxide",
+      "formula": "V2O5",
+      "name": "vanadium(V) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "vanadium pentoxide"
+      ]
+    },
+    {
+      "input": "ruthenium(VIII) oxide",
+      "formula": "RuO4",
+      "name": "ruthenium(VIII) oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium hydroxide",
+      "formula": "NaOH",
+      "name": "sodium hydroxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "caustic soda",
+        "lye"
+      ]
+    },
+    {
+      "input": "potassium nitrate",
+      "formula": "KNO3",
+      "name": "potassium nitrate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "saltpeter"
+      ]
+    },
+    {
+      "input": "sodium sulfate",
+      "formula": "Na2SO4",
+      "name": "sodium sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sulphate",
+      "formula": "SO4^2-",
+      "name": "sulfate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "sodium sulfite",
+      "formula": "Na2SO3",
+      "name": "sodium sulfite",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium hydrogen carbonate",
+      "formula": "NaHCO3",
+      "name": "sodium hydrogen carbonate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "baking soda",
+        "sodium bicarbonate"
+      ]
+    },
+    {
+      "input": "sodium bicarbonate",
+      "formula": "NaHCO3",
+      "name": "sodium hydrogen carbonate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium bisulfate",
+      "formula": "NaHSO4",
+      "name": "sodium hydrogen sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium hydrogen sulfate",
+      "formula": "NaHSO4",
+      "name": "sodium hydrogen sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "calcium carbonate",
+      "formula": "CaCO3",
+      "name": "calcium carbonate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "limestone",
+        "calcite"
+      ]
+    },
+    {
+      "input": "calcium hydrogen carbonate",
+      "formula": "Ca(HCO3)2",
+      "name": "calcium hydrogen carbonate",
+      "kind": "ionic"
+    },
+    {
+      "input": "ammonium sulfate",
+      "formula": "(NH4)2SO4",
+      "name": "ammonium sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "ammonium nitrate",
+      "formula": "NH4NO3",
+      "name": "ammonium nitrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "ammonium chloride",
+      "formula": "NH4Cl",
+      "name": "ammonium chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "sal ammoniac"
+      ]
+    },
+    {
+      "input": "sodium phosphate",
+      "formula": "Na3PO4",
+      "name": "sodium phosphate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "trisodium phosphate"
+      ]
+    },
+    {
+      "input": "sodium hydrogen phosphate",
+      "formula": "Na2HPO4",
+      "name": "sodium hydrogen phosphate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "disodium hydrogen phosphate"
+      ]
+    },
+    {
+      "input": "disodium hydrogen phosphate",
+      "formula": "Na2HPO4",
+      "name": "sodium hydrogen phosphate",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium permanganate",
+      "formula": "KMnO4",
+      "name": "potassium permanganate",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium dichromate",
+      "formula": "K2Cr2O7",
+      "name": "potassium dichromate",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium chromate",
+      "formula": "K2CrO4",
+      "name": "potassium chromate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium hypochlorite",
+      "formula": "NaClO",
+      "name": "sodium hypochlorite",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium chlorate",
+      "formula": "NaClO3",
+      "name": "sodium chlorate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium perchlorate",
+      "formula": "NaClO4",
+      "name": "sodium perchlorate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium nitrite",
+      "formula": "NaNO2",
+      "name": "sodium nitrite",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium thiocyanate",
+      "formula": "KSCN",
+      "name": "potassium thiocyanate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium cyanide",
+      "formula": "NaCN",
+      "name": "sodium cyanide",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium peroxide",
+      "formula": "Na2O2",
+      "name": "sodium peroxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "barium peroxide",
+      "formula": "BaO2",
+      "name": "barium peroxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium superoxide",
+      "formula": "KO2",
+      "name": "potassium superoxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "sodium azide",
+      "formula": "NaN3",
+      "name": "sodium azide",
+      "kind": "ionic"
+    },
+    {
+      "input": "calcium carbide",
+      "formula": "CaC2",
+      "name": "calcium acetylide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "calcium carbide"
+      ]
+    },
+    {
+      "input": "iron(III) thiocyanate",
+      "formula": "Fe(SCN)3",
+      "name": "iron(III) thiocyanate",
+      "kind": "ionic"
+    },
+    {
+      "input": "aluminum sulfate",
+      "formula": "Al2(SO4)3",
+      "name": "aluminum sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "calcium hydroxide",
+      "formula": "Ca(OH)2",
+      "name": "calcium hydroxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "slaked lime"
+      ]
+    },
+    {
+      "input": "ammonium phosphate",
+      "formula": "(NH4)3PO4",
+      "name": "ammonium phosphate",
+      "kind": "ionic"
+    },
+    {
+      "input": "ammonium carbonate",
+      "formula": "(NH4)2CO3",
+      "name": "ammonium carbonate",
+      "kind": "ionic"
+    },
+    {
+      "input": "calcium phosphate",
+      "formula": "Ca3(PO4)2",
+      "name": "calcium phosphate",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium ferricyanide",
+      "formula": "K3Fe(CN)6",
+      "name": "potassium hexacyanoferrate(III)",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium ferrocyanide",
+      "formula": "K4Fe(CN)6",
+      "name": "potassium hexacyanoferrate(II)",
+      "kind": "ionic"
+    },
+    {
+      "input": "potassium hydrogen phthalate",
+      "formula": "KHC8H4O4",
+      "name": "potassium hydrogen phthalate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "KHP"
+      ]
+    },
+    {
+      "input": "sodium borohydride",
+      "formula": "NaBH4",
+      "name": "sodium tetrahydroborate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "sodium borohydride"
+      ]
+    },
+    {
+      "input": "lithium aluminum hydride",
+      "formula": "LiAlH4",
+      "name": "lithium tetrahydroaluminate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "lithium aluminum hydride"
+      ]
+    },
+    {
+      "input": "copper(II) sulfate pentahydrate",
+      "formula": "CuSO4·5H2O",
+      "name": "copper(II) sulfate pentahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "cupric sulfate pentahydrate",
+        "blue vitriol"
+      ]
+    },
+    {
+      "input": "copper sulfate pentahydrate",
+      "formula": "CuSO4·5H2O",
+      "name": "copper(II) sulfate pentahydrate",
+      "kind": "hydrate",
+      "warningsInclude": [
+        "The common name conventionally denotes the copper(II) compound."
+      ]
+    },
+    {
+      "input": "calcium sulfate dihydrate",
+      "formula": "CaSO4·2H2O",
+      "name": "calcium sulfate dihydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "gypsum"
+      ]
+    },
+    {
+      "input": "magnesium sulfate heptahydrate",
+      "formula": "MgSO4·7H2O",
+      "name": "magnesium sulfate heptahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "epsom salt",
+        "epsom salts"
+      ]
+    },
+    {
+      "input": "epsom salts",
+      "formula": "MgSO4·7H2O",
+      "name": "magnesium sulfate heptahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "sodium carbonate decahydrate",
+      "formula": "Na2CO3·10H2O",
+      "name": "sodium carbonate decahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "washing soda"
+      ]
+    },
+    {
+      "input": "cobalt(II) chloride hexahydrate",
+      "formula": "CoCl2·6H2O",
+      "name": "cobalt(II) chloride hexahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "ferrous sulfate heptahydrate",
+      "formula": "FeSO4·7H2O",
+      "name": "iron(II) sulfate heptahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "green vitriol",
+        "copperas"
+      ]
+    },
+    {
+      "input": "barium chloride dihydrate",
+      "formula": "BaCl2·2H2O",
+      "name": "barium chloride dihydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "copper(II) sulfate monohydrate",
+      "formula": "CuSO4·H2O",
+      "name": "copper(II) sulfate monohydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "sulfuric acid monohydrate",
+      "formula": "H2SO4·H2O",
+      "name": "sulfuric acid monohydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "hydrochloric acid",
+      "formula": "HCl",
+      "name": "hydrogen chloride",
+      "kind": "acid",
+      "aliasesInclude": [
+        "hydrochloric acid",
+        "muriatic acid"
+      ]
+    },
+    {
+      "input": "muriatic acid",
+      "formula": "HCl",
+      "name": "hydrogen chloride",
+      "kind": "acid"
+    },
+    {
+      "input": "hydrobromic acid",
+      "formula": "HBr",
+      "name": "hydrogen bromide",
+      "kind": "acid"
+    },
+    {
+      "input": "hydroiodic acid",
+      "formula": "HI",
+      "name": "hydrogen iodide",
+      "kind": "acid"
+    },
+    {
+      "input": "hydrofluoric acid",
+      "formula": "HF",
+      "name": "hydrogen fluoride",
+      "kind": "acid"
+    },
+    {
+      "input": "hydrosulfuric acid",
+      "formula": "H2S",
+      "name": "hydrogen sulfide",
+      "kind": "acid"
+    },
+    {
+      "input": "hydrocyanic acid",
+      "formula": "HCN",
+      "name": "hydrogen cyanide",
+      "kind": "acid"
+    },
+    {
+      "input": "sulfuric acid",
+      "formula": "H2SO4",
+      "name": "sulfuric acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "oil of vitriol"
+      ]
+    },
+    {
+      "input": "sulphuric acid",
+      "formula": "H2SO4",
+      "name": "sulfuric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "sulfurous acid",
+      "formula": "H2SO3",
+      "name": "sulfurous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "nitric acid",
+      "formula": "HNO3",
+      "name": "nitric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "nitrous acid",
+      "formula": "HNO2",
+      "name": "nitrous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "phosphoric acid",
+      "formula": "H3PO4",
+      "name": "phosphoric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "phosphorous acid",
+      "formula": "H3PO3",
+      "name": "phosphorous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "hypophosphorous acid",
+      "formula": "H3PO2",
+      "name": "hypophosphorous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "carbonic acid",
+      "formula": "H2CO3",
+      "name": "carbonic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "perchloric acid",
+      "formula": "HClO4",
+      "name": "perchloric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "chloric acid",
+      "formula": "HClO3",
+      "name": "chloric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "chlorous acid",
+      "formula": "HClO2",
+      "name": "chlorous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "hypochlorous acid",
+      "formula": "HClO",
+      "name": "hypochlorous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "acetic acid",
+      "formula": "CH3COOH",
+      "name": "acetic acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "ethanoic acid",
+        "vinegar"
+      ]
+    },
+    {
+      "input": "ethanoic acid",
+      "formula": "CH3COOH",
+      "name": "acetic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "formic acid",
+      "formula": "HCOOH",
+      "name": "formic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "oxalic acid",
+      "formula": "H2C2O4",
+      "name": "oxalic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "citric acid",
+      "formula": "C6H8O7",
+      "name": "citric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "lactic acid",
+      "formula": "C3H6O3",
+      "name": "lactic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "benzoic acid",
+      "formula": "C6H5COOH",
+      "name": "benzoic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "aspirin",
+      "formula": "C9H8O4",
+      "name": "acetylsalicylic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "ascorbic acid",
+      "formula": "C6H8O6",
+      "name": "ascorbic acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "vitamin C"
+      ]
+    },
+    {
+      "input": "trifluoroacetic acid",
+      "formula": "C2HF3O2",
+      "name": "trifluoroacetic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "phenol",
+      "formula": "C6H6O",
+      "name": "phenol",
+      "kind": "acid"
+    },
+    {
+      "input": "carbon dioxide",
+      "formula": "CO2",
+      "name": "carbon dioxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "dry ice"
+      ]
+    },
+    {
+      "input": "carbon monoxide",
+      "formula": "CO",
+      "name": "carbon monoxide",
+      "kind": "common"
+    },
+    {
+      "input": "sulfur dioxide",
+      "formula": "SO2",
+      "name": "sulfur dioxide",
+      "kind": "common"
+    },
+    {
+      "input": "nitrogen monoxide",
+      "formula": "NO",
+      "name": "nitrogen monoxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "nitric oxide"
+      ]
+    },
+    {
+      "input": "nitrogen dioxide",
+      "formula": "NO2",
+      "name": "nitrogen dioxide",
+      "kind": "common"
+    },
+    {
+      "input": "dinitrogen monoxide",
+      "formula": "N2O",
+      "name": "dinitrogen monoxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "nitrous oxide",
+        "laughing gas"
+      ]
+    },
+    {
+      "input": "nitrous oxide",
+      "formula": "N2O",
+      "name": "dinitrogen monoxide",
+      "kind": "common"
+    },
+    {
+      "input": "dinitrogen tetroxide",
+      "formula": "N2O4",
+      "name": "dinitrogen tetroxide",
+      "kind": "common"
+    },
+    {
+      "input": "nitrogen tetroxide",
+      "formula": "N2O4",
+      "name": "dinitrogen tetroxide",
+      "kind": "common"
+    },
+    {
+      "input": "dinitrogen pentoxide",
+      "formula": "N2O5",
+      "name": "dinitrogen pentoxide",
+      "kind": "common"
+    },
+    {
+      "input": "phosphorus trichloride",
+      "formula": "PCl3",
+      "name": "phosphorus trichloride",
+      "kind": "common"
+    },
+    {
+      "input": "phosphorus pentachloride",
+      "formula": "PCl5",
+      "name": "phosphorus pentachloride",
+      "kind": "common"
+    },
+    {
+      "input": "phosphorus pentoxide",
+      "formula": "P4O10",
+      "name": "tetraphosphorus decoxide",
+      "kind": "common"
+    },
+    {
+      "input": "sulfur hexafluoride",
+      "formula": "SF6",
+      "name": "sulfur hexafluoride",
+      "kind": "common"
+    },
+    {
+      "input": "silicon dioxide",
+      "formula": "SiO2",
+      "name": "silicon dioxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "silica",
+        "quartz"
+      ]
+    },
+    {
+      "input": "silicon carbide",
+      "formula": "SiC",
+      "name": "silicon carbide",
+      "kind": "common"
+    },
+    {
+      "input": "boron trifluoride",
+      "formula": "BF3",
+      "name": "boron trifluoride",
+      "kind": "common"
+    },
+    {
+      "input": "diborane",
+      "formula": "B2H6",
+      "name": "diborane",
+      "kind": "common"
+    },
+    {
+      "input": "phosphine",
+      "formula": "PH3",
+      "name": "phosphine",
+      "kind": "common"
+    },
+    {
+      "input": "silane",
+      "formula": "SiH4",
+      "name": "silane",
+      "kind": "common"
+    },
+    {
+      "input": "ozone",
+      "formula": "O3",
+      "name": "ozone",
+      "kind": "common"
+    },
+    {
+      "input": "xenon tetrafluoride",
+      "formula": "XeF4",
+      "name": "xenon tetrafluoride",
+      "kind": "common"
+    },
+    {
+      "input": "dichlorine monoxide",
+      "formula": "Cl2O",
+      "name": "dichlorine monoxide",
+      "kind": "covalent"
+    },
+    {
+      "input": "oxygen difluoride",
+      "formula": "OF2",
+      "name": "oxygen difluoride",
+      "kind": "covalent"
+    },
+    {
+      "input": "dihydrogen monoxide",
+      "formula": "H2O",
+      "name": "water",
+      "kind": "common"
+    },
+    {
+      "input": "water",
+      "formula": "H2O",
+      "name": "water",
+      "kind": "common",
+      "aliasesInclude": [
+        "dihydrogen monoxide"
+      ]
+    },
+    {
+      "input": "hydrogen peroxide",
+      "formula": "H2O2",
+      "name": "hydrogen peroxide",
+      "kind": "common"
+    },
+    {
+      "input": "ammonia",
+      "formula": "NH3",
+      "name": "ammonia",
+      "kind": "common"
+    },
+    {
+      "input": "methane",
+      "formula": "CH4",
+      "name": "methane",
+      "kind": "organic"
+    },
+    {
+      "input": "ethane",
+      "formula": "C2H6",
+      "name": "ethane",
+      "kind": "organic"
+    },
+    {
+      "input": "propane",
+      "formula": "C3H8",
+      "name": "propane",
+      "kind": "organic"
+    },
+    {
+      "input": "ethene",
+      "formula": "C2H4",
+      "name": "ethene",
+      "kind": "organic",
+      "aliasesInclude": [
+        "ethylene"
+      ]
+    },
+    {
+      "input": "acetylene",
+      "formula": "C2H2",
+      "name": "ethyne",
+      "kind": "organic"
+    },
+    {
+      "input": "benzene",
+      "formula": "C6H6",
+      "name": "benzene",
+      "kind": "organic"
+    },
+    {
+      "input": "toluene",
+      "formula": "C7H8",
+      "name": "toluene",
+      "kind": "organic"
+    },
+    {
+      "input": "methanol",
+      "formula": "CH3OH",
+      "name": "methanol",
+      "kind": "organic"
+    },
+    {
+      "input": "ethanol",
+      "formula": "C2H5OH",
+      "name": "ethanol",
+      "kind": "organic",
+      "aliasesInclude": [
+        "ethyl alcohol"
+      ]
+    },
+    {
+      "input": "ethyl alcohol",
+      "formula": "C2H5OH",
+      "name": "ethanol",
+      "kind": "organic"
+    },
+    {
+      "input": "dimethyl ether",
+      "formula": "CH3OCH3",
+      "name": "dimethyl ether",
+      "kind": "organic"
+    },
+    {
+      "input": "isopropanol",
+      "formula": "CH3CH(OH)CH3",
+      "name": "2-propanol",
+      "kind": "organic"
+    },
+    {
+      "input": "glycerol",
+      "formula": "HOCH2CH(OH)CH2OH",
+      "name": "glycerol",
+      "kind": "organic"
+    },
+    {
+      "input": "acetone",
+      "formula": "CH3COCH3",
+      "name": "acetone",
+      "kind": "organic"
+    },
+    {
+      "input": "acetic acid",
+      "formula": "CH3COOH",
+      "name": "acetic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "urea",
+      "formula": "CO(NH2)2",
+      "name": "urea",
+      "kind": "organic"
+    },
+    {
+      "input": "glucose",
+      "formula": "C6H12O6",
+      "name": "glucose",
+      "kind": "organic"
+    },
+    {
+      "input": "fructose",
+      "formula": "C6H12O6",
+      "name": "fructose",
+      "kind": "organic"
+    },
+    {
+      "input": "sucrose",
+      "formula": "C12H22O11",
+      "name": "sucrose",
+      "kind": "organic",
+      "aliasesInclude": [
+        "table sugar"
+      ]
+    },
+    {
+      "input": "chloroform",
+      "formula": "CHCl3",
+      "name": "chloroform",
+      "kind": "organic"
+    },
+    {
+      "input": "carbon tetrachloride",
+      "formula": "CCl4",
+      "name": "carbon tetrachloride",
+      "kind": "organic"
+    },
+    {
+      "input": "table salt",
+      "formula": "NaCl",
+      "name": "sodium chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "baking soda",
+      "formula": "NaHCO3",
+      "name": "sodium hydrogen carbonate",
+      "kind": "ionic"
+    },
+    {
+      "input": "washing soda",
+      "formula": "Na2CO3·10H2O",
+      "name": "sodium carbonate decahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "soda ash",
+      "formula": "Na2CO3",
+      "name": "sodium carbonate",
+      "kind": "ionic"
+    },
+    {
+      "input": "caustic soda",
+      "formula": "NaOH",
+      "name": "sodium hydroxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "quicklime",
+      "formula": "CaO",
+      "name": "calcium oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "slaked lime",
+      "formula": "Ca(OH)2",
+      "name": "calcium hydroxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "limestone",
+      "formula": "CaCO3",
+      "name": "calcium carbonate",
+      "kind": "ionic"
+    },
+    {
+      "input": "gypsum",
+      "formula": "CaSO4·2H2O",
+      "name": "calcium sulfate dihydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "blue vitriol",
+      "formula": "CuSO4·5H2O",
+      "name": "copper(II) sulfate pentahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "borax",
+      "formula": "Na2B4O7·10H2O",
+      "name": "sodium tetraborate decahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "saltpeter",
+      "formula": "KNO3",
+      "name": "potassium nitrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "sal ammoniac",
+      "formula": "NH4Cl",
+      "name": "ammonium chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "cream of tartar",
+      "formula": "KHC4H4O6",
+      "name": "potassium hydrogen tartrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "milk of magnesia",
+      "formula": "Mg(OH)2",
+      "name": "magnesium hydroxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "alumina",
+      "formula": "Al2O3",
+      "name": "aluminum oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "hypo",
+      "formula": "Na2S2O3·5H2O",
+      "name": "sodium thiosulfate pentahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "Glauber's salt",
+      "formula": "Na2SO4·10H2O",
+      "name": "sodium sulfate decahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "calomel",
+      "formula": "Hg2Cl2",
+      "name": "mercury(I) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "corrosive sublimate",
+      "formula": "HgCl2",
+      "name": "mercury(II) chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "galena",
+      "formula": "PbS",
+      "name": "lead(II) sulfide",
+      "kind": "ionic"
+    },
+    {
+      "input": "cinnabar",
+      "formula": "HgS",
+      "name": "mercury(II) sulfide",
+      "kind": "ionic"
+    },
+    {
+      "input": "hematite",
+      "formula": "Fe2O3",
+      "name": "iron(III) oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "pyrite",
+      "formula": "FeS2",
+      "name": "iron(II) disulfide",
+      "kind": "ionic"
+    },
+    {
+      "input": "rutile",
+      "formula": "TiO2",
+      "name": "titanium(IV) oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "magnetite",
+      "formula": "Fe3O4",
+      "name": "iron(II,III) oxide",
+      "kind": "common"
+    },
+    {
+      "input": "red lead",
+      "formula": "Pb3O4",
+      "name": "lead(II,IV) oxide",
+      "kind": "common"
+    },
+    {
+      "input": "Rochelle salt",
+      "formula": "KNaC4H4O6·4H2O",
+      "name": "potassium sodium tartrate tetrahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "alum",
+      "formula": "KAl(SO4)2·12H2O",
+      "name": "potassium aluminum sulfate dodecahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "copper sulfate",
+      "formula": "CuSO4",
+      "name": "copper(II) sulfate",
+      "kind": "ionic",
+      "warningsInclude": [
+        "The common name conventionally denotes the copper(II) compound."
+      ]
+    },
+    {
+      "input": "manganese dioxide",
+      "formula": "MnO2",
+      "name": "manganese(IV) oxide",
+      "kind": "ionic",
+      "warningsInclude": [
+        "The common name conventionally denotes the manganese(IV) compound."
+      ]
+    },
+    {
+      "input": "titanium dioxide",
+      "formula": "TiO2",
+      "name": "titanium(IV) oxide",
+      "kind": "ionic",
+      "warningsInclude": [
+        "The common name conventionally denotes the titanium(IV) compound."
+      ]
+    },
+    {
+      "input": "sulfate ion",
+      "formula": "SO4^2-",
+      "name": "sulfate ion",
+      "kind": "ion",
+      "charge": -2,
+      "aliasesInclude": [
+        "sulphate ion"
+      ]
+    },
+    {
+      "input": "bisulfate ion",
+      "formula": "HSO4^-",
+      "name": "hydrogen sulfate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "hydrogen carbonate ion",
+      "formula": "HCO3^-",
+      "name": "hydrogen carbonate ion",
+      "kind": "ion",
+      "charge": -1,
+      "aliasesInclude": [
+        "bicarbonate ion"
+      ]
+    },
+    {
+      "input": "phosphate ion",
+      "formula": "PO4^3-",
+      "name": "phosphate ion",
+      "kind": "ion",
+      "charge": -3
+    },
+    {
+      "input": "dihydrogen phosphate ion",
+      "formula": "H2PO4^-",
+      "name": "dihydrogen phosphate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "hydroxide ion",
+      "formula": "OH^-",
+      "name": "hydroxide ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "oxide ion",
+      "formula": "O^2-",
+      "name": "oxide ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "peroxide ion",
+      "formula": "O2^2-",
+      "name": "peroxide ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "superoxide ion",
+      "formula": "O2^-",
+      "name": "superoxide ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "ammonium ion",
+      "formula": "NH4^+",
+      "name": "ammonium ion",
+      "kind": "ion",
+      "charge": 1
+    },
+    {
+      "input": "hydronium ion",
+      "formula": "H3O^+",
+      "name": "hydronium ion",
+      "kind": "ion",
+      "charge": 1,
+      "aliasesInclude": [
+        "oxonium ion"
+      ]
+    },
+    {
+      "input": "iron(II) ion",
+      "formula": "Fe^2+",
+      "name": "iron(II) ion",
+      "kind": "ion",
+      "charge": 2,
+      "aliasesInclude": [
+        "ferrous ion"
+      ]
+    },
+    {
+      "input": "iron(III) ion",
+      "formula": "Fe^3+",
+      "name": "iron(III) ion",
+      "kind": "ion",
+      "charge": 3,
+      "aliasesInclude": [
+        "ferric ion"
+      ]
+    },
+    {
+      "input": "ferric ion",
+      "formula": "Fe^3+",
+      "name": "iron(III) ion",
+      "kind": "ion",
+      "charge": 3
+    },
+    {
+      "input": "copper(II) ion",
+      "formula": "Cu^2+",
+      "name": "copper(II) ion",
+      "kind": "ion",
+      "charge": 2,
+      "aliasesInclude": [
+        "cupric ion"
+      ]
+    },
+    {
+      "input": "mercury(I) ion",
+      "formula": "Hg2^2+",
+      "name": "mercury(I) ion",
+      "kind": "ion",
+      "charge": 2,
+      "aliasesInclude": [
+        "mercurous ion"
+      ]
+    },
+    {
+      "input": "permanganate ion",
+      "formula": "MnO4^-",
+      "name": "permanganate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "dichromate ion",
+      "formula": "Cr2O7^2-",
+      "name": "dichromate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "acetate ion",
+      "formula": "C2H3O2^-",
+      "name": "acetate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "oxalate ion",
+      "formula": "C2O4^2-",
+      "name": "oxalate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "hexacyanoferrate(III) ion",
+      "formula": "Fe(CN)6^3-",
+      "name": "hexacyanoferrate(III) ion",
+      "kind": "ion",
+      "charge": -3,
+      "aliasesInclude": [
+        "ferricyanide ion"
+      ]
+    },
+    {
+      "input": "oxygen",
+      "formula": "O2",
+      "name": "oxygen",
+      "kind": "element"
+    },
+    {
+      "input": "nitrogen",
+      "formula": "N2",
+      "name": "nitrogen",
+      "kind": "element"
+    },
+    {
+      "input": "hydrogen",
+      "formula": "H2",
+      "name": "hydrogen",
+      "kind": "element"
+    },
+    {
+      "input": "chlorine",
+      "formula": "Cl2",
+      "name": "chlorine",
+      "kind": "element"
+    },
+    {
+      "input": "sulfur",
+      "formula": "S8",
+      "name": "sulfur",
+      "kind": "element"
+    },
+    {
+      "input": "sulphur",
+      "formula": "S8",
+      "name": "sulfur",
+      "kind": "element"
+    },
+    {
+      "input": "phosphorus",
+      "formula": "P4",
+      "name": "phosphorus",
+      "kind": "element"
+    },
+    {
+      "input": "carbon",
+      "formula": "C",
+      "name": "carbon",
+      "kind": "element"
+    },
+    {
+      "input": "iron",
+      "formula": "Fe",
+      "name": "iron",
+      "kind": "element"
+    },
+    {
+      "input": "sodium",
+      "formula": "Na",
+      "name": "sodium",
+      "kind": "element"
+    },
+    {
+      "input": "tungsten",
+      "formula": "W",
+      "name": "tungsten",
+      "kind": "element"
+    },
+    {
+      "input": "oxygen atom",
+      "formula": "O",
+      "name": "oxygen",
+      "kind": "element"
+    }
+  ],
+  "formulaToName": [
+    {
+      "input": "NaCl",
+      "formula": "NaCl",
+      "name": "sodium chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "table salt",
+        "halite"
+      ]
+    },
+    {
+      "input": "MgCl2",
+      "formula": "MgCl2",
+      "name": "magnesium chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "Al2O3",
+      "formula": "Al2O3",
+      "name": "aluminum oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "alumina"
+      ]
+    },
+    {
+      "input": "Ca3N2",
+      "formula": "Ca3N2",
+      "name": "calcium nitride",
+      "kind": "ionic"
+    },
+    {
+      "input": "KBr",
+      "formula": "KBr",
+      "name": "potassium bromide",
+      "kind": "ionic"
+    },
+    {
+      "input": "Li3P",
+      "formula": "Li3P",
+      "name": "lithium phosphide",
+      "kind": "ionic"
+    },
+    {
+      "input": "BaO",
+      "formula": "BaO",
+      "name": "barium oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "ZnO",
+      "formula": "ZnO",
+      "name": "zinc oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "AgCl",
+      "formula": "AgCl",
+      "name": "silver chloride",
+      "kind": "ionic"
+    },
+    {
+      "input": "FeCl2",
+      "formula": "FeCl2",
+      "name": "iron(II) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferrous chloride"
+      ]
+    },
+    {
+      "input": "FeCl3",
+      "formula": "FeCl3",
+      "name": "iron(III) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferric chloride"
+      ]
+    },
+    {
+      "input": "Fe2O3",
+      "formula": "Fe2O3",
+      "name": "iron(III) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferric oxide",
+        "hematite"
+      ]
+    },
+    {
+      "input": "FeO",
+      "formula": "FeO",
+      "name": "iron(II) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "ferrous oxide"
+      ]
+    },
+    {
+      "input": "CuO",
+      "formula": "CuO",
+      "name": "copper(II) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "cupric oxide"
+      ]
+    },
+    {
+      "input": "Cu2O",
+      "formula": "Cu2O",
+      "name": "copper(I) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "cuprous oxide"
+      ]
+    },
+    {
+      "input": "PbO2",
+      "formula": "PbO2",
+      "name": "lead(IV) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "lead dioxide",
+        "plumbic oxide"
+      ]
+    },
+    {
+      "input": "SnCl4",
+      "formula": "SnCl4",
+      "name": "tin(IV) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "stannic chloride"
+      ]
+    },
+    {
+      "input": "SnCl2",
+      "formula": "SnCl2",
+      "name": "tin(II) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "stannous chloride"
+      ]
+    },
+    {
+      "input": "Cr2O3",
+      "formula": "Cr2O3",
+      "name": "chromium(III) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "chromic oxide"
+      ]
+    },
+    {
+      "input": "CrO3",
+      "formula": "CrO3",
+      "name": "chromium(VI) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "chromium trioxide"
+      ]
+    },
+    {
+      "input": "MnO2",
+      "formula": "MnO2",
+      "name": "manganese(IV) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "manganese dioxide"
+      ]
+    },
+    {
+      "input": "Mn2O7",
+      "formula": "Mn2O7",
+      "name": "manganese(VII) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "manganese heptoxide"
+      ]
+    },
+    {
+      "input": "KMnO4",
+      "formula": "KMnO4",
+      "name": "potassium permanganate",
+      "kind": "ionic"
+    },
+    {
+      "input": "K2Cr2O7",
+      "formula": "K2Cr2O7",
+      "name": "potassium dichromate",
+      "kind": "ionic"
+    },
+    {
+      "input": "K2CrO4",
+      "formula": "K2CrO4",
+      "name": "potassium chromate",
+      "kind": "ionic"
+    },
+    {
+      "input": "Co(NO3)2",
+      "formula": "Co(NO3)2",
+      "name": "cobalt(II) nitrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "CoF3",
+      "formula": "CoF3",
+      "name": "cobalt(III) fluoride",
+      "kind": "ionic"
+    },
+    {
+      "input": "Hg2Cl2",
+      "formula": "Hg2Cl2",
+      "name": "mercury(I) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "calomel",
+        "mercurous chloride"
+      ]
+    },
+    {
+      "input": "HgCl2",
+      "formula": "HgCl2",
+      "name": "mercury(II) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "corrosive sublimate"
+      ]
+    },
+    {
+      "input": "AuCl3",
+      "formula": "AuCl3",
+      "name": "gold(III) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "auric chloride"
+      ]
+    },
+    {
+      "input": "AuCl",
+      "formula": "AuCl",
+      "name": "gold(I) chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "aurous chloride"
+      ]
+    },
+    {
+      "input": "NiSO4",
+      "formula": "NiSO4",
+      "name": "nickel sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "TiO2",
+      "formula": "TiO2",
+      "name": "titanium(IV) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "titanium dioxide",
+        "rutile"
+      ]
+    },
+    {
+      "input": "V2O5",
+      "formula": "V2O5",
+      "name": "vanadium(V) oxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "vanadium pentoxide"
+      ]
+    },
+    {
+      "input": "RuO4",
+      "formula": "RuO4",
+      "name": "ruthenium(VIII) oxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaOH",
+      "formula": "NaOH",
+      "name": "sodium hydroxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "caustic soda",
+        "lye"
+      ]
+    },
+    {
+      "input": "KNO3",
+      "formula": "KNO3",
+      "name": "potassium nitrate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "saltpeter",
+        "niter"
+      ]
+    },
+    {
+      "input": "Na2SO4",
+      "formula": "Na2SO4",
+      "name": "sodium sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "Na2SO3",
+      "formula": "Na2SO3",
+      "name": "sodium sulfite",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaHCO3",
+      "formula": "NaHCO3",
+      "name": "sodium hydrogen carbonate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "baking soda",
+        "sodium bicarbonate"
+      ]
+    },
+    {
+      "input": "NaHSO4",
+      "formula": "NaHSO4",
+      "name": "sodium hydrogen sulfate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "sodium bisulfate"
+      ]
+    },
+    {
+      "input": "CaCO3",
+      "formula": "CaCO3",
+      "name": "calcium carbonate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "limestone",
+        "calcite"
+      ]
+    },
+    {
+      "input": "Ca(HCO3)2",
+      "formula": "Ca(HCO3)2",
+      "name": "calcium hydrogen carbonate",
+      "kind": "ionic"
+    },
+    {
+      "input": "(NH4)2SO4",
+      "formula": "(NH4)2SO4",
+      "name": "ammonium sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "NH4NO3",
+      "formula": "NH4NO3",
+      "name": "ammonium nitrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "NH4Cl",
+      "formula": "NH4Cl",
+      "name": "ammonium chloride",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "sal ammoniac"
+      ]
+    },
+    {
+      "input": "Na3PO4",
+      "formula": "Na3PO4",
+      "name": "sodium phosphate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "trisodium phosphate"
+      ]
+    },
+    {
+      "input": "Na2HPO4",
+      "formula": "Na2HPO4",
+      "name": "sodium hydrogen phosphate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "disodium hydrogen phosphate"
+      ]
+    },
+    {
+      "input": "NaH2PO4",
+      "formula": "NaH2PO4",
+      "name": "sodium dihydrogen phosphate",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaClO",
+      "formula": "NaClO",
+      "name": "sodium hypochlorite",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaClO3",
+      "formula": "NaClO3",
+      "name": "sodium chlorate",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaClO4",
+      "formula": "NaClO4",
+      "name": "sodium perchlorate",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaNO2",
+      "formula": "NaNO2",
+      "name": "sodium nitrite",
+      "kind": "ionic"
+    },
+    {
+      "input": "KSCN",
+      "formula": "KSCN",
+      "name": "potassium thiocyanate",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaCN",
+      "formula": "NaCN",
+      "name": "sodium cyanide",
+      "kind": "ionic"
+    },
+    {
+      "input": "Na2O2",
+      "formula": "Na2O2",
+      "name": "sodium peroxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "BaO2",
+      "formula": "BaO2",
+      "name": "barium peroxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "KO2",
+      "formula": "KO2",
+      "name": "potassium superoxide",
+      "kind": "ionic"
+    },
+    {
+      "input": "NaN3",
+      "formula": "NaN3",
+      "name": "sodium azide",
+      "kind": "ionic"
+    },
+    {
+      "input": "CaC2",
+      "formula": "CaC2",
+      "name": "calcium acetylide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "calcium carbide"
+      ]
+    },
+    {
+      "input": "Fe(SCN)3",
+      "formula": "Fe(SCN)3",
+      "name": "iron(III) thiocyanate",
+      "kind": "ionic"
+    },
+    {
+      "input": "Al2(SO4)3",
+      "formula": "Al2(SO4)3",
+      "name": "aluminum sulfate",
+      "kind": "ionic"
+    },
+    {
+      "input": "Ca(OH)2",
+      "formula": "Ca(OH)2",
+      "name": "calcium hydroxide",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "slaked lime"
+      ]
+    },
+    {
+      "input": "(NH4)3PO4",
+      "formula": "(NH4)3PO4",
+      "name": "ammonium phosphate",
+      "kind": "ionic"
+    },
+    {
+      "input": "Ca3(PO4)2",
+      "formula": "Ca3(PO4)2",
+      "name": "calcium phosphate",
+      "kind": "ionic"
+    },
+    {
+      "input": "K3Fe(CN)6",
+      "formula": "K3Fe(CN)6",
+      "name": "potassium hexacyanoferrate(III)",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "potassium ferricyanide"
+      ]
+    },
+    {
+      "input": "K4Fe(CN)6",
+      "formula": "K4Fe(CN)6",
+      "name": "potassium hexacyanoferrate(II)",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "potassium ferrocyanide"
+      ]
+    },
+    {
+      "input": "K4[Fe(CN)6]",
+      "formula": "K4Fe(CN)6",
+      "name": "potassium hexacyanoferrate(II)",
+      "kind": "ionic"
+    },
+    {
+      "input": "KHC8H4O4",
+      "formula": "KHC8H4O4",
+      "name": "potassium hydrogen phthalate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "KHP"
+      ]
+    },
+    {
+      "input": "K2FeO4",
+      "formula": "K2FeO4",
+      "name": "potassium ferrate",
+      "kind": "ionic"
+    },
+    {
+      "input": "LiAlH4",
+      "formula": "LiAlH4",
+      "name": "lithium tetrahydroaluminate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "lithium aluminum hydride"
+      ]
+    },
+    {
+      "input": "NaBH4",
+      "formula": "NaBH4",
+      "name": "sodium tetrahydroborate",
+      "kind": "ionic",
+      "aliasesInclude": [
+        "sodium borohydride"
+      ]
+    },
+    {
+      "input": "CuSO4·5H2O",
+      "formula": "CuSO4·5H2O",
+      "name": "copper(II) sulfate pentahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "cupric sulfate pentahydrate",
+        "blue vitriol",
+        "bluestone"
+      ]
+    },
+    {
+      "input": "CuSO4.5H2O",
+      "formula": "CuSO4·5H2O",
+      "name": "copper(II) sulfate pentahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "CuSO₄·5H₂O",
+      "formula": "CuSO4·5H2O",
+      "name": "copper(II) sulfate pentahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "CuSO4·H2O",
+      "formula": "CuSO4·H2O",
+      "name": "copper(II) sulfate monohydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "MgSO4·7H2O",
+      "formula": "MgSO4·7H2O",
+      "name": "magnesium sulfate heptahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "epsom salt",
+        "epsom salts"
+      ]
+    },
+    {
+      "input": "CaSO4·2H2O",
+      "formula": "CaSO4·2H2O",
+      "name": "calcium sulfate dihydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "gypsum"
+      ]
+    },
+    {
+      "input": "Na2CO3·10H2O",
+      "formula": "Na2CO3·10H2O",
+      "name": "sodium carbonate decahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "washing soda"
+      ]
+    },
+    {
+      "input": "FeSO4·7H2O",
+      "formula": "FeSO4·7H2O",
+      "name": "iron(II) sulfate heptahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "ferrous sulfate heptahydrate",
+        "green vitriol",
+        "copperas"
+      ]
+    },
+    {
+      "input": "CoCl2·6H2O",
+      "formula": "CoCl2·6H2O",
+      "name": "cobalt(II) chloride hexahydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "BaCl2·2H2O",
+      "formula": "BaCl2·2H2O",
+      "name": "barium chloride dihydrate",
+      "kind": "hydrate"
+    },
+    {
+      "input": "Na2S2O3·5H2O",
+      "formula": "Na2S2O3·5H2O",
+      "name": "sodium thiosulfate pentahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "hypo"
+      ]
+    },
+    {
+      "input": "Na2SO4·10H2O",
+      "formula": "Na2SO4·10H2O",
+      "name": "sodium sulfate decahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "Glauber's salt"
+      ]
+    },
+    {
+      "input": "Na2B4O7·10H2O",
+      "formula": "Na2B4O7·10H2O",
+      "name": "sodium tetraborate decahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "borax"
+      ]
+    },
+    {
+      "input": "KAl(SO4)2·12H2O",
+      "formula": "KAl(SO4)2·12H2O",
+      "name": "potassium aluminum sulfate dodecahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "alum",
+        "potassium alum"
+      ]
+    },
+    {
+      "input": "KNaC4H4O6·4H2O",
+      "formula": "KNaC4H4O6·4H2O",
+      "name": "potassium sodium tartrate tetrahydrate",
+      "kind": "hydrate",
+      "aliasesInclude": [
+        "Rochelle salt"
+      ]
+    },
+    {
+      "input": "H2SO4",
+      "formula": "H2SO4",
+      "name": "sulfuric acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "oil of vitriol",
+        "sulphuric acid"
+      ]
+    },
+    {
+      "input": "H2SO3",
+      "formula": "H2SO3",
+      "name": "sulfurous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "HNO3",
+      "formula": "HNO3",
+      "name": "nitric acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "aqua fortis"
+      ]
+    },
+    {
+      "input": "HNO2",
+      "formula": "HNO2",
+      "name": "nitrous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "H3PO4",
+      "formula": "H3PO4",
+      "name": "phosphoric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "H3PO3",
+      "formula": "H3PO3",
+      "name": "phosphorous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "H2CO3",
+      "formula": "H2CO3",
+      "name": "carbonic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "HCl",
+      "formula": "HCl",
+      "name": "hydrogen chloride",
+      "kind": "acid",
+      "aliasesInclude": [
+        "hydrochloric acid",
+        "muriatic acid"
+      ]
+    },
+    {
+      "input": "HBr",
+      "formula": "HBr",
+      "name": "hydrogen bromide",
+      "kind": "acid",
+      "aliasesInclude": [
+        "hydrobromic acid"
+      ]
+    },
+    {
+      "input": "HI",
+      "formula": "HI",
+      "name": "hydrogen iodide",
+      "kind": "acid",
+      "aliasesInclude": [
+        "hydroiodic acid"
+      ]
+    },
+    {
+      "input": "HF",
+      "formula": "HF",
+      "name": "hydrogen fluoride",
+      "kind": "acid",
+      "aliasesInclude": [
+        "hydrofluoric acid"
+      ]
+    },
+    {
+      "input": "H2S",
+      "formula": "H2S",
+      "name": "hydrogen sulfide",
+      "kind": "acid",
+      "aliasesInclude": [
+        "hydrosulfuric acid"
+      ]
+    },
+    {
+      "input": "HCN",
+      "formula": "HCN",
+      "name": "hydrogen cyanide",
+      "kind": "acid",
+      "aliasesInclude": [
+        "hydrocyanic acid"
+      ]
+    },
+    {
+      "input": "HClO4",
+      "formula": "HClO4",
+      "name": "perchloric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "HClO3",
+      "formula": "HClO3",
+      "name": "chloric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "HClO2",
+      "formula": "HClO2",
+      "name": "chlorous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "HClO",
+      "formula": "HClO",
+      "name": "hypochlorous acid",
+      "kind": "acid"
+    },
+    {
+      "input": "CH3COOH",
+      "formula": "CH3COOH",
+      "name": "acetic acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "ethanoic acid",
+        "vinegar"
+      ]
+    },
+    {
+      "input": "CH3CO2H",
+      "formula": "CH3COOH",
+      "name": "acetic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "HCOOH",
+      "formula": "HCOOH",
+      "name": "formic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "H2C2O4",
+      "formula": "H2C2O4",
+      "name": "oxalic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "HOOCCOOH",
+      "formula": "H2C2O4",
+      "name": "oxalic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "C6H8O7",
+      "formula": "C6H8O7",
+      "name": "citric acid",
+      "kind": "acid"
+    },
+    {
+      "input": "C3H6O3",
+      "formula": "C3H6O3",
+      "name": "lactic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "C6H5COOH",
+      "formula": "C6H5COOH",
+      "name": "benzoic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "C6H5OH",
+      "formula": "C6H6O",
+      "name": "phenol",
+      "kind": "acid",
+      "aliasesInclude": [
+        "carbolic acid"
+      ]
+    },
+    {
+      "input": "C6H6O",
+      "formula": "C6H6O",
+      "name": "phenol",
+      "kind": "acid"
+    },
+    {
+      "input": "C9H8O4",
+      "formula": "C9H8O4",
+      "name": "acetylsalicylic acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "aspirin"
+      ]
+    },
+    {
+      "input": "C6H8O6",
+      "formula": "C6H8O6",
+      "name": "ascorbic acid",
+      "kind": "acid",
+      "aliasesInclude": [
+        "vitamin C"
+      ]
+    },
+    {
+      "input": "C2HF3O2",
+      "formula": "C2HF3O2",
+      "name": "trifluoroacetic acid",
+      "kind": "acid"
+    },
+    {
+      "input": "CO2",
+      "formula": "CO2",
+      "name": "carbon dioxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "carbonic anhydride",
+        "dry ice"
+      ]
+    },
+    {
+      "input": "CO",
+      "formula": "CO",
+      "name": "carbon monoxide",
+      "kind": "common"
+    },
+    {
+      "input": "SO2",
+      "formula": "SO2",
+      "name": "sulfur dioxide",
+      "kind": "common"
+    },
+    {
+      "input": "SO3",
+      "formula": "SO3",
+      "name": "sulfur trioxide",
+      "kind": "common"
+    },
+    {
+      "input": "NO",
+      "formula": "NO",
+      "name": "nitrogen monoxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "nitric oxide"
+      ]
+    },
+    {
+      "input": "NO2",
+      "formula": "NO2",
+      "name": "nitrogen dioxide",
+      "kind": "common"
+    },
+    {
+      "input": "N2O",
+      "formula": "N2O",
+      "name": "dinitrogen monoxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "nitrous oxide",
+        "laughing gas"
+      ]
+    },
+    {
+      "input": "N2O4",
+      "formula": "N2O4",
+      "name": "dinitrogen tetroxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "nitrogen tetroxide"
+      ]
+    },
+    {
+      "input": "N2O5",
+      "formula": "N2O5",
+      "name": "dinitrogen pentoxide",
+      "kind": "common"
+    },
+    {
+      "input": "PCl3",
+      "formula": "PCl3",
+      "name": "phosphorus trichloride",
+      "kind": "common"
+    },
+    {
+      "input": "PCl5",
+      "formula": "PCl5",
+      "name": "phosphorus pentachloride",
+      "kind": "common"
+    },
+    {
+      "input": "P4O10",
+      "formula": "P4O10",
+      "name": "tetraphosphorus decoxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "phosphorus pentoxide"
+      ]
+    },
+    {
+      "input": "SF6",
+      "formula": "SF6",
+      "name": "sulfur hexafluoride",
+      "kind": "common"
+    },
+    {
+      "input": "SiO2",
+      "formula": "SiO2",
+      "name": "silicon dioxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "silica",
+        "quartz"
+      ]
+    },
+    {
+      "input": "SiC",
+      "formula": "SiC",
+      "name": "silicon carbide",
+      "kind": "common"
+    },
+    {
+      "input": "BF3",
+      "formula": "BF3",
+      "name": "boron trifluoride",
+      "kind": "common"
+    },
+    {
+      "input": "B2H6",
+      "formula": "B2H6",
+      "name": "diborane",
+      "kind": "common"
+    },
+    {
+      "input": "PH3",
+      "formula": "PH3",
+      "name": "phosphine",
+      "kind": "common"
+    },
+    {
+      "input": "SiH4",
+      "formula": "SiH4",
+      "name": "silane",
+      "kind": "common"
+    },
+    {
+      "input": "O3",
+      "formula": "O3",
+      "name": "ozone",
+      "kind": "common"
+    },
+    {
+      "input": "XeF4",
+      "formula": "XeF4",
+      "name": "xenon tetrafluoride",
+      "kind": "common"
+    },
+    {
+      "input": "H2O",
+      "formula": "H2O",
+      "name": "water",
+      "kind": "common",
+      "aliasesInclude": [
+        "dihydrogen monoxide"
+      ]
+    },
+    {
+      "input": "H2O2",
+      "formula": "H2O2",
+      "name": "hydrogen peroxide",
+      "kind": "common"
+    },
+    {
+      "input": "NH3",
+      "formula": "NH3",
+      "name": "ammonia",
+      "kind": "common"
+    },
+    {
+      "input": "Cl2O",
+      "formula": "Cl2O",
+      "name": "dichlorine monoxide",
+      "kind": "covalent"
+    },
+    {
+      "input": "Cl2O7",
+      "formula": "Cl2O7",
+      "name": "dichlorine heptoxide",
+      "kind": "covalent"
+    },
+    {
+      "input": "OF2",
+      "formula": "OF2",
+      "name": "oxygen difluoride",
+      "kind": "covalent"
+    },
+    {
+      "input": "S2Cl2",
+      "formula": "S2Cl2",
+      "name": "disulfur dichloride",
+      "kind": "covalent"
+    },
+    {
+      "input": "PBr3",
+      "formula": "PBr3",
+      "name": "phosphorus tribromide",
+      "kind": "covalent"
+    },
+    {
+      "input": "NCl3",
+      "formula": "NCl3",
+      "name": "nitrogen trichloride",
+      "kind": "covalent"
+    },
+    {
+      "input": "BrF5",
+      "formula": "BrF5",
+      "name": "bromine pentafluoride",
+      "kind": "covalent"
+    },
+    {
+      "input": "ICl",
+      "formula": "ICl",
+      "name": "iodine monochloride",
+      "kind": "covalent"
+    },
+    {
+      "input": "XeO4",
+      "formula": "XeO4",
+      "name": "xenon tetroxide",
+      "kind": "covalent"
+    },
+    {
+      "input": "XeF2",
+      "formula": "XeF2",
+      "name": "xenon difluoride",
+      "kind": "covalent"
+    },
+    {
+      "input": "SiS2",
+      "formula": "SiS2",
+      "name": "silicon disulfide",
+      "kind": "covalent"
+    },
+    {
+      "input": "P4S3",
+      "formula": "P4S3",
+      "name": "tetraphosphorus trisulfide",
+      "kind": "covalent"
+    },
+    {
+      "input": "B2O3",
+      "formula": "B2O3",
+      "name": "diboron trioxide",
+      "kind": "covalent"
+    },
+    {
+      "input": "CH4",
+      "formula": "CH4",
+      "name": "methane",
+      "kind": "organic"
+    },
+    {
+      "input": "C2H6",
+      "formula": "C2H6",
+      "name": "ethane",
+      "kind": "organic"
+    },
+    {
+      "input": "C3H8",
+      "formula": "C3H8",
+      "name": "propane",
+      "kind": "organic"
+    },
+    {
+      "input": "C2H4",
+      "formula": "C2H4",
+      "name": "ethene",
+      "kind": "organic",
+      "aliasesInclude": [
+        "ethylene"
+      ]
+    },
+    {
+      "input": "C2H2",
+      "formula": "C2H2",
+      "name": "ethyne",
+      "kind": "organic",
+      "aliasesInclude": [
+        "acetylene"
+      ]
+    },
+    {
+      "input": "C6H6",
+      "formula": "C6H6",
+      "name": "benzene",
+      "kind": "organic"
+    },
+    {
+      "input": "C7H8",
+      "formula": "C7H8",
+      "name": "toluene",
+      "kind": "organic"
+    },
+    {
+      "input": "CH3OH",
+      "formula": "CH3OH",
+      "name": "methanol",
+      "kind": "organic"
+    },
+    {
+      "input": "C2H5OH",
+      "formula": "C2H5OH",
+      "name": "ethanol",
+      "kind": "organic",
+      "aliasesInclude": [
+        "ethyl alcohol"
+      ]
+    },
+    {
+      "input": "CH3CH2OH",
+      "formula": "C2H5OH",
+      "name": "ethanol",
+      "kind": "organic"
+    },
+    {
+      "input": "CH3OCH3",
+      "formula": "CH3OCH3",
+      "name": "dimethyl ether",
+      "kind": "organic"
+    },
+    {
+      "input": "CH3COCH3",
+      "formula": "CH3COCH3",
+      "name": "acetone",
+      "kind": "organic"
+    },
+    {
+      "input": "CH3CH2CHO",
+      "formula": "CH3CH2CHO",
+      "name": "propanal",
+      "kind": "organic"
+    },
+    {
+      "input": "HCOOCH3",
+      "formula": "HCOOCH3",
+      "name": "methyl formate",
+      "kind": "organic"
+    },
+    {
+      "input": "CH3COOCH2CH3",
+      "formula": "CH3COOCH2CH3",
+      "name": "ethyl acetate",
+      "kind": "organic"
+    },
+    {
+      "input": "CO(NH2)2",
+      "formula": "CO(NH2)2",
+      "name": "urea",
+      "kind": "organic"
+    },
+    {
+      "input": "NH4OCN",
+      "formula": "NH4OCN",
+      "name": "ammonium cyanate",
+      "kind": "ionic"
+    },
+    {
+      "input": "CHCl3",
+      "formula": "CHCl3",
+      "name": "chloroform",
+      "kind": "organic",
+      "aliasesInclude": [
+        "trichloromethane"
+      ]
+    },
+    {
+      "input": "CCl4",
+      "formula": "CCl4",
+      "name": "carbon tetrachloride",
+      "kind": "organic",
+      "aliasesInclude": [
+        "tetrachloromethane"
+      ]
+    },
+    {
+      "input": "HOCH2CH2OH",
+      "formula": "HOCH2CH2OH",
+      "name": "ethylene glycol",
+      "kind": "organic"
+    },
+    {
+      "input": "HOCH2CH(OH)CH2OH",
+      "formula": "HOCH2CH(OH)CH2OH",
+      "name": "glycerol",
+      "kind": "organic"
+    },
+    {
+      "input": "C6H5NH2",
+      "formula": "C6H5NH2",
+      "name": "aniline",
+      "kind": "organic"
+    },
+    {
+      "input": "NH2CH2COOH",
+      "formula": "NH2CH2COOH",
+      "name": "glycine",
+      "kind": "organic"
+    },
+    {
+      "input": "C2H6O",
+      "formula": "C2H5OH",
+      "name": "ethanol",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "ethanol",
+        "dimethyl ether"
+      ],
+      "warningsInclude": [
+        "Molecular formula C2H6O is shared by 2 curated species: ethanol, dimethyl ether."
+      ]
+    },
+    {
+      "input": "C2H4O2",
+      "formula": "CH3COOH",
+      "name": "acetic acid",
+      "kind": "acid",
+      "ambiguous": true,
+      "candidates": [
+        "acetic acid",
+        "methyl formate"
+      ]
+    },
+    {
+      "input": "C3H6O",
+      "formula": "CH3COCH3",
+      "name": "acetone",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "acetone",
+        "propanal"
+      ]
+    },
+    {
+      "input": "C2H4O",
+      "formula": "CH3CHO",
+      "name": "acetaldehyde",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "acetaldehyde",
+        "ethylene oxide"
+      ]
+    },
+    {
+      "input": "(CH2)2O",
+      "formula": "(CH2)2O",
+      "name": "ethylene oxide",
+      "kind": "organic"
+    },
+    {
+      "input": "C4H8O2",
+      "formula": "CH3CH2CH2COOH",
+      "name": "butyric acid",
+      "kind": "acid",
+      "ambiguous": true,
+      "candidates": [
+        "butyric acid",
+        "ethyl acetate"
+      ]
+    },
+    {
+      "input": "C4H10",
+      "formula": "C4H10",
+      "name": "butane",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "butane",
+        "isobutane"
+      ]
+    },
+    {
+      "input": "C5H12",
+      "formula": "C5H12",
+      "name": "pentane",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "pentane",
+        "isopentane",
+        "neopentane"
+      ]
+    },
+    {
+      "input": "C3H6",
+      "formula": "C3H6",
+      "name": "propene",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "propene",
+        "cyclopropane"
+      ]
+    },
+    {
+      "input": "C3H8O",
+      "formula": "CH3CH2CH2OH",
+      "name": "1-propanol",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "1-propanol",
+        "2-propanol"
+      ]
+    },
+    {
+      "input": "C6H12O6",
+      "formula": "C6H12O6",
+      "name": "glucose",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "glucose",
+        "fructose"
+      ]
+    },
+    {
+      "input": "C12H22O11",
+      "formula": "C12H22O11",
+      "name": "sucrose",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "sucrose",
+        "lactose",
+        "maltose"
+      ]
+    },
+    {
+      "input": "CH4N2O",
+      "formula": "CO(NH2)2",
+      "name": "urea",
+      "kind": "organic",
+      "ambiguous": true,
+      "candidates": [
+        "urea",
+        "ammonium cyanate"
+      ]
+    },
+    {
+      "input": "Fe3O4",
+      "formula": "Fe3O4",
+      "name": "iron(II,III) oxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "magnetite"
+      ]
+    },
+    {
+      "input": "Pb3O4",
+      "formula": "Pb3O4",
+      "name": "lead(II,IV) oxide",
+      "kind": "common",
+      "aliasesInclude": [
+        "red lead",
+        "minium"
+      ]
+    },
+    {
+      "input": "Co3O4",
+      "formula": "Co3O4",
+      "name": "cobalt(II,III) oxide",
+      "kind": "common"
+    },
+    {
+      "input": "Ni2O3",
+      "formula": "Ni2O3",
+      "name": "nickel(III) oxide",
+      "kind": "common"
+    },
+    {
+      "input": "Na+",
+      "formula": "Na^+",
+      "name": "sodium ion",
+      "kind": "ion",
+      "charge": 1
+    },
+    {
+      "input": "Cl-",
+      "formula": "Cl^-",
+      "name": "chloride ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "Fe2+",
+      "formula": "Fe^2+",
+      "name": "iron(II) ion",
+      "kind": "ion",
+      "charge": 2,
+      "aliasesInclude": [
+        "ferrous ion"
+      ]
+    },
+    {
+      "input": "Fe3+",
+      "formula": "Fe^3+",
+      "name": "iron(III) ion",
+      "kind": "ion",
+      "charge": 3,
+      "aliasesInclude": [
+        "ferric ion"
+      ]
+    },
+    {
+      "input": "Fe^2+",
+      "formula": "Fe^2+",
+      "name": "iron(II) ion",
+      "kind": "ion",
+      "charge": 2
+    },
+    {
+      "input": "Fe^{2+}",
+      "formula": "Fe^2+",
+      "name": "iron(II) ion",
+      "kind": "ion",
+      "charge": 2
+    },
+    {
+      "input": "Fe²⁺",
+      "formula": "Fe^2+",
+      "name": "iron(II) ion",
+      "kind": "ion",
+      "charge": 2
+    },
+    {
+      "input": "Cu2+",
+      "formula": "Cu^2+",
+      "name": "copper(II) ion",
+      "kind": "ion",
+      "charge": 2
+    },
+    {
+      "input": "Cu+",
+      "formula": "Cu^+",
+      "name": "copper(I) ion",
+      "kind": "ion",
+      "charge": 1
+    },
+    {
+      "input": "SO42-",
+      "formula": "SO4^2-",
+      "name": "sulfate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "SO4^2-",
+      "formula": "SO4^2-",
+      "name": "sulfate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "SO4^{2-}",
+      "formula": "SO4^2-",
+      "name": "sulfate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "SO₄²⁻",
+      "formula": "SO4^2-",
+      "name": "sulfate ion",
+      "kind": "ion",
+      "charge": -2,
+      "aliasesInclude": [
+        "sulphate ion"
+      ]
+    },
+    {
+      "input": "MnO4^-",
+      "formula": "MnO4^-",
+      "name": "permanganate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "MnO4-",
+      "formula": "MnO4^-",
+      "name": "permanganate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "NH4+",
+      "formula": "NH4^+",
+      "name": "ammonium ion",
+      "kind": "ion",
+      "charge": 1
+    },
+    {
+      "input": "NH4^+",
+      "formula": "NH4^+",
+      "name": "ammonium ion",
+      "kind": "ion",
+      "charge": 1
+    },
+    {
+      "input": "OH-",
+      "formula": "OH^-",
+      "name": "hydroxide ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "O2-",
+      "formula": "O^2-",
+      "name": "oxide ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "O2^-",
+      "formula": "O2^-",
+      "name": "superoxide ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "Cr2O72-",
+      "formula": "Cr2O7^2-",
+      "name": "dichromate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "PO43-",
+      "formula": "PO4^3-",
+      "name": "phosphate ion",
+      "kind": "ion",
+      "charge": -3
+    },
+    {
+      "input": "H2PO4-",
+      "formula": "H2PO4^-",
+      "name": "dihydrogen phosphate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "HPO42-",
+      "formula": "HPO4^2-",
+      "name": "hydrogen phosphate ion",
+      "kind": "ion",
+      "charge": -2
+    },
+    {
+      "input": "CH3COO-",
+      "formula": "C2H3O2^-",
+      "name": "acetate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "C2H3O2-",
+      "formula": "C2H3O2^-",
+      "name": "acetate ion",
+      "kind": "ion",
+      "charge": -1
+    },
+    {
+      "input": "Fe(CN)63-",
+      "formula": "Fe(CN)6^3-",
+      "name": "hexacyanoferrate(III) ion",
+      "kind": "ion",
+      "charge": -3,
+      "aliasesInclude": [
+        "ferricyanide ion"
+      ]
+    },
+    {
+      "input": "Fe(CN)64-",
+      "formula": "Fe(CN)6^4-",
+      "name": "hexacyanoferrate(II) ion",
+      "kind": "ion",
+      "charge": -4,
+      "aliasesInclude": [
+        "ferrocyanide ion"
+      ]
+    },
+    {
+      "input": "Hg22+",
+      "formula": "Hg2^2+",
+      "name": "mercury(I) ion",
+      "kind": "ion",
+      "charge": 2,
+      "aliasesInclude": [
+        "mercurous ion"
+      ]
+    },
+    {
+      "input": "Hg2+",
+      "formula": "Hg^2+",
+      "name": "mercury(II) ion",
+      "kind": "ion",
+      "charge": 2
+    },
+    {
+      "input": "Fe",
+      "formula": "Fe",
+      "name": "iron",
+      "kind": "element"
+    },
+    {
+      "input": "O",
+      "formula": "O",
+      "name": "oxygen",
+      "kind": "element"
+    },
+    {
+      "input": "O2",
+      "formula": "O2",
+      "name": "oxygen",
+      "kind": "element"
+    },
+    {
+      "input": "S8",
+      "formula": "S8",
+      "name": "sulfur",
+      "kind": "element"
+    },
+    {
+      "input": "P4",
+      "formula": "P4",
+      "name": "phosphorus",
+      "kind": "element"
+    },
+    {
+      "input": "C",
+      "formula": "C",
+      "name": "carbon",
+      "kind": "element"
+    },
+    {
+      "input": "H2",
+      "formula": "H2",
+      "name": "hydrogen",
+      "kind": "element"
+    }
+  ],
+  "formats": [
+    {
+      "input": "CuSO4·5H2O",
+      "style": "plain",
+      "text": "CuSO4·5H2O"
+    },
+    {
+      "input": "CuSO4·5H2O",
+      "style": "unicode",
+      "text": "CuSO₄·5H₂O"
+    },
+    {
+      "input": "CuSO4·5H2O",
+      "style": "mhchem",
+      "text": "\\ce{CuSO4.5H2O}"
+    },
+    {
+      "input": "CuSO4·5H2O",
+      "style": "latex",
+      "text": "\\mathrm{CuSO_4\\cdot 5H_2O}"
+    },
+    {
+      "input": "CuSO4·5H2O",
+      "style": "html",
+      "text": "CuSO<sub>4</sub>·5H<sub>2</sub>O"
+    },
+    {
+      "input": "Fe2+",
+      "style": "plain",
+      "text": "Fe^2+"
+    },
+    {
+      "input": "Fe2+",
+      "style": "unicode",
+      "text": "Fe²⁺"
+    },
+    {
+      "input": "Fe2+",
+      "style": "mhchem",
+      "text": "\\ce{Fe^2+}"
+    },
+    {
+      "input": "Fe2+",
+      "style": "latex",
+      "text": "\\mathrm{Fe^{2+}}"
+    },
+    {
+      "input": "Fe2+",
+      "style": "html",
+      "text": "Fe<sup>2+</sup>"
+    },
+    {
+      "input": "Fe^{2+}",
+      "style": "unicode",
+      "text": "Fe²⁺"
+    },
+    {
+      "input": "SO42-",
+      "style": "plain",
+      "text": "SO4^2-"
+    },
+    {
+      "input": "SO42-",
+      "style": "unicode",
+      "text": "SO₄²⁻"
+    },
+    {
+      "input": "SO42-",
+      "style": "mhchem",
+      "text": "\\ce{SO4^2-}"
+    },
+    {
+      "input": "SO42-",
+      "style": "latex",
+      "text": "\\mathrm{SO_4^{2-}}"
+    },
+    {
+      "input": "SO42-",
+      "style": "html",
+      "text": "SO<sub>4</sub><sup>2-</sup>"
+    },
+    {
+      "input": "MnO4^-",
+      "style": "unicode",
+      "text": "MnO₄⁻"
+    },
+    {
+      "input": "MnO4^-",
+      "style": "mhchem",
+      "text": "\\ce{MnO4-}"
+    },
+    {
+      "input": "NH4+",
+      "style": "unicode",
+      "text": "NH₄⁺"
+    },
+    {
+      "input": "NH4+",
+      "style": "mhchem",
+      "text": "\\ce{NH4+}"
+    },
+    {
+      "input": "Ca(OH)2",
+      "style": "unicode",
+      "text": "Ca(OH)₂"
+    },
+    {
+      "input": "Ca(OH)2",
+      "style": "mhchem",
+      "text": "\\ce{Ca(OH)2}"
+    },
+    {
+      "input": "2H2O (l)",
+      "style": "plain",
+      "text": "2H2O"
+    },
+    {
+      "input": "2H2O (l)",
+      "style": "unicode",
+      "text": "2H₂O"
+    },
+    {
+      "input": "2H2O (l)",
+      "style": "mhchem",
+      "text": "\\ce{2H2O}"
+    },
+    {
+      "input": "2H2O (l)",
+      "style": "latex",
+      "text": "2\\mathrm{H_2O}"
+    },
+    {
+      "input": "[Cu(H2O)6]^2+",
+      "style": "unicode",
+      "text": "[Cu(H₂O)₆]²⁺"
+    },
+    {
+      "input": "CH3COOH",
+      "style": "unicode",
+      "text": "CH₃COOH"
+    },
+    {
+      "input": "C6H12O6",
+      "style": "unicode",
+      "text": "C₆H₁₂O₆"
+    },
+    {
+      "input": "copper(II) sulfate pentahydrate",
+      "style": "unicode",
+      "text": "CuSO₄·5H₂O"
+    },
+    {
+      "input": "copper(II) sulfate pentahydrate",
+      "style": "mhchem",
+      "text": "\\ce{CuSO4.5H2O}"
+    },
+    {
+      "input": "sulfuric acid",
+      "style": "mhchem",
+      "text": "\\ce{H2SO4}"
+    },
+    {
+      "input": "sulfate ion",
+      "style": "unicode",
+      "text": "SO₄²⁻"
+    },
+    {
+      "input": "sodium chloride",
+      "style": "latex",
+      "text": "\\mathrm{NaCl}"
+    }
+  ],
+  "parse": [
+    {
+      "input": "CuSO4·5H2O",
+      "formula": "CuSO4·5H2O",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 5,
+      "atomCount": 21,
+      "composition": {
+        "Cu": 1,
+        "H": 10,
+        "O": 9,
+        "S": 1
+      }
+    },
+    {
+      "input": "CuSO4.5H2O",
+      "formula": "CuSO4·5H2O",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 5,
+      "atomCount": 21,
+      "composition": {
+        "Cu": 1,
+        "H": 10,
+        "O": 9,
+        "S": 1
+      }
+    },
+    {
+      "input": "CuSO₄·5H₂O",
+      "formula": "CuSO4·5H2O",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 5,
+      "atomCount": 21,
+      "composition": {
+        "Cu": 1,
+        "H": 10,
+        "O": 9,
+        "S": 1
+      }
+    },
+    {
+      "input": "2H2O (l)",
+      "formula": "H2O",
+      "coefficient": 2,
+      "state": "l",
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 3,
+      "composition": {
+        "H": 2,
+        "O": 1
+      }
+    },
+    {
+      "input": "H2O (g)",
+      "formula": "H2O",
+      "coefficient": 1,
+      "state": "g",
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 3,
+      "composition": {
+        "H": 2,
+        "O": 1
+      }
+    },
+    {
+      "input": "Fe2+",
+      "formula": "Fe^2+",
+      "coefficient": 1,
+      "state": null,
+      "charge": 2,
+      "hydrateCount": 0,
+      "atomCount": 1,
+      "composition": {
+        "Fe": 1
+      }
+    },
+    {
+      "input": "Fe^2+",
+      "formula": "Fe^2+",
+      "coefficient": 1,
+      "state": null,
+      "charge": 2,
+      "hydrateCount": 0,
+      "atomCount": 1,
+      "composition": {
+        "Fe": 1
+      }
+    },
+    {
+      "input": "Fe^{2+}",
+      "formula": "Fe^2+",
+      "coefficient": 1,
+      "state": null,
+      "charge": 2,
+      "hydrateCount": 0,
+      "atomCount": 1,
+      "composition": {
+        "Fe": 1
+      }
+    },
+    {
+      "input": "Fe²⁺",
+      "formula": "Fe^2+",
+      "coefficient": 1,
+      "state": null,
+      "charge": 2,
+      "hydrateCount": 0,
+      "atomCount": 1,
+      "composition": {
+        "Fe": 1
+      }
+    },
+    {
+      "input": "SO42-",
+      "formula": "SO4^2-",
+      "coefficient": 1,
+      "state": null,
+      "charge": -2,
+      "hydrateCount": 0,
+      "atomCount": 5,
+      "composition": {
+        "O": 4,
+        "S": 1
+      }
+    },
+    {
+      "input": "SO4^2-",
+      "formula": "SO4^2-",
+      "coefficient": 1,
+      "state": null,
+      "charge": -2,
+      "hydrateCount": 0,
+      "atomCount": 5,
+      "composition": {
+        "O": 4,
+        "S": 1
+      }
+    },
+    {
+      "input": "SO4^{2-}",
+      "formula": "SO4^2-",
+      "coefficient": 1,
+      "state": null,
+      "charge": -2,
+      "hydrateCount": 0,
+      "atomCount": 5,
+      "composition": {
+        "O": 4,
+        "S": 1
+      }
+    },
+    {
+      "input": "SO₄²⁻",
+      "formula": "SO4^2-",
+      "coefficient": 1,
+      "state": null,
+      "charge": -2,
+      "hydrateCount": 0,
+      "atomCount": 5,
+      "composition": {
+        "O": 4,
+        "S": 1
+      }
+    },
+    {
+      "input": "MnO4^-",
+      "formula": "MnO4^-",
+      "coefficient": 1,
+      "state": null,
+      "charge": -1,
+      "hydrateCount": 0,
+      "atomCount": 5,
+      "composition": {
+        "Mn": 1,
+        "O": 4
+      }
+    },
+    {
+      "input": "NH4+",
+      "formula": "NH4^+",
+      "coefficient": 1,
+      "state": null,
+      "charge": 1,
+      "hydrateCount": 0,
+      "atomCount": 5,
+      "composition": {
+        "H": 4,
+        "N": 1
+      }
+    },
+    {
+      "input": "Ca(OH)2",
+      "formula": "Ca(OH)2",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 5,
+      "composition": {
+        "Ca": 1,
+        "H": 2,
+        "O": 2
+      }
+    },
+    {
+      "input": "Al2(SO4)3",
+      "formula": "Al2(SO4)3",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 17,
+      "composition": {
+        "Al": 2,
+        "O": 12,
+        "S": 3
+      }
+    },
+    {
+      "input": "K4[Fe(CN)6]",
+      "formula": "K4[Fe(CN)6]",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 17,
+      "composition": {
+        "C": 6,
+        "Fe": 1,
+        "K": 4,
+        "N": 6
+      }
+    },
+    {
+      "input": "[Cu(H2O)6]^2+",
+      "formula": "[Cu(H2O)6]^2+",
+      "coefficient": 1,
+      "state": null,
+      "charge": 2,
+      "hydrateCount": 0,
+      "atomCount": 19,
+      "composition": {
+        "Cu": 1,
+        "H": 12,
+        "O": 6
+      }
+    },
+    {
+      "input": "$H2O$",
+      "formula": "H2O",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 3,
+      "composition": {
+        "H": 2,
+        "O": 1
+      }
+    },
+    {
+      "input": "\\ce{Fe^2+}",
+      "formula": "Fe^2+",
+      "coefficient": 1,
+      "state": null,
+      "charge": 2,
+      "hydrateCount": 0,
+      "atomCount": 1,
+      "composition": {
+        "Fe": 1
+      }
+    },
+    {
+      "input": "C6H12O6",
+      "formula": "C6H12O6",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 24,
+      "composition": {
+        "C": 6,
+        "H": 12,
+        "O": 6
+      }
+    },
+    {
+      "input": "CH3COOH",
+      "formula": "CH3COOH",
+      "coefficient": 1,
+      "state": null,
+      "charge": 0,
+      "hydrateCount": 0,
+      "atomCount": 8,
+      "composition": {
+        "C": 2,
+        "H": 4,
+        "O": 2
+      }
+    }
+  ],
+  "invalidNames": [
+    {
+      "input": "",
+      "code": "empty_input"
+    },
+    {
+      "input": "unobtainium chloride",
+      "code": "unknown_cation"
+    },
+    {
+      "input": "sodium flouride",
+      "code": "unknown_anion"
+    },
+    {
+      "input": "iron chloride",
+      "code": "ambiguous_name",
+      "suggestions": [
+        "iron(II) chloride",
+        "iron(III) chloride"
+      ]
+    },
+    {
+      "input": "copper oxide",
+      "code": "ambiguous_name",
+      "suggestions": [
+        "copper(I) oxide",
+        "copper(II) oxide"
+      ]
+    },
+    {
+      "input": "lead oxide",
+      "code": "ambiguous_name",
+      "suggestions": [
+        "lead(II) oxide",
+        "lead(IV) oxide"
+      ]
+    },
+    {
+      "input": "nitrogen oxide",
+      "code": "ambiguous_name"
+    },
+    {
+      "input": "sulfur oxide",
+      "code": "ambiguous_name"
+    },
+    {
+      "input": "hypofluorous acid",
+      "code": "unknown_name"
+    },
+    {
+      "input": "calcium sulfate hemihydrate",
+      "code": "invalid_hydrate"
+    },
+    {
+      "input": "NaCl",
+      "code": "looks_like_formula"
+    },
+    {
+      "input": "CuSO4·5H2O",
+      "code": "looks_like_formula"
+    },
+    {
+      "input": "   ",
+      "code": "empty_input"
+    }
+  ],
+  "invalidFormulas": [
+    {
+      "input": "Xy2O",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "Na(Cl",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "H2O)",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "Na2O·",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "C0H4",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "fe2o3",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "Na+Cl-",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "CuSO4·5H2O^2-",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "Fe^{2+",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "Fe^0+",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "2",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "H2O (x)",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "",
+      "code": "empty_input"
+    },
+    {
+      "input": "   ",
+      "code": "empty_input"
+    }
+  ],
+  "invalidFormulaNames": [
+    {
+      "input": "NaCl2",
+      "code": "unknown_formula"
+    },
+    {
+      "input": "Fe^9+",
+      "code": "unknown_ion"
+    },
+    {
+      "input": "K2Mn2O9",
+      "code": "unknown_formula"
+    },
+    {
+      "input": "sodium chloride",
+      "code": "looks_like_name"
+    },
+    {
+      "input": "water",
+      "code": "looks_like_name"
+    },
+    {
+      "input": "Xy2O",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "Na(Cl",
+      "code": "invalid_formula"
+    },
+    {
+      "input": "",
+      "code": "empty_input"
+    }
+  ],
+  "reversibleNames": [
+    "sodium chloride",
+    "iron(III) chloride",
+    "copper(II) sulfate pentahydrate",
+    "sulfuric acid",
+    "ammonium sulfate",
+    "calcium hydroxide",
+    "potassium permanganate",
+    "sodium bicarbonate",
+    "carbon dioxide",
+    "dinitrogen tetroxide",
+    "water",
+    "ammonia",
+    "ethanol",
+    "glucose",
+    "acetic acid",
+    "table salt",
+    "epsom salts",
+    "magnetite",
+    "sulfate ion",
+    "iron(III) ion",
+    "alum",
+    "borax"
+  ],
+  "reversibleFormulas": [
+    "NaCl",
+    "Fe2O3",
+    "CuSO4·5H2O",
+    "H2SO4",
+    "HCl",
+    "(NH4)2SO4",
+    "Ca(OH)2",
+    "KMnO4",
+    "NaHCO3",
+    "CO2",
+    "N2O4",
+    "H2O",
+    "NH3",
+    "C2H5OH",
+    "C6H12O6",
+    "CH3COOH",
+    "Fe3O4",
+    "MgSO4·7H2O",
+    "SO4^2-",
+    "Fe^3+",
+    "MnO4^-",
+    "NH4^+",
+    "CH4",
+    "C2H4",
+    "O2",
+    "Fe",
+    "S8"
+  ]
+}

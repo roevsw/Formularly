@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularly for PowerPoint</title>
+  <link rel="stylesheet" href="../shared/taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand" aria-hidden="true">e</div>
+    <div><h1>Formularly for PowerPoint</h1><div class="sub">Formularly own equation frame · vector picture + lossless data</div></div>
+    <span class="badge" id="host-badge">connecting…</span>
+  </header>
+
+  <section class="card" aria-labelledby="calc-heading">
+    <div class="card-head">
+      <h2 id="calc-heading">Calculate</h2>
+      <span class="hint">Selected shape, reaction or typed input</span>
+    </div>
+    <div class="calc-controls">
+      <div class="field">
+        <label for="calc-action">Action</label>
+        <select id="calc-action">
+          <option value="auto">Auto detect</option>
+          <option value="evaluate">Evaluate expression</option>
+          <option value="solve">Solve equation</option>
+          <option value="simplify">Simplify</option>
+          <option value="differentiate">Differentiate</option>
+          <option value="integrate">Integrate</option>
+          <option value="balance">Balance reaction</option>
+          <option value="predict">Predict products</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calc-angle">Angle mode</label>
+        <select id="calc-angle">
+          <option value="deg" selected>Degrees</option>
+          <option value="rad">Radians</option>
+          <option value="grad">Gradians</option>
+        </select>
+      </div>
+    </div>
+    <label for="calc-input">Equation, expression or reaction</label>
+    <textarea id="calc-input" class="calc-input" spellcheck="false" autocomplete="off" placeholder="E = mc^2   ·   \frac{1}{3}+\frac{1}{6}   ·   CH4 + O2 ->"></textarea>
+    <div class="preview calc-preview" id="calc-input-preview" aria-live="polite"></div>
+    <div class="row">
+      <button class="primary" id="btn-calc-selection">Calculate selected equation</button>
+      <button id="btn-calc-run">Calculate input</button>
+    </div>
+    <div class="msg" id="calc-msg" role="status" aria-live="polite"></div>
+    <div class="calc-result" id="calc-result" aria-live="polite"></div>
+    <div class="row calc-actions">
+      <button id="btn-calc-insert" disabled>Insert result as new slide</button>
+      <button id="btn-calc-use" disabled>Use in equation box</button>
+      <button id="btn-calc-copy" disabled>Copy LaTeX</button>
+      <button id="btn-calc-copy-plain" disabled>Copy result</button>
+    </div>
+    <p class="calc-hint">Select a shape containing an equation or reaction and choose <b>Calculate selected equation</b>. PowerPoint has no in-place shape OOXML API, so the result is inserted as a new slide with a Formularly own equation and a picture fallback. Keyboard: Ctrl+Alt+C calculates the selection, Ctrl+Enter calculates the text box.</p>
+  </section>
+
+  <section class="card">
+    <label for="latex">LaTeX equation</label>
+    <textarea id="latex" spellcheck="false" autocomplete="off">E = mc^2</textarea>
+    <div class="preview" id="preview" aria-live="polite"></div>
+    <div class="row">
+      <button class="primary" id="btn-slide">Insert as new equation slide</button>
+      <button id="btn-load">Load metadata from selected shape</button>
+      <button id="btn-meta">Attach JSON metadata to selected shape</button>
+      <button id="btn-open">Open in Formularly</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+  <div class="status" id="status" role="status">Ready. Generate a native equation slide or attach editor metadata to a selected shape.</div>
+  <details open>
+    <summary>PowerPoint editing model</summary>
+    <ul>
+      <li>Office.js has no <code>getOoxml</code>/<code>insertOoxml</code> API for PowerPoint shapes, so the equation is inserted as a generated single-slide deck via <code>Presentation.insertSlidesFromBase64</code> (PowerPointApi 1.2).</li>
+      <li>The generated slide is inserted after the selected slide when PowerPointApi 1.6 is available and contains a <code>p:graphicFrame</code> with <code>p:oleObj progId="Formularly.Equation"</code> and a picture fallback (EMF on Windows desktop, PNG on Mac and the web) carrying the lossless payload, plus <code>FEQ_ID</code>/<code>FEQ_REV</code>/<code>FEQ_HASH</code>/<code>FEQ_KIND</code> shape tags; no <code>a14:m</code>/OMML is written.</li>
+      <li><b>Calculate selected equation</b> reads a selected shape's equation metadata or text, calculates it with the same helpers as Word, and inserts the result as a new Formularly equation slide.</li>
+      <li>Equation metadata is stored in shape tags and, where PowerPointApi 1.7 is available, in the shape customXmlPart and a presentation customXmlPart with the same per-equation namespace. Without 1.7 the pane can still read the equation id and revision from the shape tags but has nowhere to store the JSON AST: use Windows desktop double-click or the local package editor in that case.</li>
+      <li>To edit an existing equation: on Windows desktop double-click the equation frame to open it in Formularly; elsewhere select the shape and press <b>Load metadata from selected shape</b> to edit the LaTeX and insert a new slide, press <b>Open in Formularly</b>, or update the deck in place with <code>formularly update deck.pptx --id ID --latex TEX</code>. A double-click on a picture cannot launch an external program in PowerPoint for the web, and Office.js has no in-place shape OOXML API.</li>
+      <li>Presentations downloaded from the internet open in PowerPoint's <b>Protected View</b>: add-ins do not run there, so click <b>Enable Editing</b> before activating an embedded equation or opening the pane, exactly as in Word.</li>
+    </ul>
+  </details>
+</main>
+<script type="module" src="taskpane.js"></script>
+</body>
+</html>

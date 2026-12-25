@@ -1,0 +1,652 @@
+{
+  "meta": {
+    "title": "Gas-law constants and van der Waals coefficients",
+    "version": "1.0.0",
+    "description": "Shared constants for the Formularly gas-laws modules (JavaScript and Python). Values are re-stated in the modules so the browser build has no file dependency; the test suites check that the module values equal this file.",
+    "licence": "MIT (compilation and code); physical constants are public facts.",
+    "sources": [
+      {
+        "name": "CODATA 2022 recommended values (NIST)",
+        "url": "https://physics.nist.gov/cuu/Constants/",
+        "year": 2024,
+        "used": "Molar gas constant R = 8.31446261815324 J mol^-1 K^-1 (exact, SI definition); Boltzmann constant k_B = 1.380649e-23 J K^-1 (exact, SI definition)."
+      },
+      {
+        "name": "BIPM SI Brochure, 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure",
+        "year": 2019,
+        "used": "Exact definitions of the pascal, litre, bar, atmosphere, torr, and the degree Celsius; R = N_A k_B."
+      },
+      {
+        "name": "CRC Handbook of Chemistry and Physics, 53rd edition (R. C. Weast, ed., 1972-1973)",
+        "url": "https://en.wikipedia.org/wiki/Van_der_Waals_constants_(data_page)",
+        "year": 1972,
+        "used": "Van der Waals coefficients a (L^2 bar mol^-2) and b (L mol^-1) for common gases, as tabulated in the CRC Handbook and reproduced in the public data page cited."
+      },
+      {
+        "name": "IUPAC Gold Book: standard conditions for gases (STP, SATP)",
+        "url": "https://goldbook.iupac.org/terms/view/S05909",
+        "year": 2014,
+        "used": "STP = 273.15 K and 100 kPa; SATP = 298.15 K and 100 kPa. The traditional 273.15 K and 1 atm condition is listed separately as STP_ATM."
+      }
+    ]
+  },
+  "gasConstant": {
+    "J/(mol*K)": 8.31446261815324,
+    "m3*Pa/(mol*K)": 8.31446261815324,
+    "L*bar/(mol*K)": 0.0831446261815324,
+    "L*atm/(mol*K)": 0.08205736608095968,
+    "L*torr/(mol*K)": 62.36359822152935,
+    "cal/(mol*K)": 1.9872042586408316,
+    "m3*atm/(mol*K)": 8.205736608095969e-05,
+    "ft3*psi/(mol*K)": 0.04258633971340682
+  },
+  "boltzmannConstant": {
+    "J/K": 1.380649e-23
+  },
+  "standardConditions": {
+    "STP_ATM": {
+      "label": "STP (273.15 K, 1 atm)",
+      "T": 273.15,
+      "TUnit": "K",
+      "P": 1.0,
+      "PUnit": "atm",
+      "molarVolumeL": 22.413969545014137
+    },
+    "STP_IUPAC": {
+      "label": "IUPAC STP (273.15 K, 100 kPa)",
+      "T": 273.15,
+      "TUnit": "K",
+      "P": 100.0,
+      "PUnit": "kPa",
+      "molarVolumeL": 22.71095464148557
+    },
+    "SATP": {
+      "label": "IUPAC SATP (298.15 K, 100 kPa)",
+      "T": 298.15,
+      "TUnit": "K",
+      "P": 100.0,
+      "PUnit": "kPa",
+      "molarVolumeL": 24.78957029602388
+    }
+  },
+  "unitFactors": {
+    "pressure": {
+      "Pa": 1.0,
+      "mPa": 0.001,
+      "hPa": 100.0,
+      "kPa": 1000.0,
+      "MPa": 1000000.0,
+      "bar": 100000.0,
+      "mbar": 100.0,
+      "atm": 101325.0,
+      "torr": 133.32236842105263,
+      "mmHg": 133.32236842105263,
+      "psi": 6894.757293168361,
+      "inHg": 3386.3881578947367,
+      "N/m^2": 1.0
+    },
+    "pressureAliases": {
+      "pascal": "Pa",
+      "pascals": "Pa",
+      "kilopascal": "kPa",
+      "kilopascals": "kPa",
+      "megapascal": "MPa",
+      "megapascals": "MPa",
+      "hectopascal": "hPa",
+      "hectopascals": "hPa",
+      "millipascal": "mPa",
+      "millipascals": "mPa",
+      "bars": "bar",
+      "millibar": "mbar",
+      "millibars": "mbar",
+      "atmosphere": "atm",
+      "atmospheres": "atm",
+      "torrs": "torr",
+      "mmhg": "mmHg",
+      "mm hg": "mmHg",
+      "lbf/in^2": "psi",
+      "lbf/in2": "psi",
+      "lb/in^2": "psi",
+      "lb/in2": "psi",
+      "inhg": "inHg",
+      "in hg": "inHg",
+      "n/m2": "N/m^2",
+      "n/m^2": "N/m^2",
+      "mpa": "MPa",
+      "nm-2": "N/m^2",
+      "nm^-2": "N/m^2",
+      "newtonspermetersquared": "N/m^2",
+      "pa": "Pa",
+      "kpa": "kPa",
+      "hpa": "hPa"
+    },
+    "volume": {
+      "m^3": 1.0,
+      "m3": 1.0,
+      "L": 0.001,
+      "l": 0.001,
+      "mL": 1e-06,
+      "ml": 1e-06,
+      "uL": 1e-09,
+      "µL": 1e-09,
+      "cm^3": 1e-06,
+      "cm3": 1e-06,
+      "dm^3": 0.001,
+      "dm3": 0.001,
+      "mm^3": 1e-09,
+      "mm3": 1e-09,
+      "ft^3": 0.028316846592,
+      "ft3": 0.028316846592,
+      "in^3": 1.6387064e-05,
+      "in3": 1.6387064e-05,
+      "yd^3": 0.764554857984,
+      "yd3": 0.764554857984,
+      "gal": 0.003785411784,
+      "qt": 0.000946352946,
+      "pt": 0.000473176473,
+      "cup": 0.0002365882365,
+      "fl oz": 2.95735295625e-05,
+      "floz": 2.95735295625e-05
+    },
+    "volumeAliases": {
+      "liter": "L",
+      "liters": "L",
+      "litre": "L",
+      "litres": "L",
+      "milliliter": "mL",
+      "milliliters": "mL",
+      "millilitre": "mL",
+      "millilitres": "mL",
+      "microliter": "uL",
+      "microliters": "uL",
+      "microlitre": "uL",
+      "microlitres": "uL",
+      "ul": "uL",
+      "cubicmeter": "m^3",
+      "cubicmeters": "m^3",
+      "cubicmetre": "m^3",
+      "cubicmetres": "m^3",
+      "cubiccentimeter": "cm^3",
+      "cubiccentimeters": "cm^3",
+      "cubiccentimetre": "cm^3",
+      "cubiccentimetres": "cm^3",
+      "cc": "cm^3",
+      "cubicdecimeter": "dm^3",
+      "cubicdecimetres": "dm^3",
+      "cubicfoot": "ft^3",
+      "cubicfeet": "ft^3",
+      "cubicinch": "in^3",
+      "cubicinches": "in^3",
+      "gallon": "gal",
+      "gallons": "gal",
+      "usgal": "gal",
+      "usgallon": "gal",
+      "usgallons": "gal",
+      "quart": "qt",
+      "quarts": "qt",
+      "pint": "pt",
+      "pints": "pt"
+    },
+    "mass": {
+      "kg": 1.0,
+      "g": 0.001,
+      "mg": 1e-06,
+      "ug": 1e-09,
+      "µg": 1e-09,
+      "ng": 1e-12,
+      "t": 1000.0,
+      "lb": 0.45359237,
+      "oz": 0.028349523125
+    },
+    "massAliases": {
+      "kilogram": "kg",
+      "kilograms": "kg",
+      "gram": "g",
+      "grams": "g",
+      "milligram": "mg",
+      "milligrams": "mg",
+      "microgram": "ug",
+      "micrograms": "ug",
+      "nanogram": "ng",
+      "nanograms": "ng",
+      "tonne": "t",
+      "tonnes": "t",
+      "metrictons": "t",
+      "pound": "lb",
+      "pounds": "lb",
+      "lbs": "lb",
+      "ounce": "oz",
+      "ounces": "oz"
+    },
+    "amount": {
+      "mol": 1.0,
+      "mmol": 0.001,
+      "umol": 1e-06,
+      "µmol": 1e-06,
+      "nmol": 1e-09,
+      "kmol": 1000.0,
+      "lbmol": 453.59237
+    },
+    "amountAliases": {
+      "mole": "mol",
+      "moles": "mol",
+      "millimole": "mmol",
+      "millimoles": "mmol",
+      "micromole": "umol",
+      "micromoles": "umol",
+      "nanomole": "nmol",
+      "nanomoles": "nmol",
+      "kilomole": "kmol",
+      "kilomoles": "kmol",
+      "poundmole": "lbmol",
+      "poundmoles": "lbmol"
+    },
+    "molarMass": {
+      "g/mol": 1.0,
+      "kg/mol": 1000.0,
+      "mg/mmol": 1.0,
+      "g/mmol": 1000.0,
+      "kg/kmol": 1.0,
+      "mg/mol": 0.001,
+      "Da": 1.0,
+      "amu": 1.0,
+      "u": 1.0
+    },
+    "molarMassAliases": {
+      "gmol-1": "g/mol",
+      "gmol^-1": "g/mol",
+      "g/mol": "g/mol",
+      "kgmol-1": "kg/mol",
+      "kgmol^-1": "kg/mol",
+      "kg/mol": "kg/mol",
+      "gmmol-1": "g/mmol",
+      "gmmol^-1": "g/mmol",
+      "dalton": "Da",
+      "daltons": "Da",
+      "amu": "amu",
+      "u": "u"
+    },
+    "density": {
+      "g/L": 1.0,
+      "kg/m^3": 1.0,
+      "kg/m3": 1.0,
+      "g/cm^3": 1000.0,
+      "g/cm3": 1000.0,
+      "g/mL": 1000.0,
+      "g/ml": 1000.0,
+      "kg/L": 1000.0,
+      "kg/l": 1000.0,
+      "mg/L": 0.001,
+      "mg/mL": 1.0,
+      "mg/ml": 1.0,
+      "lb/ft^3": 16.01846337396014,
+      "lb/ft3": 16.01846337396014
+    },
+    "densityAliases": {
+      "g/l": "g/L",
+      "gl-1": "g/L",
+      "g/liter": "g/L",
+      "g/litre": "g/L",
+      "kg/m3": "kg/m^3",
+      "kg/m^3": "kg/m^3",
+      "g/cm3": "g/cm^3",
+      "g/cm^3": "g/cm^3",
+      "g/ml": "g/mL",
+      "kg/l": "kg/L",
+      "mg/l": "mg/L",
+      "lb/ft3": "lb/ft^3",
+      "lb/ft^3": "lb/ft^3",
+      "gcm-3": "g/cm^3",
+      "gcm^-3": "g/cm^3",
+      "kgm-3": "kg/m^3",
+      "kgm^-3": "kg/m^3",
+      "gml-1": "g/mL",
+      "mgl-1": "mg/L"
+    },
+    "speed": {
+      "m/s": 1.0,
+      "km/s": 1000.0,
+      "cm/s": 0.01,
+      "mm/s": 0.001,
+      "km/h": 0.2777777777777778,
+      "mph": 0.44704,
+      "ft/s": 0.3048
+    },
+    "speedAliases": {
+      "m/s": "m/s",
+      "ms-1": "m/s",
+      "mps": "m/s",
+      "km/s": "km/s",
+      "kms-1": "km/s",
+      "cm/s": "cm/s",
+      "cms-1": "cm/s",
+      "km/h": "km/h",
+      "kmh-1": "km/h",
+      "kph": "km/h",
+      "mph": "mph",
+      "mi/h": "mph",
+      "ft/s": "ft/s",
+      "fts-1": "ft/s"
+    }
+  },
+  "vanDerWaals": {
+    "units": {
+      "a": "L^2*bar/mol^2",
+      "b": "L/mol"
+    },
+    "gases": {
+      "He": {
+        "name": "Helium",
+        "a": 0.0346,
+        "b": 0.0238,
+        "aliases": []
+      },
+      "Ne": {
+        "name": "Neon",
+        "a": 0.2135,
+        "b": 0.01709,
+        "aliases": []
+      },
+      "Ar": {
+        "name": "Argon",
+        "a": 1.355,
+        "b": 0.03201,
+        "aliases": []
+      },
+      "Kr": {
+        "name": "Krypton",
+        "a": 2.349,
+        "b": 0.03978,
+        "aliases": []
+      },
+      "Xe": {
+        "name": "Xenon",
+        "a": 4.25,
+        "b": 0.05105,
+        "aliases": []
+      },
+      "H2": {
+        "name": "Hydrogen",
+        "a": 0.2476,
+        "b": 0.02661,
+        "aliases": []
+      },
+      "N2": {
+        "name": "Nitrogen",
+        "a": 1.37,
+        "b": 0.0387,
+        "aliases": []
+      },
+      "O2": {
+        "name": "Oxygen",
+        "a": 1.382,
+        "b": 0.03186,
+        "aliases": []
+      },
+      "F2": {
+        "name": "Fluorine",
+        "a": 1.171,
+        "b": 0.029,
+        "aliases": []
+      },
+      "Cl2": {
+        "name": "Chlorine",
+        "a": 6.579,
+        "b": 0.05622,
+        "aliases": []
+      },
+      "CO2": {
+        "name": "Carbon dioxide",
+        "a": 3.6,
+        "b": 0.04267,
+        "aliases": [
+          "carbondioxide"
+        ]
+      },
+      "CO": {
+        "name": "Carbon monoxide",
+        "a": 1.505,
+        "b": 0.03985,
+        "aliases": [
+          "carbonmonoxide"
+        ]
+      },
+      "CH4": {
+        "name": "Methane",
+        "a": 2.283,
+        "b": 0.04278,
+        "aliases": []
+      },
+      "C2H6": {
+        "name": "Ethane",
+        "a": 5.562,
+        "b": 0.0638,
+        "aliases": []
+      },
+      "C3H8": {
+        "name": "Propane",
+        "a": 8.779,
+        "b": 0.08445,
+        "aliases": []
+      },
+      "C4H10": {
+        "name": "Butane",
+        "a": 14.66,
+        "b": 0.1226,
+        "aliases": [
+          "n-butane",
+          "isobutane"
+        ]
+      },
+      "C2H4": {
+        "name": "Ethylene",
+        "a": 4.612,
+        "b": 0.0582,
+        "aliases": [
+          "ethene"
+        ]
+      },
+      "C2H2": {
+        "name": "Acetylene",
+        "a": 4.516,
+        "b": 0.0522,
+        "aliases": [
+          "ethyne"
+        ]
+      },
+      "C3H6": {
+        "name": "Propene",
+        "a": 8.442,
+        "b": 0.0824,
+        "aliases": [
+          "propylene"
+        ]
+      },
+      "NH3": {
+        "name": "Ammonia",
+        "a": 4.225,
+        "b": 0.0371,
+        "aliases": []
+      },
+      "H2O": {
+        "name": "Water",
+        "a": 5.536,
+        "b": 0.03049,
+        "aliases": []
+      },
+      "SO2": {
+        "name": "Sulfur dioxide",
+        "a": 6.803,
+        "b": 0.05636,
+        "aliases": [
+          "sulfurdioxide"
+        ]
+      },
+      "H2S": {
+        "name": "Hydrogen sulfide",
+        "a": 4.49,
+        "b": 0.04287,
+        "aliases": [
+          "hydrogensulfide"
+        ]
+      },
+      "HCl": {
+        "name": "Hydrogen chloride",
+        "a": 3.716,
+        "b": 0.04081,
+        "aliases": [
+          "hydrogenchloride"
+        ]
+      },
+      "HBr": {
+        "name": "Hydrogen bromide",
+        "a": 4.51,
+        "b": 0.04431,
+        "aliases": [
+          "hydrogenbromide"
+        ]
+      },
+      "HI": {
+        "name": "Hydrogen iodide",
+        "a": 6.309,
+        "b": 0.053,
+        "aliases": [
+          "hydrogeniodide"
+        ]
+      },
+      "HF": {
+        "name": "Hydrogen fluoride",
+        "a": 9.565,
+        "b": 0.0739,
+        "aliases": [
+          "hydrogenfluoride"
+        ]
+      },
+      "NO": {
+        "name": "Nitric oxide",
+        "a": 1.358,
+        "b": 0.02789,
+        "aliases": [
+          "nitricoxide",
+          "nitrogenmonoxide"
+        ]
+      },
+      "NO2": {
+        "name": "Nitrogen dioxide",
+        "a": 5.354,
+        "b": 0.04424,
+        "aliases": [
+          "nitrogendioxide"
+        ]
+      },
+      "N2O": {
+        "name": "Nitrous oxide",
+        "a": 3.832,
+        "b": 0.04415,
+        "aliases": [
+          "nitrousoxide",
+          "dinitrogenmonoxide"
+        ]
+      },
+      "O3": {
+        "name": "Ozone",
+        "a": 3.57,
+        "b": 0.0487,
+        "aliases": []
+      },
+      "SF6": {
+        "name": "Sulfur hexafluoride",
+        "a": 7.857,
+        "b": 0.0879,
+        "aliases": [
+          "sulfurhexafluoride"
+        ]
+      },
+      "CCl4": {
+        "name": "Carbon tetrachloride",
+        "a": 19.7483,
+        "b": 0.1281,
+        "aliases": [
+          "carbontetrachloride",
+          "tetrachloromethane"
+        ]
+      },
+      "CH3OH": {
+        "name": "Methanol",
+        "a": 9.649,
+        "b": 0.06702,
+        "aliases": [
+          "methanol"
+        ]
+      },
+      "C2H5OH": {
+        "name": "Ethanol",
+        "a": 12.18,
+        "b": 0.08407,
+        "aliases": [
+          "C2H6O",
+          "ethanol"
+        ]
+      },
+      "C6H6": {
+        "name": "Benzene",
+        "a": 18.24,
+        "b": 0.1193,
+        "aliases": [
+          "benzene"
+        ]
+      },
+      "C6H14": {
+        "name": "Hexane",
+        "a": 24.71,
+        "b": 0.1735,
+        "aliases": [
+          "hexane"
+        ]
+      },
+      "C3H6O": {
+        "name": "Acetone",
+        "a": 16.02,
+        "b": 0.1124,
+        "aliases": [
+          "acetone",
+          "propanone"
+        ]
+      },
+      "HCN": {
+        "name": "Hydrogen cyanide",
+        "a": 11.29,
+        "b": 0.0881,
+        "aliases": [
+          "hydrogencyanide"
+        ]
+      },
+      "PH3": {
+        "name": "Phosphine",
+        "a": 4.692,
+        "b": 0.05156,
+        "aliases": [
+          "phosphine"
+        ]
+      },
+      "SiF4": {
+        "name": "Silicon tetrafluoride",
+        "a": 4.251,
+        "b": 0.05571,
+        "aliases": [
+          "silicontetrafluoride"
+        ]
+      },
+      "CF4": {
+        "name": "Tetrafluoromethane",
+        "a": 4.04,
+        "b": 0.0633,
+        "aliases": [
+          "tetrafluoromethane",
+          "carbontetrafluoride"
+        ]
+      }
+    }
+  }
+}

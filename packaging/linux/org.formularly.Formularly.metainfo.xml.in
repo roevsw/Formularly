@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.formularly.Formularly</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Formularly</name>
+  <summary>WYSIWYG mathematical and chemical equation editor</summary>
+  <description>
+    <p>Formularly is a free and open-source equation editor for mathematics and chemistry. It runs as an installable web app with a local computation service and integrates with Word, PowerPoint, Google Docs and LibreOffice.</p>
+    <ul>
+      <li>WYSIWYG editing with live LaTeX, MathML and OMML translation</li>
+      <li>Symbolic computation, graphing, handwriting input and a scientific calculator</li>
+      <li>Word and PowerPoint document export with native equations</li>
+      <li>Works offline once the local server is running</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/formularly/formularly</url>
+  <launchable type="desktop-id">formularly.desktop</launchable>
+  <provides>
+    <binary>formularly</binary>
+  </provides>
+  <developer id="org.formularly">
+    <name>Formularly Contributors</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Education</category>
+    <category>Science</category>
+    <category>Math</category>
+  </categories>
+  <releases>
+    <release version="@VERSION@" date="2026-12-21"/>
+  </releases>
+</component>
