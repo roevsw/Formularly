@@ -40,7 +40,7 @@ Every recording below is the real program, recorded on Windows 11.
 
 ![Balancing iron and oxygen to iron(III) oxide](docs/media/chemistry.webp)
 
-**Periodic table.** All 118 elements with search, category filters and a detail panel; names fit their cells and a chosen element stays readable under any filter.
+**Periodic table.** All 118 elements with search, category filters and a detail panel; names fit their cells, and a chosen element is let go by a filter that leaves it out, by Escape or by a click on empty space.
 
 ![Searching and filtering the periodic table](docs/media/periodic.webp)
 
