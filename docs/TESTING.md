@@ -89,6 +89,25 @@ The QuickJS host uses `rquickjs` 0.9, which ships ready-made bindings for x86_64
 
 ## Measured results
 
+### 0.4.1.0 with the macOS fixes of 28 December 2026 — measured on Windows 11
+
+Rust 1.100.1 (MSVC), Node.js 26.15.1, Python 3.12, against the release binaries built on Windows from these changes, with Formularly closed. The macOS-only code is not compiled on Windows; the macOS runners on GitHub build and test it.
+
+| Check | Command | Result |
+|---|---|---|
+| JavaScript | `node --test tests/js/*.test.mjs` | 1,990 tests, 1,987 passed, 0 failed, 3 skipped |
+| Python | `python -m unittest discover -s tests -p 'test_*.py'` | 1,452 tests, 1,450 passed, 147 skipped; the two PowerShell checks in `test_office_tooling` fail where Windows blocks scripts (its default) and pass when scripts are allowed for the run |
+| Object suites | `python scripts/run_object_suites.py` | 1,402 passed, 0 failed, 35 skipped |
+| Rust | `cargo test --workspace --no-fail-fast` | 1,125 passed, 0 failed, 1 ignored |
+| Windows package and scripts | `python -m pytest scripts/windows/tests -q` (scripts allowed for the run, Rust on the path) | 163 passed, 7 skipped, 2 failed: `check-target.sh` gets the Rust library folder as a Windows path with backslashes and does not find the library in it |
+| Browser end-to-end | `python scripts/ci/run_e2e.py` list (native server) | 26 of 26 scripts pass |
+| Word/PowerPoint fixtures | `node tests/fixtures/word-powerpoint/validate.mjs` | 1,810 checks pass |
+| Acceptance | `node scripts/ci/run_acceptance.mjs` and `python tests/chemistry_acceptance/scripts/run_acceptance.py --strict` | pass |
+| Native server smoke | `node scripts/ci/smoke_server.mjs --bin target/release/formularly` | 32 checks |
+| Version sites | `node scripts/ci/check_version.mjs --expect 0.4.1.0` | 61 locations match |
+| Engine bundle, docs, dist, examples, workflows, source archive, PowerShell scripts | `build_js_bundle.mjs --check`, `check_docs.mjs`, `build_dist.mjs` + `check_dist.mjs`, `check_examples.mjs`, `check_workflows.mjs`, `package_source.mjs`, `check-scripts.ps1` | pass |
+| Real program | the built window, an equation with unsaved changes, the close button | the window and Formularly closed without asking about the unsaved changes |
+
 ### Revision 0.4.1.0 — measured on Windows 11
 
 Rust 1.100.1 (MSVC), Node.js 26.15.1, Python 3.12, against the release binaries built on Windows, with Formularly closed; the MSI was built from them and installed.

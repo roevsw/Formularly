@@ -294,17 +294,17 @@ Formularly never writes into the installation folder; writable files go to the p
 
 ## Quality & verification
 
-Measured for 0.4.1.0 on Windows 11 with Rust 1.100.1 (MSVC) and Node 26.15.1 (details, and the earlier Linux numbers, in [docs/TESTING.md](docs/TESTING.md)):
+Measured on Windows 11 for 0.4.1.0 with the macOS fixes of 28 December 2026, with Rust 1.100.1 (MSVC) and Node 26.15.1 (details, and the earlier numbers, in [docs/TESTING.md](docs/TESTING.md)):
 
-* `node --test tests/js/*.test.mjs` — 1,980 tests, 1,977 passed, 0 failed, 3 skipped.
-* `python -m unittest discover -s tests -p 'test_*.py'` — 1,450 tests, OK (148 skipped on Windows); object suites 1,402 passed, 0 failed, 35 skipped.
+* `node --test tests/js/*.test.mjs` — 1,990 tests, 1,987 passed, 0 failed, 3 skipped.
+* `python -m unittest discover -s tests -p 'test_*.py'` — 1,452 tests, 1,450 passed, 147 skipped on Windows (two PowerShell checks need scripts allowed, which Windows blocks by default); object suites 1,402 passed, 0 failed, 35 skipped.
 * Calculator acceptance — `node scripts/ci/run_acceptance.mjs` passes. Chemistry acceptance — `python tests/chemistry_acceptance/scripts/run_acceptance.py --strict`: conformance 175/175 JavaScript, 165/165 Python selections, 177/177 distinct cases, 0 pending.
 * Embedded engine — `node scripts/build_js_bundle.mjs --check` confirms the QuickJS bundle in `native/crates/formularly-js/src/engine_bundle.js` matches `app/js/core`.
-* Rust workspace — `cargo test --workspace` runs the 12 crate suites (core, js, picture, ooxml, ole, server, cli, mcp, desktop, window, window-ipc, uninstall-ca): 1,122 passed, 0 failed, 1 ignored.
-* Word/PowerPoint fixtures 1,810 checks passed; native server smoke 32 checks; 26 browser end-to-end scripts; Windows package and script tests 161 passed.
+* Rust workspace — `cargo test --workspace` runs the 12 crate suites (core, js, picture, ooxml, ole, server, cli, mcp, desktop, window, window-ipc, uninstall-ca): 1,125 passed, 0 failed, 1 ignored.
+* Word/PowerPoint fixtures 1,810 checks passed; native server smoke 32 checks; 26 browser end-to-end scripts; Windows package and script tests 163 passed (two checks of `scripts/windows/check-target.sh` fail on Windows, see [docs/TESTING.md](docs/TESTING.md)).
 * Real programs: the MSI installed, upgraded with Formularly running and uninstalled; Word and PowerPoint opened from File Explorer for double-click editing and repeated Update; copy and paste of equations into Word; the installed window, its menu bar and the detached windows used by hand.
 
-macOS and Word/PowerPoint for the web have not yet been run on real hosts; follow [docs/TEST-PLAN-WORD-POWERPOINT.md](docs/TEST-PLAN-WORD-POWERPOINT.md) for host verification. See [docs/FEATURE-MATRIX.md](docs/FEATURE-MATRIX.md) for feature status, [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for remaining boundaries and [docs/TESTING.md](docs/TESTING.md) for every command and exact result.
+Formularly 0.4.1.0 was built and run on a Mac (Apple M1 Max, macOS 14.0) on 27 December 2026; the macOS fixes that followed, and the faults still open from that test, are listed in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Word and PowerPoint for Mac and for the web have not yet been run on real hosts; follow [docs/TEST-PLAN-WORD-POWERPOINT.md](docs/TEST-PLAN-WORD-POWERPOINT.md) for host verification. See [docs/FEATURE-MATRIX.md](docs/FEATURE-MATRIX.md) for feature status, [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for remaining boundaries and [docs/TESTING.md](docs/TESTING.md) for every command and exact result.
 
 ## License
 
