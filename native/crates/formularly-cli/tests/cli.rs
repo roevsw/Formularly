@@ -1353,6 +1353,37 @@ fn serve_static_app_data_service_worker_assets_and_ranges() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The macOS launcher hands a document from Finder over with `open-file`.
+#[test]
+fn open_file_delivers_equation_documents() {
+    let dir = temp_dir("open-file");
+    let state_dir = dir.join("state");
+    let server = TestServer::start(&state_dir, &[]);
+    for name in ["my equation.eqe", "older.fqeq"] {
+        let document = dir.join(name);
+        std::fs::write(&document, "{\"format\":\"equation-editor\",\"version\":1,\"latex\":\"x^2\"}").unwrap();
+        let output = run(&[
+            "open-file",
+            document.to_str().unwrap(),
+            "--state-dir",
+            state_dir.to_str().unwrap(),
+            "--no-browser",
+            "--json",
+        ]);
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+        let request_id = stdout_json(&output)["request_id"].as_str().unwrap().to_string();
+        let (status, _, body) =
+            http_raw(server.port, "GET", &format!("/api/handoff/requests/{request_id}/document"), &[], &[]);
+        assert_eq!(status, 200);
+        let doc: Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(doc["name"], name);
+        assert_eq!(doc["format"], "eqe");
+    }
+
+    server.stop();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn open_delivers_requests_to_running_server() {
     let dir = temp_dir("open");

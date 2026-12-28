@@ -13,6 +13,8 @@
  * the optional onStatus callback so the interface can show it.
  */
 
+import { isMacWindow } from './core/shortcut-map.js';
+
 export const REQUEST_ID_PATTERN = /^[0-9a-f]{32}$/;
 
 export const DEFAULT_RETRY_BASE_MS = 1000;
@@ -21,6 +23,18 @@ export const DEFAULT_MAX_RETRIES = 5;
 
 export function isRequestId(value) {
   return typeof value === 'string' && REQUEST_ID_PATTERN.test(value);
+}
+
+/**
+ * True for an equation file the user opened from Finder. Formularly's macOS
+ * window opens it as File > Open does: as a document of its own that keeps its
+ * file name and folder for Save. Equations from Word or PowerPoint carry an
+ * origin, and data links are temporary files; both load into the current
+ * document.
+ */
+export function isOpenedFile(doc, desktop) {
+  const path = String(doc?.path || '');
+  return isMacWindow(desktop) && !doc?.origin && /\.(eqe|fqeq)$/i.test(path) && !/\/incoming\/[0-9a-f]{32}-[^/]*$/.test(path);
 }
 
 export function handoffIdFromSearch(search) {
@@ -35,7 +49,7 @@ export function handoffIdFromSearch(search) {
 
 export function formatForName(name) {
   const value = String(name || '').toLowerCase();
-  if (value.endsWith('.eqe') || value.endsWith('.json')) return 'eqe';
+  if (value.endsWith('.eqe') || value.endsWith('.fqeq') || value.endsWith('.json')) return 'eqe';
   if (value.endsWith('.mml') || value.endsWith('.xml')) return 'mathml';
   return 'latex';
 }
@@ -127,7 +141,7 @@ export function createHandoffClient(options = {}) {
     if (!response.ok || !doc || !doc.ok) {
       throw new Error((doc && doc.error) || `HTTP ${response.status}`);
     }
-    if (typeof loadDocument === 'function') loadDocument(doc);
+    if (typeof loadDocument === 'function') await loadDocument(doc);
     try {
       await postJson(`/api/handoff/requests/${id}/ack`, {});
     } catch {

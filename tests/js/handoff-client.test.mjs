@@ -6,6 +6,7 @@ import {
   isRequestId,
   handoffIdFromSearch,
   formatForName,
+  isOpenedFile,
   cleanHandoffAddress,
   randomClientId,
   originLabel,
@@ -354,4 +355,16 @@ test('a hello event marks the channel connected and resets the retry counter', a
   await tick(5);
   assert.equal(statuses[statuses.length - 1].state, 'connected');
   client.stop();
+});
+
+test('an equation file from Finder is told apart from Word links and data links', () => {
+  const mac = { isNative: true, platform: 'macos' };
+  const file = { path: '/Users/me/My Equation.eqe', origin: '' };
+  assert.equal(isOpenedFile(file, mac), true);
+  assert.equal(isOpenedFile({ path: '/Users/me/old.FQEQ' }, mac), true);
+  assert.equal(isOpenedFile({ ...file, origin: 'word' }, mac), false);
+  assert.equal(isOpenedFile({ path: '/Users/me/a.tex' }, mac), false);
+  assert.equal(isOpenedFile({ path: `/x/runtime/incoming/${'a'.repeat(32)}-link.eqe` }, mac), false);
+  assert.equal(isOpenedFile(file, { isNative: true, platform: 'windows' }), false);
+  assert.equal(isOpenedFile(file, undefined), false);
 });

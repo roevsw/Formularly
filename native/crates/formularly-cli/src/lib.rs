@@ -123,7 +123,8 @@ fn dispatch(args: &[String]) -> Result<i32, CliError> {
         "validate" => crate::documents::run_validate(rest),
         "selftest" => crate::selftest::run(rest),
         "mcp" => crate::mcp::run(rest),
-        "open" => crate::open::run(rest),
+        // The macOS launcher and its helper open documents with `open-file`.
+        "open" | "open-file" => crate::open::run(rest),
         "office" => crate::office::run(rest),
         "doctor" => crate::doctor::run(rest),
         "examples" => crate::examples::run(rest),

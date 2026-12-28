@@ -98,3 +98,56 @@ test('menus write Mac keys as symbols and keep the Windows text', () => {
   assert.equal(win({ command: 'editor.redo', preferredCombo: 'Mod+Y' }), 'Ctrl+Y');
   assert.equal(win({ shortcut: 'Ctrl+M, A' }), 'Ctrl+M, A');
 });
+
+test('the close button asks about unsaved changes before the window closes', async () => {
+  const calls = [];
+  const questions = [];
+  let answer = '#unsaved-cancel';
+  const ctx = {
+    openModal(title, body, footer) {
+      questions.push(title);
+      document.getElementById('modal').innerHTML = footer;
+      queueMicrotask(() => document.querySelector(answer).onclick());
+    },
+    closeModal() {},
+  };
+  const { api, state } = mountApp({ desktop: macDesktop(calls), ctx });
+  document.body.insertAdjacentHTML?.('beforeend', '<div id="modal"></div>');
+  if (!document.getElementById('modal')) {
+    const modal = document.createElement('div');
+    modal.id = 'modal';
+    document.body.appendChild(modal);
+  }
+  state.editor.doc = A.createMath([A.char('x')]);
+  state.editor.getLatex = () => 'x';
+
+  assert.equal(await api.closeWindow(), false);
+  assert.deepEqual([questions.length, calls], [1, []]);
+  answer = '#unsaved-discard';
+  const first = api.closeWindow();
+  assert.equal(await api.closeWindow(), false, 'a second click while the question is open does nothing');
+  assert.equal(await first, true);
+  assert.deepEqual([questions.length, calls], [2, ['closeWindow']]);
+});
+
+test('the close button closes a window without unsaved changes at once', async () => {
+  const calls = [];
+  const { api } = mountApp({ desktop: macDesktop(calls) });
+  assert.equal(await api.closeWindow(), true);
+  assert.deepEqual(calls, ['closeWindow']);
+});
+
+test('a file opened from Finder becomes a document of its own', async () => {
+  const { api, state } = mountApp({ desktop: macDesktop([]) });
+  state.editor.doc = A.createMath([A.char('x')]);
+  state.editor.getLatex = () => 'x';
+  for (const name of ['second.eqe', 'older.fqeq']) {
+    const text = JSON.stringify({ format: 'equation-editor', version: 1, title: 'Second', latex: 'y', ast: A.createMath([A.char('y')]) });
+    const opened = await api.openFileObject({ name, path: `/tmp/${name}`, text: async () => text });
+    assert.equal(opened.ok, true, opened.error);
+    assert.equal(api.store.active.path, `/tmp/${name}`);
+    assert.equal(api.store.active.dirty, false);
+  }
+  assert.equal(api.store.list().length, 3);
+  assert.equal(api.store.dirtyDocuments().length, 1);
+});

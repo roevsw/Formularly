@@ -27,7 +27,7 @@ pub const HANDOFF_API_PREFIX: &str = "/api/handoff/";
 pub const PROTOCOL: &str = "formularly";
 pub const OPEN_MODES: [&str; 2] = ["panel", "window"];
 pub const DEFAULT_OPEN_MODE: &str = "panel";
-pub const ALLOWED_EXTENSIONS: [&str; 7] = [".eqe", ".json", ".tex", ".latex", ".txt", ".mml", ".xml"];
+pub const ALLOWED_EXTENSIONS: [&str; 8] = [".eqe", ".fqeq", ".json", ".tex", ".latex", ".txt", ".mml", ".xml"];
 pub const MAX_DOCUMENT_BYTES: u64 = 5 * 1024 * 1024;
 pub const MAX_REQUEST_BYTES: usize = 64 * 1024;
 pub const MAX_PENDING_REQUESTS: usize = 32;
@@ -318,7 +318,7 @@ pub fn validate_document_path(
 /// Format label of a document from its file name.
 pub fn document_format(name: &str) -> &'static str {
     let lower = name.to_ascii_lowercase();
-    if lower.ends_with(".eqe") || lower.ends_with(".json") {
+    if lower.ends_with(".eqe") || lower.ends_with(".fqeq") || lower.ends_with(".json") {
         "eqe"
     } else if lower.ends_with(".mml") || lower.ends_with(".xml") {
         "mathml"

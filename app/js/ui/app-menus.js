@@ -455,7 +455,7 @@ export function installAppMenus(ctx) {
         toast(`Imported preferences: ${incoming.name}`, 'success');
         return { ok: true, kind: 'preferences' };
       }
-      if (!lower.endsWith('.eqe') && state.objectSession && (text.trim().startsWith('{') || /<svg[\s>]/i.test(text))) {
+      if (!/\.(eqe|fqeq)$/.test(lower) && state.objectSession && (text.trim().startsWith('{') || /<svg[\s>]/i.test(text))) {
         const loaded = state.objectSession.applyPasted(text);
         if (loaded?.ok) {
           const title = state.objectSession.object?.metadata?.title || withoutExtension(name);
@@ -469,7 +469,7 @@ export function installAppMenus(ctx) {
       }
       let parsed = null;
       let kind = '';
-      if (lower.endsWith('.eqe') || lower.endsWith('.json')) {
+      if (/\.(eqe|fqeq|json)$/.test(lower)) {
         const data = parseEqeText(text);
         parsed = {
           title: documentTitleForFile(name, data.title),
@@ -497,6 +497,9 @@ export function installAppMenus(ctx) {
       const path = typeof file.path === 'string' ? file.path : '';
       const fileName = name || basename(path);
       const current = store.active;
+      // The file may arrive while the last edit is still to be recorded.
+      syncEditorSnapshot(current);
+      refreshDirty(current);
       const style = parsed.ast?.style === 'inline' ? 'inline' : 'display';
       let target;
       if (current && isBlankDocument(current)) {
@@ -526,9 +529,13 @@ export function installAppMenus(ctx) {
           dirty: false,
         });
       }
+      loadDocumentIntoEditor(target);
+      // Compare later edits with the equation as the editor holds it, which can
+      // differ from the text of the file without any change by the user.
+      syncEditorSnapshot(target);
       target.baseline = documentSnapshot(target);
       target.dirty = false;
-      loadDocumentIntoEditor(target);
+      updateDocumentStatus();
       if (parsed.warnings?.length) toast(`Imported with ${parsed.warnings.length} warning(s)`, 'info');
       else if (kind === 'eqe') toast('Equation loaded', 'success');
       else if (kind === 'mathml') toast('MathML imported', 'success');
@@ -691,7 +698,8 @@ export function installAppMenus(ctx) {
     return true;
   }
 
-  async function exitApplication() {
+  /** Ask about every document with unsaved changes; false keeps the window open. */
+  async function settleUnsavedDocuments(action) {
     syncEditorSnapshot();
     refreshDirty();
     const originalId = store.activeId;
@@ -703,7 +711,7 @@ export function installAppMenus(ctx) {
         store.setActive(entry.id);
         loadDocumentIntoEditor(entry);
       }
-      const choice = await askUnsavedChanges(entry, 'exiting');
+      const choice = await askUnsavedChanges(entry, action);
       if (choice === 'cancel') {
         if (originalId && store.get(originalId) && store.activeId !== originalId) {
           syncEditorSnapshot();
@@ -722,6 +730,24 @@ export function installAppMenus(ctx) {
       store.setActive(originalId);
       loadDocumentIntoEditor(store.get(originalId));
     }
+    return true;
+  }
+
+  let closingWindow = false;
+  /** The close button of Formularly's macOS window: ask to save, then close. */
+  async function closeWindow() {
+    if (closingWindow) return false;
+    closingWindow = true;
+    try {
+      if (!await settleUnsavedDocuments('closing')) return false;
+      allowUnload = true;
+      await win.formularlyDesktop?.closeWindow?.();
+      return true;
+    } finally { closingWindow = false; }
+  }
+
+  async function exitApplication() {
+    if (!await settleUnsavedDocuments('exiting')) return false;
     allowUnload = true;
     const bridge = win.formularlyDesktop;
     if (bridge && typeof bridge.exit === 'function') {
@@ -1463,6 +1489,7 @@ export function installAppMenus(ctx) {
     saveDocument,
     saveDocumentAs,
     closeDocument,
+    closeWindow,
     exitApplication,
     printDocument,
     copy: copySelection,
@@ -1513,6 +1540,7 @@ export function installAppMenus(ctx) {
     saveDocument,
     saveAs: saveDocumentAs,
     closeDocument,
+    closeWindow,
     printDocument,
     exitApplication,
     toggleViewPart,

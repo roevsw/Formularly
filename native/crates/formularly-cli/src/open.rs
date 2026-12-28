@@ -32,7 +32,7 @@ const EXIT_USAGE: i32 = 2;
 const EXIT_NOT_RUNNING: i32 = 3;
 const EXIT_DELIVERY: i32 = 4;
 pub(crate) const EXIT_START: i32 = 5;
-const ALLOWED_EXTENSIONS: [&str; 7] = ["eqe", "json", "tex", "latex", "txt", "mml", "xml"];
+const ALLOWED_EXTENSIONS: [&str; 8] = ["eqe", "fqeq", "json", "tex", "latex", "txt", "mml", "xml"];
 
 fn random_request_id() -> String {
     let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default();
@@ -70,7 +70,7 @@ fn validate_document_path(text: &str, base_dir: Option<&std::path::Path>) -> Cli
     if !ALLOWED_EXTENSIONS.contains(&extension.as_str()) {
         return Err(CliError::with_code(
             EXIT_USAGE,
-            format!("unsupported file type: .{extension} (expected .eqe, .json, .tex, .latex, .txt, .mml or .xml)"),
+            format!("unsupported file type: .{extension} (expected .eqe, .fqeq, .json, .tex, .latex, .txt, .mml or .xml)"),
         ));
     }
     let size = std::fs::metadata(&resolved).map(|meta| meta.len()).unwrap_or(0);

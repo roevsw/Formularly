@@ -9,7 +9,7 @@
 
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, Sel};
-use objc2::{define_class, msg_send, sel, DefinedClass, MainThreadMarker, MainThreadOnly};
+use objc2::{define_class, msg_send, sel, ClassType, DefinedClass, MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{NSApplication, NSEventModifierFlags, NSMenu, NSMenuItem, NSPanel};
 use objc2_foundation::{NSObject, NSObjectProtocol, NSString};
 
@@ -77,28 +77,33 @@ impl MenuCommand {
     /// the page took the command. With nothing focused and no text selected,
     /// an edit goes to the equation on screen.
     pub fn page_script(self) -> String {
-        let page_command = match self {
-            MenuCommand::Close => "closeDocument",
-            MenuCommand::Quit => "exitApplication",
+        match self {
+            MenuCommand::Close => page_command_script("closeDocument"),
+            MenuCommand::Quit => page_command_script("exitApplication"),
             _ => {
                 let (letter, shift) = self.key();
                 let key = if shift { letter.to_ascii_uppercase() } else { letter };
                 let code = letter.to_ascii_uppercase();
-                return format!(
+                format!(
                     "(function () {{ let target = document.activeElement || document.body; if (!target) return false; \
                      const editor = document.getElementById('equation-editor'); \
                      if (target === document.body && editor && editor.offsetParent && window.getSelection().isCollapsed) {{ \
                      editor.focus(); target = editor; }} \
                      return !target.dispatchEvent(new KeyboardEvent('keydown', {{ key: '{key}', code: 'Key{code}', \
                      metaKey: true, shiftKey: {shift}, bubbles: true, cancelable: true, composed: true }})); }})()"
-                );
+                )
             }
-        };
-        format!(
-            "(function () {{ const app = window.Formularly; \
-             if (!app || typeof app.{page_command} !== 'function') return false; app.{page_command}(); return true; }})()"
-        )
+        }
     }
+}
+
+/// Script that runs a command of the page. Its value is `true` when the page
+/// has the command, and something else while the page is not loaded.
+pub fn page_command_script(name: &str) -> String {
+    format!(
+        "(function () {{ const app = window.Formularly; \
+         if (!app || typeof app.{name} !== 'function') return false; app.{name}(); return true; }})()"
+    )
 }
 
 /// Run the standard AppKit action in whatever has the keyboard.
@@ -127,7 +132,7 @@ define_class!(
             let app = NSApplication::sharedApplication(self.mtm());
             // An open or save dialog owns the keyboard: its own text field
             // gets the edit, and the window behind it stays as it is.
-            let in_dialog = app.keyWindow().is_some_and(|window| window.isKindOfClass(objc2::class!(NSPanel)));
+            let in_dialog = app.keyWindow().is_some_and(|window| window.isKindOfClass(NSPanel::class()));
             if in_dialog {
                 perform_native(command);
             } else {

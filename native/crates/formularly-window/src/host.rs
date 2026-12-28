@@ -52,6 +52,8 @@ enum HostEvent {
     Menu(MenuCommand),
     #[cfg(target_os = "macos")]
     MenuNotTaken { window_id: WindowId, command: MenuCommand },
+    #[cfg(target_os = "macos")]
+    CloseWindow { window_id: WindowId },
 }
 
 struct WindowEntry {
@@ -200,6 +202,34 @@ fn focus_window(entry: &WindowEntry) {
         entry.window.set_visible(true);
     }
     entry.window.set_focus();
+}
+
+/// Arguments that make the native executable open a document or link, or
+/// `None` for an address Formularly does not handle.
+#[cfg(target_os = "macos")]
+fn open_arguments(url: &Url, runtime_dir: &Path) -> Option<Vec<std::ffi::OsString>> {
+    let target = match url.scheme() {
+        "file" => url.to_file_path().ok()?.into_os_string(),
+        "formularly" => url.as_str().into(),
+        _ => return None,
+    };
+    Some(vec!["open".into(), target, "--state-dir".into(), runtime_dir.into()])
+}
+
+#[cfg(target_os = "macos")]
+fn open_with_cli(url: &Url, runtime_dir: &Path) {
+    let Some(arguments) = open_arguments(url, runtime_dir) else { return };
+    let Some(folder) = std::env::current_exe().ok().and_then(|exe| exe.parent().map(Path::to_path_buf)) else { return };
+    // The executable is `formularly-bin` inside Formularly.app.
+    let Some(program) = ["formularly-bin", "formularly"].iter().map(|name| folder.join(name)).find(|path| path.is_file())
+    else {
+        return;
+    };
+    let child = Command::new(program).args(arguments).stdin(Stdio::null()).stdout(Stdio::null()).spawn();
+    if let Ok(mut child) = child {
+        // It asks this program to show the page, so it is not waited for here.
+        std::thread::spawn(move || child.wait());
+    }
 }
 
 fn default_spec(request: &ControlRequest, url: String, base_url: String) -> WindowSpec {
@@ -693,16 +723,36 @@ impl HostState {
         }
     }
 
-    /// Offer a menu command to a window's page and hear whether it took it.
+    /// Close button of a window. The main window holds the open documents, so
+    /// its page asks about unsaved ones first and then closes the window.
     #[cfg(target_os = "macos")]
-    fn offer_to_page(&self, window_id: WindowId, command: MenuCommand, proxy: &EventLoopProxy<HostEvent>) -> bool {
+    fn close_requested(&mut self, window_id: WindowId, proxy: &EventLoopProxy<HostEvent>, control_flow: &mut ControlFlow) {
+        let asked = self.main_window == Some(window_id)
+            && self.offer_to_page(window_id, &menu_macos::page_command_script("closeWindow"), proxy, move || {
+                HostEvent::CloseWindow { window_id }
+            });
+        if !asked {
+            self.close_and_finish(window_id, control_flow);
+        }
+    }
+
+    /// Run a script in a window's page. The page answers `true` when it took
+    /// the command; otherwise the event of `not_taken` follows.
+    #[cfg(target_os = "macos")]
+    fn offer_to_page(
+        &self,
+        window_id: WindowId,
+        script: &str,
+        proxy: &EventLoopProxy<HostEvent>,
+        not_taken: impl Fn() -> HostEvent + Send + 'static,
+    ) -> bool {
         let Some(entry) = self.windows.get(&window_id) else { return false };
         let answer = proxy.clone();
         entry
             .webview
-            .evaluate_script_with_callback(&command.page_script(), move |result| {
+            .evaluate_script_with_callback(script, move |result| {
                 if result.trim() != "true" {
-                    let _ = answer.send_event(HostEvent::MenuNotTaken { window_id, command });
+                    let _ = answer.send_event(not_taken());
                 }
             })
             .is_ok()
@@ -715,7 +765,8 @@ impl HostState {
         if let Some(entry) = self.windows.get(&id) {
             focus_window(entry);
         }
-        self.offer_to_page(id, MenuCommand::Quit, proxy)
+        let command = MenuCommand::Quit;
+        self.offer_to_page(id, &command.page_script(), proxy, move || HostEvent::MenuNotTaken { window_id: id, command })
     }
 
     #[cfg(target_os = "macos")]
@@ -729,8 +780,9 @@ impl HostState {
         let focused = self.windows.iter().find(|(_, entry)| entry.window.is_focused()).map(|(id, _)| *id);
         match focused {
             Some(id) => {
-                if !self.offer_to_page(id, command, proxy) {
-                    let _ = proxy.send_event(HostEvent::MenuNotTaken { window_id: id, command });
+                let not_taken = move || HostEvent::MenuNotTaken { window_id: id, command };
+                if !self.offer_to_page(id, &command.page_script(), proxy, not_taken) {
+                    let _ = proxy.send_event(not_taken());
                 }
             }
             None => menu_macos::perform_native(command),
@@ -802,6 +854,8 @@ impl HostState {
                 MenuCommand::Close => self.close_and_finish(window_id, control_flow),
                 _ => menu_macos::perform_native(command),
             },
+            #[cfg(target_os = "macos")]
+            HostEvent::CloseWindow { window_id } => self.close_and_finish(window_id, control_flow),
         }
     }
 }
@@ -1013,7 +1067,7 @@ pub fn run_host(invocation: HostInvocation) -> i32 {
     let _lock = lock;
 
     #[cfg(target_os = "macos")]
-    let mut menu_target = None;
+    let mut _menu_target = None; // Held here because the menu does not keep it alive.
 
     event_loop.run(move |event, target, control_flow| {
         *control_flow = ControlFlow::Wait;
@@ -1022,11 +1076,25 @@ pub fn run_host(invocation: HostInvocation) -> i32 {
                 event: WindowEvent::CloseRequested,
                 window_id,
                 ..
-            } => state.close_and_finish(window_id, control_flow),
+            } => {
+                #[cfg(target_os = "macos")]
+                state.close_requested(window_id, &proxy, control_flow);
+                #[cfg(not(target_os = "macos"))]
+                state.close_and_finish(window_id, control_flow);
+            }
+            // While this program runs, macOS sends it the documents and links
+            // the user opens; the native executable delivers them to the page.
+            #[cfg(target_os = "macos")]
+            Event::Opened { urls } => {
+                for url in urls {
+                    open_with_cli(&url, &state.runtime_dir);
+                }
+                state.focus_existing();
+            }
             #[cfg(target_os = "macos")]
             Event::NewEvents(tao::event::StartCause::Init) => {
                 let menu_proxy = proxy.clone();
-                menu_target = menu_macos::install(Box::new(move |command| {
+                _menu_target = menu_macos::install(Box::new(move |command| {
                     let _ = menu_proxy.send_event(HostEvent::Menu(command));
                 }));
             }
@@ -1046,6 +1114,17 @@ mod tests {
     fn icon_decodes_to_an_rgba_window_icon() {
         let icon = decode_icon();
         assert!(icon.is_some());
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn opened_documents_and_links_go_to_the_native_executable() {
+        let runtime = Path::new("/tmp/run time");
+        let arguments = |address: &str| open_arguments(&Url::parse(address).unwrap(), runtime);
+        let expected = |target: &str| Some(["open", target, "--state-dir", "/tmp/run time"].map(std::ffi::OsString::from).to_vec());
+        assert_eq!(arguments("file:///Users/me/My%20Equation.eqe"), expected("/Users/me/My Equation.eqe"));
+        assert_eq!(arguments("formularly://equation/eq_1?rev=2"), expected("formularly://equation/eq_1?rev=2"));
+        assert_eq!(arguments("https://example.com/a.eqe"), None);
     }
 
     #[test]

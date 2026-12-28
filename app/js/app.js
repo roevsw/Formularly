@@ -34,7 +34,7 @@ import { mountPeriodicTable } from './ui/periodic-table.js';
 import { initElementPickerPanel } from './ui/element-picker-panel.js';
 import { detectVoiceCapabilities, voiceAvailabilityMessage, friendlyRecognitionError, createVoiceListener, spokenMathToLatex, transcribeAudioBlob, VOICE_EXAMPLES } from './core/voice-input.js';
 import { latexToNaturalLanguage, naturalLanguageToLatex } from './core/natural-language.js';
-import { initHandoff } from './handoff-client.js';
+import { initHandoff, isOpenedFile } from './handoff-client.js';
 import { installOleSession } from './ui/ole-session.js';
 import { equationTitle, safeFilename } from './core/download-name.js';
 import { createPluginHost, validateManifest, describePermissions } from './core/plugin-sandbox.js';
@@ -970,8 +970,13 @@ function updateHandoffStatus(status = {}) {
       : 'Equation handoff channel for requests from Word, PowerPoint and links.';
 }
 
-function loadHandoffDocument(doc) {
+async function loadHandoffDocument(doc) {
   if (!doc || typeof doc.text !== 'string') throw new Error('Empty document');
+  if (!isFocusWindow() && state.appMenus && isOpenedFile(doc, window.formularlyDesktop)) {
+    const opened = await state.appMenus.openFileObject({ name: doc.name, path: doc.path, text: async () => doc.text });
+    if (!opened?.ok) throw new Error(opened?.error || 'Not an equation file');
+    return;
+  }
   const fallbackTitle = doc.title || doc.name || 'Equation';
   if (doc.format === 'eqe') {
     const data = JSON.parse(doc.text);
