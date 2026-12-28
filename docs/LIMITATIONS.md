@@ -18,7 +18,6 @@ The shared menu, paste, opening and handoff code was checked on Windows 11 with 
 
 Still open from the Mac test (the same on Windows and Linux unless stated):
 
-- The main window and detached windows do not show each other's changes until a window is reloaded, and a detached Chemistry window starts empty instead of with the reaction typed in the main window (seen on the Mac).
 - Down from a numerator that ends in a subscript goes into the subscript: `a_1`, Right, `+b`, Down, `c` gives `\frac{a_{1c}+b}{}`.
 - After Tab leaves the last box of an integral, typed letters still go into the upper limit.
 - The build needs a newer Rust than 1.87 (the window crates `tao`, `wry` and `rfd` need up to 1.92), and the repository states no minimum version.
