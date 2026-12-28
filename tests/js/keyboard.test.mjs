@@ -9,6 +9,7 @@ import {
   parseCombo,
   comboParts,
   formatCombo,
+  formatMenuCombo,
   toAriaKeyShortcut,
   keyFromCode,
   comboCandidates,
@@ -109,6 +110,10 @@ test('formatCombo and comboParts adapt to platform', () => {
   assert.deepEqual(comboParts('Mod+Shift+D', 'linux'), ['Ctrl', 'Shift', 'D']);
   assert.deepEqual(comboParts('Mod+ArrowUp', 'mac'), ['Cmd', '↑']);
   assert.equal(formatCombo('Alt+Enter', 'mac'), 'Option+Enter');
+  assert.equal(formatMenuCombo('Mod+Shift+Z', 'mac'), '⇧⌘Z');
+  assert.equal(formatMenuCombo('Ctrl+Alt+Mod+K', 'mac'), '⌃⌥⌘K');
+  assert.equal(formatMenuCombo('Alt+Enter', 'mac'), '⌥↩');
+  assert.equal(formatMenuCombo('Mod+Shift+Z', 'win'), 'Ctrl+Shift+Z');
   assert.equal(formatCombo('Alt+Enter', 'win'), 'Alt+Enter');
   assert.equal(formatCombo('Escape', 'win'), 'Esc');
 });

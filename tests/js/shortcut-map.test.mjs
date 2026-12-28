@@ -19,6 +19,7 @@ import {
   installAppShortcuts,
   migrateShortcutData,
   allDefaultShortcuts,
+  windowShortcutCombos,
 } from '../../app/js/core/shortcut-map.js';
 import { mountShortcutSettings } from '../../app/js/ui/shortcut-settings.js';
 import { installDom, ShimEvent } from './dom-shim.mjs';
@@ -394,6 +395,17 @@ test('stored preferences follow the platform modifier', () => {
   new ShortcutPreferences({ registry, storage, platform: 'mac' });
   assert.equal(registry.handleKeydown(keyEvent({ key: 'S', code: 'KeyS', metaKey: true, shiftKey: true }), { scopes: ['global'] }), true);
   assert.equal(registry.handleKeydown(keyEvent({ key: 's', code: 'KeyS', ctrlKey: true, shiftKey: true }), { scopes: ['global'] }), false);
+});
+
+test('Close and Exit use Cmd+W and Cmd+Q only in the macOS window', () => {
+  const combosIn = (desktop, platform) => {
+    const registry = new ShortcutRegistry({ platform });
+    installAppShortcuts(registry, handlerMap().handlers, { combos: windowShortcutCombos(desktop) });
+    return ['app.close', 'app.exit', 'app.save'].map(id => registry.get(id).combos.map(c => c.comboId).join(' '));
+  };
+  assert.deepEqual(combosIn({ isNative: true, platform: 'macos' }, 'mac'), ['Cmd+W', 'Cmd+Q', 'Cmd+S']);
+  assert.deepEqual(combosIn({ isNative: true, platform: 'windows' }, 'win'), ['Ctrl+F4', 'Alt+F4', 'Ctrl+S']);
+  assert.deepEqual(combosIn(undefined, 'mac'), ['Cmd+F4', 'Alt+F4', 'Cmd+S']);
 });
 
 test('calculator commands share the remapping store and scopes', () => {

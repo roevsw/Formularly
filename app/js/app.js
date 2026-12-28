@@ -17,7 +17,7 @@ import { recognizeStrokes, TEMPLATES as HW_TEMPLATES } from './core/handwriting.
 import { plotEquations, compileExpression } from './core/graph.js';
 import { DEFAULT_EQP, PRESET_NAMES, parseEqp, serializeEqp, mergeEqp } from './core/preferences.js';
 import { ShortcutRegistry, detectPlatform } from './core/keyboard.js';
-import { APP_SHORTCUT_GROUPS, ShortcutPreferences, installAppShortcuts } from './core/shortcut-map.js';
+import { APP_SHORTCUT_GROUPS, ShortcutPreferences, installAppShortcuts, windowShortcutCombos } from './core/shortcut-map.js';
 import { orderSymbols, symbolRank } from './core/symbol-palette.js';
 import { WysiwygEditor } from './ui/editor.js';
 import { mountClassicToolbarForEditor } from './ui/classic-toolbar-wiring.js';
@@ -180,6 +180,7 @@ async function boot() {
     getZoom: () => state.zoom || 1,
     copyEquation: () => copyEquationForPaste(),
     readClipboardEquation,
+    readClipboardText,
   });
   initFormatMenus();
   state.editorContextMenu = installEditorContextMenu({
@@ -1074,6 +1075,16 @@ async function readClipboardEquation() {
     if (parsed?.doc?.children?.length) return parsed.doc.children;
   }
   return null;
+}
+
+/** The plain text on the clipboard as Formularly's own service reads it, or ''. */
+async function readClipboardText() {
+  try {
+    const response = await fetch('/api/clipboard/text', { headers: { Accept: 'application/json' } });
+    if (!response.ok) return '';
+    const result = await response.json();
+    return result?.ok && typeof result.text === 'string' ? result.text : '';
+  } catch { return ''; }
 }
 
 /** What Cut, Copy or a drag out of the editor puts on the clipboard, following the Cut and Copy preferences. */
@@ -2957,7 +2968,7 @@ function initKeyboardShortcuts() {
     styleUser2: () => state.formatMenus?.run('style.user2'),
     cycleFenceAlignment: () => state.formatMenus?.run('format.cycleFenceAlignment'),
   };
-  installAppShortcuts(registry, handlers);
+  installAppShortcuts(registry, handlers, { combos: windowShortcutCombos(window.formularlyDesktop) });
   const symbolShortcuts = new SymbolShortcutStore();
   installSymbolShortcuts({
     registry,

@@ -2,7 +2,10 @@
 // formularly:// links and equation documents to this delegate; they are handed
 // to the bundled formularly-open helper, which forwards them to the running
 // instance. Starting the application without a document starts the bundled
-// formularly executable, which serves the web interface.
+// formularly executable, which serves the web interface. Started from a
+// terminal with a command or option (`--version`, `serve --port 8000`), the
+// launcher becomes the formularly executable, so output, Ctrl+C and the exit
+// code are those of the command.
 //
 // Build with:
 //   swiftc -O -framework AppKit -o Contents/MacOS/Formularly Formularly.swift
@@ -86,9 +89,7 @@ final class Launcher: NSObject, NSApplicationDelegate {
             forEventClass: AEEventClass(kInternetEventClass),
             andEventID: AEEventID(kAEGetURL)
         )
-        let arguments = Array(CommandLine.arguments.dropFirst()).filter { argument in
-            !argument.hasPrefix("-psn_") && !argument.hasPrefix("-NS") && !argument.hasPrefix("-Apple")
-        }
+        let arguments = launchArguments
         if arguments.isEmpty {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
                 guard let self = self, !self.forwarded else { return }
@@ -134,6 +135,53 @@ final class Launcher: NSObject, NSApplicationDelegate {
         }
         return forwarded
     }
+}
+
+/// Command-line arguments without the ones macOS adds for itself
+/// (`-psn_…`, and `-NS…`/`-Apple…` settings with their value).
+func userArguments(_ all: [String]) -> [String] {
+    var kept: [String] = []
+    var skipValue = false
+    for argument in all {
+        if skipValue {
+            skipValue = false
+        } else if argument.hasPrefix("-NS") || argument.hasPrefix("-Apple") {
+            skipValue = true
+        } else if !argument.hasPrefix("-psn_") {
+            kept.append(argument)
+        }
+    }
+    return kept
+}
+
+/// True for everything except a formularly:// link or an equation document,
+/// which the delegate forwards.
+func isCommand(_ arguments: [String]) -> Bool {
+    guard let first = arguments.first else { return false }
+    if first.lowercased().hasPrefix("formularly:") { return false }
+    let ext = URL(fileURLWithPath: first).pathExtension.lowercased()
+    return !((ext == "eqe" || ext == "fqeq") && FileManager.default.fileExists(atPath: first))
+}
+
+/// Replace this process with the bundled formularly executable.
+func runCommand(_ arguments: [String]) -> Never {
+    guard let binary = Bundle.main.url(forAuxiliaryExecutable: "formularly-bin") else {
+        FileHandle.standardError.write(Data("Formularly: formularly-bin was not found in the application\n".utf8))
+        exit(1)
+    }
+    if let resources = Bundle.main.resourceURL {
+        setenv("FORMULARLY_ROOT", resources.path, 0)
+    }
+    var argv: [UnsafeMutablePointer<CChar>?] = ([binary.path] + arguments).map { strdup($0) }
+    argv.append(nil)
+    execv(binary.path, argv)
+    FileHandle.standardError.write(Data("Formularly: could not start \(binary.path): \(String(cString: strerror(errno)))\n".utf8))
+    exit(1)
+}
+
+let launchArguments = userArguments(Array(CommandLine.arguments.dropFirst()))
+if isCommand(launchArguments) {
+    runCommand(launchArguments)
 }
 
 let application = NSApplication.shared

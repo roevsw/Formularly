@@ -26,6 +26,7 @@ dist-release/
 /build/
 /release/
 dist/desktop/
+dist/macos/
 vendor/
 # OS metadata and editors
 .DS_Store

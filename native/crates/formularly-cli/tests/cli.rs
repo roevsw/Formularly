@@ -875,6 +875,16 @@ fn serve_http_api_cache_and_mcp_port() {
         assert_eq!(clip_result["format"], "macos-pasteboard");
         let formats: Vec<&str> = clip_result["formats"].as_array().unwrap().iter().filter_map(|f| f.as_str()).collect();
         assert!(formats.contains(&"org.formularly.equation"), "{clip_result}");
+        // Paste reads the same equation and its text back.
+        let (status, _, body) = http_raw(port, "GET", "/api/clipboard/equation", &[], &[]);
+        assert_eq!(status, 200);
+        let read: Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(read["payload"]["id"], clip_result["id"], "{read}");
+        assert!(read["payload"]["ast"].is_object(), "{read}");
+        let (status, _, body) = http_raw(port, "GET", "/api/clipboard/text", &[], &[]);
+        assert_eq!(status, 200);
+        let read: Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(read["text"], clip_result["latex"], "{read}");
     } else {
         assert_eq!(clip_result["ok"], false, "{clip_result}");
         assert_eq!(clip_result["code"], "bare_picture_only");
@@ -883,6 +893,8 @@ fn serve_http_api_cache_and_mcp_port() {
     let (status, _, _) = http_raw(port, "POST", "/api/clipboard/copy", &[("Content-Type", "application/json")], b"{}");
     assert_eq!(status, 400);
     let (status, _, _) = http_raw(port, "GET", "/api/clipboard/copy", &[], &[]);
+    assert_eq!(status, 405);
+    let (status, _, _) = http_raw(port, "POST", "/api/clipboard/text", &[], &[]);
     assert_eq!(status, 405);
 
     let export = serde_json::json!({"latex":"x^2+1","title":"Api"}).to_string();
@@ -1039,6 +1051,8 @@ fn api_routes_require_formularly_own_page() {
         ("POST", "/api/export/svg", vec![("Origin", "https://evil.example")], export.as_bytes()),
         ("POST", "/api/export/docx", vec![("Origin", "https://evil.example")], export.as_bytes()),
         ("POST", "/api/clipboard/copy", vec![("Origin", "https://evil.example")], export.as_bytes()),
+        ("GET", "/api/clipboard/equation", vec![("Origin", "https://evil.example")], &b""[..]),
+        ("GET", "/api/clipboard/text", vec![("Origin", "https://evil.example")], &b""[..]),
         ("POST", "/api/tools/call", vec![("Origin", "https://evil.example")], tool_call.as_bytes()),
         ("GET", "/api/presets", vec![("Origin", "https://evil.example")], &b""[..]),
         ("GET", "/api/tools", vec![("Origin", "https://evil.example")], &b""[..]),

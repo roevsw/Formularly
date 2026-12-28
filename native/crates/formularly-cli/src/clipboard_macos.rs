@@ -1,4 +1,4 @@
-//! macOS clipboard flavours and NSPasteboard writer.
+//! macOS clipboard flavours and NSPasteboard writer and reader.
 //!
 //! One equation is copied as a set of plain flavours: the lossless payload
 //! under `org.formularly.equation`, the drawn picture as PNG (payload in an
@@ -82,6 +82,50 @@ pub fn write_pasteboard(flavours: &[(String, Vec<u8>)]) -> Result<(), String> {
 #[cfg(not(target_os = "macos"))]
 pub fn write_pasteboard(_flavours: &[(String, Vec<u8>)]) -> Result<(), String> {
     Err("the macOS pasteboard is only available on macOS".to_string())
+}
+
+/// The Formularly equation on the general pasteboard, as payload JSON text, or
+/// `None` when the clipboard holds something else.
+#[cfg(target_os = "macos")]
+pub fn read_equation_payload() -> Result<Option<String>, String> {
+    equation_payload_text(mac::read(TYPE_JSON)?)
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn read_equation_payload() -> Result<Option<String>, String> {
+    Ok(None)
+}
+
+/// The plain text on the general pasteboard, whichever program copied it, or
+/// `None` when the clipboard holds no text.
+#[cfg(target_os = "macos")]
+pub fn read_plain_text() -> Result<Option<String>, String> {
+    Ok(plain_text(mac::read(TYPE_PLAIN)?))
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn read_plain_text() -> Result<Option<String>, String> {
+    Ok(None)
+}
+
+/// Payload text from the raw pasteboard data; trailing NUL bytes are ignored.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn equation_payload_text(data: Option<Vec<u8>>) -> Result<Option<String>, String> {
+    let Some(bytes) = data else { return Ok(None) };
+    let end = bytes.iter().rposition(|byte| *byte != 0).map(|i| i + 1).unwrap_or(0);
+    let text = String::from_utf8(bytes[..end].to_vec())
+        .map_err(|_| "the clipboard equation data is not UTF-8".to_string())?;
+    Ok(if text.trim().is_empty() { None } else { Some(text) })
+}
+
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn plain_text(data: Option<Vec<u8>>) -> Option<String> {
+    let text = String::from_utf8_lossy(&data?).into_owned();
+    if text.trim().is_empty() {
+        None
+    } else {
+        Some(text)
+    }
 }
 
 #[cfg(target_os = "macos")]
@@ -185,6 +229,25 @@ mod mac {
             let pool = send0(pool, "init");
             let result = write_inner(flavours);
             if pool != std::ptr::null_mut() {
+                send_void(pool, "drain");
+            }
+            result
+        }
+    }
+
+    /// The data stored under one pasteboard type, or `None` when the clipboard
+    /// does not offer that type.
+    pub fn read(kind: &str) -> Result<Option<Vec<u8>>, String> {
+        unsafe {
+            let pool = send0(send0(class("NSAutoreleasePool"), "alloc"), "init");
+            let pasteboard = send0(class("NSPasteboard"), "generalPasteboard");
+            let result = if pasteboard.is_null() {
+                Err("the general pasteboard is unavailable".to_string())
+            } else {
+                let data = send1(pasteboard, "dataForType:", nsstring(kind));
+                Ok(if data.is_null() { None } else { Some(nsdata_bytes(data)) })
+            };
+            if !pool.is_null() {
                 send_void(pool, "drain");
             }
             result
@@ -296,6 +359,21 @@ mod tests {
         assert_eq!(String::from_utf8(get(TYPE_PLAIN)).unwrap(), "x^2");
         let html = get(TYPE_HTML);
         assert!(String::from_utf8_lossy(&html).contains("<html"));
+    }
+
+    #[test]
+    fn equation_data_is_read_as_payload_text() {
+        assert_eq!(equation_payload_text(None).unwrap(), None);
+        assert_eq!(equation_payload_text(Some(Vec::new())).unwrap(), None);
+        assert_eq!(equation_payload_text(Some(b"{\"rev\":1}\0\0".to_vec())).unwrap().as_deref(), Some("{\"rev\":1}"));
+        assert!(equation_payload_text(Some(vec![0xff, 0xfe, 0x41])).is_err());
+    }
+
+    #[test]
+    fn plain_text_is_kept_as_it_was_copied() {
+        assert_eq!(plain_text(None), None);
+        assert_eq!(plain_text(Some(b" \n".to_vec())), None);
+        assert_eq!(plain_text(Some("  \u{3b1} + 1\n".as_bytes().to_vec())).as_deref(), Some("  \u{3b1} + 1\n"));
     }
 
     #[test]

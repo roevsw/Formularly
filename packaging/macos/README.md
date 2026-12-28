@@ -105,7 +105,13 @@ The entry point exports `FORMULARLY_ROOT` pointing at `Contents/Resources`, so
 the native executable finds `app/`, `office/` and `data/` wherever the bundle
 is moved. An existing `FORMULARLY_ROOT` value is preserved. The entry point
 also drops the `-psn_` process serial argument that LaunchServices adds to
-bundled executables.
+bundled executables. Commands and options go to the native executable, with its
+output and exit code:
+
+```sh
+Formularly.app/Contents/MacOS/Formularly --version
+Formularly.app/Contents/MacOS/Formularly serve --port 8000
+```
 
 ## Launchers
 
@@ -227,8 +233,10 @@ PowerPoint Add-ins**. A ready `Formularly.dotm` or
 `office/mac/powerpoint-mac` folder is copied into those locations by the
 install script.
 
-The macOS pasteboard writer is part of the native executable
-(`/api/clipboard/copy`) and builds `org.formularly.equation`, a PNG with the
+The macOS pasteboard reader and writer are part of the native executable. Paste
+in Formularly reads a copied equation through `/api/clipboard/equation` and
+text from other programs through `/api/clipboard/text`. Copy
+(`/api/clipboard/copy`) builds `org.formularly.equation`, a PNG with the
 payload in `iTXt`, an SVG with the payload in `<metadata>`, a TIFF rendering,
 HTML, RTF, plain text and LaTeX. The scripts, VBA projects, plist declarations
 and endpoint behaviour are covered by generated-source, HTTP and dry-run

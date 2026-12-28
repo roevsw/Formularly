@@ -9,6 +9,8 @@
 
 pub mod bridge;
 pub mod host;
+#[cfg(target_os = "macos")]
+mod menu_macos;
 
 use formularly_core::PRODUCT_VERSION;
 use formularly_window_ipc::parse_host_args;

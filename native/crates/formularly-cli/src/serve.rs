@@ -767,13 +767,35 @@ fn handle_clipboard_equation(ctx: &ServerContext, req: &HttpRequest) -> HttpResp
     #[cfg(windows)]
     let read = formularly_ole::win::clipboard::read_equation_payload();
     #[cfg(not(windows))]
-    let read: Result<Option<String>, String> = Ok(None);
+    let read = crate::clipboard_macos::read_equation_payload();
     match read {
         Ok(Some(text)) => match serde_json::from_str::<Value>(&text) {
             Ok(payload) => HttpResponse::json(200, &json!({ "ok": true, "payload": payload })),
             Err(error) => api_error(500, &format!("the clipboard equation data is not valid JSON: {error}")),
         },
         Ok(None) => HttpResponse::json(200, &json!({ "ok": true, "payload": null })),
+        Err(error) => api_error(500, &error),
+    }
+}
+
+/// The plain text on the clipboard, for Paste in Formularly's own macOS
+/// window: WebKit does not let the page read text copied by another program.
+/// Elsewhere the page reads the text itself and the answer is empty.
+fn handle_clipboard_text(ctx: &ServerContext, req: &HttpRequest) -> HttpResponse {
+    if req.method != "GET" {
+        return HttpResponse::json(
+            405,
+            &json!({ "ok": false, "code": "method_not_allowed", "error": "Use GET to read the clipboard text" }),
+        );
+    }
+    if !ctx.handoff.is_own_page_request(req) {
+        return HttpResponse::json(
+            403,
+            &json!({ "ok": false, "code": "forbidden_origin", "error": "Only the Formularly page may read the clipboard" }),
+        );
+    }
+    match crate::clipboard_macos::read_plain_text() {
+        Ok(text) => HttpResponse::json(200, &json!({ "ok": true, "text": text })),
         Err(error) => api_error(500, &error),
     }
 }
@@ -2272,6 +2294,9 @@ fn handle_api(ctx: &ServerContext, req: &HttpRequest) -> HttpResponse {
     }
     if path == "/api/clipboard/copy" {
         return handle_clipboard_copy(ctx, req);
+    }
+    if path == "/api/clipboard/text" {
+        return handle_clipboard_text(ctx, req);
     }
     if path == "/api/clipboard/equation" {
         return handle_clipboard_equation(ctx, req);

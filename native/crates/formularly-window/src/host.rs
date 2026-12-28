@@ -12,6 +12,8 @@ use crate::bridge::{
     is_external_http_url, parse_bridge_message, parse_filters, resolve_script, resolve_window_url, sanitize_file_name,
     bridge_script, BridgeRequest, MAX_OPEN_FILE_BYTES,
 };
+#[cfg(target_os = "macos")]
+use crate::menu_macos::{self, MenuCommand};
 use formularly_core::PRODUCT_VERSION;
 use formularly_window_ipc::{
     error_path, lock_path, new_secret, platform_name, record_path, remove_record, shutdown_local_server,
@@ -46,6 +48,10 @@ enum HostEvent {
     NewWindow { opener_id: WindowId, url: String, width: Option<u32>, height: Option<u32> },
     TitleChanged { window_id: WindowId, title: String },
     ExitReady,
+    #[cfg(target_os = "macos")]
+    Menu(MenuCommand),
+    #[cfg(target_os = "macos")]
+    MenuNotTaken { window_id: WindowId, command: MenuCommand },
 }
 
 struct WindowEntry {
@@ -644,7 +650,13 @@ impl HostState {
                 json!({ "ok": true })
             }
             "exit" => {
-                exit_after = true;
+                // Unsaved documents live in the main window: a Quit from a
+                // detached window lets the main window ask about them.
+                #[cfg(target_os = "macos")]
+                let asked_elsewhere = self.main_window != Some(window_id) && self.quit_through_page(proxy);
+                #[cfg(not(target_os = "macos"))]
+                let asked_elsewhere = false;
+                exit_after = !asked_elsewhere;
                 json!({ "ok": true })
             }
             "openExternal" => match parsed.param_str("url") {
@@ -661,19 +673,68 @@ impl HostState {
             evaluate_response(entry, &parsed.id, &response);
         }
         if close_after {
-            self.close_window(window_id);
-            if self.windows.is_empty() {
-                if self.shutdown_on_exit {
-                    let runtime_dir = self.runtime_dir.clone();
-                    let _ = shutdown_local_server(&runtime_dir);
-                }
-                self.finish(control_flow, 0);
-            }
+            self.close_and_finish(window_id, control_flow);
         }
         if exit_after {
             let _ = proxy.send_event(HostEvent::ExitReady);
         }
         let _ = control_flow;
+    }
+
+    /// Close a window; the program ends with its last window.
+    fn close_and_finish(&mut self, window_id: WindowId, control_flow: &mut ControlFlow) {
+        self.close_window(window_id);
+        if self.windows.is_empty() {
+            if self.shutdown_on_exit {
+                let runtime_dir = self.runtime_dir.clone();
+                let _ = shutdown_local_server(&runtime_dir);
+            }
+            self.finish(control_flow, 0);
+        }
+    }
+
+    /// Offer a menu command to a window's page and hear whether it took it.
+    #[cfg(target_os = "macos")]
+    fn offer_to_page(&self, window_id: WindowId, command: MenuCommand, proxy: &EventLoopProxy<HostEvent>) -> bool {
+        let Some(entry) = self.windows.get(&window_id) else { return false };
+        let answer = proxy.clone();
+        entry
+            .webview
+            .evaluate_script_with_callback(&command.page_script(), move |result| {
+                if result.trim() != "true" {
+                    let _ = answer.send_event(HostEvent::MenuNotTaken { window_id, command });
+                }
+            })
+            .is_ok()
+    }
+
+    /// Run Exit in the main window, which asks to save unsaved documents.
+    #[cfg(target_os = "macos")]
+    fn quit_through_page(&mut self, proxy: &EventLoopProxy<HostEvent>) -> bool {
+        let Some(id) = self.focus_target() else { return false };
+        if let Some(entry) = self.windows.get(&id) {
+            focus_window(entry);
+        }
+        self.offer_to_page(id, MenuCommand::Quit, proxy)
+    }
+
+    #[cfg(target_os = "macos")]
+    fn handle_menu(&mut self, command: MenuCommand, proxy: &EventLoopProxy<HostEvent>) {
+        if command == MenuCommand::Quit {
+            if !self.quit_through_page(proxy) {
+                let _ = proxy.send_event(HostEvent::ExitReady);
+            }
+            return;
+        }
+        let focused = self.windows.iter().find(|(_, entry)| entry.window.is_focused()).map(|(id, _)| *id);
+        match focused {
+            Some(id) => {
+                if !self.offer_to_page(id, command, proxy) {
+                    let _ = proxy.send_event(HostEvent::MenuNotTaken { window_id: id, command });
+                }
+            }
+            None => menu_macos::perform_native(command),
+        }
     }
 
     fn handle_event(
@@ -730,6 +791,17 @@ impl HostState {
                 let _ = shutdown_local_server(&runtime_dir);
                 self.finish(control_flow, 0);
             }
+            #[cfg(target_os = "macos")]
+            HostEvent::Menu(command) => self.handle_menu(command, proxy),
+            // The page is not loaded or has no use for the command.
+            #[cfg(target_os = "macos")]
+            HostEvent::MenuNotTaken { window_id, command } => match command {
+                MenuCommand::Quit => {
+                    let _ = proxy.send_event(HostEvent::ExitReady);
+                }
+                MenuCommand::Close => self.close_and_finish(window_id, control_flow),
+                _ => menu_macos::perform_native(command),
+            },
         }
     }
 }
@@ -940,6 +1012,9 @@ pub fn run_host(invocation: HostInvocation) -> i32 {
     state.add_window(entry, true);
     let _lock = lock;
 
+    #[cfg(target_os = "macos")]
+    let mut menu_target = None;
+
     event_loop.run(move |event, target, control_flow| {
         *control_flow = ControlFlow::Wait;
         match event {
@@ -947,15 +1022,13 @@ pub fn run_host(invocation: HostInvocation) -> i32 {
                 event: WindowEvent::CloseRequested,
                 window_id,
                 ..
-            } => {
-                state.close_window(window_id);
-                if state.windows.is_empty() {
-                    if state.shutdown_on_exit {
-                        let runtime_dir = state.runtime_dir.clone();
-                        let _ = shutdown_local_server(&runtime_dir);
-                    }
-                    state.finish(control_flow, 0);
-                }
+            } => state.close_and_finish(window_id, control_flow),
+            #[cfg(target_os = "macos")]
+            Event::NewEvents(tao::event::StartCause::Init) => {
+                let menu_proxy = proxy.clone();
+                menu_target = menu_macos::install(Box::new(move |command| {
+                    let _ = menu_proxy.send_event(HostEvent::Menu(command));
+                }));
             }
             Event::UserEvent(user_event) => {
                 state.handle_event(user_event, target, &proxy, control_flow);

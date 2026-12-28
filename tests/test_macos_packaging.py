@@ -9,6 +9,7 @@ import shlex
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -1042,10 +1043,46 @@ class LauncherSourceTests(unittest.TestCase):
             "FORMULARLY_ROOT",
             "open-file",
             "absoluteString.count <= 4096",
+            "isCommand(launchArguments)",
+            "execv(binary.path, argv)",
         ):
             self.assertIn(needle, source, needle)
         self.assertEqual(source.count("{"), source.count("}"))
         self.assertEqual(source.count("("), source.count(")"))
+
+    @unittest.skipUnless(sys.platform == "darwin" and shutil.which("swiftc"), "needs swiftc on macOS")
+    def test_swift_launcher_hands_commands_to_the_native_program(self):
+        with tempfile.TemporaryDirectory() as folder:
+            macos = Path(folder) / "Test.app" / "Contents" / "MacOS"
+            macos.mkdir(parents=True)
+            (macos.parent / "Resources").mkdir()
+            (macos.parent / "Info.plist").write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict>'
+                "<key>CFBundleExecutable</key><string>Formularly</string>"
+                "<key>CFBundleIdentifier</key><string>org.formularly.launcher-test</string>"
+                "<key>CFBundlePackageType</key><string>APPL</string></dict></plist>\n",
+                encoding="utf-8",
+            )
+            stub = macos / "formularly-bin"
+            stub.write_text('#!/bin/sh\nprintf "%s\\n" "$FORMULARLY_ROOT" "$@"\nexit 7\n', encoding="utf-8")
+            stub.chmod(0o755)
+            launcher = macos / "Formularly"
+            subprocess.run(
+                ["swiftc", "-framework", "AppKit", "-o", str(launcher), str(MACOS / "launcher" / "Formularly.swift")],
+                check=True, capture_output=True, timeout=300,
+            )
+            env = {key: value for key, value in os.environ.items() if key != "FORMULARLY_ROOT"}
+            for arguments, expected in (
+                (["--version"], ["--version"]),
+                (["-psn_0_1", "serve", "--port", "8000"], ["serve", "--port", "8000"]),
+                (["-NSTest", "YES", "convert", "a b.docx"], ["convert", "a b.docx"]),
+                (["no-such-command"], ["no-such-command"]),
+            ):
+                result = subprocess.run([str(launcher), *arguments], capture_output=True, text=True, env=env, timeout=60)
+                self.assertEqual(result.returncode, 7, result.stderr)
+                root, *received = result.stdout.splitlines()
+                self.assertTrue(root.endswith("Contents/Resources"), root)
+                self.assertEqual(received, expected)
 
     def test_applescript_handler(self):
         source = (MACOS / "launcher" / "FormularlyURLHandler.applescript").read_text(encoding="utf-8")

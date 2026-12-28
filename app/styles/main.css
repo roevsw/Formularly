@@ -118,6 +118,19 @@ html[data-contrast="high"][data-theme="dark"] {
   --math-color: #ffffff;
 }
 
+/* WebKit on macOS keeps light scroll bars inside panels of the dark theme, and
+   does not restyle an existing bar when the theme changes. So they are drawn
+   here from the theme colors, in every theme. Newer WebKit has scrollbar-color;
+   older needs its own pseudo-elements. Other engines follow color-scheme and
+   skip this block. */
+@supports (font: -apple-system-body) {
+  * { scrollbar-color: var(--border-strong) var(--surface-2); }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner { background: var(--surface-2); }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border: 2px solid var(--surface-2); border-radius: 6px; }
+}
+
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body {

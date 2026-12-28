@@ -79,6 +79,26 @@ export const DEFAULT_APP_SHORTCUTS = Object.freeze([
   { id: 'size.larger', command: 'larger', combos: ['Mod+:'], label: 'Larger', description: 'Increase the size of the selected characters, or the equation size when nothing is selected.', group: 'Format', scope: 'global', order: 300, when: ctx => !ctx.inEditable },
 ]);
 
+/**
+ * Defaults that differ in Formularly's own macOS window, where the usual Mac
+ * keys are free. A web browser on a Mac keeps Cmd+W and Cmd+Q for itself, so
+ * the page keeps the common defaults there.
+ */
+export const MAC_WINDOW_COMBOS = Object.freeze({
+  'app.close': Object.freeze(['Mod+W']),
+  'app.exit': Object.freeze(['Mod+Q']),
+});
+
+/** True for the bridge of Formularly's own window on macOS. */
+export function isMacWindow(desktop) {
+  return !!desktop && desktop.isNative === true && desktop.platform === 'macos';
+}
+
+/** Default bindings that apply to the window described by the desktop bridge. */
+export function windowShortcutCombos(desktop) {
+  return isMacWindow(desktop) ? MAC_WINDOW_COMBOS : {};
+}
+
 /** Legacy command names accepted when migrating stored shortcut maps. */
 export const SHORTCUT_ALIASES = Object.freeze({
   save: 'app.save', saveEquation: 'app.save', saveFile: 'app.save',

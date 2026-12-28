@@ -175,6 +175,24 @@ export function formatCombo(combo, platform = detectPlatform()) {
   return comboParts(combo, platform).join('+');
 }
 
+const MAC_KEY_SYMBOLS = new Map([['Enter', '↩'], ['Backspace', '⌫'], ['Delete', '⌦'], ['Escape', '⎋'], ['Tab', '⇥']]);
+
+/**
+ * Shortcut as a menu shows it. macOS menus write the modifiers as symbols in a
+ * fixed order (`⌥⇧⌘S`); other systems use the ordinary text.
+ */
+export function formatMenuCombo(combo, platform = detectPlatform()) {
+  const parsed = typeof combo === 'string' ? parseCombo(combo, platform) : combo;
+  if (platform !== PLATFORM_MAC) return formatCombo(parsed, platform);
+  return [
+    parsed.ctrl ? '⌃' : '',
+    parsed.alt ? '⌥' : '',
+    parsed.shift ? '⇧' : '',
+    parsed.meta ? '⌘' : '',
+    MAC_KEY_SYMBOLS.get(parsed.key) || displayKey(parsed.key),
+  ].join('');
+}
+
 /** Value for the `aria-keyshortcuts` attribute, using WAI-ARIA key names. */
 export function toAriaKeyShortcut(combo, platform = detectPlatform()) {
   const parsed = typeof combo === 'string' ? parseCombo(combo, platform) : combo;

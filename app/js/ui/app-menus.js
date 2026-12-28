@@ -11,7 +11,8 @@ import { parseLatex } from '../core/latex.js';
 import { parseMathML, toMathML } from '../core/mathml.js';
 import { renderMathSvg } from '../core/render.js';
 import { MIME, payloadFromAst, payloadFromText } from '../core/transfer.js';
-import { formatCombo, parseCombo, comboId, detectPlatform } from '../core/keyboard.js';
+import { formatMenuCombo, parseCombo, comboId, detectPlatform } from '../core/keyboard.js';
+import { isMacWindow } from '../core/shortcut-map.js';
 import { equationTitle } from '../core/download-name.js';
 import { parseEqp, mergeEqp } from '../core/preferences.js';
 import { ZOOM_MAX, ZOOM_MAX_PERCENT, ZOOM_MIN, ZOOM_MIN_PERCENT, ZOOM_STEP_PERCENT, parseZoomPercent } from '../core/zoom.js';
@@ -673,8 +674,14 @@ export function installAppMenus(ctx) {
     }
     const name = documentLabel(target);
     const { removed } = store.remove(target.id);
+    const bridge = win.formularlyDesktop;
     if (store.active) {
       loadDocumentIntoEditor(store.active);
+    } else if (isMacWindow(bridge) && typeof bridge.closeWindow === 'function') {
+      // On macOS closing the last document closes its window.
+      allowUnload = true;
+      bridge.closeWindow();
+      return true;
     } else {
       const fresh = store.add({ title: UNTITLED_TITLE, ast: A.createMath([]), latex: '', description: '', style: 'display', dirty: false });
       fresh.baseline = documentSnapshot(fresh);
@@ -867,8 +874,13 @@ export function installAppMenus(ctx) {
     let json = '';
     let html = '';
     let text = '';
+    // WebKit refuses text from another program unless the user confirms it, so
+    // Formularly's macOS window asks the app's own service for it.
+    if (isMacWindow(win.formularlyDesktop) && typeof ctx.readClipboardText === 'function') {
+      try { text = (await ctx.readClipboardText()) || ''; } catch { text = ''; }
+    }
     try {
-      if (win.navigator?.clipboard?.read) {
+      if (!text && win.navigator?.clipboard?.read) {
         const items = await win.navigator.clipboard.read();
         for (const item of items) {
           if (!json && item.types.includes(MIME.EDITOR_AST)) json = await (await item.getType(MIME.EDITOR_AST)).text();
@@ -1222,7 +1234,7 @@ export function installAppMenus(ctx) {
     order: 20,
     items: [
       { id: 'edit-undo', label: 'Undo', command: 'editor.undo', disabled: () => !state.canUndo, title: 'Undo the last edit in the equation.' },
-      { id: 'edit-redo', label: 'Redo', command: 'editor.redo', preferredCombo: 'Mod+Y', disabled: () => !state.canRedo, title: 'Redo the last undone edit.' },
+      { id: 'edit-redo', label: 'Redo', command: 'editor.redo', preferredCombo: detectPlatform() === 'mac' ? 'Mod+Shift+Z' : 'Mod+Y', disabled: () => !state.canRedo, title: 'Redo the last undone edit.' },
       { type: 'separator' },
       { id: 'edit-cut', label: 'Cut', command: 'edit.cut', disabled: () => !editEnabled() },
       { id: 'edit-copy', label: 'Copy', command: 'edit.copy', disabled: () => !editEnabled() },
@@ -1314,24 +1326,26 @@ export function installAppMenus(ctx) {
   // -------------------------------------------------------------------------
   function resolveShortcut(raw) {
     const registry = state.shortcutRegistry;
+    const platform = registry?.platform || detectPlatform();
     const commandId = raw?.command || raw?.shortcutId;
     if (commandId && registry?.has?.(commandId)) {
       const entry = registry.get(commandId);
-      const desc = registry.describe(entry);
       if (raw.preferredCombo) {
         try {
           const wanted = comboId(parseCombo(raw.preferredCombo, registry.platform));
           const match = entry.combos.find(combo => combo.comboId === wanted);
-          if (match) return formatCombo(match.parsed, registry.platform);
+          if (match) return formatMenuCombo(match.parsed, registry.platform);
         } catch { /* use the first binding */ }
       }
-      return desc?.combos?.[0] || '';
+      return entry.combos[0] ? formatMenuCombo(entry.combos[0].parsed, platform) : '';
     }
     const value = raw?.shortcut;
     const first = Array.isArray(value) ? value[0] : value;
     if (!first) return '';
-    try { return formatCombo(first, registry?.platform || detectPlatform()); }
-    catch { return String(first); }
+    // Menu entries without a command of their own write the Windows key.
+    const text = platform === 'mac' ? String(first).replace(/\bCtrl\+/g, String(first).includes(',') ? '⌃' : 'Mod+') : String(first);
+    try { return formatMenuCombo(text, platform); }
+    catch { return text; }
   }
 
   function runMenuCommand(command, raw, event) {

@@ -35,6 +35,8 @@ File commands keep the current file name and path, show unsaved changes next to 
 | `Ctrl+F4` | Close the current document; unsaved changes ask to save first. |
 | `Ctrl+P` | Print the equation. |
 | `Alt+F4` | Exit Formularly (desktop window) or ask the browser to close the window. |
+| `Cmd+W` / `Cmd+Q` | In Formularly's own window on macOS: close the document (and the window with its last document) / quit. Both ask to save unsaved changes. |
+| `Cmd+M` | Minimize the window on macOS. |
 | `Ctrl+Z` / `Ctrl+Y` / `Ctrl+Shift+Z` | Undo / redo. |
 | `Ctrl+X` / `Ctrl+C` / `Ctrl+V` | Cut / copy / paste the selected equation or the whole equation. |
 | `Ctrl+A` | Select all of the equation. |
