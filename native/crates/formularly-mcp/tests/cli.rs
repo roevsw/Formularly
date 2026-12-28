@@ -116,25 +116,45 @@ fn http_mode_reports_health() {
         .stderr(Stdio::piped())
         .spawn()
         .unwrap();
+    // A freshly built program can take several seconds to start on a busy
+    // build machine (seen on the macOS Intel runner), so wait up to 20 s and
+    // keep asking until the server answers healthy.
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
     let mut ok = false;
-    for _ in 0..100 {
-        std::thread::sleep(std::time::Duration::from_millis(30));
-        if let Ok(mut stream) = std::net::TcpStream::connect(("127.0.0.1", port)) {
-            stream.set_read_timeout(Some(std::time::Duration::from_secs(2))).unwrap();
-            let request = format!(
-                "GET /health HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nX-Formularly-Client: local\r\nConnection: close\r\n\r\n"
-            );
-            stream.write_all(request.as_bytes()).unwrap();
-            let mut response = String::new();
-            use std::io::Read;
-            stream.read_to_string(&mut response).unwrap();
-            if response.contains("\"ok\":true") && response.contains("\"tools\":43") {
-                ok = true;
-            }
+    let mut last = String::from("no attempt");
+    while std::time::Instant::now() < deadline {
+        if let Ok(Some(status)) = child.try_wait() {
+            last = format!("the server stopped early ({status})");
             break;
         }
+        match std::net::TcpStream::connect(("127.0.0.1", port)) {
+            Ok(mut stream) => {
+                stream.set_read_timeout(Some(std::time::Duration::from_secs(5))).unwrap();
+                let request = format!(
+                    "GET /health HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nX-Formularly-Client: local\r\nConnection: close\r\n\r\n"
+                );
+                let mut response = String::new();
+                use std::io::Read;
+                match stream.write_all(request.as_bytes()).and_then(|_| stream.read_to_string(&mut response)) {
+                    Ok(_) if response.contains("\"ok\":true") && response.contains("\"tools\":43") => {
+                        ok = true;
+                        break;
+                    }
+                    Ok(_) => last = format!("unexpected answer: {response:?}"),
+                    Err(err) => last = format!("request failed: {err}"),
+                }
+            }
+            Err(err) => last = format!("cannot connect: {err}"),
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
     }
     let _ = child.kill();
-    let _ = child.wait();
-    assert!(ok, "HTTP server did not report healthy");
+    let stderr = child
+        .wait_with_output()
+        .map(|output| String::from_utf8_lossy(&output.stderr).into_owned())
+        .unwrap_or_default();
+    assert!(
+        ok,
+        "HTTP server did not report healthy within 20 s; last attempt: {last}; server messages: {stderr:?}"
+    );
 }
