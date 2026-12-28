@@ -22,6 +22,9 @@ import {
   elementAriaLabel, elementTitle,
 } from '../core/element-picker-data.js';
 
+/** Clicks on these keep the selected element; a click anywhere else in the table lets it go. */
+const KEEP_SELECTION_ON = Object.freeze(['button', 'input', 'select', 'textarea', 'a', 'label', '[data-z]', '[data-placeholder]', '.ep-detail']);
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 let instanceSeq = 0;
 
@@ -182,18 +185,35 @@ export class ElementPicker {
     return el;
   }
 
-  /** Clear the current selection and restore the empty detail panel. */
+  /**
+   * Clear the current selection and restore the empty detail panel. The last
+   * element keeps the keyboard entry point, so Tab still reaches the table.
+   * @returns {boolean} whether an element was selected
+   */
   clearSelection() {
+    const had = !!this.selected;
     this.selected = null;
     for (const rec of this.cells.values()) {
       rec.cell.setAttribute('aria-selected', 'false');
       rec.cell.className = 'ep-cell';
       rec.button.className = 'ep-el';
-      rec.button.setAttribute('tabindex', '-1');
     }
-    for (const rec of this.placeholders.values()) rec.button.setAttribute('tabindex', '-1');
+    this._setRoving(this.cells.get(this.activeZ)?.button || this.cells.get(1)?.button || null);
     this._renderDetail();
-    return null;
+    if (had) this._announce('No element selected');
+    return had;
+  }
+
+  /**
+   * Let the selected element go after a click on empty space. A click on a
+   * control (an element, a button, the search box) or on the element details
+   * keeps it. Hosts call this for clicks around the table as well.
+   * @returns {boolean} whether the selection was let go
+   */
+  releaseOnEmptyClick(target) {
+    if (!this.selected || typeof target?.closest !== 'function') return false;
+    if (KEEP_SELECTION_ON.some(selector => target.closest(selector))) return false;
+    return this.clearSelection();
   }
 
   /** Select an element and ask the host to insert its symbol. */
@@ -497,7 +517,7 @@ export class ElementPicker {
 
     // Footer ------------------------------------------------------------------
     const foot = make('footer', 'ep-foot');
-    foot.appendChild(make('span', 'ep-hint', 'Arrow keys move · Enter inserts · / searches · Esc clears filters'));
+    foot.appendChild(make('span', 'ep-hint', 'Arrow keys move · Enter inserts · / searches · Esc clears the selection, then the filters'));
     foot.appendChild(make('span', 'ep-source', 'Atomic weights: CIAAW 2024 · Element data: PubChem'));
     root.appendChild(foot);
 
@@ -569,6 +589,24 @@ export class ElementPicker {
       if (phBtn) this.openSeries(phBtn.getAttribute('data-placeholder'));
     });
 
+    // A click on empty space in the table lets the selected element go; the
+    // controls and the element details keep it.
+    this.root.addEventListener('click', e => { this.releaseOnEmptyClick(e.target); });
+
+    // Escape anywhere in the table except the search box (which clears its own
+    // text): first it lets the selected element go, then it clears the filters.
+    this.root.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if (e.target === this.searchInput) return;
+      if (this.selected) {
+        e.preventDefault();
+        this.clearSelection();
+      } else if (hasActiveFilter(this.filters)) {
+        e.preventDefault();
+        this.clearFilters();
+      }
+    });
+
     this.grid.addEventListener('focusin', e => {
       const zBtn = e.target?.closest?.('[data-z]');
       if (zBtn) {
@@ -636,13 +674,7 @@ export class ElementPicker {
       this.focusSearch();
       return;
     }
-    if (key === 'Escape') {
-      if (hasActiveFilter(this.filters)) {
-        e.preventDefault();
-        this.clearFilters();
-      }
-      return;
-    }
+    if (key === 'Escape') return; // handled on the table's root
     if (!mod && typeof key === 'string' && key.length === 1 && /[a-z0-9]/i.test(key)) {
       e.preventDefault();
       this._typeAhead(key);
@@ -740,6 +772,8 @@ export class ElementPicker {
     }
     if (this.clearFiltersBtn) this.clearFiltersBtn.hidden = !active;
     if (this.searchClearBtn) this.searchClearBtn.hidden = !this.filters.query;
+    // A group or search that leaves the selected element out lets it go.
+    if (this.selected && !this._matches.has(this.selected.z)) this.clearSelection();
 
     let text;
     if (!active) {

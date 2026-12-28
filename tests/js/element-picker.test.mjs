@@ -564,10 +564,15 @@ test('component: search, category filters, clear controls and announcements', ()
   click(nobleChip);
   assert.equal(status.textContent, 'Showing all 118 elements');
 
-  // Escape inside the grid clears active filters.
+  // Escape inside the grid first lets the focused (selected) element go, then
+  // clears active filters.
   click(nobleChip);
   const h = host.querySelector('.ep-el[data-z="1"]');
   h.focus();
+  assert.equal(table.selection.symbol, 'H');
+  key(doc, doc.activeElement, 'Escape');
+  assert.equal(table.selection, null);
+  assert.equal(status.textContent, '7 of 118 elements in Noble gas');
   key(doc, doc.activeElement, 'Escape');
   assert.equal(status.textContent, 'Showing all 118 elements');
 
@@ -575,6 +580,83 @@ test('component: search, category filters, clear controls and announcements', ()
   host.querySelector('.ep-el[data-z="2"]').focus();
   key(doc, doc.activeElement, '/');
   assert.equal(doc.activeElement, search);
+});
+
+test('component: a selected element is let go by a group without it, Escape or a click on empty space', () => {
+  const { doc, host, table, inserts } = mount();
+  const status = host.querySelector('.ep-status');
+  const carbon = host.querySelector('.ep-el[data-z="6"]');
+  const selectedCount = () => host.querySelectorAll('.ep-el.is-selected').length;
+  const detailEmpty = () => host.querySelector('.ep-detail-empty-title')?.textContent;
+
+  // A group that contains the selected element keeps it.
+  click(carbon);
+  assert.equal(table.selection.symbol, 'C');
+  click(host.querySelector('.ep-chip[data-filter-category="nonmetal"]'));
+  assert.equal(table.selection.symbol, 'C');
+  assert.ok(carbon.className.includes('is-selected'));
+
+  // A group without it lets it go: no blue cell, the details are empty, and
+  // the keyboard can still reach the table.
+  const alkali = host.querySelector('.ep-chip[data-filter-category="alkali-metal"]');
+  click(alkali);
+  assert.equal(status.textContent, '6 of 118 elements in Alkali metal');
+  assert.equal(table.selection, null);
+  assert.equal(selectedCount(), 0);
+  assert.equal(carbon.closest('.ep-cell').getAttribute('aria-selected'), 'false');
+  assert.equal(detailEmpty(), 'No element selected');
+  assert.equal(host.querySelectorAll('.ep-el[tabindex="0"]').length, 1);
+  assert.equal(host.querySelector('.ep-sr').textContent, 'No element selected');
+
+  // So does a search that leaves it out; a search that finds it keeps it.
+  click(host.querySelector('.ep-clear-filters'));
+  click(carbon);
+  const search = host.querySelector('.ep-search-input');
+  search.value = 'carb';
+  search.dispatchEvent(new ShimEvent('input', { bubbles: true }));
+  assert.equal(table.selection.symbol, 'C');
+  search.value = 'gold';
+  search.dispatchEvent(new ShimEvent('input', { bubbles: true }));
+  assert.equal(table.selection, null);
+  key(doc, search, 'Escape');
+  assert.equal(search.value, '');
+
+  // Escape on an element lets it go first, and keeps the group; a second
+  // Escape then clears the group.
+  click(alkali);
+  const sodium = host.querySelector('.ep-el[data-z="11"]');
+  click(sodium);
+  sodium.focus();
+  const first = key(doc, sodium, 'Escape');
+  assert.equal(first.defaultPrevented, true);
+  assert.equal(table.selection, null);
+  assert.equal(status.textContent, '6 of 118 elements in Alkali metal');
+  key(doc, sodium, 'Escape');
+  assert.equal(status.textContent, 'Showing all 118 elements');
+
+  // Escape works from a group button too (where the focus is after a click on it).
+  click(carbon);
+  const nonmetal = host.querySelector('.ep-chip[data-filter-category="nonmetal"]');
+  click(nonmetal);
+  key(doc, nonmetal, 'Escape');
+  assert.equal(table.selection, null);
+  click(nonmetal);
+
+  // A click on empty space lets it go; clicks on the details or the controls keep it.
+  click(carbon);
+  click(host.querySelector('.ep-detail-name'));
+  assert.equal(table.selection.symbol, 'C');
+  click(host.querySelector('.ep-chip[data-filter-category=""]'));
+  assert.equal(table.selection.symbol, 'C');
+  click(host.querySelector('.ep-empty'));
+  assert.equal(table.selection, null);
+  assert.equal(selectedCount(), 0);
+  click(carbon);
+  click(status);
+  assert.equal(table.selection, null);
+
+  // Letting go never inserts anything.
+  assert.deepEqual(inserts.map(i => i.symbol), ['C', 'C', 'Na', 'C', 'C', 'C']);
 });
 
 test('component: API methods, options, events and teardown', () => {
@@ -716,6 +798,59 @@ test('panel wiring: mounts into the app-shell container and routes inserts', () 
 
     // Missing mount is a no-op, not an error.
     assert.equal(initElementPickerPanel({ mountId: 'no-such-mount' }), null);
+  } finally {
+    delete globalThis.window;
+  }
+});
+
+test('panel wiring: a click on empty space around the table lets the selected element go', () => {
+  const doc = installDom();
+  globalThis.window = { EquationEditor: { api: { insertLatex: () => {}, toast: () => {} } } };
+  try {
+    // The app shell: a panel (or detached window) with a heading, a button and the mount.
+    const panel = doc.createElement('div');
+    panel.setAttribute('class', 'panel-content');
+    const heading = doc.createElement('div');
+    heading.setAttribute('class', 'card-header');
+    const detach = doc.createElement('button');
+    const mountEl = doc.createElement('div');
+    mountEl.setAttribute('id', 'element-picker-mount');
+    panel.appendChild(heading);
+    panel.appendChild(detach);
+    panel.appendChild(mountEl);
+    doc.body.appendChild(panel);
+    const table = initElementPickerPanel();
+
+    click(mountEl.querySelector('.ep-el[data-z="6"]'));
+    assert.equal(table.selection.symbol, 'C');
+    click(detach);
+    assert.equal(table.selection.symbol, 'C');
+    click(heading);
+    assert.equal(table.selection, null);
+    assert.equal(mountEl.querySelectorAll('.ep-el.is-selected').length, 0);
+
+    // After the panel is taken down, clicks there no longer reach the table.
+    click(mountEl.querySelector('.ep-el[data-z="6"]'));
+    destroyElementPickerPanel();
+    click(panel);
+    assert.equal(table.selection.symbol, 'C');
+
+    // In the main window a click outside the panel (the editor, say) keeps it.
+    const editorArea = doc.createElement('div');
+    doc.body.appendChild(editorArea);
+    const mainTable = initElementPickerPanel();
+    click(mountEl.querySelector('.ep-el[data-z="6"]'));
+    click(editorArea);
+    assert.equal(mainTable.selection.symbol, 'C');
+    destroyElementPickerPanel();
+
+    // In the detached periodic table window, empty space anywhere in the window lets it go.
+    doc.documentElement.dataset.focusTool = 'periodic';
+    const detachedTable = initElementPickerPanel();
+    click(mountEl.querySelector('.ep-el[data-z="6"]'));
+    click(editorArea);
+    assert.equal(detachedTable.selection, null);
+    destroyElementPickerPanel();
   } finally {
     delete globalThis.window;
   }

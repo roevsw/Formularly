@@ -596,6 +596,10 @@ test('keyboard navigation, type-ahead and Escape update state', () => {
 
   picker.setFilters({ query: 'Fe' });
   assert.equal(table.getState().query, 'Fe');
+  // The first Escape lets the selected element go, the second clears the search.
+  key(cellButton(host, 26), 'Escape');
+  assert.equal(table.selectedZ, null);
+  assert.equal(table.getState().query, 'Fe');
   key(cellButton(host, 26), 'Escape');
   assert.equal(table.getState().query, '');
   picker.setFilters({ category: 'noble-gas' });

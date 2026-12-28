@@ -10,6 +10,12 @@ import { createElementPicker } from './element-picker.js';
 import { insertElementIntoEditor } from './element-picker-wiring.js';
 
 let table = null;
+let emptyClick = null;
+
+function stopEmptyClick() {
+  if (emptyClick) emptyClick.area.removeEventListener('click', emptyClick.listener);
+  emptyClick = null;
+}
 
 function calculatorTarget() {
   if (typeof window === 'undefined') return null;
@@ -78,12 +84,25 @@ export function initElementPickerPanel(options = {}) {
     compact: options.compact ?? false,
     onInsert: (element, meta) => { insertElement(element, meta, options); },
   });
+  // A click on empty space around the table lets the selected element go as a
+  // click inside the table does: anywhere in the detached periodic table
+  // window, and inside the table's own panel in the main window.
+  stopEmptyClick();
+  const detached = document.documentElement?.dataset?.focusTool === 'periodic';
+  const area = detached ? document.body
+    : (typeof mount.closest === 'function' ? mount.closest('.panel-content') : null);
+  if (area) {
+    const listener = e => { table?.releaseOnEmptyClick(e.target); };
+    area.addEventListener('click', listener);
+    emptyClick = { area, listener };
+  }
   return table;
 }
 
 export function getElementPicker() { return table; }
 
 export function destroyElementPickerPanel() {
+  stopEmptyClick();
   if (table) {
     table.destroy();
     table = null;
